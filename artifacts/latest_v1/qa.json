@@ -1,0 +1,110 @@
+{
+  "dataset_version": "latest_v1",
+  "features_count": 2263,
+  "target_count": 2250,
+  "unranked_prediction_only": 13,
+  "classes": {
+    "Medium": 983,
+    "Low": 758,
+    "High": 509
+  },
+  "excluded": {},
+  "quality_flags": {
+    "invalid_vertical_depth": 433,
+    "invalid_measured_depth": 4,
+    "invalid_remaining_count": 1
+  },
+  "group_count": 2250,
+  "shared_groups": 0,
+  "split_group_overlap": 0,
+  "partitions": {
+    "development": {
+      "count": 1800,
+      "classes": {
+        "Medium": 786,
+        "Low": 606,
+        "High": 408
+      }
+    },
+    "test": {
+      "count": 450,
+      "classes": {
+        "Medium": 197,
+        "Low": 152,
+        "High": 101
+      }
+    }
+  },
+  "missingness_by_class": {
+    "Medium": {
+      "remaining_wells": 0,
+      "linked_well_count": 76,
+      "oldest_well_age": 172,
+      "median_measured_depth": 118,
+      "median_vertical_depth": 690,
+      "inspection_recency_days": 127,
+      "recent_inspection_count": 127,
+      "predominant_well_class": 81
+    },
+    "Low": {
+      "remaining_wells": 1,
+      "linked_well_count": 14,
+      "oldest_well_age": 114,
+      "median_measured_depth": 50,
+      "median_vertical_depth": 621,
+      "inspection_recency_days": 125,
+      "recent_inspection_count": 125,
+      "predominant_well_class": 15
+    },
+    "High": {
+      "remaining_wells": 0,
+      "linked_well_count": 10,
+      "oldest_well_age": 59,
+      "median_measured_depth": 37,
+      "median_vertical_depth": 335,
+      "inspection_recency_days": 33,
+      "recent_inspection_count": 33,
+      "predominant_well_class": 17
+    }
+  },
+  "development_folds": {
+    "0": {
+      "Medium": 262,
+      "Low": 202,
+      "High": 136
+    },
+    "1": {
+      "Medium": 262,
+      "Low": 202,
+      "High": 136
+    },
+    "2": {
+      "Medium": 262,
+      "High": 136,
+      "Low": 202
+    }
+  },
+  "physical_ranges": {
+    "oldest_well_age": {
+      "minimum": 7.956194387405886,
+      "maximum": 108.88158795345653,
+      "over_50000_feet_review": null
+    },
+    "median_measured_depth": {
+      "minimum": 47.0,
+      "maximum": 18535.0,
+      "over_50000_feet_review": 0
+    },
+    "median_vertical_depth": {
+      "minimum": 876.0,
+      "maximum": 10910.0,
+      "over_50000_feet_review": 0
+    }
+  },
+  "without_remaining_wells": {
+    "Medium": 533,
+    "Low": 335,
+    "High": 424
+  },
+  "all_physical_missing": 108
+}

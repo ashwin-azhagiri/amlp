@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+               930       325542        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               931       325573        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+               932       325612        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+               933       325628        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               934       325652        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+               935       325653           ATOM PETROLEUM LLC - 10434               0         In Progress        San Juan          La Plata          High
+               936       325667        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+               937       325745        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               938       325858        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               939       326319        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               940       326684          KILO ENERGY GROUP LLC - 100129             0         In Progress        San Juan          La Plata          High
+               941       327008      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld         Medium
+               942       327053              TIGGES OIL LLC - 88265                  1          Planned      Denver-Julesburg         Weld         Medium
+               943       327106            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               944       327432            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               945       327562            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               946       327641            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           High
+               947       327707            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               948       327731            SMITH ENERGY CORP - 70385                1         In Progress     Denver-Julesburg         Weld         Medium
+               949       328412            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           High
+               950       328661            HOMESTEAD OIL INC - 41050                0          Planned      Denver-Julesburg         Weld         Medium
+               951       330493          PHOENIX RESOURCES LLC - 10691              0          Planned      Denver-Julesburg         Weld           Low
+               952       330881            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               953       331254            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               954       331352            SMITH ENERGY CORP - 70385                1         In Progress     Denver-Julesburg         Weld         Medium
+               955       332130            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               956       332375            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               957       332855              TIGGES OIL LLC - 88265                  0          Planned      Denver-Julesburg         Weld           Low
+               958       333074            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+               959       333077           PROSPECT ENERGY LLC - 10312               2         In Progress     Denver-Julesburg        Larimer        Medium
+               960       333078           PROSPECT ENERGY LLC - 10312               2         In Progress     Denver-Julesburg        Larimer          Low
+               961       333083           PROSPECT ENERGY LLC - 10312               3         In Progress     Denver-Julesburg        Larimer          High
+               962       333086           PROSPECT ENERGY LLC - 10312               2         In Progress     Denver-Julesburg        Larimer          Low
+               963       333087           PROSPECT ENERGY LLC - 10312               4         In Progress     Denver-Julesburg        Larimer          Low
+               964       333089           PROSPECT ENERGY LLC - 10312               2         In Progress     Denver-Julesburg        Larimer        Medium
+               965       333130      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg         Weld           High
+               966       333133      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg         Weld           High
+               967       333261              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               968       333336              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat          High
+               969       333342            WOODARD* SANDRA K - 10342               0         In Progress        Piceance          Rio Blanco       Medium
+               970       333794        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               971       333796        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               972       333797        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               973       333799        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+               974       333934           HUDSON OIL & GAS CO - 41625               0         In Progress        San Juan          La Plata          High
+               975       334030        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               976       334055        RED MESA HOLDINGS/O&G LLC - 10254            0          Planned         San Juan          La Plata        Medium
+               977       334272               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+               978       334471            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               979       334472            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               980       334475            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa           Low
+               981       334480            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa           High
+               982       334481            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               983       334483            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               984       334484            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               985       334485            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               986       335691       DOLPHIN ENERGY CORPORATION - 10118           0         In Progress        Piceance           Garfield          High
+               987       335737           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg        Adams          High
+               988       335762       NATURAL RESOURCE GROUP INC - 10369           0         In Progress     Denver-Julesburg      Broomfield       Medium
+               989       336189           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg         Weld           High
+               990       336395           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               991       336491     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               992       336505     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               993       336550            WOODARD* SANDRA K - 10342               0         In Progress        Piceance          Rio Blanco       Medium
+               994       336726          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               995       336727          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               996       336728          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               997       336733          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+
+
+
+Site List as of 7/1/2025

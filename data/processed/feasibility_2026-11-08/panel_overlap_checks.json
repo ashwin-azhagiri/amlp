@@ -1,0 +1,55 @@
+{
+  "snapshot_dates": [
+    "2021-07-01",
+    "2025-07-01"
+  ],
+  "site_year_rows": 2444,
+  "unique_sites": 1965,
+  "shared_sites": 479,
+  "only_2021": 68,
+  "only_2025": 1418,
+  "rank_changes_among_shared": 182,
+  "rank_transitions": [
+    {
+      "from": "High",
+      "to": "High",
+      "sites": 100
+    },
+    {
+      "from": "High",
+      "to": "Medium",
+      "sites": 5
+    },
+    {
+      "from": "Low",
+      "to": "High",
+      "sites": 9
+    },
+    {
+      "from": "Low",
+      "to": "Low",
+      "sites": 17
+    },
+    {
+      "from": "Low",
+      "to": "Medium",
+      "sites": 52
+    },
+    {
+      "from": "Medium",
+      "to": "High",
+      "sites": 114
+    },
+    {
+      "from": "Medium",
+      "to": "Low",
+      "sites": 2
+    },
+    {
+      "from": "Medium",
+      "to": "Medium",
+      "sites": 180
+    }
+  ],
+  "warning": "Two snapshots four years apart do not establish annual transitions or independent examples. Current GIS attributes remain retrospective covariates."
+}

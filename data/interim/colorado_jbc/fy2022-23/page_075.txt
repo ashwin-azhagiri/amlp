@@ -1,0 +1,84 @@
+                                               Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 232        324638                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson       Low
+ 233        324640                  CM PRODUCTION LLC - 10352                    1         In Progress       North Park         Jackson     Medium
+ 234        324672                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson     Medium
+ 235        325093              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 236        325110              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 237        325111              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 238        325120                  TAYLOR* WILLIAM M - 10353                     0         In Progress        San Juan         La Plata       High
+ 239        325121              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 240        325132              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 241        325134              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 242        325208               NORTHWEST PIPELINE CORP - 64650                  1         In Progress        San Juan         La Plata       High
+ 243        325224              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 244        325230              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata     Medium
+ 245        325231              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 246        325247              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 247        325259               TRASK, CONCEPT & ASSOC - 89205                  0         In Progress        San Juan         La Plata       High
+ 248        325267              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata     Medium
+ 249        325284              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 250        325286              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 251        325297              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 252        325302              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 253        325308              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 254        325313              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata       High
+ 255        325346              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata     Medium
+ 256        325352              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata     Medium
+ 257        325354                   REYNOLDS* NOEL - 74500                      0         In Progress        San Juan         La Plata       High
+ 258        325362              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 259        325376              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata     Medium
+ 260        325441              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 261        325450              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 262        325506              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 263        325511              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 264        325520              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 265        325542              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 266        325573              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 267        325612              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata     Medium
+ 268        325628              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata     Medium
+ 269        325652              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 270        325653                 ATOM PETROLEUM LLC - 10434                    0         In Progress        San Juan         La Plata       High
+ 271        325667              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata     Medium
+ 272        325745              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata       High
+ 273        325858              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 274        326319              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata       High
+ 275        326684               KILO ENERGY GROUP LLC - 100129                  0         In Progress        San Juan         La Plata     Medium
+ 276        333070      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams      Medium
+ 277        333074                  CM PRODUCTION LLC - 10352                    0         In Progress       North Park         Jackson       High
+ 278        333261                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat      Medium
+ 279        333336                    ENTEK GRB LLC - 10323                      2         In Progress       Sand Wash         Moffat      Medium
+ 280        333794              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 281        333796              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 282        333797              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata       High
+ 283        333799              RED MESA HOLDINGS/O&G LLC - 10254                 1         In Progress        San Juan         La Plata     Medium
+ 284        333934                 HUDSON OIL & GAS CO - 41625                    0         In Progress        San Juan         La Plata     Medium
+ 285        334030              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 286        334508                 TERRA RESOURCES INC - 86300                   1          Planned         Piceance          Mesa        High
+ 287        335691             DOLPHIN ENERGY CORPORATION - 10118                0         In Progress        Piceance         Garfield       High
+ 288        335733                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams       High
+ 289        335737                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams       High
+ 290        336036               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 291        336189                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Weld       Medium
+ 292        336491           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 293        336505           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 294        375115                  MONSANTO OIL CO - 59500                     0          Planned      Denver-Julesburg       Adams      Medium
+ 295        375271                   BRUNEL- JOHN H - 11200                      0          Planned      Denver-Julesburg       Adams      Medium
+ 296        375371                  ROUNDS CO- DON M - 75230                     0          Planned      Denver-Julesburg       Adams      Medium
+ 297        375579                  WRIGHTS OIL & GAS - 97610                     0          Planned      Denver-Julesburg       Adams      Medium
+ 298        375718                SUNDANCE OIL COMPANY - 84028                   0         In Progress     Denver-Julesburg       Adams      Medium
+ 299        375821                  J M RESOURCES INC - 44155                     0         In Progress     Denver-Julesburg       Adams      Medium
+ 300        376264               STARLIGHT RESOURCES LLC - 81825                  0          Planned      Denver-Julesburg       Adams      Medium
+ 301        376893             STRATA PRODUCTION OPERATORS - 83154               0          Planned      Denver-Julesburg       Adams      Medium
+ 302        376969               GOLDEN BEAR ENERGY INC - 36000                  0          Planned      Denver-Julesburg       Adams      Medium
+ 303        377694               PARKER & PARSLEY DEV L P - 67270                  0          Planned      Denver-Julesburg      Arapahoe       Low
+ 304        378515                   HEFNER & CHRIST - 39166                     0         In Progress        San Juan         Archuleta       Low
+ 305        378811                 HORIZON OIL & GAS CO - 41150                    0          Planned     Hugoton Embayment      Baca        Low
+ 306        378828                  GETTY OIL COMPANY - 33888                    0          Planned     Hugoton Embayment      Baca        Low
+ 307        378834                 HORIZON OIL & GAS CO - 41150                    0          Planned     Hugoton Embayment      Baca       Medium
+ 308        378852               TROJAN OIL & GAS COMPANY - 90250                 0         In Progress    Hugoton Embayment      Baca        High

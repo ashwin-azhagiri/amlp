@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                  Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                            Remaining Wells
+             Count    Location ID           Operator Name and Number                             to Plug       Site Status         Basin            County      Priority Rank
+               1        103718              31 OPERATING - 200502                  0          Planned         Piceance          Rio Blanco         Low
+               2        104569            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+               3        116258            HONDO OIL & GAS CO - 41600                0          Planned      Denver-Julesburg        Logan         Medium
+               4        116260            HONDO OIL & GAS CO - 41600                0          Planned      Denver-Julesburg        Logan          High
+               5        116262                OXOCO INC - 66555                    0          Planned      Denver-Julesburg        Logan         Medium
+               6        116315          BENCHMARK ENERGY LLC - 10380              0          Planned      Denver-Julesburg        Logan         Medium
+               7        117615           CHURCHILL ENERGY INC - 16910              0          Planned      Denver-Julesburg      Washington         Low
+               8        118264           CHURCHILL ENERGY INC - 16910              0          Planned      Denver-Julesburg         Weld           Low
+               9        118951          ARCO OIL & GAS COOMPANY - 3900             0          Planned      Denver-Julesburg        Logan          High
+               10       159814                  UNKNOWN - 4                      0         In Progress        Piceance          Rio Blanco       Medium
+               11       159815                  UNKNOWN - 4                      0         In Progress        Piceance          Rio Blanco       Medium
+               12       159816                  UNKNOWN - 4                      0         In Progress        Piceance          Rio Blanco       Medium
+               13       159817                  UNKNOWN - 4                      0         In Progress        Piceance          Rio Blanco       Medium
+               14       159818                  UNKNOWN - 4                      0         In Progress        Piceance          Rio Blanco       Medium
+               15       159819                  UNKNOWN - 4                      0         In Progress        Piceance          Rio Blanco       Medium
+               16       302959          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+               17       302960          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               18       302961          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               19       303165    HUTTON EDUCATIONAL FOUNDATION* JIM - 42620        1          Planned      Denver-Julesburg        Yuma         Medium
+               20       303175    HUTTON EDUCATIONAL FOUNDATION* JIM - 42620        1          Planned      Denver-Julesburg        Yuma         Medium
+               21       303178       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg        Yuma           Low
+               22       303284       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg        Yuma           Low
+               23       303398       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg        Yuma           Low
+               24       304117       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg        Yuma           Low
+               25       304672          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               26       304673          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               27       304674          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               28       304701          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               29       304702          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               30       304804          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               31       304805          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               32       304806          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               33       304807          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               34       304809          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               35       304841          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               36       304842          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               37       304867          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               38       304873          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               39       304889          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               40       304890          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               41       304891          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               42       304892          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               43       304893          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               44       304894          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               45       304897          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               46       304898          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               47       304899          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               48       304900          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               49       304901          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               50       304903          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               51       304935          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               52       304936          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               53       304937          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               54       304938          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               55       304943          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               56       304944          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               57       304945          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               58       304948          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               59       304950          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               60       305066          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               61       305067          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               62       305068          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               63       305069          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               64       305168            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               65       305624      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+               66       305640     GOODWIN ENERGY MANAGEMENT LLC - 10395         1          Planned      Denver-Julesburg         Weld         Medium
+               67       305820         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg         Weld         Medium
+               68       306944              SPATTER* NICK - 81448                  0         In Progress        San Juan          La Plata          High
+               69       306985        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+
+
+Site List as of 7/1/2025

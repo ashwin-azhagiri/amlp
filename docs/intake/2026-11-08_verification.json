@@ -1,0 +1,37 @@
+{
+  "checked_on": "2026-11-08",
+  "cohorts": [
+    {
+      "targets": "fy2026_27_priority_targets.csv",
+      "site_date_rows": 1897,
+      "feature_and_production_grain_match": true,
+      "exported_latest_dates_precede_snapshot": true
+    },
+    {
+      "targets": "fy2022_23_priority_targets.csv",
+      "site_date_rows": 547,
+      "feature_and_production_grain_match": true,
+      "exported_latest_dates_precede_snapshot": true
+    }
+  ],
+  "research_script_syntax_and_boundary_checks": true,
+  "source_class_count_consistency": true,
+  "package_original_and_extracted_hashes_verified": true,
+  "unchanged_preexisting_files_verified": 36,
+  "pkg_amlp_removed": true,
+  "new_document_links_resolve": true,
+  "independent_review": "Target/site and production audits reviewed; no material findings; declared historical limitations remain.",
+  "limitations": [
+    "No app runtime test or model performance evaluation.",
+    "Current-GIS attributes are not proven historical versions.",
+    "Inspection revision history, semantic units/codes and cohort scope remain research gates."
+  ],
+  "downloaded_sources_sha256_and_zip_crc_reverified": [
+    "data/raw/colorado_ecmc/2026-11-08/OWP_SHP.ZIP",
+    "data/raw/colorado_ecmc/2026-11-08/WELLS_SHP.ZIP",
+    "data/raw/colorado_ecmc/production/2020_prod_reports.zip",
+    "data/raw/colorado_ecmc/production/2024_prod_reports.zip",
+    "data/raw/colorado_jbc/fy2026-27/fy2026-27_natbrf2.pdf",
+    "data/raw/colorado_jbc/historical_probe/fy2022-23_natbrf2.pdf"
+  ]
+}

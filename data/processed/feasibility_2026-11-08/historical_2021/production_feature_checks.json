@@ -1,0 +1,66 @@
+{
+  "source_archive": "data/raw/colorado_ecmc/production/2020_prod_reports.zip",
+  "source_report_years": [
+    2020
+  ],
+  "rank_snapshot_date": "2021-07-01",
+  "target_sites": 547,
+  "sites_with_eligible_reports": 82,
+  "eligible_report_site_coverage_by_class": {
+    "Low": 13,
+    "Medium": 62,
+    "High": 7
+  },
+  "fields": {
+    "DaysProduced": {
+      "sites_with_numeric_value": 82,
+      "sites_with_nonzero_value": 21
+    },
+    "OilProduced": {
+      "sites_with_numeric_value": 14,
+      "sites_with_nonzero_value": 14
+    },
+    "GasProduced": {
+      "sites_with_numeric_value": 19,
+      "sites_with_nonzero_value": 19
+    },
+    "WaterProduced": {
+      "sites_with_numeric_value": 14,
+      "sites_with_nonzero_value": 14
+    },
+    "GasPressureTubing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "GasPressureCasing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "WaterPressureTubing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "WaterPressureCasing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "FlaredVented": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    }
+  },
+  "sites_with_excluded_late_rows": 81,
+  "issues": {
+    "source_rows": 706095,
+    "historically_linked_api_rows": 1888,
+    "linked_rows_period_or_acceptance_after_cutoff_excluded": 838
+  },
+  "grain_preserved": true,
+  "limitations": [
+    "Coverage only; no production totals or pressure inference until units, sidetracks, formations and revision semantics are validated.",
+    "AcceptedDate and complete report month must precede snapshot. Current export may omit superseded versions; later-revised rows cannot recover earlier knowledge.",
+    "Nonblank/nonzero quantities do not validate measurement meaning. Missing reports are not zero production.",
+    "Historical API/site mappings can be shared or change; these associations and related-site grouping need review.",
+    "Only the specified prior calendar-year archive is audited; this is not complete lifetime production history."
+  ]
+}

@@ -1,0 +1,81 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                              to Plug       Site Status         Basin            County      Priority Rank
+              469       319659      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              470       319660      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+              471       319661      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+              472       319664      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              473       319667    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            INC - 27635
+              474       319668      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              475       319680      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              476       319683      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              477       319685      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+              478       319698            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg        Adams          Low
+              479       319700      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              480       319701      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              481       319708      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              482       319710      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              483       319731      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              484       319733         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              485       319735      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              486       319740         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              487       319742      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              488       319749      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              489       319752      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              490       319763      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              491       319764      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams          Low
+              492       319766      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              493       319771      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              494       319774      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              495       319775      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              496       319785      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              497       319787      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              498       319799         PETROSHARE CORPORATION - 10454             0          Planned      Denver-Julesburg        Adams         Medium
+              499       319831      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              500       319832      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              501       319843      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              502       319845          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg        Adams          High
+              503       319856    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            INC - 27635
+              504       319874    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            INC - 27635
+              505       319876      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              506       319883          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg        Adams          High
+              507       319885      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              508       319886      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              509       319891      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              510       319901      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               511       319903      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              512       319907      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              513       319913      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              514       319916      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams          Low
+              515       319918      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              516       319919      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams          High
+              517       319923      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              518       319924      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              519       319927      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              520       319929      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              521       319932      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              522       319941      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              523       319942      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              524       319943            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Adams          High
+              525       319944      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              526       319946      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              527       319950      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams          Low
+              528       319954      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              529       319955              FAHEY OIL & GAS - 28780                  1          Planned      Denver-Julesburg        Adams         Medium
+              530       319958      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              531       319962      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              532       319963      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              533       319967      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              534       319970      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+
+
+
+Site List as of 7/1/2025

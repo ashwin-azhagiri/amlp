@@ -1,0 +1,32 @@
+{
+  "source_pdf": "data/raw/colorado_jbc/historical_probe/fy2022-23_natbrf2.pdf",
+  "source_pdf_pages_one_based": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+  ],
+  "briefing_publication_date": "2021-11-16",
+  "rank_snapshot_date": "2021-07-01",
+  "grain": [
+    "location_id",
+    "rank_snapshot_date"
+  ],
+  "rows": 547,
+  "unique_location_ids": 547,
+  "priority_class_counts": {
+    "Medium": 331,
+    "High": 122,
+    "Low": 94
+  },
+  "remaining_wells_to_plug_total": 236,
+  "sites_with_remaining_wells": 233,
+  "sites_without_remaining_wells": 314,
+  "missing_basin_rows": 2,
+  "validation": "Contiguous source counts, unique IDs, valid classes and remaining-well narrative checksum passed",
+  "scope": "Annual site Location IDs, including zero remaining wells; verify jurisdiction policy per source year"
+}

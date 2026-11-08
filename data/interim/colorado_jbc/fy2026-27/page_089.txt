@@ -1,0 +1,82 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+              603       320123          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg        Adams         Medium
+              604       320127       NATURAL RESOURCE GROUP INC - 10369           1          Planned      Denver-Julesburg        Adams         Medium
+              605       320129           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg        Adams          High
+              606       320132         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg        Adams         Medium
+              607       320133      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams          High
+              608       320135           MCCLANE ENERGY INC - 10602               0         In Progress     Denver-Julesburg        Adams         Medium
+              609       320136      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              610       320137      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+               611       320139    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                            0         In Progress     Denver-Julesburg        Adams         Medium
+                                                            LLC - 87195
+              612       320140    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            LLC - 87195
+              613       320141         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              614       320144      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              615       320145      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              616       320147      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              617       320148      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              618       320152            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Adams          High
+              619       320155      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              620       320161      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              621       320162      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              622       320163      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              623       320165         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              624       320166      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              625       320168      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              626       320169      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              627       320175      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              628       320180      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              629       320181         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              630       320182            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Adams          High
+              631       320187            PILAND RESOURCES - 70350                0         In Progress     Denver-Julesburg        Adams          High
+              632       320189         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              633       320190         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              634       320194      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              635       320195         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg        Adams         Medium
+              636       320199         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              637       320202      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              638       320203         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              639       320206    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            LLC - 87195
+              640       320210         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg        Adams          High
+              641       320211           ARGONEX COMPANY LLC - 3990               1          Planned      Denver-Julesburg        Adams         Medium
+              642       320212         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              643       320214         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              644       320217           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg        Adams          High
+              645       320220         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              646       320221         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              647       320223    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            LLC - 87195
+              648       320230         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              649       320233      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              650       320239         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              651       320240    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                             0         In Progress     Denver-Julesburg        Adams          High
+                                                            LLC - 87195
+              652       320242         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              653       320243      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams          High
+              654       320245           ARGONEX COMPANY LLC - 3990               1          Planned      Denver-Julesburg        Adams         Medium
+              655       320248         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              656       320249      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+              657       320252         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              658       320253         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          High
+              659       320267    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                              0         In Progress     Denver-Julesburg        Adams          High
+                                                            INC - 27635
+              660       320268    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                              0         In Progress     Denver-Julesburg        Adams          High
+                                                            INC - 27635
+              661       320289      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams          High
+              662       320297     DANMAR PRODUCTION COMPANY LLC - 10675         0         In Progress     Denver-Julesburg        Adams         Medium
+              663       320303       NATURAL RESOURCE GROUP INC - 10369           1          Planned      Denver-Julesburg        Adams         Medium
+              664       320304      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              665       320319      BARNES PETROLEUM CORPORATION - 6420          0         In Progress     Denver-Julesburg        Adams          High
+              666       320320         SCHREIDER & COMPANY INC - 76859             1          Planned      Denver-Julesburg        Adams         Medium
+
+
+Site List as of 7/1/2025

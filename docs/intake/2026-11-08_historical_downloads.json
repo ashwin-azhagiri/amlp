@@ -1,0 +1,13 @@
+{
+  "source_url": "https://spl.cde.state.co.us/artemis/nrserials/nr1031internet/nr10312020internet.pdf",
+  "retrieval_time_utc": "2026-11-08T22:40:58.489449+00:00",
+  "downloaded": false,
+  "error_type": "URLError",
+  "error": "<urlopen error timed out>",
+  "browser_attempt": {
+    "tool": "playwright-cli Chromium",
+    "automatic_downloads_enabled": false,
+    "navigation_url": "https://spl.cde.state.co.us/artemis/nrserials/nr1031internet/",
+    "result": "Navigation timed out after 60000ms; research browser session closed"
+  }
+}

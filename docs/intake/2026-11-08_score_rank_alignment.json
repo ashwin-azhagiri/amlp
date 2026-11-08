@@ -1,0 +1,295 @@
+{
+  "checked_on": "2026-11-08",
+  "source_archive": "data/raw/colorado_ecmc/2026-11-08/OWP_SHP.ZIP",
+  "source_sha256": "f20c48df611eede1fb613e9ed77337575bb38bc5897a1f667e456d684124af18",
+  "method": "Independent standard-library DBF decode; exact Decimal scores, literal category fields, duplicate-group audit and row-level verification. Does not import the earlier DBF helper.",
+  "documented_thresholds": {
+    "Low": "0 <= score < 45",
+    "Medium": "45 <= score < 65",
+    "High": "65 <= score <= 100"
+  },
+  "threshold_source": "https://oklahoma.gov/content/dam/ok/en/iogcc/documents/publications/prioritization_report_7.10.23.pdf#page=10",
+  "all_archive_records": {
+    "counts": {
+      "raw_records": 5350,
+      "both_missing": 2332,
+      "complete_numeric_score_rank_pairs": 3018,
+      "aligned_pairs": 3018
+    },
+    "errors": [],
+    "boundary_examples": {
+      "44": [
+        {
+          "location_id": "319812",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        },
+        {
+          "location_id": "382573",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        },
+        {
+          "location_id": "384912",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        }
+      ],
+      "45": [
+        {
+          "location_id": "324778",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "381656",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "384438",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        }
+      ],
+      "64": [
+        {
+          "location_id": "378865",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "314343",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "324392",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        }
+      ],
+      "65": [
+        {
+          "location_id": "324775",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        },
+        {
+          "location_id": "405138",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        },
+        {
+          "location_id": "382645",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        }
+      ]
+    }
+  },
+  "all_type_site_groups": 3058,
+  "conflicting_score_or_category_groups": [],
+  "current_open_location_groups": 2263,
+  "current_open_ranked_location_groups": 2250,
+  "current_open_unranked_location_groups": 13,
+  "current_open_all_records": {
+    "counts": {
+      "raw_records": 3937,
+      "both_missing": 1687,
+      "complete_numeric_score_rank_pairs": 2250,
+      "aligned_pairs": 2250
+    },
+    "errors": [],
+    "boundary_examples": {
+      "44": [
+        {
+          "location_id": "406746",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        },
+        {
+          "location_id": "423326",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        },
+        {
+          "location_id": "384662",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        }
+      ],
+      "45": [
+        {
+          "location_id": "379451",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "314021",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "314087",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        }
+      ],
+      "64": [
+        {
+          "location_id": "378684",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "321261",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "324624",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        }
+      ],
+      "65": [
+        {
+          "location_id": "319655",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        },
+        {
+          "location_id": "319923",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        },
+        {
+          "location_id": "320046",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        }
+      ]
+    }
+  },
+  "current_open_ranked_records": {
+    "counts": {
+      "raw_records": 3916,
+      "both_missing": 1666,
+      "complete_numeric_score_rank_pairs": 2250,
+      "aligned_pairs": 2250
+    },
+    "errors": [],
+    "boundary_examples": {
+      "44": [
+        {
+          "location_id": "406746",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        },
+        {
+          "location_id": "423326",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        },
+        {
+          "location_id": "384662",
+          "type": "Location ID",
+          "priority_score_raw": "44",
+          "priority_rank_raw": "Low"
+        }
+      ],
+      "45": [
+        {
+          "location_id": "379451",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "314021",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "314087",
+          "type": "Location ID",
+          "priority_score_raw": "45",
+          "priority_rank_raw": "Medium"
+        }
+      ],
+      "64": [
+        {
+          "location_id": "378684",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "321261",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        },
+        {
+          "location_id": "324624",
+          "type": "Location ID",
+          "priority_score_raw": "64",
+          "priority_rank_raw": "Medium"
+        }
+      ],
+      "65": [
+        {
+          "location_id": "319655",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        },
+        {
+          "location_id": "319923",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        },
+        {
+          "location_id": "320046",
+          "type": "Location ID",
+          "priority_score_raw": "65",
+          "priority_rank_raw": "High"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Alignment verified for the downloaded November 2026 GIS snapshot, not for score values in an annual PDF that contains only categories.",
+    "Score/category consistency does not validate the upstream scoring inputs or establish that a new model can predict either target.",
+    "PrioritySc must not be a feature when the target is PriorityRk."
+  ]
+}

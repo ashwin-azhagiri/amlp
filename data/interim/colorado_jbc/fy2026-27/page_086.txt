@@ -1,0 +1,82 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+               405       316883             RICKER FARMS INC - 74546                 1          Planned      Denver-Julesburg       Sedgwick        Medium
+               406       316895              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+               407       316896              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+               408       316897              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+               409       316899              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+               410       316997          PHOENIX RESOURCES LLC - 10691              0          Planned      Denver-Julesburg      Washington         Low
+               411       317043            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg      Washington        High
+               412       317120            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg      Washington        High
+               413       317183    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg      Washington        High
+                                                            INC - 27635
+               414       317201          SAND HILLS SOCIETY LLC - 76120              0          Planned      Denver-Julesburg      Washington         Low
+               415       317235            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg      Washington       Medium
+               416       317255            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg      Washington       Medium
+               417       317266       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg      Washington         Low
+               418       317287    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg      Washington        High
+                                                            INC - 27635
+               419       317288    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg      Washington        High
+                                                            INC - 27635
+               420       317289    ENERGY SEARCH CO ADBA ENERGY SEARCH CO                             0         In Progress     Denver-Julesburg      Washington       Medium
+                                                            INC - 27635
+               421       317310     P & M PETROLEUM MANAGEMENT LLC - 66565         0         In Progress     Denver-Julesburg      Washington       Medium
+               422       317369            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg      Washington       Medium
+               423       317491            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               424       317496        INDUSTRIAL GAS SERVICES INC - 42950            0          Planned      Denver-Julesburg         Weld           Low
+               425       317497        INDUSTRIAL GAS SERVICES INC - 42950            0          Planned      Denver-Julesburg         Weld           Low
+               426       317608      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+               427       317614          TIDAL WAVE ENERGY INC - 10381              1          Planned      Denver-Julesburg         Weld         Medium
+               428       317672           CHURCHILL ENERGY INC - 16910              1          Planned      Denver-Julesburg         Weld           High
+               429       317747            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           High
+               430       317965      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg         Weld         Medium
+               431       317994         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg         Weld         Medium
+               432       318011         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg         Weld         Medium
+               433       318012         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg         Weld         Medium
+               434       318036      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg         Weld         Medium
+               435       318072            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           High
+               436       318119            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               437       318167      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+               438       318231    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                            0         In Progress     Denver-Julesburg         Weld           High
+                                                            LLC - 87195
+               439       318397            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               440       318452    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                            0         In Progress     Denver-Julesburg         Weld           High
+                                                            LLC - 87195
+               441       318514      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg         Weld           High
+               442       318529           CHURCHILL ENERGY INC - 16910              1          Planned      Denver-Julesburg         Weld         Medium
+               443       318572            M E III CORPORATION - 52060                0          Planned      Denver-Julesburg         Weld         Medium
+               444       318841              BRUCE* JACKIE - 11065                  0         In Progress     Denver-Julesburg         Weld         Medium
+               445       318853            HOMESTEAD OIL INC - 41050                0          Planned      Denver-Julesburg         Weld           Low
+               446       318929              TIGGES OIL LLC - 88265                  0          Planned      Denver-Julesburg         Weld           Low
+               447       318935            M E III CORPORATION - 52060                1          Planned      Denver-Julesburg         Weld           High
+               448       318941      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+               449       318947      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+               450       318957            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+               451       319016              TIGGES OIL LLC - 88265                  0          Planned      Denver-Julesburg         Weld           Low
+               452       319114            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           High
+               453       319219         PETROSHARE CORPORATION - 10454             0          Planned      Denver-Julesburg         Weld         Medium
+               454       319247         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg         Weld           High
+               455       319377         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg         Weld         Medium
+               456       319387              TIGGES OIL LLC - 88265                  0          Planned      Denver-Julesburg         Weld           Low
+               457       319549         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg         Weld         Medium
+               458       319645      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               459       319646      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               460       319648      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               461       319649      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               462       319650      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               463       319652      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               464       319653      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               465       319654      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               466       319655             RUTH* ULA PEARL - 90902                 0         In Progress     Denver-Julesburg        Adams         Medium
+               467       319656      PAINTED PEGASUS PETROLEUM LLC - 10711          1         In Progress     Denver-Julesburg        Adams         Medium
+               468       319657      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+
+
+
+Site List as of 7/1/2025

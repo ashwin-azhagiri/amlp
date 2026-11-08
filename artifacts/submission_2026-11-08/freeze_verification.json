@@ -1,0 +1,14 @@
+{
+  "bundle_sha256": "94cdc083eea0e1c572e99ac1967e3e11da0098dd7ff1ae6d2417b57ec18c67df",
+  "bundle_bytes": 903109,
+  "manifest_sha256": "ca695521e457fb8c7308eaf34ff0fdbe6ca28ca8fbdd410dc178518d2a502aeb",
+  "archive_integrity": "passed",
+  "all_archived_file_hashes": "passed",
+  "compact_database_integrity_and_foreign_keys": "passed",
+  "portable_ranked_unranked_unknown_predictions": "passed",
+  "runtime": "existing uv-managed interpreter used for extracted-bundle smoke tests; fresh network installation not repeated",
+  "tests_passed": 38,
+  "extracted_bundle_test_suite": "38 tests passed",
+  "frozen_source_hash_recheck": "passed",
+  "documentation_links": "passed"
+}

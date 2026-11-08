@@ -1,0 +1,84 @@
+                                              Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 155        320139       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Adams      Medium
+ 156        320140       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Adams      Medium
+ 157        320141               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 158        320165               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 159        320181               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 160        320189               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 161        320190               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 162        320199               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 163        320203               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 164        320206       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Adams       High
+ 165        320212               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 166        320214               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 167        320217                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams       High
+ 168        320221               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 169        320223       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Adams       High
+ 170        320230               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 171        320239               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 172        320240       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Adams       High
+ 173        320242               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 174        320248               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 175        320252               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 176        320253               PETROSHARE CORPORATION - 10454                 1          Planned                         Adams      Medium
+ 177        320257       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Adams      Medium
+ 178        320267      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams      Medium
+ 179        320268      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams       High
+ 180        320319            BARNES PETROLEUM CORPORATION - 6420               0         In Progress     Denver-Julesburg       Adams      Medium
+ 181        320335               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 182        320345               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 183        320346               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 184        320350               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 185        320360               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 186        320375               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 187        320376               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 188        320388               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 189        320425               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 190        320427               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 191        320441               PETROSHARE CORPORATION - 10454                 1         In Progress     Denver-Julesburg       Adams      Medium
+ 192        320452                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams       High
+ 193        320482               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 194        320483               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 195        320485               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 196        320491               PETROSHARE CORPORATION - 10454                 1          Planned                         Adams       Low
+ 197        320519               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 198        320541               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 199        320681               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg      Arapahoe     Medium
+ 200        320741               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg      Arapahoe     Medium
+ 201        320828                      RICHARD CONLEY                        0         In Progress        San Juan         Archuleta     Medium
+ 202        320830                     TEAGUE*LE - 85708                        0          Planned         San Juan         Archuleta     Medium
+ 203        320840               WHEELER ENERGY COMPANY - 95964                 0          Planned         San Juan         Archuleta       Low
+ 204        320843             BRAMWELL* RICHARD J & DARLA L - 9735                1          Planned         San Juan         Archuleta     Medium
+ 205        321033           P & M PETROLEUM MANAGEMENT LLC - 66565              1          Planned     Hugoton Embayment      Baca        Low
+ 206        321048           P & M PETROLEUM MANAGEMENT LLC - 66565              1          Planned     Hugoton Embayment      Baca       Medium
+ 207        321562         SAMOTLOR PETROLEUM INVESTMENTS LLC - 76105            0          Planned     Hugoton Embayment     Cheyenne      Low
+ 208        322172                 SMITH ENERGY CORP - 70385                    1         In Progress     Denver-Julesburg       Elbert      Medium
+ 209        322183               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Elbert      Medium
+ 210        322184               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Elbert      Medium
+ 211        322190               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Elbert      Medium
+ 212        322194               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Elbert      Medium
+ 213        322196               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Elbert      Medium
+ 214        322282                     CRAISE* F A - 100227                       0          Planned    Canon City Embayment    Fremont      Medium
+ 215        322296              MACKLEY* ARNOLD & DARLEEN - 10043                 0         In Progress        Piceance         Garfield      Medium
+ 216        322300                    RANCHO TRES - 73372                       1          Planned         Piceance         Garfield      Medium
+ 217        322703               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Weld       Medium
+ 218        324599                  CM PRODUCTION LLC - 10352                    0         In Progress       North Park         Jackson       High
+ 219        324600                  CM PRODUCTION LLC - 10352                    1         In Progress       North Park         Jackson       Low
+ 220        324605                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson     Medium
+ 221        324623                  CM PRODUCTION LLC - 10352                    1         In Progress       North Park         Jackson     Medium
+ 222        324624                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson     Medium
+ 223        324626                  CM PRODUCTION LLC - 10352                    1         In Progress       North Park         Jackson     Medium
+ 224        324627                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson     Medium
+ 225        324628                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson     Medium
+ 226        324630                  CM PRODUCTION LLC - 10352                    1         In Progress       North Park         Jackson       High
+ 227        324632                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson     Medium
+ 228        324633                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson       Low
+ 229        324634                  CM PRODUCTION LLC - 10352                    2         In Progress       North Park         Jackson       High
+ 230        324635                  CM PRODUCTION LLC - 10352                    1         In Progress       North Park         Jackson     Medium
+ 231        324637                  CM PRODUCTION LLC - 10352                    1          Planned        North Park         Jackson       Low

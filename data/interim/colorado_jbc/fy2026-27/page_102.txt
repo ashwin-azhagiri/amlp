@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+              1465      400516       BLACK THUNDER MARKETING INC - 8775           0         In Progress     Denver-Julesburg      Washington        High
+              1466      400603                PLAINS EX - 70500                    0          Planned      Denver-Julesburg      Washington         Low
+              1467      400679            SKAER ENTERPRISES - 79395                0          Planned      Denver-Julesburg      Washington       Medium
+              1468      400833             TRIANGLE J OIL CO - 89750                 1          Planned      Denver-Julesburg      Washington       Medium
+              1469      400864             SNOWDEN OIL CO - 80405                 1          Planned      Denver-Julesburg      Washington       Medium
+              1470      400873              PETROLEUM INC - 69451                  0          Planned      Denver-Julesburg      Washington       Medium
+              1471      400874          COLTEX PETROLEUM INC - 18712              0          Planned      Denver-Julesburg      Washington       Medium
+              1472      400897       MONSANTO CHEMICAL COMPANY - 59555           0         In Progress     Denver-Julesburg      Washington       Medium
+              1473      400927              CARTER OIL CO - 14460                  0          Planned      Denver-Julesburg      Washington       Medium
+              1474      401073            STUARCO OIL CO INC - 83540                0          Planned      Denver-Julesburg      Washington       Medium
+              1475      401432             DIABLO DRLG INC - 24100                 0          Planned      Denver-Julesburg      Washington         Low
+              1476      401459            ALLISON ESTATE* B F - 1300                0          Planned      Denver-Julesburg      Washington         Low
+              1477      401462           ZEPHYR DRILLING CORP - 98381               0          Planned      Denver-Julesburg      Washington         Low
+              1478      401553             SULLIVAN & TAYLOR - 85630                0         In Progress     Denver-Julesburg      Washington        High
+              1479      401730              KOCH* DELBERT - 10603                  1          Planned      Denver-Julesburg      Washington       Medium
+              1480      402620          H & R WELL SERVICES INC - 36980              0          Planned      Denver-Julesburg      Washington         Low
+              1481      402738           ATLANTIC RICHFIELD CO - 5050               0          Planned      Denver-Julesburg      Washington         Low
+              1482      402762            MARLIN OIL CO* THE - 53800                0          Planned      Denver-Julesburg      Washington         Low
+              1483      402779              SUMMIT OIL CO - 83700                  0         In Progress     Denver-Julesburg      Washington        High
+              1484      402853            EXETER DRILLING CO - 28300                0          Planned      Denver-Julesburg      Washington         Low
+              1485      402918            MARLIN OIL CO* THE - 53800                0          Planned      Denver-Julesburg      Washington         Low
+              1486      403263         RAINBOW DRILLING COMPANY - 73111            0          Planned      Denver-Julesburg      Washington       Medium
+              1487      403467                EXAL INC - 100015                    0         In Progress     Denver-Julesburg      Washington        High
+              1488      403598          H & R WELL SERVICES INC - 36980              0          Planned      Denver-Julesburg      Washington         Low
+              1489      403660          SAND HILLS SOCIETY LLC - 76120              0          Planned      Denver-Julesburg      Washington         Low
+              1490      403799              KINCAID* RAY W - 47745                  0         In Progress     Denver-Julesburg      Washington        High
+              1491      403850       FRONTIER O & G CO OF TEXAS INC - 31290          0          Planned      Denver-Julesburg      Washington        High
+              1492      404326         PEASE OIL & GAS COMPANY - 68050             0          Planned      Denver-Julesburg      Washington       Medium
+              1493      404810       TRUE & BROWN OIL PRODUCERS - 90488           0          Planned      Denver-Julesburg         Weld           Low
+              1494      404836              TITAN OIL CO INC - 88560                  0          Planned      Denver-Julesburg         Weld           Low
+              1495      404838             GUIDA* ARTHUR M - 36400                 0          Planned      Denver-Julesburg         Weld         Medium
+              1496      404883                  UNKNOWN - 1                      0         In Progress     Denver-Julesburg         Weld           Low
+              1497      404915               JOHNSON* S D - 44950                  0          Planned      Denver-Julesburg         Weld         Medium
+              1498      404964           DEVAUGHN OIL & GAS - 100330               0          Planned      Denver-Julesburg         Weld         Medium
+              1499      404980          PRAIRIE PETROLEUM, INC. - 71748              0         In Progress     Denver-Julesburg         Weld         Medium
+              1500      404984           LONGHORN SUPPLY CO - 51140               0          Planned      Denver-Julesburg         Weld         Medium
+              1501      405136            VAUGHEY & VAUGHEY - 92950                0          Planned      Denver-Julesburg         Weld           High
+              1502      405219         MCCORMICK OIL & GAS, INC - 55093             0          Planned      Denver-Julesburg         Weld           Low
+              1503      405220              MECHALKE* JOE - 56400                  0          Planned      Denver-Julesburg         Weld           Low
+              1504      405223          PHOENIX RESOURCES LLC - 10691              0          Planned      Denver-Julesburg         Weld           Low
+              1505      405258      CAREY DRILLING CO INC* THE E. K. - 100442          1          Planned      Denver-Julesburg         Weld         Medium
+              1506      405302              SLOSS* JAMES P - 70383                  0         In Progress     Denver-Julesburg         Weld         Medium
+              1507      405311             BIC PETROLEUM INC - 8245                 0         In Progress     Denver-Julesburg         Weld           High
+              1508      405313        CONSOLIDATED OIL & GAS INC - 19650            0         In Progress     Denver-Julesburg         Weld         Medium
+              1509      405319     FREMONT PETROLEUM COMPANY* THE - 31075         0          Planned      Denver-Julesburg         Weld           Low
+              1510      405350         MCCORMICK OIL & GAS, INC - 55093             0         In Progress     Denver-Julesburg         Weld         Medium
+              1511      405380          NEW DRILLING COMPANY - 62500              0          Planned      Denver-Julesburg         Weld           Low
+              1512      405411            ATCHISON, ET AL* C S - 4830                0          Planned      Denver-Julesburg         Weld         Medium
+              1513      405587         Z & S CONSTRUCTION CO INC - 98280            0          Planned      Denver-Julesburg         Weld         Medium
+              1514      405651       NATIONAL COOP REFINERY ASSOC - 62300          0          Planned      Denver-Julesburg         Weld           Low
+              1515      405892       PAN AMERICAN PETROLEUM CORP - 66802          0          Planned      Denver-Julesburg         Weld           Low
+              1516      406039            RAYCO PRODUCTION - 73590                0          Planned      Denver-Julesburg         Weld           Low
+              1517      406180     P & M PETROLEUM MANAGEMENT LLC - 66565         0         In Progress     Denver-Julesburg         Weld         Medium
+              1518      406206               J & L OIL CORP - 44100                  0          Planned      Denver-Julesburg         Weld           Low
+              1519      406212           MGF OIL CORPORATION - 51933               0          Planned      Denver-Julesburg         Weld         Medium
+              1520      406243            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg         Weld           Low
+              1521      406253        AMOCO PRODUCTION COMPANY - 2500            0          Planned      Denver-Julesburg         Weld           Low
+              1522      406419          ENERGY MINERALS CORP - 27550              0          Planned      Denver-Julesburg         Weld           Low
+              1523      406792       CRYSTAL EXPLORATION & PRODUCTION                                 0          Planned      Denver-Julesburg         Weld           Low
+                                                        COMPANY - 22103
+              1524      406909          ENERGY MINERALS CORP - 27550              0          Planned      Denver-Julesburg         Weld           Low
+              1525      406960          ENERGY MINERALS CORP - 27550              0          Planned      Denver-Julesburg         Weld           Low
+              1526      407077          ENERGY MINERALS CORP - 27550              0          Planned      Denver-Julesburg         Weld           Low
+              1527      407141            HS RESOURCES INC - 41385                0          Planned      Denver-Julesburg         Weld           Low
+              1528      407180          ENERGY MINERALS CORP - 27550              0          Planned      Denver-Julesburg         Weld           Low
+              1529      407203            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg         Weld           Low
+              1530      407304          LECLAIR-WESTWOOD INC - 50560              0          Planned      Denver-Julesburg         Weld         Medium
+              1531      407437         GREAT WESTERN OIL & GAS - 35605             0          Planned      Denver-Julesburg         Weld           Low
+              1532      407438         BARRETT RESOURCES CORP - 6495             0         In Progress     Denver-Julesburg         Weld           High
+
+
+Site List as of 7/1/2025

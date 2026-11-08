@@ -1,0 +1,72 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                  Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                     (by Site ID)
+ Adams            Energy Search Bond Claim: EREM; 320268       In Progress         In Progress      FY2020-21: Plugged well; FY2021-22: Abandoned
+                                                                                                                              flowlines; FY2022-23 through FY2024-25:
+                                                                                                                              Environmental remediation, sampling and analysis
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                          Completed        In Progress      FY2024-25: Plugged well, abandoned flowlines,
+                         320289, 001-08878                                                                                    decommissioned production equipment, sampling
+                                                                                                                              and analysis
+ Adams            Danmar Production Bond Claim: PLUG,                              Completed        In Progress      FY2024-25: Plugged well, abandoned flowlines,
+                         OFFL, DCOM; 320297, 001-08898                                                                        decommissioned production equipment, sampling
+                                                                                                                              and analysis
+ Adams            Schreider & Company Bond Claim: PLUG,                            Completed        In Progress      FY2024-25: Plugged well, abandoned flowlines,
+                         OFFL; 320321, 001-09004                                                                              decommissioned production equipment, sampling
+                                                                                                                              and analysis
+ Adams            Schreider & Company Bond Claim: OTHR,                            In Progress         In Progress      FY2024-25: Methane monitoring
+                         OFFL; 320322
+ Adams            Schreider & Company Bond Claim: PLUG,                            In Progress         In Progress      FY2024-25: Decommissioned production
+                         DCOM; 320324, 001-09010                                                                              equipment, abandoned flowlines, sampling and
+                                                                                                                              analysis
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                          In Progress         In Progress      FY2024-25: Methane monitoring
+                         320327, 001-09019
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                          In Progress         In Progress      FY2024-25: Methane monitoring
+                         320349, 001-09077
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                          In Progress         In Progress      FY2024-25: Methane monitoring
+                         320355, 001-09093
+ Adams            Petroshare Bond Claim: RECL; 320360          In Progress         In Progress      FY2021-22: Plugged well; FY2024-25:
+                                                                                                                              Commenced interim reclamation
+ Adams            Petroshare Bond Claim: RECL; 320376          In Progress         In Progress      FY2022-23: Plugged well, abandoned flowlines,
+                                                                                                                              sampling and analysis; FY2024-25: Commenced
+                                                                                                                              final reclamation
+ Adams            Painted Pegasus Bond Claim: PLUG; 320382,                        In Progress         In Progress      FY2024-25: Methane monitoring
+                         001-09162
+ Adams            Painted Pegasus Bond Claim: PLUG; 320386,                        In Progress         In Progress      FY2024-25: Methane monitoring
+                         001-09173
+ Adams            Painted Pegasus Bond Claim: PLUG; 320387,                        In Progress         In Progress      FY2024-25: Methane monitoring
+                         001-09185
+ Adams            Petroshare Bond Claim: RECL; 320388          In Progress         In Progress      FY2022-23: Plugged well, abandoned flowlines,
+                                                                                                                              sampling and analysis; FY2024-25: Commenced
+                                                                                                                              final reclamation
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                          In Progress         In Progress      FY2024-25: Methane monitoring
+                         320434, 001-09309
+ Adams            Tudex Petroleum Bond Claim: RECL; 320452     In Progress         In Progress      FY2017-18: Abandoned flowlines; FY2018-19:
+                                                                                                                              Decommissioned production equipment; FY2019-
+                                                                                                                              20: Plugged well; FY2022-23: Commenced final
+                                                                                                                              reclamation; ; FY2023-24 and FY2024-25:
+                                                                                                                              Reclamation maintenance and monitoring
+ Adams            Petroshare Bond Claim: RECL; 320491          In Progress         In Progress      FY2021-22: Plugging design; FY2022-23: Plugged
+                                                                                                                              well, abandoned flowlines, sampling and analysis;
+                                                                                                                              FY2024-25: Commenced final reclamation
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                          In Progress         In Progress      FY2024-25: Plugged well, abandoned flowlines,
+                         320523, 001-09533                                                                                    sampling and analysis
+ Adams            Painted Pegasus Bond Claim: DCOM; 320554     In Progress         In Progress      FY2024-25: Drained tank, disposal
+ Adams            Energy Search Bond Claim: RECL; 333070       Completed        Completed      FY2018-19 and FY2019-20: Plugged well,
+                                                                                                                              disconnected flowlines; FY2020-21: Removed
+                                                                                                                              flowlines; FY2021-22 and FY2022-23: Removed
+                                                                                                                              additional flowlines; FY2022-23: Commenced
+                                                                                                                              interim reclamation; FY2022-23 and FY2023-24:
+                                                                                                                              Environmental remediation, sampling and
+                                                                                                                              analysis; FY2023-24 and FY2024-25: Reclamation
+                                                                                                                              maintenance and monitoring; FY2024-25: Passed
+                                                                                                                              final reclamation field inspection
+ Adams            Behrens Bond Claim: PLUG, OFFL; 428424,                          Completed        In Progress      FY2022-23: Weed control; FY2024-25: Plugged
+                         001-09744                                                                                            two wells, abandoned flowlines, sampling and
+                                                                                                                              analysis
+ Adams            Behrens Bond Claim: PLUG, OFFL; 428424,                          Completed        In Progress      FY2022-23: Weed control; FY2024-25: Plugged
+                         001-09745                                                                                            two wells, abandoned flowlines, sampling and
+                                                                                                                              analysis
+ Adams            Behrens Bond Claim: DCOM; 429664            Completed        In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal, weed control; FY2024-25:
+                                                                                                                              Decommissioned production equipment, sampling
+                                                                                                                              and analysis

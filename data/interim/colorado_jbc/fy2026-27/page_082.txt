@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+              138       312158          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              139       312159          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              140       312160          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              141       312161          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              142       312162          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              143       312163          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              144       312164          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              145       312166          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              146       312167          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              147       312168          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              148       312172          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              149       312173          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              150       312177          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              151       312179          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              152       312183          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              153       312185          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              154       312190          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              155       312194          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              156       312195          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              157       312196          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              158       312197          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              159       312198          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              160       312199          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              161       312200          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              162       312201            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg        Logan          High
+              163       312203          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              164       312204          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              165       312205          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              166       312207          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              167       312208          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              168       312210          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              169       312213          ARCO OIL & GAS COOMPANY - 3900             0          Planned      Denver-Julesburg        Logan         Medium
+              170       312260         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+              171       312261       RED MOUNTAIN RESOURCES LLC - 10374           0         In Progress     Denver-Julesburg        Logan          High
+              172       312287        DONNELLY CASING PULLING CO - 24775            0         In Progress     Denver-Julesburg        Logan          High
+              173       312294         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+              174       312295         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan         Medium
+              175       312297         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan         Medium
+              176       312298         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+              177       312303         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+              178       312304         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+              179       312305         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+              180       312326     ENERGY INVESTMENT PARTNERS LLC - 10160         0         In Progress     Denver-Julesburg        Logan         Medium
+              181       312345          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              182       312346          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              183       312438            DOLE & ASSOCIATES - 10063                1          Planned         Piceance            Mesa         Medium
+              184       312708            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+              185       312709            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+              186       312710            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+              187       312716            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+              188       312744            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+              189       312758            STEHLE OIL COMPANY - 82440               0         In Progress       Sand Wash          Moffat          High
+              190       312838              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+              191       312901         WOLVERINE RESOURCES LLC - 10677             1         In Progress       Sand Wash          Moffat         Medium
+              192       312912         WOLVERINE RESOURCES LLC - 10677             1         In Progress       Sand Wash          Moffat         Medium
+              193       312919         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+              194       312929         WOLVERINE RESOURCES LLC - 10677             1         In Progress       Sand Wash          Moffat         Medium
+              195       312933         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+              196       312943              X FIELD GAS LLC - 10372                  1         In Progress       Sand Wash          Moffat         Medium
+              197       312947              X FIELD GAS LLC - 10372                  1          Planned        Sand Wash          Moffat          High
+              198       312948         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+              199       312964         WOLVERINE RESOURCES LLC - 10677             0          Planned        Sand Wash          Moffat           Low
+              200       312973         WOLVERINE RESOURCES LLC - 10677             1         In Progress       Sand Wash          Moffat         Medium
+              201       312978            STEHLE OIL COMPANY - 82440               0         In Progress       Sand Wash          Moffat         Medium
+              202       312997      SANTA FE NATURAL RESOURCES INC - 10525          1         In Progress       Sand Wash          Moffat         Medium
+              203       313006         WOLVERINE RESOURCES LLC - 10677             0          Planned        Sand Wash          Moffat         Medium
+              204       313007         WOLVERINE RESOURCES LLC - 10677             0          Planned        Sand Wash          Moffat           Low
+              205       313048         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+
+
+
+Site List as of 7/1/2025

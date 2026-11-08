@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                  Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                            Remaining Wells
+             Count    Location ID           Operator Name and Number                             to Plug       Site Status         Basin            County      Priority Rank
+              998       336735          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              999       336736          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1000      336745          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1001      336746          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1002      336747          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1003      336806          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1004      336813          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma         Medium
+              1005      336815          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1006      336816          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1007      336832          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1008      336833          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1009      336842          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1010      336843          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1011      336850          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1012      336851          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1013      336852          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1014      336853          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1015      336854          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1016      336855          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1017      336856          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1018      336857          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1019      336863          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1020      336866          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1021      336868          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1022      336869          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1023      336870          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1024      336871          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1025      336874          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1026      336875          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1027      336876          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1028      336880          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1029      336881          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1030      336894          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1031      336896          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1032      336897          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1033      336898          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1034      336899          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1035      336901          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1036      336902          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1037      336909          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1038      336912          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1039      336913          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1040      336914          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma         Medium
+              1041      336915          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma         Medium
+              1042      336921          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1043      336953          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1044      336954          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1045      336955          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1046      336956          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1047      336957          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1048      336958          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma         Medium
+              1049      336960          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1050      336961          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1051      336962          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1052      336964          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1053      336966          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Yuma           Low
+              1054      336969          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1055      336974          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1056      336980          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1057      336986          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1058      336987          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1059      336988          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1060      336990          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1061      336991          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1062      336994          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1063      336995          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+              1064      337007          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1065      337008          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+
+
+
+Site List as of 7/1/2025

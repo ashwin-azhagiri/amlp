@@ -1,0 +1,147 @@
+{
+  "checked_on": "2026-09-30",
+  "purpose": "Small public data-access probes supporting project selection, not a complete data-quality audit or trained-model evaluation.",
+  "handling": "Dataset payloads were inspected in memory. No source text messages, student explanations, complaint narratives, source photos, full image archives, or full meter files were saved to the workspace. This file records aggregate metadata only.",
+  "checks": [
+    {
+      "dataset": "ESC-50",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/meta/esc50.csv",
+      "method": "GET and CSV parse",
+      "http_status": 200,
+      "records": 2000,
+      "classes": 50,
+      "examples_per_class": 40,
+      "examples_per_fold": 400,
+      "folds": 5,
+      "columns": ["filename", "fold", "target", "category", "esc10", "src_file", "take"],
+      "sample_audio": {
+        "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100032-A-0.wav",
+        "http_status": 200,
+        "bytes": 441044,
+        "decoded_with": "Python standard-library wave",
+        "channels": 1,
+        "sample_rate_hz": 44100,
+        "duration_seconds": 5.0
+      },
+      "remaining": "Full audio collection and new-device generalization not tested."
+    },
+    {
+      "dataset": "SciFact",
+      "url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+      "method": "GET, tar parse, JSONL aggregate counts",
+      "http_status": 200,
+      "bytes": 3115079,
+      "train_claims": 809,
+      "dev_claims": 300,
+      "test_claims": 300,
+      "test_labels_present": false,
+      "corpus_abstracts": 5183,
+      "train_claims_with_evidence": 505,
+      "dev_claims_with_evidence": 188,
+      "cross_validation_folds_present": 5,
+      "remaining": "No retrieval/classification model run; evidence coverage and claim grouping need an evaluation audit."
+    },
+    {
+      "dataset": "Building Data Genome 2",
+      "pointer_url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/master/data/meters/cleaned/electricity_cleaned.csv",
+      "pointer_observation": "HTTP 200 returns a Git LFS pointer, not meter CSV contents.",
+      "metadata": {
+        "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/metadata/metadata.csv",
+        "method": "GET and CSV aggregate counts",
+        "http_status": 200,
+        "bytes": 272024,
+        "records": 1636,
+        "columns": 32
+      },
+      "cleaned_electricity": {
+        "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/cleaned/electricity_cleaned.csv",
+        "method": "GET with Range bytes=0-65535; CSV header parse",
+        "http_status": 206,
+        "bytes_read": 65536,
+        "total_file_bytes": 174977911,
+        "columns_including_timestamp": 1579,
+        "meter_series": 1578
+      },
+      "raw_electricity": {
+        "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv",
+        "total_file_bytes_from_lfs_pointer": 174239039,
+        "actual_raw_meter_contents_fetched": false
+      },
+      "remaining": "No full readings audit; missingness, meter units, raw-content access, and causal cleaning must be validated."
+    },
+    {
+      "dataset": "RDD2022",
+      "url": "https://api.figshare.com/v2/articles/21431547",
+      "method": "GET publisher metadata",
+      "http_status": 200,
+      "publisher_license": "CC BY 4.0",
+      "full_archive_bytes": 13264172619,
+      "directory_manifest": {
+        "url": "https://ndownloader.figshare.com/files/38030823",
+        "http_status": 200,
+        "bytes": 1161,
+        "training_xml_annotation_directories_present": true,
+        "test_annotation_directories_present_in_manifest": false
+      },
+      "label_map": {
+        "url": "https://ndownloader.figshare.com/files/38030820",
+        "http_status": 200,
+        "bytes": 127,
+        "classes": ["D00", "D10", "D20", "D40"]
+      },
+      "remaining": "No country archive or annotation/image pairs loaded; country-download availability, class balance, and duplicate grouping remain unverified."
+    },
+    {
+      "dataset": "Caltech Camera Traps CCT20",
+      "url": "https://storage.googleapis.com/public-datasets-lila/caltechcameratraps/eccv_18_annotations.tar.gz",
+      "method": "GET, tar parse, JSON metadata counts",
+      "http_status": 200,
+      "bytes": 2997071,
+      "benchmark_categories": 16,
+      "split_image_counts": {
+        "train": 13553,
+        "cis_val": 3484,
+        "trans_val": 1725,
+        "cis_test": 15827,
+        "trans_test": 23275
+      },
+      "image_metadata_fields": ["file_name", "rights_holder", "height", "width", "frame_num", "date_captured", "location", "seq_num_frames", "seq_id", "id"],
+      "individual_image_probe": {
+        "base_url": "https://storage.googleapis.com/public-datasets-lila/caltech-unzipped/cct_images/",
+        "method": "HEAD on two image paths from training manifest",
+        "http_statuses": [200, 200],
+        "content_type": "image/jpeg",
+        "content_lengths": [422269, 641804],
+        "images_downloaded": false
+      },
+      "remaining": "No image decoding or species counts by camera; use training manifests carefully to preserve bursts/camera separation."
+    },
+    {
+      "dataset": "Citi Bike",
+      "url": "https://s3.amazonaws.com/tripdata",
+      "method": "GET and XML bucket listing parse",
+      "http_status": 200,
+      "listing_truncated": false,
+      "example_public_month": "JC-202608-citibike-tripdata.csv.zip",
+      "listed_compressed_bytes": 3994745,
+      "trip_records_downloaded": false,
+      "remaining": "Listed file not fetched; ZIP/schema/station IDs and chronological evaluation need testing. Trip counts are not inventory availability or unmet demand."
+    },
+    {
+      "dataset": "CityLearn 2020 climate zone 1",
+      "schema_url": "https://raw.githubusercontent.com/citylearn-project/CityLearn/master/data/datasets/citylearn_challenge_2020_climate_zone_1/schema.json",
+      "schema_http_status": 200,
+      "building_definitions": 9,
+      "simulation_time_steps": [0, 8759],
+      "sample_csv_url": "https://raw.githubusercontent.com/citylearn-project/CityLearn/master/data/datasets/citylearn_challenge_2020_climate_zone_1/Building_1.csv",
+      "method": "GET and CSV aggregate counts",
+      "http_status": 200,
+      "bytes": 441341,
+      "records": 8760,
+      "columns": ["month", "hour", "day_type", "daylight_savings_status", "indoor_dry_bulb_temperature", "average_unmet_cooling_setpoint_difference", "indoor_relative_humidity", "non_shiftable_load", "dhw_demand", "cooling_demand", "heating_demand", "solar_generation"],
+      "simulator_installed_or_run": false,
+      "remaining": "Simulator/version compatibility, selected data-license scope, episode runtime, and RL training stability not tested. Data is simulated."
+    }
+  ],
+  "other_research": "Other directions were checked through official pages, repositories, terms, and selected metadata/HEAD requests by read-only research agents. They are not represented as fully loaded datasets in this root-agent probe log."
+}

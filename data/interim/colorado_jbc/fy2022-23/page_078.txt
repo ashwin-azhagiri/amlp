@@ -1,0 +1,84 @@
+                                               Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 463        404964                 DEVAUGHN OIL & GAS - 100330                    0          Planned      Denver-Julesburg       Weld        Low
+ 464        404984                 LONGHORN SUPPLY CO - 51140                   0          Planned      Denver-Julesburg       Weld       Medium
+ 465        405136                 VAUGHEY & VAUGHEY - 92950                    0          Planned      Denver-Julesburg       Weld        High
+ 466        405138                 VAUGHEY & VAUGHEY - 92950                    0         In Progress     Denver-Julesburg       Weld        High
+ 467        405302                   BECKER & SLOSS - 6980                      1          Planned      Denver-Julesburg       Weld       Medium
+ 468        405350               MCCORMICK OIL & GAS, INC - 55093                  0         In Progress     Denver-Julesburg       Weld       Medium
+ 469        405411                  ATCHISON, ET AL* C S - 4830                     0          Planned      Denver-Julesburg       Weld       Medium
+ 470        405587               Z & S CONSTRUCTION CO INC - 98280                 0          Planned      Denver-Julesburg       Weld       Medium
+ 471        405604                NEBRASKA DRILLERS INC - 67157                   1          Planned      Denver-Julesburg       Weld       Medium
+ 472        406039                  RAYCO PRODUCTION - 73590                    0          Planned      Denver-Julesburg       Weld        Low
+ 473        406180           P & M PETROLEUM MANAGEMENT LLC - 66565              0         In Progress     Denver-Julesburg       Weld       Medium
+ 474        406212                 MGF OIL CORPORATION - 51933                   0          Planned      Denver-Julesburg       Weld       Medium
+ 475        406415                    HUGHES* C W - 41650                       0         In Progress     Denver-Julesburg       Weld       Medium
+ 476        407304                LECLAIR-WESTWOOD INC - 50560                   0          Planned         Piceance         Garfield      Medium
+ 477        407437               GREAT WESTERN OIL & GAS - 35605                  0          Planned      Denver-Julesburg       Weld        Low
+ 478        407613                 ORM EXPLORATION CO - 66360                    0         In Progress     Denver-Julesburg       Weld        High
+ 479        407937                    ENERGEX INC - 27510                       0          Planned      Denver-Julesburg       Weld        Low
+ 480        410390               GARFIELD AND PASTERNAK - 100295                  1          Planned      Denver-Julesburg       Yuma      Medium
+ 481        412851              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 482        412856              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 483        412925              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 484        419408                    ENTEK GRB LLC - 10323                      1          Planned        Sand Wash         Moffat        Low
+ 485        419639          RANCHERS EXPLORATION PARTNERS LLC - 10350             0         In Progress     Denver-Julesburg      Larimer      Medium
+ 486        421159                    ENTEK GRB LLC - 10323                      1          Planned        Sand Wash         Moffat        Low
+ 487        421302                    NOLTE LLC* C J - 10357                       0          Planned      Denver-Julesburg       Lincoln       Low
+ 488        424085            SANTA FE NATURAL RESOURCES INC - 10525               1          Planned        Sand Wash         Moffat      Medium
+ 489        424348               PETROSHARE CORPORATION - 10454                 0          Planned      Denver-Julesburg       Adams      Medium
+ 490        424448                  TOMPKINS & SONS - 100920                     2          Planned          Raton          Huerfano     Medium
+ 491        424598              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata     Medium
+ 492        425683        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress     Denver-Julesburg      Larimer      Medium
+ 493        426281        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress   Canon City Embayment    Fremont      Medium
+ 494        426286        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress   Canon City Embayment    Fremont       Low
+ 495        426287        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress   Canon City Embayment    Fremont       High
+ 496        426288           OLD OPERATORS - STATUS UNKNOWN - 99999              1          Planned    Canon City Embayment    Fremont      Medium
+ 497        426289        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           1         In Progress   Canon City Embayment    Fremont      Medium
+ 498        426290                  JAVERNICK* LARRY - 44394                     0         In Progress   Canon City Embayment    Fremont      Medium
+ 499        428667        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           1          Planned         Piceance          Mesa        High
+ 500        428668                       UNKNOWN - 1                          1          Planned         Piceance          Mesa        High
+ 501        428669        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress        Piceance          Mesa        High
+ 502        428671        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress        Piceance          Mesa        High
+ 503        428672        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress        Piceance          Mesa        High
+ 504        430051            SANTA FE NATURAL RESOURCES INC - 10525               1          Planned        Sand Wash         Moffat      Medium
+ 505        430456                 AMBASSADOR OIL CORP - 1640                    0          Planned      Denver-Julesburg       Yuma      Medium
+ 506        430683                PINE RIDGE OIL & GAS LLC - 10276                  0         In Progress     Denver-Julesburg       Lincoln       Low
+ 507        430828                PINE RIDGE OIL & GAS LLC - 10276                  0         In Progress     Denver-Julesburg       Lincoln       Low
+ 508        433053                PINE RIDGE OIL & GAS LLC - 10276                  0         In Progress     Denver-Julesburg       Lincoln       Low
+ 509        436124                  CM PRODUCTION LLC - 10352                    0          Planned      Denver-Julesburg       Logan      Medium
+ 510        439306           OLD OPERATORS - STATUS UNKNOWN - 99999              0          Planned         Paradox        Montezuma      Low
+ 511        440386           OLD OPERATORS - STATUS UNKNOWN - 99999              1         In Progress        San Juan         Archuleta     Medium
+ 512        440389           OLD OPERATORS - STATUS UNKNOWN - 99999              0         In Progress        San Juan         Archuleta       Low
+ 513        440392           OLD OPERATORS - STATUS UNKNOWN - 99999              0         In Progress        San Juan         Archuleta       Low
+ 514        440400           OLD OPERATORS - STATUS UNKNOWN - 99999              1         In Progress        San Juan         Archuleta       Low
+ 515        440411           OLD OPERATORS - STATUS UNKNOWN - 99999              1         In Progress        San Juan         Archuleta      High
+ 516        441404           OLD OPERATORS - STATUS UNKNOWN - 99999              0         In Progress        Piceance        Rio Blanco     Medium
+ 517        444882      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams       High
+ 518        444886      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams      Medium
+ 519        446219              CHEROKEE AIR DRILLING, INC. - 16610                 0          Planned         San Juan         La Plata       Low
+ 520        446268              CHEROKEE AIR DRILLING, INC. - 16610                 1          Planned         San Juan         La Plata     Medium
+ 521        447957       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Weld       Medium
+ 522        448934                       UNKNOWN - 1                          1          Planned         Piceance          Mesa        Low
+ 523        450396             RED MOUNTAIN RESOURCES LLC - 10374                0         In Progress     Denver-Julesburg       Logan       High
+ 524        450399                BENCHMARK ENERGY LLC - 10380                  0         In Progress     Denver-Julesburg       Logan      Medium
+ 525        450424                BENCHMARK ENERGY LLC - 10380                  0         In Progress     Denver-Julesburg       Logan      Medium
+ 526        450426                BENCHMARK ENERGY LLC - 10380                  0          Planned      Denver-Julesburg       Logan      Medium
+ 527        450648           OLD OPERATORS - STATUS UNKNOWN - 99999              0         In Progress        Piceance        Rio Blanco      Low
+ 528        450649           OLD OPERATORS - STATUS UNKNOWN - 99999              0         In Progress        Piceance        Rio Blanco     Medium
+ 529        450650           OLD OPERATORS - STATUS UNKNOWN - 99999              0         In Progress        Piceance          Mesa        Low
+ 530        452634           OLD OPERATORS - STATUS UNKNOWN - 99999              1          Planned         Piceance         Garfield       Low
+ 531        453364              CANFIELD DRILLING COMPANY - 100382                1         In Progress        Piceance          Mesa        High
+ 532        453924              HONOLULU EXP & DRLG CORP - 41608                 0          Planned         San Juan         La Plata     Medium
+ 533        455407                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams      Medium
+ 534        456609         TEXACO EXPLORATION AND PRODUCTION INC - 86900           0         In Progress       Sand Wash         Moffat      Medium
+ 535        457738                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Weld       Medium
+ 536        457744                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams      Medium
+ 537        458840       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Weld       Medium
+ 538        461667              DONNELLY CASING PULLING CO - 24775                0         In Progress     Denver-Julesburg       Logan      Medium
+ 539        463311                   UMBACH* PAUL H - 90923                      0         In Progress     Denver-Julesburg       Logan       High

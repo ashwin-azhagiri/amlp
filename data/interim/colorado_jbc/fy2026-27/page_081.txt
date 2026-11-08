@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+               70       306986        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+               71       307036        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               72       307037          MOSHER, BROWN, & LEWIS - 60618             0         In Progress     Denver-Julesburg        Larimer          High
+               73       307055           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               74       307056           PROSPECT ENERGY LLC - 10312               1          Planned      Denver-Julesburg        Larimer        Medium
+               75       307057           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               76       307058           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               77       307059           PROSPECT ENERGY LLC - 10312               2         In Progress     Denver-Julesburg        Larimer        Medium
+               78       307060           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               79       307061           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               80       307062           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer          Low
+               81       307063           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               82       307064           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               83       307065           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               84       307114           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               85       307119           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               86       307120           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               87       307125         DEINES* JON E DBA DEINES MAZZA                                 1          Planned      Denver-Julesburg        Larimer        Medium
+                                                       PARTNERSHIP - 10149
+               88       307138           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               89       307176           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               90       307184           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               91       307186           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               92       307193           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer          Low
+               93       307194           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               94       307195           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer          Low
+               95       307196           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               96       307197           PROSPECT ENERGY LLC - 10312               1          Planned      Denver-Julesburg        Larimer        Medium
+               97       307199           PROSPECT ENERGY LLC - 10312               1          Planned      Denver-Julesburg        Larimer        Medium
+               98       307200           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               99       307201           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               100       307202           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer          Low
+               101       307210           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               102       307251           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               103       307252           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               104       307258       SANDOVAL LAND & CATTLE CO INC - 76199          1          Planned           Raton          Las Animas         Low
+               105       307903       NATURAL RESOURCE GROUP INC - 10369           1          Planned           Raton          Las Animas         Low
+               106       307904       NATURAL RESOURCE GROUP INC - 10369           1         In Progress         Raton          Las Animas         Low
+               107       307905       NATURAL RESOURCE GROUP INC - 10369           1          Planned           Raton          Las Animas         Low
+               108       308385               PRESCO INC - 100465                   0         In Progress         Raton          Las Animas         Low
+               109       308389               PRESCO INC - 100465                   0          Planned           Raton          Las Animas         Low
+               110       309370       NATURAL RESOURCE GROUP INC - 10369           1          Planned           Raton          Las Animas       Medium
+               111       309380                 KCPI LLC - 10455                     0          Planned           Raton          Las Animas         Low
+               112       309522       NATURAL RESOURCE GROUP INC - 10369           1          Planned           Raton          Las Animas         Low
+               113       309530       NATURAL RESOURCE GROUP INC - 10369           0          Planned           Raton          Las Animas         Low
+               114       309596          PHOENIX RESOURCES LLC - 10691              1          Planned      Denver-Julesburg        Lincoln          Low
+               115       309600       ABILENE PERFECT ENERGY JV LLC - 10581          1          Planned      Denver-Julesburg        Lincoln         Medium
+               116       309605          PHOENIX RESOURCES LLC - 10691              1          Planned      Denver-Julesburg        Lincoln          Low
+               117       310112          PHOENIX RESOURCES LLC - 10691              0          Planned      Denver-Julesburg         Weld           Low
+               118       310952          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+               119       311027          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma         Medium
+               120       311271           PROSPECT ENERGY LLC - 10312               1         In Progress     Denver-Julesburg        Larimer        Medium
+               121       311272           PROSPECT ENERGY LLC - 10312               2         In Progress     Denver-Julesburg        Larimer          Low
+               122       311749            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Mesa         Medium
+               123       311791            LASSO OIL & GAS LLC - 10654                3         In Progress        Piceance          Rio Blanco         High
+               124       311860            CUSHMAN & PILCHER - 22120                0         In Progress        Piceance          Rio Blanco         High
+               125       312130       RED MOUNTAIN RESOURCES LLC - 10374           0         In Progress     Denver-Julesburg        Logan          High
+               126       312131       RED MOUNTAIN RESOURCES LLC - 10374           0         In Progress     Denver-Julesburg        Logan          High
+               127       312132       RED MOUNTAIN RESOURCES LLC - 10374           0         In Progress     Denver-Julesburg        Logan          High
+               128       312133       RED MOUNTAIN RESOURCES LLC - 10374           0         In Progress     Denver-Julesburg        Logan          High
+               129       312147         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+               130       312148          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+               131       312149         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan          High
+               132       312150         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan         Medium
+               133       312151          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+               134       312152          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+               135       312154          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+               136       312155          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+               137       312157          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+
+
+Site List as of 7/1/2025

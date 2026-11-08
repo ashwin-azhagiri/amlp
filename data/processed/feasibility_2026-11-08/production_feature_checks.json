@@ -1,0 +1,65 @@
+{
+  "source_archive": "data/raw/colorado_ecmc/production/2024_prod_reports.zip",
+  "source_report_years": [
+    2024
+  ],
+  "rank_snapshot_date": "2025-07-01",
+  "target_sites": 1897,
+  "sites_with_eligible_reports": 59,
+  "eligible_report_site_coverage_by_class": {
+    "Low": 6,
+    "Medium": 45,
+    "High": 8
+  },
+  "fields": {
+    "DaysProduced": {
+      "sites_with_numeric_value": 59,
+      "sites_with_nonzero_value": 29
+    },
+    "OilProduced": {
+      "sites_with_numeric_value": 24,
+      "sites_with_nonzero_value": 23
+    },
+    "GasProduced": {
+      "sites_with_numeric_value": 8,
+      "sites_with_nonzero_value": 8
+    },
+    "WaterProduced": {
+      "sites_with_numeric_value": 21,
+      "sites_with_nonzero_value": 21
+    },
+    "GasPressureTubing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "GasPressureCasing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "WaterPressureTubing": {
+      "sites_with_numeric_value": 3,
+      "sites_with_nonzero_value": 3
+    },
+    "WaterPressureCasing": {
+      "sites_with_numeric_value": 0,
+      "sites_with_nonzero_value": 0
+    },
+    "FlaredVented": {
+      "sites_with_numeric_value": 3,
+      "sites_with_nonzero_value": 1
+    }
+  },
+  "sites_with_excluded_late_rows": 0,
+  "issues": {
+    "source_rows": 657012,
+    "historically_linked_api_rows": 390
+  },
+  "grain_preserved": true,
+  "limitations": [
+    "Coverage only; no production totals or pressure inference until units, sidetracks, formations and revision semantics are validated.",
+    "AcceptedDate and complete report month must precede snapshot. Current export may omit superseded versions; later-revised rows cannot recover earlier knowledge.",
+    "Nonblank/nonzero quantities do not validate measurement meaning. Missing reports are not zero production.",
+    "Historical API/site mappings can be shared or change; these associations and related-site grouping need review.",
+    "Only the specified prior calendar-year archive is audited; this is not complete lifetime production history."
+  ]
+}

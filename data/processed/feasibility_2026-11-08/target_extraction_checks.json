@@ -1,0 +1,53 @@
+{
+  "source_pdf": "data/raw/colorado_jbc/fy2026-27/fy2026-27_natbrf2.pdf",
+  "source_pdf_pages_one_based": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "briefing_publication_date": "2025-12-02",
+  "rank_snapshot_date": "2025-07-01",
+  "grain": [
+    "location_id",
+    "rank_snapshot_date"
+  ],
+  "rows": 1897,
+  "unique_location_ids": 1897,
+  "priority_class_counts": {
+    "Low": 742,
+    "Medium": 816,
+    "High": 339
+  },
+  "remaining_wells_to_plug_total": 948,
+  "sites_with_remaining_wells": 933,
+  "sites_without_remaining_wells": 964,
+  "missing_basin_rows": 0,
+  "validation": "Contiguous source counts, unique IDs, valid classes and remaining-well narrative checksum passed",
+  "scope": "Annual site Location IDs, including zero remaining wells; verify jurisdiction policy per source year"
+}

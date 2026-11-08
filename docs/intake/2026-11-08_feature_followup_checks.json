@@ -1,0 +1,21 @@
+{
+  "independent_raw_recomputation": {
+    "target_mismatches": 0,
+    "eight_feature_mismatches": 0,
+    "sites": 2250,
+    "distinct_well_apis": 2360,
+    "eligible_inspection_documents": 12940,
+    "inspection_sites": 1965
+  },
+  "candidate_feature_rows": 2263,
+  "development_sites": 1800,
+  "folds": 3,
+  "comparisons": 6,
+  "original_artifact_checksum": "unchanged",
+  "new_test_evaluation": false,
+  "xgboost_installed": false,
+  "target_accuracy": 0.75,
+  "best_development_accuracy": 0.7166666666666667,
+  "existing_tests": 33,
+  "documentation_links": "passed"
+}

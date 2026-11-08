@@ -1,0 +1,41 @@
+updated as the factors affecting it change over time. Therefore, ECMC’s database provides
+nearly real-time data for analysis, tracking, and spatial display on the ECMC’s field interactive
+inspection map. Field staff, including inspectors and reclamation specialists, use the calculated
+risk levels as an additional factor to consider when prioritizing additional inspections.
+
+Wells with a RRL of 45-75 are considered high priority; and the ECMC’s goal is to inspect at
+least 80 percent of them on an annual basis, which currently aligns with the                                                                                                                                                                                                                                                                                                                                                                                                                                              employees’
+performance review cycle (i.e. August 1 through July 31). On August 1, 2025, there were 6,734
+wells with a “high” RRL. As of July 31, 2025, 68 percent high priority wells had been inspected.
+Missing the desired objective this year is at  tributed to hiring and training new staff.
+
+Facilities Integrity Program
+The ECMC’s integrity group, formed in FY 2015-16, has designed and implemented a risk-based
+program focused on the installation and maintenance of flowlines. Flowlines are the network of
+pipelines connecting oil and gas wells to tanks, separators, and other vessels, and include the
+pipelines connecting these facilities to the point of sale. During the tenth year of the program, FY
+2024-25, the facilities integrity group accomplished the following:
+
+Integrity group staff completed a special report requested by the legislature:
+
+      ●                                      “Considerations for Pipeline Safety and Siting”, carried out together with PUC and pipeline
+             consultants Kiefner and Associates Inc., was completed and released in December 2024.
+             The report can be found at:
+             https://ecmc.state.co.us/documents/library/GTCCSUNGS/Report_Considerations_Pipelin
+             e_Safety_Siting_20241201.pdf
+
+             ECMC Recommendations include:
+             1.                                                            Implement Quality Assurance Program
+                          o                                     Project Idea: Verify line location information submitted by operators
+                                       ▪                                               Pilot Project, operator participation needed
+
+             2.                                                                                                                                   Enhance Risk Model
+                                 o                                     Report to be completed by Summer 2026
+                                 o                                     Project Idea: Risk Model implementation
+                                              ▪                                               Determine how to incorporate model into integrity group activities
+
+             3.                                                                                                                                   Require Root Cause Investigations
+                                 o                                      Project Idea: Historical Release Analysis
+                                              ▪               Increased leak reporting during soil sampling/abandonment
+                                                    activities
+                                              ▪                                               Soil sampling analysis during normal operations to be explored

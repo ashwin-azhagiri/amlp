@@ -1,0 +1,27 @@
+{
+  "feature_version": "population_v1",
+  "source_url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+  "source_sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+  "estimate_date": "2025-07-01",
+  "vintage": 2025,
+  "release_month": "2026-03",
+  "raw_national_rows": 3195,
+  "colorado_counties": 64,
+  "sites": 2263,
+  "population_available": 2263,
+  "ranked_sites": 2250,
+  "ranked_population_available": 2250,
+  "county_codes_used": 38,
+  "flags": {
+    "gis_county_code_disagreement": 2
+  },
+  "gis_county_comparison": {
+    "agree": 2161,
+    "disagree": 2
+  },
+  "boundary_sha256": "b4a969764c4f20b5b5ac8f5a7ea18b5265167662c97ffa3c98148cbdeb96f486",
+  "density_available": 0,
+  "density_limitation": "Existing county boundaries have no ALAND; no area inferred from simplified geometry.",
+  "meaning": "County-wide resident population, not nearby residents or exposure. Repeated county values are contextual proxies; no new model fitted.",
+  "county_assignment_policy": "Geographic point-in-polygon assignment retained; APIcounty disagreements flagged for review, not silently replaced."
+}

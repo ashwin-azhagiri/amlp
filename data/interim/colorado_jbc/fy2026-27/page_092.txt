@@ -1,0 +1,84 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+              803       322183         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert          High
+              804       322184         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert          High
+              805       322186            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert         Medium
+              806       322187         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert         Medium
+              807       322190         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert         Medium
+              808       322194         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert         Medium
+              809       322196         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert          High
+              810       322198            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert         Medium
+               811       322199            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert         Medium
+              812       322201            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert          High
+              813       322204            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert          High
+              814       322222        HARWOOD FUNERAL SERVICES - 10664            1          Planned    Canon City Embayment     Fremont        Medium
+              815       322282               CRAISE* F A - 100227                   0          Planned    Canon City Embayment     Fremont        Medium
+              816       322296        MACKLEY* ARNOLD & DARLEEN - 10043            0         In Progress        Piceance           Garfield        Medium
+              817       322300               RANCHO TRES - 73372                   0         In Progress        Piceance           Garfield          High
+              818       322475            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance           Garfield        Medium
+              819       322678         BARRETT RESOURCES CORP - 6495             1          Planned      Denver-Julesburg         Weld         Medium
+              820       322950              TIGGES OIL LLC - 88265                  0          Planned      Denver-Julesburg         Weld           Low
+              821       323131      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+              822       323204      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld         Medium
+              823       324169         NONSUCH NATURAL GAS INC - 10163             1          Planned         Piceance           Garfield        Medium
+              824       324172         NONSUCH NATURAL GAS INC - 10163             1          Planned         Piceance           Garfield        Medium
+              825       324176         NONSUCH NATURAL GAS INC - 10163             1          Planned         Piceance           Garfield        Medium
+              826       324193         NONSUCH NATURAL GAS INC - 10163             1          Planned         Piceance           Garfield        Medium
+              827       324502       EDWARDS ENERGY CORPORATION - 10208          0          Planned           Raton           Huerfano          Low
+              828       324503       EDWARDS ENERGY CORPORATION - 10208          0          Planned           Raton           Huerfano        Medium
+              829       324504               MANZANO LLC - 10082                   0          Planned           Raton           Huerfano        Medium
+              830       324511       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              831       324512       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              832       324518       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              833       324520       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              834       324522       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano        Medium
+                                                  PETROGLYPH ENERGY - 8667
+              835       324523       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              836       324526       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              837       324532       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              838       324536       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano        Medium
+                                                  PETROGLYPH ENERGY - 8667
+              839       324539       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              840       324540       PETROGLYPH OPERATING CO INC ADBA                                 0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              841       324564       EDWARDS ENERGY CORPORATION - 10208          0          Planned           Raton           Huerfano        Medium
+              842       324599            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              843       324600            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              844       324605            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              845       324623            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              846       324624            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              847       324626            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              848       324627            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              849       324628            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              850       324629        PARK ENERGY PETROLEUM LLC - 10126            1          Planned         North Park          Jackson        Medium
+              851       324630            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              852       324632            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              853       324633            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              854       324634            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              855       324635            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              856       324637            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              857       324638            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              858       324640            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson        Medium
+              859       324641           GILS HOT OIL SERVICE - 34162               1          Planned         North Park          Jackson        Medium
+              860       324668        PARK ENERGY PETROLEUM LLC - 10126            1          Planned         North Park          Jackson          Low
+              861       324672            CM PRODUCTION LLC - 10352                0         In Progress        North Park          Jackson          High
+              862       324673              FAHEY OIL & GAS - 28780                  1         In Progress        North Park          Jackson        Medium
+              863       324674           GILS HOT OIL SERVICE - 34162               1         In Progress        North Park          Jackson        Medium
+
+
+
+Site List as of 7/1/2025

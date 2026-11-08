@@ -1,0 +1,82 @@
+ECMC Orphaned Well Program                                                   Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                              to Plug       Site Status         Basin            County      Priority Rank
+              1202      376969         GOLDEN BEAR ENERGY INC - 36000             0          Planned      Denver-Julesburg        Adams         Medium
+              1203      377479        EMAN OIL CORPORATION* THE - 100629            0         In Progress     Denver-Julesburg        Adams         Medium
+              1204      377694         PARKER & PARSLEY DEV L P - 67270             0          Planned      Denver-Julesburg       Arapahoe        Medium
+              1205      378045        CHANDLER & ASSOCIATES LLC - 15850            0          Planned      Denver-Julesburg       Arapahoe         Low
+              1206      378182          H & R WELL SERVICES INC - 36980              0          Planned      Denver-Julesburg       Arapahoe         Low
+              1207      378468             SCHUTZ* HAROLD - 77000                 0         In Progress        San Juan          Archuleta        Medium
+              1208      378515             HEFNER & CHRIST - 39166                 0         In Progress        San Juan          Archuleta         High
+              1209      378684             MARTINEZ* JOE D - 54230                 1          Planned         San Juan          Archuleta        Medium
+              1210      378721            ALAMOSA DRILLING INC - 900                0          Planned         San Juan          Archuleta         Low
+              1211      378811           HORIZON OIL & GAS CO - 41150               0          Planned     Hugoton Embayment       Baca         Medium
+              1212      378828            GETTY OIL COMPANY - 33888                0          Planned     Hugoton Embayment       Baca           Low
+              1213      378834           HORIZON OIL & GAS CO - 41150               0          Planned     Hugoton Embayment       Baca         Medium
+              1214      378852         TROJAN OIL & GAS COMPANY - 90250             0         In Progress    Hugoton Embayment       Baca           High
+              1215      378875         TROJAN OIL & GAS COMPANY - 90250             0         In Progress    Hugoton Embayment       Baca           High
+              1216      378878           HORIZON OIL & GAS CO - 41150               0          Planned     Hugoton Embayment       Baca         Medium
+              1217      378902          WAKEFIELD DRILLING CO - 93820              1         In Progress    Hugoton Embayment       Baca           High
+              1218      379451             SHANNON OIL CO - 100405                 1          Planned     Hugoton Embayment        Bent           Low
+              1219      379454         ANCHOR BAY CORPORATION - 2825             0          Planned     Hugoton Embayment        Bent          Medium
+              1220      379461             DAVIS DRILLING INC - 22760                0          Planned     Hugoton Embayment        Bent           Low
+              1221      379474               HUSKY OIL CO - 42600                   0          Planned     Hugoton Embayment        Bent           Low
+              1222      379558              CHORNEY OIL CO - 16850                 0          Planned     Hugoton Embayment        Bent           Low
+              1223      379582         ANCHOR BAY CORPORATION - 2825             0          Planned     Hugoton Embayment        Bent           Low
+              1224      379631    ENERGY & CARBON MANAGEMENT COMMISSION                              0         In Progress     Denver-Julesburg        Boulder        Medium
+                                                                - 5
+              1225      379784    ENERGY & CARBON MANAGEMENT COMMISSION                              0         In Progress     Denver-Julesburg        Boulder          High
+                                                                - 5
+              1226      381324               CASEY* D C - 100741                   0          Planned      Denver-Julesburg        Crowley          Low
+              1227      381369        MINERALS ENGINEERING CO - 1001003            0         In Progress        Piceance            Delta         Medium
+              1228      381727        CHANCELLOR EXPLORATION CO - 15601           1         In Progress     Denver-Julesburg        Elbert          High
+              1229      382128                HABCO, INC - 37000                    0          Planned      Denver-Julesburg        Elbert         Medium
+              1230      382305              STODDARD* J B 100712                  1          Planned      Denver-Julesburg        El Paso          Low
+              1231      382392    ENERGY & CARBON MANAGEMENT COMMISSION                              0         In Progress   Canon City Embayment     Fremont          High
+                                                                - 5
+              1232      382395        PEAK PETROLEUM COMPANY - 100735            1          Planned    Canon City Embayment     Fremont        Medium
+              1233      382448               GEARY OIL CO - 33180                   1          Planned    Canon City Embayment     Fremont          High
+              1234      382714                  UNKNOWN - 1                      0         In Progress        Piceance           Garfield        Medium
+              1235      383670       PETROGLYPH OPERATING CO INC ADBA                                0          Planned           Raton           Huerfano          Low
+                                                  PETROGLYPH ENERGY - 8667
+              1236      383675              PRESSEY* S W - 100807                  2         In Progress         Raton           Huerfano        Medium
+              1237      383676              PRESSEY* S W - 100807                  1         In Progress         Raton           Huerfano        Medium
+              1238      383695           GULF OIL CORPORATION - 36600              0          Planned         North Park          Jackson          Low
+              1239      383718                  UNKNOWN - 1                      0          Planned         North Park          Jackson          Low
+              1240      383893                 M & T INC - 52030                     0          Planned         North Park          Jackson          Low
+              1241      384179          GERMANY INVESTMENT CO - 33850             0          Planned     Hugoton Embayment       Kiowa           Low
+              1242      384180         TEXAS PACIFIC OIL COMPANY 87666             0          Planned     Hugoton Embayment       Kiowa           Low
+              1243      384184         TEXAS PACIFIC OIL COMPANY 87666             0          Planned     Hugoton Embayment       Kiowa           Low
+              1244      384209           SUPERIOR OIL COMPANY - 85100              0          Planned     Hugoton Embayment       Kiowa           Low
+              1245      384249         CIMARRON OIL & GAS CO INC - 17070             0          Planned     Hugoton Embayment       Kiowa         Medium
+              1246      384287              EVANS & TRIGG - 100724                  0          Planned     Hugoton Embayment       Kiowa           Low
+              1247      384344          PLANET ASSOCIATES INC - 70600              0         In Progress    Hugoton Embayment       Kiowa         Medium
+              1248      384363         CIMARRON OIL & GAS CO INC - 17070             0          Planned     Hugoton Embayment       Kiowa         Medium
+              1249      384421          PLANET ASSOCIATES INC - 70600              1         In Progress    Hugoton Embayment       Kiowa          High
+              1250      384432         MIDWEST ENTERPRISES INC - 57145             0          Planned     Hugoton Embayment       Kiowa         Medium
+              1251      384495     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              1252      384593     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              1253      384662               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa           Low
+              1254      384900     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              1255      384925       FIVE FIELDS OIL COMPANY* THE - 100659           1          Planned     Hugoton Embayment     Kit Carson       Medium
+              1256      384927                PLAINS EX - 70500                    1          Planned     Hugoton Embayment     Kit Carson       Medium
+              1257      385255           SUPRON ENERGY CORP - 85150               0         In Progress        San Juan          La Plata          High
+              1258      385262            OCEAN OIL COMPANY - 65025                0         In Progress        San Juan          La Plata          High
+              1259      385282             COMPASS EXPL INC - 19000                 0         In Progress        San Juan          La Plata        Medium
+              1260      385290     GREAT WESTERN DRILLING COMPANY - 35600         0         In Progress        San Juan          La Plata          High
+              1261      385297              D & B VENTURES - 22111                  0         In Progress        San Juan          La Plata          High
+              1262      385310             TAYLOR* LLOYD B - 85620                 0         In Progress        San Juan          La Plata          High
+              1263      385314              KING OIL CO INC - 47800                  0         In Progress        San Juan          La Plata          High
+              1264      385320        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              1265      385332        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+
+
+Site List as of 7/1/2025

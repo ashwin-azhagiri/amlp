@@ -1,0 +1,31 @@
+{
+  "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+  "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+  "bytes": 2071735,
+  "headers": {
+    "Date": "Mon, 09 Nov 2026 02:24:17 GMT",
+    "Content-Type": "text/csv",
+    "Content-Length": "2071735",
+    "Connection": "close",
+    "Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' census.gov *.census.gov http://www.census.gov assets.adobedtm.com www.googletagmanager.com https://dpm.demdex.net https://cm.everesttech.net https://uscensusbureau.demdex.net dap.digitalgov.gov www.google-analytics.com https://static.cloudflareinsights.com; frame-ancestors 'self';",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "public, max-age=14400",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Last-Modified": "Thu, 26 Mar 2026 12:15:28 GMT",
+    "Accept-Ranges": "bytes",
+    "Server-Timing": "cfCacheStatus;desc=\"HIT\"",
+    "Vary": "Accept-Encoding",
+    "X-XSS-Protection": "1; mode=block",
+    "set-cookie": "__cf_bm=AGBYE_tJtAqGJGUwWwttyhwlJUKRm8ZzDkuhCTVb4n0-1794191057.4205303-1.0.1.1-u14EHP1grEcX440EpmLF.mmUuILzXMZ4lo1Z6GtwbffCODb8i4mrbqeTAZKNvRylzMn1LTLVTB06DFeKVmnf85V2c1m3MgOTwvhPwUOMzi0HhDiBS0mWSxnwfy7ihXxC; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=www2.census.gov; Expires=Mon, 09 Nov 2026 02:54:17 GMT",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Age": "483235",
+    "expires": "Mon, 09 Nov 2026 06:24:17 GMT",
+    "cf-cache-status": "HIT",
+    "Server": "cloudflare",
+    "CF-RAY": "a5795c3cdb6b8c3b-EWR"
+  },
+  "retrieved_date": "2026-11-08",
+  "estimate_date": "2025-07-01",
+  "release_month": "2026-03"
+}

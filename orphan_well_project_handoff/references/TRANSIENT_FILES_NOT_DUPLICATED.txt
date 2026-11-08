@@ -1,0 +1,1 @@
+The working environment also contained temporary extracted CSV/XLSX files under /mnt/data/_analysis_tmp and PNG page renders used only to inspect generated documents. Those files are reproducible from the original ZIP inputs and final DOCX/PDF outputs, and were intentionally not duplicated into this handoff package to avoid adding ~580 MB of redundant data.

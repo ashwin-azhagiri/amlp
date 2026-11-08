@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "source_url": "https://ecmc.state.co.us/documents/data/downloads/gis/OWP_SHP.ZIP",
+      "requested_file": "OWP_SHP.ZIP",
+      "retrieval_time_utc": "2026-11-08T22:28:46.121393+00:00",
+      "http_status": 200,
+      "final_url": "https://ecmc.state.co.us/documents/data/downloads/gis/OWP_SHP.ZIP",
+      "last_modified": "Sat, 07 Nov 2026 14:35:37 GMT",
+      "content_type": "application/x-zip-compressed",
+      "archive_members": [
+        "OWP_Shapefile.dbf",
+        "OWP_Shapefile.prj",
+        "OWP_Shapefile.shp",
+        "OWP_Shapefile.shx"
+      ],
+      "downloaded": true,
+      "local_path": "data/raw/colorado_ecmc/2026-11-08/OWP_SHP.ZIP",
+      "bytes": 437920,
+      "sha256": "f20c48df611eede1fb613e9ed77337575bb38bc5897a1f667e456d684124af18"
+    },
+    {
+      "source_url": "https://ecmc.state.co.us/documents/data/downloads/gis/WELLS_SHP.ZIP",
+      "requested_file": "WELLS_SHP.ZIP",
+      "retrieval_time_utc": "2026-11-08T22:28:46.735526+00:00",
+      "http_status": 200,
+      "final_url": "https://ecmc.state.co.us/documents/data/downloads/gis/WELLS_SHP.ZIP",
+      "last_modified": "Sat, 07 Nov 2026 14:35:27 GMT",
+      "content_type": "application/x-zip-compressed",
+      "archive_members": [
+        "Wells.dbf",
+        "Wells.prj",
+        "Wells.shp",
+        "Wells.shx"
+      ],
+      "downloaded": true,
+      "local_path": "data/raw/colorado_ecmc/2026-11-08/WELLS_SHP.ZIP",
+      "bytes": 15764375,
+      "sha256": "e6b037b83004d85ef174dd07afbcd619c5c8f2e9bfa04e758fed4adce43c0aae"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+               735       320567      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               736       320577      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               737       320584      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               738       320585      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               739       320586      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               740       320587      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               741       320588      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               742       320589      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               743       320594      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               744       320607      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               745       320609      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               746       320613      PAINTED PEGASUS PETROLEUM LLC - 10711          1          Planned      Denver-Julesburg        Adams         Medium
+               747       320643          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               748       320651          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe         High
+               749       320659             JFH OIL & GAS LLC - 10193                 0          Planned      Denver-Julesburg       Arapahoe         Low
+               750       320660               BECCA OIL LLC - 10156                  1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               751       320666              FAHEY OIL & GAS - 28780                  0         In Progress     Denver-Julesburg       Arapahoe         High
+               752       320667               BECCA OIL LLC - 10156                  1          Planned      Denver-Julesburg       Arapahoe        Medium
+               753       320680            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg       Arapahoe         High
+               754       320681         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg       Arapahoe         High
+               755       320684          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               756       320694          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe         High
+               757       320722          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe         High
+               758       320669              FAHEY OIL & GAS - 28780                  0         In Progress     Denver-Julesburg       Arapahoe         High
+               759       320739               BECCA OIL LLC - 10156                  1          Planned      Denver-Julesburg       Arapahoe        Medium
+               760       320741         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg       Arapahoe         High
+               761       320744              FAHEY OIL & GAS - 28780                  0         In Progress     Denver-Julesburg       Arapahoe         High
+               762       320746          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               763       320748          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               764       320749          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               765       320751          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               766       320754          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               767       320758          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+               768       320840         WHEELER ENERGY COMPANY - 95964            0         In Progress        San Juan          Archuleta        Medium
+               769       320843       BRAMWELL* RICHARD J & DARLA L - 9735           0         In Progress        San Juan          Archuleta         Low
+               770       320851            ALAMOSA DRILLING INC - 900                1          Planned         San Juan          Archuleta        Medium
+               771       320852            ALAMOSA DRILLING INC - 900                1          Planned         San Juan          Archuleta        Medium
+               772       320854            ALAMOSA DRILLING INC - 900                1          Planned         San Juan          Archuleta        Medium
+               773       320860            ALAMOSA DRILLING INC - 900                1          Planned         San Juan          Archuleta        Medium
+               774       320864            ALAMOSA DRILLING INC - 900                1          Planned         San Juan          Archuleta        Medium
+               775       320912            ALAMOSA DRILLING INC - 900                1          Planned         San Juan          Archuleta        Medium
+               776       320915            ALAMOSA DRILLING INC - 900                0          Planned         San Juan          Archuleta         Low
+               777       320916            ALAMOSA DRILLING INC - 900                0          Planned         San Juan          Archuleta         Low
+               778       321033     P & M PETROLEUM MANAGEMENT LLC - 66565         1         In Progress    Hugoton Embayment       Baca         Medium
+               779       321048     P & M PETROLEUM MANAGEMENT LLC - 66565         1          Planned     Hugoton Embayment       Baca         Medium
+               780       321069         SCHREIDER & COMPANY INC - 76859             1          Planned     Hugoton Embayment       Baca           Low
+               781       321070         SCHREIDER & COMPANY INC - 76859             1         In Progress    Hugoton Embayment       Baca           Low
+               782       321091         SCHREIDER & COMPANY INC - 76859             1          Planned     Hugoton Embayment       Baca           Low
+               783       321261         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg        Boulder        Medium
+               784       321270          PHOENIX RESOURCES LLC - 10691              1          Planned      Denver-Julesburg        Boulder        Medium
+               785       321344         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg        Boulder        Medium
+               786       321441         SMITH OIL PROPERTIES INC - 79905             1          Planned      Denver-Julesburg        Boulder        Medium
+               787       321499       NATURAL RESOURCE GROUP INC - 10369           0         In Progress     Denver-Julesburg      Broomfield         High
+               788       321500       NATURAL RESOURCE GROUP INC - 10369           0         In Progress     Denver-Julesburg      Broomfield         High
+               789       321501       NATURAL RESOURCE GROUP INC - 10369           0         In Progress     Denver-Julesburg      Broomfield       Medium
+               790       321562     SAMOTLOR PETROLEUM INVESTMENTS LLC -                              0          Planned     Hugoton Embayment     Cheyenne        Medium
+                                                               76105
+               791       322010            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Delta         Medium
+               792       322011            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Delta         Medium
+               793       322012            FRAM OPERATING LLC - 10310               0         In Progress        Piceance            Delta         Medium
+               794       322143          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg        Elbert         Medium
+               795       322144          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg        Elbert         Medium
+               796       322145          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg        Elbert         Medium
+               797       322164            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert         Medium
+               798       322171     GOODWIN ENERGY MANAGEMENT LLC - 10395         1          Planned      Denver-Julesburg        Elbert         Medium
+               799       322172            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert          High
+               800       322175            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert         Medium
+               801       322177            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert          High
+               802       322182            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg        Elbert         Medium
+
+
+Site List as of 7/1/2025

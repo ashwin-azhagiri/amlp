@@ -1,0 +1,42 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                              to Plug       Site Status         Basin            County      Priority Rank
+              1865      479190         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              1866      479218     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1867      479584     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1868      480316         SMITH OIL PROPERTIES INC - 79905             0          Planned      Denver-Julesburg        Adams         Medium
+              1869      480319         SMITH OIL PROPERTIES INC - 79905             0          Planned      Denver-Julesburg        Adams         Medium
+              1870      480327         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert         Medium
+              1871      481477     UNITED STATES SMELTING REFINING & MINING                          0          Planned      Denver-Julesburg        Morgan          Low
+                                                        COMPANY - 90900
+              1872      481500      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              1873      481724      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              1874      481857      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              1875      481867      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              1876      481970            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg         Weld           Low
+              1877      482452               CHEMCO INC - 16520                   0          Planned     Hugoton Embayment       Kiowa           Low
+              1878      482538           PROSPECT ENERGY LLC - 10312               0         In Progress     Denver-Julesburg        Larimer        Medium
+              1879      482605         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              1880      482944     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance            Mesa           High
+              1881      483025          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1882      483028          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Adams         Medium
+              1883      483029          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Elbert         Medium
+              1884      483030         PETROSHARE CORPORATION - 10454             0          Planned      Denver-Julesburg        Adams          Low
+              1885      484284          OMIMEX PETROLEUM INC - 66190              0          Planned      Denver-Julesburg        Yuma         Medium
+              1886      484946      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg         Weld         Medium
+              1887      486300              FAHEY OIL & GAS - 28780                  0         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1888      486301               BECCA OIL LLC - 10156                  0         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1889      486302         SPRINGDALE PARTNERS LLC - 10487             0         In Progress     Denver-Julesburg        Logan         Medium
+              1890      486611      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              1891      486618      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              1892      486621     GOODWIN ENERGY MANAGEMENT LLC - 10395         0          Planned      Denver-Julesburg        Adams          Low
+              1893      487134         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+              1894      488016      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Adams         Medium
+              1895      488122          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1896      489424          OMIMEX PETROLEUM INC - 66190              0          Planned      Denver-Julesburg        Phillips          Low
+              1897      489821     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress     Denver-Julesburg        Boulder          High

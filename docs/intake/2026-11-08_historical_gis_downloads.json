@@ -1,0 +1,38 @@
+{
+  "files": [
+    {
+      "source_url": "https://web.archive.org/web/20251110074638id_/https://ecmc.state.co.us/documents/data/downloads/gis/OWP_SHP.ZIP",
+      "http_status": 200,
+      "final_url": "https://web.archive.org/web/20251110074638id_/https://ecmc.state.co.us/documents/data/downloads/gis/OWP_SHP.ZIP",
+      "retrieval_time_utc": "2026-11-08T23:13:51.121797+00:00",
+      "snapshot_date": "2025-11-10",
+      "snapshot_date_basis": "Wayback capture time; ZIP member dates 2025-11-07, timezone unspecified",
+      "archive_members": [
+        "OWP_Shapefile.dbf",
+        "OWP_Shapefile.prj",
+        "OWP_Shapefile.shp",
+        "OWP_Shapefile.shx"
+      ],
+      "local_path": "data/raw/colorado_ecmc/archived_2025-11-10/OWP_SHP.ZIP",
+      "bytes": 387687,
+      "sha256": "fac23ef4b2af40ce0cb3890d78f784e6ed559c88a2315aeacd29a8e617413227"
+    },
+    {
+      "source_url": "https://ecmc.state.co.us/documents/data/downloads/gis/COGCC_OWP_Sites_20190701_SHP.ZIP",
+      "http_status": 200,
+      "final_url": "https://ecmc.state.co.us/documents/data/downloads/gis/COGCC_OWP_Sites_20190701_SHP.ZIP",
+      "retrieval_time_utc": "2026-11-08T23:13:51.422563+00:00",
+      "snapshot_date": "2019-07-01",
+      "snapshot_date_basis": "Date embedded in official historical filename; categories only",
+      "archive_members": [
+        "COGCC_Orphaned_Well_Sites_List_20190701.dbf",
+        "COGCC_Orphaned_Well_Sites_List_20190701.prj",
+        "COGCC_Orphaned_Well_Sites_List_20190701.shp",
+        "COGCC_Orphaned_Well_Sites_List_20190701.shx"
+      ],
+      "local_path": "data/raw/colorado_ecmc/archived_2019-07-01/COGCC_OWP_Sites_20190701_SHP.ZIP",
+      "bytes": 25611,
+      "sha256": "f9741d449ab3dc02347f733b132ffac7a4f8b3949a013ce22069c5c70371d8e7"
+    }
+  ]
+}

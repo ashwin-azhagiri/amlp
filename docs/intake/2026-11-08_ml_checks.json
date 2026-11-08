@@ -1,0 +1,205 @@
+{
+  "pipeline_state": {
+    "raw": "complete",
+    "harmonized": "complete",
+    "ml": "complete"
+  },
+  "counts": {
+    "ml_features": 2263,
+    "ml_targets": 2250,
+    "ml_splits": 2250
+  },
+  "sqlite_quick_check": "ok",
+  "ml_foreign_keys": "ok",
+  "target_alignment": "ok",
+  "group_partition_overlap": 0,
+  "artifact_checksum": "ok",
+  "prediction_known_unranked_unknown": "passed",
+  "documentation_links": "passed",
+  "source_layer_writes": "none; raw mutation guards retained",
+  "model_test_metrics": {
+    "score": {
+      "mae": 8.833134772411901,
+      "rmse": 11.440545299173374
+    },
+    "score_bands": {
+      "macro_f1": 0.35695337240058816,
+      "accuracy": 0.4711111111111111,
+      "high_recall": 0.09900990099009901,
+      "high_to_low": 1,
+      "confusion_matrix": [
+        [
+          32,
+          120,
+          0
+        ],
+        [
+          23,
+          170,
+          4
+        ],
+        [
+          1,
+          90,
+          10
+        ]
+      ],
+      "classification_report": {
+        "Low": {
+          "precision": 0.5714285714285714,
+          "recall": 0.21052631578947367,
+          "f1-score": 0.3076923076923077,
+          "support": 152.0
+        },
+        "Medium": {
+          "precision": 0.4473684210526316,
+          "recall": 0.8629441624365483,
+          "f1-score": 0.5892547660311959,
+          "support": 197.0
+        },
+        "High": {
+          "precision": 0.7142857142857143,
+          "recall": 0.09900990099009901,
+          "f1-score": 0.17391304347826086,
+          "support": 101.0
+        },
+        "accuracy": 0.4711111111111111,
+        "macro avg": {
+          "precision": 0.5776942355889725,
+          "recall": 0.3908267930720403,
+          "f1-score": 0.35695337240058816,
+          "support": 450.0
+        },
+        "weighted avg": {
+          "precision": 0.5491812865497075,
+          "recall": 0.4711111111111111,
+          "f1-score": 0.400928082374846,
+          "support": 450.0
+        }
+      }
+    },
+    "classifier": {
+      "macro_f1": 0.6447811447811448,
+      "accuracy": 0.6488888888888888,
+      "high_recall": 0.6039603960396039,
+      "high_to_low": 6,
+      "confusion_matrix": [
+        [
+          95,
+          49,
+          8
+        ],
+        [
+          33,
+          136,
+          28
+        ],
+        [
+          6,
+          34,
+          61
+        ]
+      ],
+      "classification_report": {
+        "Low": {
+          "precision": 0.7089552238805971,
+          "recall": 0.625,
+          "f1-score": 0.6643356643356644,
+          "support": 152.0
+        },
+        "Medium": {
+          "precision": 0.6210045662100456,
+          "recall": 0.6903553299492385,
+          "f1-score": 0.6538461538461539,
+          "support": 197.0
+        },
+        "High": {
+          "precision": 0.6288659793814433,
+          "recall": 0.6039603960396039,
+          "f1-score": 0.6161616161616161,
+          "support": 101.0
+        },
+        "accuracy": 0.6488888888888888,
+        "macro avg": {
+          "precision": 0.652941923157362,
+          "recall": 0.6397719086629475,
+          "f1-score": 0.6447811447811448,
+          "support": 450.0
+        },
+        "weighted avg": {
+          "precision": 0.6524767944239012,
+          "recall": 0.6488888888888888,
+          "f1-score": 0.6489311922645257,
+          "support": 450.0
+        }
+      }
+    },
+    "median_score_baseline": {
+      "mae": 11.384444444444444,
+      "rmse": 13.820837729875695
+    },
+    "majority_category_baseline": {
+      "macro_f1": 0.2029881504379186,
+      "accuracy": 0.43777777777777777,
+      "high_recall": 0.0,
+      "high_to_low": 0,
+      "confusion_matrix": [
+        [
+          0,
+          152,
+          0
+        ],
+        [
+          0,
+          197,
+          0
+        ],
+        [
+          0,
+          101,
+          0
+        ]
+      ],
+      "classification_report": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 152.0
+        },
+        "Medium": {
+          "precision": 0.43777777777777777,
+          "recall": 1.0,
+          "f1-score": 0.6089644513137558,
+          "support": 197.0
+        },
+        "High": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 101.0
+        },
+        "accuracy": 0.43777777777777777,
+        "macro avg": {
+          "precision": 0.14592592592592593,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.2029881504379186,
+          "support": 450.0
+        },
+        "weighted avg": {
+          "precision": 0.1916493827160494,
+          "recall": 0.43777777777777777,
+          "f1-score": 0.26659110424179977,
+          "support": 450.0
+        }
+      }
+    },
+    "disagreement_count": 205
+  },
+  "review": "No unresolved blocking findings; fixed serving tie-break before training.",
+  "test_suite": {
+    "tests": 33,
+    "result": "passed",
+    "command": "uv run --locked python -B -m unittest discover -s tests -v"
+  }
+}

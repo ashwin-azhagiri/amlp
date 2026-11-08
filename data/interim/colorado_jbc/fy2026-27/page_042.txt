@@ -1,0 +1,41 @@
+                                                               ▪                                                Review spill history during abandonments
+                                                               ▪                                               Consider Form 19 modifications to enhance data quality
+
+                  4.                                                                                                                                   Improve Data Transparency
+                                             o                                      Project Idea:
+                                                               ▪                              Incorporating mapping of flowline-related incidents (via updated
+                                                                        FIR) aids in this effort  from flowline perspective
+                                                               ▪                                               Explore how to incorporate the enforcement type on the map
+
+                  5.                                                                                                                                    Address Aging Infrastructure
+                                             o                                      Project Idea: Pinpoint problem areas using risk model
+                                                               ▪                                                Explore how to address financial constraints
+
+                  6.                                                                                                                                   Clarify Produced Water (PW) Regulations
+                                             o                                      Project Idea: Regulatory review
+                                                               ▪                                               PW to be stored in subsurface or in surface tanks
+                                                               ▪                     Determine if existing regulations cover this and whether they
+                                                                        facilitate PW reuse → Policy changes may be required
+
+                  7.                                                                                                                                  Enhanced Mapping Requirements
+                                             o                                      Project Idea: Condition of Approval (COA) requirement on Form 19
+                                                               ▪                               Add COA for operators to update flowline location GIS data via
+                                                                        Form 44 within a certain time frame
+
+                  8.                                                                                                                                   Statewide Recommendation - Damage Prevention
+                                             o                                              Project Idea: Begin bringing excavati on cases to the Underground Damage
+                                                      Prevention and Safety Commission
+
+Mark Martinez and Joey Irwin Memorial Fund support for Methane Emissions Technology
+Evaluation Center at Colorado State University:
+
+         ●                              Initiated a new project on advanced leak detection.
+         ●                              Participated in quarterly meetings.
+
+
+Mark Martinez and Joey Irwin Memorial Fund support for analyzing the                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          current flowline risk
+model and developing improvements (Colorado School of Mines):
+
+         ●                              Participated in meetings
+         ●                                  “Risk Analysis of Flowlines in the Oil and Gas Sector: A Geographic Information Systems
+                  and Machine Learning Approach”, SPE 228286, co-authored by ECMC’s Steve Wheeler

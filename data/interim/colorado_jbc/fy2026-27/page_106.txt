@@ -1,0 +1,81 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+              1733      427566              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1734      428008              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1735      428024              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1736      428181              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1737      428185              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1738      428228              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1739      428233              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1740      428234              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1741      428236              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1742      428316              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1743      428328              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1744      428334               CHEMCO INC - 16520                   0          Planned     Hugoton Embayment       Kiowa           Low
+              1745      428343              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1746      428424          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Adams         Medium
+              1747      428434       NATURAL RESOURCE GROUP INC - 10369           0          Planned           Raton          Las Animas         Low
+              1748      428667    ENERGY & CARBON MANAGEMENT COMMISSION                               0         In Progress        Piceance            Mesa           High
+                                                                - 5
+              1749      428668                  UNKNOWN - 1                      0         In Progress        Piceance            Mesa           High
+              1750      428669    ENERGY & CARBON MANAGEMENT COMMISSION                               0         In Progress        Piceance            Mesa           High
+                                                                - 5
+              1751      428670    ENERGY & CARBON MANAGEMENT COMMISSION                               0         In Progress        Piceance            Mesa           High
+                                                                - 5
+              1752      429618           ALTA MESA SERVICES LP - 10630              0          Planned           Raton           Huerfano        Medium
+              1753      429664          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Adams         Medium
+              1754      429918          PHOENIX RESOURCES LLC - 10691              1          Planned     Hugoton Embayment       Baca           Low
+              1755      430051      SANTA FE NATURAL RESOURCES INC - 10525          0         In Progress       Sand Wash          Moffat         Medium
+              1756      430158          HIGH PLAINS ENERGY LLC - 10460              1          Planned      Denver-Julesburg        Logan         Medium
+              1757      430234          HIGH PLAINS ENERGY LLC - 10460              1          Planned     Hugoton Embayment        Bent           Low
+              1758      430319          HIGH PLAINS ENERGY LLC - 10460              0          Planned      Denver-Julesburg        Logan           Low
+              1759      430380          HIGH PLAINS ENERGY LLC - 10460              1          Planned     Hugoton Embayment     Cheyenne        Medium
+              1760      430382          HIGH PLAINS ENERGY LLC - 10460              0         In Progress    Hugoton Embayment     Cheyenne        Medium
+              1761      430456           AMBASSADOR OIL CORP - 1640               0          Planned      Denver-Julesburg        Yuma         Medium
+              1762      430585          HIGH PLAINS ENERGY LLC - 10460              1          Planned      Denver-Julesburg        Logan         Medium
+              1763      430683          PINE RIDGE OIL & GAS LLC - 10276              0         In Progress     Denver-Julesburg        Lincoln          Low
+              1764      430830          HIGH PLAINS ENERGY LLC - 10460              1          Planned     Hugoton Embayment       Kiowa           Low
+              1765      431098          HIGH PLAINS ENERGY LLC - 10460              1          Planned      Denver-Julesburg      Washington       Medium
+              1766      433053          PINE RIDGE OIL & GAS LLC - 10276              0         In Progress     Denver-Julesburg        Lincoln          Low
+              1767      433129       ABILENE PERFECT ENERGY JV LLC - 10581          1          Planned      Denver-Julesburg        Lincoln         Medium
+              1768      433758          PHOENIX RESOURCES LLC - 10691              1          Planned     Hugoton Embayment       Baca         Medium
+              1769      436349          HIGH PLAINS ENERGY LLC - 10460              1          Planned      Denver-Julesburg        Logan         Medium
+              1770      438788          OMIMEX PETROLEUM INC - 66190              0          Planned      Denver-Julesburg        Phillips          Low
+              1771      439002          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+              1772      439065          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+              1773      439163          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Yuma           Low
+              1774      439184          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Phillips         Medium
+              1775      439306     OLD OPERATORS - STATUS UNKNOWN - 99999         0          Planned          Paradox          Montezuma       Medium
+              1776      439933          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+              1777      440198          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+              1778      440199          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+              1779      440386     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        San Juan          Archuleta         High
+              1780      440389     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        San Juan          Archuleta        Medium
+              1781      440400     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        San Juan          Archuleta        Medium
+              1782      440411     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        San Juan          Archuleta         High
+              1783      440889         BAYHORSE PETROLEUM LLC - 10234             0          Planned     Hugoton Embayment       Kiowa           Low
+              1784      441045            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1785      441404     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1786      444864     ENERGY INVESTMENT PARTNERS LLC - 10160         1          Planned     Hugoton Embayment      Prowers          Low
+              1787      446219        CHEROKEE AIR DRILLING, INC. - 16610            0         In Progress        San Juan          La Plata          Low
+              1788      446268        CHEROKEE AIR DRILLING, INC. - 16610            1         In Progress        San Juan          La Plata        Medium
+              1789      446714         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          Low
+              1790      447957    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                             0         In Progress     Denver-Julesburg         Weld         Medium
+                                                            LLC - 87195
+              1791      448027          H & R WELL SERVICES INC - 36980              0          Planned      Denver-Julesburg        Logan         Medium
+              1792      450370     MONUMENT GLOBAL RESOURCES INC - 10430         0          Planned          Paradox          Montezuma        High
+              1793      450396       RED MOUNTAIN RESOURCES LLC - 10374           0         In Progress     Denver-Julesburg        Logan         Medium
+              1794      450399          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan          High
+              1795      450416          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              1796      450424          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              1797      450426          BENCHMARK ENERGY LLC - 10380              0         In Progress     Denver-Julesburg        Logan         Medium
+              1798      450508            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+
+
+Site List as of 7/1/2025

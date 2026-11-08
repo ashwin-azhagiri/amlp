@@ -1,0 +1,18 @@
+[project]
+name = "amlp"
+version = "0.1.0"
+description = "Colorado orphan-site priority modeling for Applied Machine Learning"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "scikit-learn>=1.9.1",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true

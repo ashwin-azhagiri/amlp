@@ -1,0 +1,6 @@
+{
+  "reason": "Integration process imported the pre-fix component-action COALESCE; corrected derived projection from preserved component values without touching raw rows. Future rebuild uses corrected code.",
+  "corrected_harmonized_rows": 3226,
+  "cardinality_changed": false,
+  "elapsed_seconds": 18.3
+}

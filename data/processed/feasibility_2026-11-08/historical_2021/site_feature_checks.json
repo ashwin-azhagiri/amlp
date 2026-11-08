@@ -1,0 +1,446 @@
+{
+  "checked_on": "2026-11-08",
+  "rank_snapshot_date": "2021-07-01",
+  "grain": [
+    "location_id",
+    "rank_snapshot_date"
+  ],
+  "target_rows_preserved": true,
+  "all_ranked_sites": {
+    "sites": 547,
+    "class_counts": {
+      "Medium": 331,
+      "High": 122,
+      "Low": 94
+    },
+    "coverage": {
+      "in_teammate_explorer": {
+        "sites": 56,
+        "by_class": {
+          "Low": 15,
+          "Medium": 31,
+          "High": 10
+        }
+      },
+      "current_gis_location_match": {
+        "sites": 520,
+        "by_class": {
+          "Low": 91,
+          "Medium": 312,
+          "High": 117
+        }
+      },
+      "pre_snapshot_inspection": {
+        "sites": 462,
+        "by_class": {
+          "Low": 76,
+          "Medium": 275,
+          "High": 111
+        }
+      },
+      "historical_well_api": {
+        "sites": 442,
+        "by_class": {
+          "Low": 74,
+          "Medium": 262,
+          "High": 106
+        }
+      },
+      "historical_well_api_with_current_gis_match": {
+        "sites": 441,
+        "by_class": {
+          "Low": 73,
+          "Medium": 262,
+          "High": 106
+        }
+      },
+      "historical_api_gis_spud_age": {
+        "sites": 386,
+        "by_class": {
+          "Low": 57,
+          "Medium": 240,
+          "High": 89
+        }
+      },
+      "historical_api_gis_measured_depth": {
+        "sites": 406,
+        "by_class": {
+          "Low": 61,
+          "Medium": 247,
+          "High": 98
+        }
+      },
+      "historical_api_gis_age_and_depth": {
+        "sites": 378,
+        "by_class": {
+          "Low": 55,
+          "Medium": 234,
+          "High": 89
+        }
+      },
+      "age_and_depth_without_multi_target_api": {
+        "sites": 358,
+        "by_class": {
+          "Low": 51,
+          "Medium": 222,
+          "High": 85
+        }
+      },
+      "dated_spill_amount_numeric": {
+        "sites": 0,
+        "by_class": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 0
+        }
+      },
+      "dated_spill_quantity_category": {
+        "sites": 129,
+        "by_class": {
+          "Low": 10,
+          "Medium": 73,
+          "High": 46
+        }
+      },
+      "dated_environmental_volume_numeric": {
+        "sites": 14,
+        "by_class": {
+          "Low": 0,
+          "Medium": 6,
+          "High": 8
+        }
+      },
+      "dated_equipment_condition_code": {
+        "sites": 318,
+        "by_class": {
+          "Low": 42,
+          "Medium": 198,
+          "High": 78
+        }
+      },
+      "dated_mit_test": {
+        "sites": 85,
+        "by_class": {
+          "Low": 10,
+          "Medium": 58,
+          "High": 17
+        }
+      },
+      "mit_with_availability_evidence": {
+        "sites": 85,
+        "by_class": {
+          "Low": 10,
+          "Medium": 58,
+          "High": 17
+        }
+      },
+      "multiple_historical_target_sites": {
+        "sites": 20,
+        "by_class": {
+          "Low": 4,
+          "Medium": 12,
+          "High": 4
+        }
+      }
+    }
+  },
+  "sites_with_remaining_wells": {
+    "sites": 233,
+    "class_counts": {
+      "Medium": 146,
+      "High": 45,
+      "Low": 42
+    },
+    "coverage": {
+      "in_teammate_explorer": {
+        "sites": 52,
+        "by_class": {
+          "Low": 15,
+          "Medium": 30,
+          "High": 7
+        }
+      },
+      "current_gis_location_match": {
+        "sites": 233,
+        "by_class": {
+          "Low": 42,
+          "Medium": 146,
+          "High": 45
+        }
+      },
+      "pre_snapshot_inspection": {
+        "sites": 216,
+        "by_class": {
+          "Low": 39,
+          "Medium": 136,
+          "High": 41
+        }
+      },
+      "historical_well_api": {
+        "sites": 214,
+        "by_class": {
+          "Low": 39,
+          "Medium": 134,
+          "High": 41
+        }
+      },
+      "historical_well_api_with_current_gis_match": {
+        "sites": 213,
+        "by_class": {
+          "Low": 38,
+          "Medium": 134,
+          "High": 41
+        }
+      },
+      "historical_api_gis_spud_age": {
+        "sites": 187,
+        "by_class": {
+          "Low": 31,
+          "Medium": 125,
+          "High": 31
+        }
+      },
+      "historical_api_gis_measured_depth": {
+        "sites": 200,
+        "by_class": {
+          "Low": 34,
+          "Medium": 129,
+          "High": 37
+        }
+      },
+      "historical_api_gis_age_and_depth": {
+        "sites": 185,
+        "by_class": {
+          "Low": 30,
+          "Medium": 124,
+          "High": 31
+        }
+      },
+      "age_and_depth_without_multi_target_api": {
+        "sites": 169,
+        "by_class": {
+          "Low": 26,
+          "Medium": 114,
+          "High": 29
+        }
+      },
+      "dated_spill_amount_numeric": {
+        "sites": 0,
+        "by_class": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 0
+        }
+      },
+      "dated_spill_quantity_category": {
+        "sites": 61,
+        "by_class": {
+          "Low": 9,
+          "Medium": 41,
+          "High": 11
+        }
+      },
+      "dated_environmental_volume_numeric": {
+        "sites": 1,
+        "by_class": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 1
+        }
+      },
+      "dated_equipment_condition_code": {
+        "sites": 183,
+        "by_class": {
+          "Low": 32,
+          "Medium": 121,
+          "High": 30
+        }
+      },
+      "dated_mit_test": {
+        "sites": 43,
+        "by_class": {
+          "Low": 9,
+          "Medium": 26,
+          "High": 8
+        }
+      },
+      "mit_with_availability_evidence": {
+        "sites": 43,
+        "by_class": {
+          "Low": 9,
+          "Medium": 26,
+          "High": 8
+        }
+      },
+      "multiple_historical_target_sites": {
+        "sites": 16,
+        "by_class": {
+          "Low": 4,
+          "Medium": 10,
+          "High": 2
+        }
+      }
+    }
+  },
+  "sites_without_remaining_wells": {
+    "sites": 314,
+    "class_counts": {
+      "Medium": 185,
+      "High": 77,
+      "Low": 52
+    },
+    "coverage": {
+      "in_teammate_explorer": {
+        "sites": 4,
+        "by_class": {
+          "Low": 0,
+          "Medium": 1,
+          "High": 3
+        }
+      },
+      "current_gis_location_match": {
+        "sites": 287,
+        "by_class": {
+          "Low": 49,
+          "Medium": 166,
+          "High": 72
+        }
+      },
+      "pre_snapshot_inspection": {
+        "sites": 246,
+        "by_class": {
+          "Low": 37,
+          "Medium": 139,
+          "High": 70
+        }
+      },
+      "historical_well_api": {
+        "sites": 228,
+        "by_class": {
+          "Low": 35,
+          "Medium": 128,
+          "High": 65
+        }
+      },
+      "historical_well_api_with_current_gis_match": {
+        "sites": 228,
+        "by_class": {
+          "Low": 35,
+          "Medium": 128,
+          "High": 65
+        }
+      },
+      "historical_api_gis_spud_age": {
+        "sites": 199,
+        "by_class": {
+          "Low": 26,
+          "Medium": 115,
+          "High": 58
+        }
+      },
+      "historical_api_gis_measured_depth": {
+        "sites": 206,
+        "by_class": {
+          "Low": 27,
+          "Medium": 118,
+          "High": 61
+        }
+      },
+      "historical_api_gis_age_and_depth": {
+        "sites": 193,
+        "by_class": {
+          "Low": 25,
+          "Medium": 110,
+          "High": 58
+        }
+      },
+      "age_and_depth_without_multi_target_api": {
+        "sites": 189,
+        "by_class": {
+          "Low": 25,
+          "Medium": 108,
+          "High": 56
+        }
+      },
+      "dated_spill_amount_numeric": {
+        "sites": 0,
+        "by_class": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 0
+        }
+      },
+      "dated_spill_quantity_category": {
+        "sites": 68,
+        "by_class": {
+          "Low": 1,
+          "Medium": 32,
+          "High": 35
+        }
+      },
+      "dated_environmental_volume_numeric": {
+        "sites": 13,
+        "by_class": {
+          "Low": 0,
+          "Medium": 6,
+          "High": 7
+        }
+      },
+      "dated_equipment_condition_code": {
+        "sites": 135,
+        "by_class": {
+          "Low": 10,
+          "Medium": 77,
+          "High": 48
+        }
+      },
+      "dated_mit_test": {
+        "sites": 42,
+        "by_class": {
+          "Low": 1,
+          "Medium": 32,
+          "High": 9
+        }
+      },
+      "mit_with_availability_evidence": {
+        "sites": 42,
+        "by_class": {
+          "Low": 1,
+          "Medium": 32,
+          "High": 9
+        }
+      },
+      "multiple_historical_target_sites": {
+        "sites": 4,
+        "by_class": {
+          "Low": 0,
+          "Medium": 2,
+          "High": 2
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "target_inspection_documents_at_or_after_snapshot_excluded": 431,
+    "historically_linked_wells_with_multiple_target_sites": 22
+  },
+  "rules": [
+    "Historical inspection site membership uses BasicInfo.LocationId and pre-snapshot document and WellInfo event dates, not the current orphan inventory.",
+    "Child records require both the parent inspection and child event to predate the snapshot; conflicting explicit child locations are excluded.",
+    "Current GIS physical attributes are linked by historical well APIs and clearly prefixed current_gis; historical existence/availability is not proven.",
+    "MIT availability rule requires a receipt or submission date and no known receive/submit/status date on or after the snapshot; this is not full version history.",
+    "Latest MIT values come from one coherent row, not independent last-non-null fields.",
+    "MIT metadata defines WellTestStatus as operational well status during the test, not pass/fail. FormStatus is approval status; neither is silently turned into a physical failure label.",
+    "Record/status-code/action-text counts do not establish adverse conditions. Raw numeric amounts/equipment fields need unit/semantic validation.",
+    "SpillAmount is normally an inequality category such as <= 1 bbl or >= 5 bbls, not an exact numeric volume. Preserve the category rather than casting its threshold to a measured amount.",
+    "No PrioritySc, current rank, current well status, IDs or operator names are proposed as unconstrained predictors."
+  ],
+  "limitations": [
+    "Availability audit only, not a training-ready table or measured predictive performance.",
+    "Inspection current exports lack version/receipt metadata; dated records approximate history and can contain later corrections.",
+    "Historical inspection associations miss uninspected wells and can change over time; crosswalk conflicts need manual review.",
+    "Depth, spud-derived age and well class from 2026 GIS need historical validation before a historical backtest.",
+    "MIT metadata warns the old system could not accept failed MIT tests before March 2015; early histories have outcome-dependent missingness.",
+    "Production, population context, detailed semantic condition labels and archived GIS have not been joined."
+  ]
+}

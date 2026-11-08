@@ -1,0 +1,83 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+               342       314130              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               343       314134          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               344       314135          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips         Medium
+               345       314136          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               346       314137              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               347       314139              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               348       314140              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               349       314141              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               350       314143              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               351       314144              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               352       314145              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               353       314146              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               354       314148              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               355       314149              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               356       314150              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               357       314151              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               358       314152              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               359       314154              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               360       314157              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               361       314158              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               362       314160              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               363       314161              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               364       314179     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               365       314182     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               366       314184     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               367       314186     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               368       314191     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               369       314192            AUSMUS & CLARK OIL - 5115                1         In Progress    Hugoton Embayment      Prowers        Medium
+               370       314193     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               371       314203     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               372       314211     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                                8005
+               373       314338         CALIFORNIA OIL GROUP, LTD - 12950             0         In Progress        Piceance          Rio Blanco         High
+               374       314364            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance          Rio Blanco       Medium
+               375       314385            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance          Rio Blanco       Medium
+               376       314736              TOLES* JOHN R - 88580                  0         In Progress        Piceance          Rio Blanco       Medium
+               377       314989            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance          Rio Blanco       Medium
+               378       315218            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance          Rio Blanco         Low
+               379       315219            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance          Rio Blanco         Low
+               380       315227            LASSO OIL & GAS LLC - 10654                1          Planned         Piceance          Rio Blanco         Low
+               381       315255           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               382       315474           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               383       315492           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               384       315573           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               385       315579           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               386       315632           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               387       315699           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               388       315700           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               389       315777           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+               390       315995              31 OPERATING - 200502                  1          Planned         Piceance          Rio Blanco         Low
+               391       316192              31 OPERATING - 200502                  1          Planned         Piceance          Rio Blanco       Medium
+               392       316200     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               393       316205     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco         High
+               394       316228     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               395       316240     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               396       316599     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco         High
+               397       316600     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               398       316612     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco       Medium
+               399       316738          PHOENIX RESOURCES LLC - 10691              1          Planned        Sand Wash           Routt           High
+               400       316742          PHOENIX RESOURCES LLC - 10691              1          Planned        Sand Wash           Routt         Medium
+               401       316743             YOAST* LEONARD - 98005                 0         In Progress       Sand Wash           Routt         Medium
+               402       316753          PHOENIX RESOURCES LLC - 10691              1          Planned        Sand Wash           Routt         Medium
+               403       316791              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash           Routt         Medium
+               404       316792          PINE RIDGE OIL & GAS LLC - 10276              0          Planned        Sand Wash           Routt         Medium
+
+
+
+Site List as of 7/1/2025

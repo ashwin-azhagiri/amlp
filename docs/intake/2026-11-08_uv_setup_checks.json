@@ -1,0 +1,52 @@
+{
+  "python": "3.12.3",
+  "python_executable": "/home/agent/Projects/mscs/amlp/.venv/bin/python3",
+  "direct_dependencies": {
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  },
+  "scipy_transitive": "1.18.1",
+  "checks": {
+    "isolated_environment": true,
+    "numpy_sklearn_imports_and_preprocessing": true,
+    "headless_matplotlib": true,
+    "original_notebook_hashes": {
+      "homework_1.ipynb": "c7ad38f774014bf8c2fb77a0383aabe8d17b748cdc87764cfaadf9029614451e",
+      "homework_2-1.ipynb": "319935066d26cd48c45ca6551ac2a1310293dc307ad96c05a744dc5f99e8b689"
+    },
+    "lock_consistency": {
+      "passed": true,
+      "command": [
+        "uv",
+        "lock",
+        "--check"
+      ],
+      "output": "Resolved 18 packages in 0.71ms\n"
+    },
+    "dependency_consistency": {
+      "passed": true,
+      "command": [
+        "uv",
+        "pip",
+        "check"
+      ],
+      "output": "Checked 17 packages in 0.95ms\nAll installed packages are compatible\n"
+    },
+    "existing_test_suite": {
+      "passed": true,
+      "command": [
+        "/home/agent/Projects/mscs/amlp/.venv/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "output": "test_dates_preserve_time_and_reject_ambiguous_years (test_database_normalizers.DatabaseNormalizerTests.test_dates_preserve_time_and_reject_ambiguous_years) ... ok\ntest_identifiers_do_not_confuse_facilities_and_wells (test_database_normalizers.DatabaseNormalizerTests.test_identifiers_do_not_confuse_facilities_and_wells) ... ok\ntest_actual_child_aliases_and_component_blank_fallback (test_harmonize_core.HarmonizeCoreTest.test_actual_child_aliases_and_component_blank_fallback) ... ok\ntest_duplicate_parent_conflicts_orphans_and_raw_child_bounds (test_harmonize_core.HarmonizeCoreTest.test_duplicate_parent_conflicts_orphans_and_raw_child_bounds) ... ok\ntest_malformed_numeric_values_are_flagged_not_silently_cleaned (test_harmonize_core.HarmonizeCoreTest.test_malformed_numeric_values_are_flagged_not_silently_cleaned) ... ok\ntest_savepoint_failure_preserves_raw_and_caller_transaction (test_harmonize_core.HarmonizeCoreTest.test_savepoint_failure_preserves_raw_and_caller_transaction) ... ok\ntest_snapshots_scores_typed_assets_and_tombstones (test_harmonize_core.HarmonizeCoreTest.test_snapshots_scores_typed_assets_and_tombstones) ... ok\ntest_caller_rollback_is_preserved (test_harmonize_dashboard.DashboardHarmonizationTests.test_caller_rollback_is_preserved) ... ok\ntest_grains_links_unknown_asof_and_lineage (test_harmonize_dashboard.DashboardHarmonizationTests.test_grains_links_unknown_asof_and_lineage) ... ok\ntest_row_grain_dates_flags_and_lineage_are_preserved (test_harmonize_measurements.MeasurementHarmonizationTests.test_row_grain_dates_flags_and_lineage_are_preserved) ... ok\ntest_savepoint_preserves_caller_transaction (test_harmonize_measurements.MeasurementHarmonizationTests.test_savepoint_preserves_caller_transaction) ... ok\ntest_csv_detects_non_utf8_after_small_prefix (test_raw_formats.RawReadersTest.test_csv_detects_non_utf8_after_small_prefix) ... ok\ntest_csv_header_collisions_quotes_missing_and_extra_cells (test_raw_formats.RawReadersTest.test_csv_header_collisions_quotes_missing_and_extra_cells) ... ok\ntest_dbf_retains_padding_deleted_flag_and_detects_truncation (test_raw_formats.RawReadersTest.test_dbf_retains_padding_deleted_flag_and_detects_truncation) ... ok\ntest_xlsx_sparse_cells_date_serial_rich_text_and_formula (test_raw_formats.RawReadersTest.test_xlsx_sparse_cells_date_serial_rich_text_and_formula) ... ok\ntest_update_delete_and_replace_cannot_rewrite_raw_rows (test_raw_immutability.RawImmutabilityTest.test_update_delete_and_replace_cannot_rewrite_raw_rows) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.056s\n\nOK\n"
+    },
+    "ml_layer_still_unbuilt": true
+  }
+}

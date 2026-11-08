@@ -1,0 +1,73 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                  Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                     (by Site ID)
+ Mesa              DB Orphan Pasture #1: RECL; 428671           Completed        Completed      FY2010-11 through FY2013-14:  Access feasibility
+                                                                                                                              study, constructed access road, re-routed
+                                                                                                                              irrigation, built well pad, installed pasture
+                                                                                                                              fences, plugged well, sampling and analysis,
+                                                                                                                              commenced interim reclamation; FY2019-20 and
+                                                                                                                              FY2020-21: Sampling and analysis for remedial
+                                                                                                                              design; FY2021-22:: Remediation, commenced
+                                                                                                                              final reclamation; FY2023-24 and FY2024-25:
+                                                                                                                              Reclamation maintenance and monitoring;
+                                                                                                                              FY2024-25: Passed final reclamation field
+                                                                                                                              inspection
+ Mesa              Lake/Brown House #1: RECL; 448934           Completed        Completed      FY2021-22: Surface owner notice; FY2022-23:
+                                                                                                                              Plugged well, sampling and analysis; FY2023-24:
+                                                                                                                              Commenced final reclamation; FY2024-25: Passed
+                                                                                                                              final reclamation field inspection
+ Mesa              Fram Bond Claim: DCOM; 486435              In Progress         In Progress      FY2024-25: Decommissioned production
+                                                                                                                              equipment, sampling and analysis
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312869, 081-06035                                                                                    decommissioning
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312900, 081-06153                                                                                    decommissioning
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312901, 081-06155                                                                                    decommissioning, environmental remediation
+ Moffat            Wolverine Bond Claim: EREM; 312901          In Progress         In Progress      FY2024-25: Commenced production equipment
+                                                                                                                              decommissioning, environmental remediation
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312912, 081-06179                                                                                    decommissioning
+ Moffat            Wolverine Bond Claim: EREM; 312919          In Progress         In Progress      FY2022-23: Environmental workplans for plugging
+                                                                                                                              and equipment decommissioning; FY2022-23 and
+                                                                                                                              FY2023-24: Sampling and analysis; FY2023-24:
+                                                                                                                              Plugged well, abandoned flowlines; FY2024-25:
+                                                                                                                              Environmental remediation
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312920, 081-06197                                                                                    decommissioning
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312921, 081-06199                                                                                    decommissioning
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced production equipment
+                         312929, 081-06238                                                                                    decommissioning
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2021-22: Wellhead repair; FY2024-25:
+                         312931, 081-06242                                                                                    Commenced production equipment
+                                                                                                                              decommissioning
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               Completed        In Progress                FY2022-23: Environmental workplan; FY2022-23
+                         312933, 081-06253                                                                                    and FY2023-24: Sampling and analysis; FY2023-24:
+                                                                                                                              Plugged well, abandoned flowlines; FY2024-25:
+                                                                                                                              Decommissioned production equipment,
+                                                                                                                              environmental remediation
+ Moffat            Wolverine Bond Claim: EREM; 312933          In Progress         In Progress                                 FY2022-23: Environmental workplan; FY2022-23
+                                                                                                                              and FY2023-24: Sampling and analysis; FY2023-24:
+                                                                                                                              Plugged well, abandoned flowlines; FY2024-25:
+                                                                                                                              Decommissioned production equipment,
+                                                                                                                              environmental remediation
+ Moffat            X Field Bond Claim: PLUG; 312943, 081-                          In Progress         In Progress      FY2024-25: Stratigraphy review
+                         06329
+ Moffat            Wolverine Bond Claim: EREM; 312948          In Progress         In Progress                                 FY2022-23: Environmental workplan; FY2022-23
+                                                                                                                              and FY2023-24: Sampling and analysis; FY2023-24:
+                                                                                                                              Plugged well, abandoned flowlines,
+                                                                                                                              decommissioned production equipment; FY2024-
+                                                                                                                              25: Environmental remediation
+ Moffat            Wolverine Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2022-23: Environmental workplans for plugging
+                         312973, 081-06469                                                                                    and equipment decommissioning, sampling and
+                                                                                                                              analysis; FY2024-25: Commenced production
+                                                                                                                              equipment decommissioning
+ Moffat            Wolverine Bond Claim: EREM; 313048          In Progress         In Progress      FY2022-23: Environmental workplans for plugging
+                                                                                                                              and equipment decommissioning; FY2022-23 and
+                                                                                                                              FY2023-24: Sampling and analysis; FY2023-24:
+                                                                                                                              Plugged well, abandoned flowlines,
+                                                                                                                              decommissioned production equipment; FY2024-
+                                                                                                                              25: Environmental remediation
+ Moffat            Entek GRB Bond Claim: PLUG, DCOM;                               In Progress         In Progress      FY2024-25: Commenced decommissioning
+                         313117, 081-06994                                                                                    production equipment

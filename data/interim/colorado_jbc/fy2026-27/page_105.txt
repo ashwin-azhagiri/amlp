@@ -1,0 +1,81 @@
+ECMC Orphaned Well Program                                                     Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                               Remaining Wells
+             Count    Location ID           Operator Name and Number                                to Plug       Site Status         Basin            County      Priority Rank
+              1667      425447              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1668      425589              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1669      425648              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1670      425683    ENERGY & CARBON MANAGEMENT COMMISSION                                0         In Progress     Denver-Julesburg        Larimer          High
+                                                                  - 5
+              1671      426063              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1672      426210              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1673      426219              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1674      426223              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1675      426265              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1676      426281    ENERGY & CARBON MANAGEMENT COMMISSION                                1         In Progress   Canon City Embayment     Fremont          High
+                                                                  - 5
+              1677      426287    ENERGY & CARBON MANAGEMENT COMMISSION                                1          Planned    Canon City Embayment     Fremont          High
+                                                                  - 5
+              1678      426288     OLD OPERATORS - STATUS UNKNOWN - 99999         1         In Progress   Canon City Embayment     Fremont          High
+              1679      426289     OLD OPERATORS - STATUS UNKNOWN - 99999         1         In Progress   Canon City Embayment     Fremont          High
+              1680      426290             JAVERNICK* LARRY - 44394                 0         In Progress   Canon City Embayment     Fremont          High
+              1681      426322              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1682      426329              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1683      426333              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1684      426335              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1685      426375              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1686      426436              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1687      426557              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1688      426561              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1689      426608          BEHRENS RESOURCES INC - 10695             1         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1690      426710              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1691      426803              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1692      426874       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg        Yuma           Low
+              1693      426923       PETRON DEVELOPMENT COMPANY - 69760          0          Planned      Denver-Julesburg        Yuma           Low
+              1694      426959              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1695      426961              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1696      426964              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1697      426966              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1698      426968              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1699      426969              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1700      426971              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1701      426974              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1702      426976              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1703      426987              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1704      426989              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1705      426991              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1706      426992              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1707      426994              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1708      427002              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1709      427091              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1710      427127              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1711      427132              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1712      427200              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1713      427201              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1714      427216              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1715      427282              WME YATES LLC - 10751                  0          Planned      Denver-Julesburg        Phillips          Low
+              1716      427285              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1717      427339              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1718      427344              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1719      427345              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1720      427352              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1721      427361              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1722      427362              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1723      427365              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1724      427400              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1725      427411              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1726      427412              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1727      427414              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1728      427474              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1729      427489              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg       Sedgwick         Low
+              1730      427548              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1731      427551              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+              1732      427564              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+
+
+
+Site List as of 7/1/2025

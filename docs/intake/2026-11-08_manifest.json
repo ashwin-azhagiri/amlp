@@ -1,0 +1,312 @@
+{
+  "intake_date": "2026-11-08",
+  "purpose": "Preserve and organize teammate proposal, deck, research index and candidate explorer; no application behavior changed.",
+  "moves": [
+    {
+      "source": "pkg-amlp/Orphan_Well_Project_v5.docx",
+      "destination": "docs/proposals/Orphan_Well_Project_v5.docx",
+      "bytes": 36607,
+      "sha256": "a279db9b8fefedc436e08d022712e61f5727a14d10bf9b7f69482cf703a519a7"
+    },
+    {
+      "source": "pkg-amlp/Orphan_Well_Priority_Ranking_Deck_v5.pptx",
+      "destination": "docs/presentations/Orphan_Well_Priority_Ranking_Deck_v5.pptx",
+      "bytes": 2142807,
+      "sha256": "be8ee8b0ef4576f5a024a96e57d5795e2761ffc7f7fed271514872c085e2e2b1"
+    },
+    {
+      "source": "pkg-amlp/amlp_colorado_budget_briefings.md",
+      "destination": "docs/research/amlp_colorado_budget_briefings.md",
+      "bytes": 3770,
+      "sha256": "fdce49ce2e779e4b50f616c45d7ebdb9fcbea8b9059ae1aad2c9a384097215a0"
+    },
+    {
+      "source": "pkg-amlp/Orphan_Well_Explorer_app.zip",
+      "destination": "archives/incoming/Orphan_Well_Explorer_app.zip",
+      "bytes": 485182,
+      "sha256": "d445bb768b37c6e2fc4a23e988372abacea016a8fbd9db2b5a8bca9e8053849e"
+    }
+  ],
+  "extracted_app_files": [
+    {
+      "archive_member": "orphan_well_map/build_web.py",
+      "destination": "apps/orphan_well_explorer/build_web.py",
+      "bytes": 1190,
+      "sha256": "a37d28cbd2b06af7547670516ef26de22e0484b57206aec53d7141c15720f1cc"
+    },
+    {
+      "archive_member": "orphan_well_map/requirements.txt",
+      "destination": "apps/orphan_well_explorer/requirements.txt",
+      "bytes": 55,
+      "sha256": "41f8c4e188e0586b600a126e45b035f8736da86e2ada6020f2d10a002a2a40fc"
+    },
+    {
+      "archive_member": "orphan_well_map/prepare_data.py",
+      "destination": "apps/orphan_well_explorer/prepare_data.py",
+      "bytes": 9108,
+      "sha256": "cf5a5c0e92c79e24efcb3613b8166bc575b6ff6539ce946417fe35b80325786d"
+    },
+    {
+      "archive_member": "orphan_well_map/web/leaflet-1.9.4.css",
+      "destination": "apps/orphan_well_explorer/web/leaflet-1.9.4.css",
+      "bytes": 14806,
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+    },
+    {
+      "archive_member": "orphan_well_map/web/template.html",
+      "destination": "apps/orphan_well_explorer/web/template.html",
+      "bytes": 23598,
+      "sha256": "ea7f6c8f2b18cca79e7a17f042f2bda7d585e61a87ef6d4172b059eb22780f7f"
+    },
+    {
+      "archive_member": "orphan_well_map/web/orphan_well_explorer.html",
+      "destination": "apps/orphan_well_explorer/web/orphan_well_explorer.html",
+      "bytes": 1767944,
+      "sha256": "bdd4a8c5c32afd13de2b9bcb26a6ca36899368f46feb20e95cf990a0bef2648a"
+    },
+    {
+      "archive_member": "orphan_well_map/README.md",
+      "destination": "apps/orphan_well_explorer/README.md",
+      "bytes": 4302,
+      "sha256": "394618294cb9312b4f12ac1a4584b9d066531ef745de43d7ee2dd3c45c40bf6b"
+    },
+    {
+      "archive_member": "orphan_well_map/site_data.py",
+      "destination": "apps/orphan_well_explorer/site_data.py",
+      "bytes": 2203,
+      "sha256": "fbd3a55c0a697e1f2f1bfd374db8d46633642bb74dedc63236dcc977887115ba"
+    },
+    {
+      "archive_member": "orphan_well_map/data/wells.csv",
+      "destination": "apps/orphan_well_explorer/data/wells.csv",
+      "bytes": 316522,
+      "sha256": "c222385eed4915ef07b024b58475ce55467e9c74fad6a0d7b4133c6f38015dc7"
+    },
+    {
+      "archive_member": "orphan_well_map/data/ranks_template.csv",
+      "destination": "apps/orphan_well_explorer/data/ranks_template.csv",
+      "bytes": 92,
+      "sha256": "4cb567f6e7c9e39c2a75a80f1c9a3734aea3283f2395705daa942734ad41ae96"
+    },
+    {
+      "archive_member": "orphan_well_map/data/sites.json",
+      "destination": "apps/orphan_well_explorer/data/sites.json",
+      "bytes": 1696385,
+      "sha256": "0298e1aa7820ba55e24b984cb995e8beec52f1531aecfa0f9a3639c2fe46c09b"
+    },
+    {
+      "archive_member": "orphan_well_map/data/co_counties.geojson",
+      "destination": "apps/orphan_well_explorer/data/co_counties.geojson",
+      "bytes": 33861,
+      "sha256": "b4a969764c4f20b5b5ac8f5a7ea18b5265167662c97ffa3c98148cbdeb96f486"
+    },
+    {
+      "archive_member": "orphan_well_map/app.py",
+      "destination": "apps/orphan_well_explorer/app.py",
+      "bytes": 12775,
+      "sha256": "826b7b2f3b191f128ca4736fac9cdf7b3c089defba427a748f7c5b866df2141c"
+    }
+  ],
+  "validation": {
+    "all_four_original_files_hash_verified": true,
+    "archive_crc_verified": true,
+    "all_extracted_files_hash_verified": true,
+    "pkg_amlp_removed_after_verification": true
+  },
+  "local_data_audit": {
+    "source_colorado_wells": 1302,
+    "source_sites": 1281,
+    "packaged_mapping_exact": true,
+    "sites_with_inspections": 1250,
+    "official_ranks_loaded": 0,
+    "model_predictions_loaded": 0,
+    "apis_with_inspection_location": 1267,
+    "exact_single_location_match": 1262,
+    "any_location_match": 1265,
+    "exceptions": [
+      {
+        "api10": "0500106456",
+        "usgs_site_id": "319710",
+        "inspection_site_ids": [
+          "319708",
+          "319710"
+        ],
+        "kind": "multiple historical locations"
+      },
+      {
+        "api10": "0506906251",
+        "usgs_site_id": "333077",
+        "inspection_site_ids": [
+          "311272",
+          "333077"
+        ],
+        "kind": "multiple historical locations"
+      },
+      {
+        "api10": "0506906257",
+        "usgs_site_id": "333083",
+        "inspection_site_ids": [
+          "311274",
+          "333083"
+        ],
+        "kind": "multiple historical locations"
+      },
+      {
+        "api10": "0509506192",
+        "usgs_site_id": "417220",
+        "inspection_site_ids": [
+          "314101"
+        ],
+        "kind": "no matching location"
+      },
+      {
+        "api10": "0509506213",
+        "usgs_site_id": "417190",
+        "inspection_site_ids": [
+          "314121"
+        ],
+        "kind": "no matching location"
+      }
+    ],
+    "independent_aggregate_check": {
+      "wells_with_inspections": 1269,
+      "inspection_count_mismatches": 0,
+      "child_table_count_checks": {
+        "corrective_actions": {
+          "mismatched_sites": 0,
+          "sites_with_records": 950
+        },
+        "spills": {
+          "mismatched_sites": 0,
+          "sites_with_records": 168
+        },
+        "environmental": {
+          "mismatched_sites": 0,
+          "sites_with_records": 82
+        },
+        "bradenhead": {
+          "mismatched_sites": 0,
+          "sites_with_records": 267
+        },
+        "complaints": {
+          "mismatched_sites": 0,
+          "sites_with_records": 19
+        },
+        "stormwater_issues": {
+          "mismatched_sites": 0,
+          "sites_with_records": 538
+        }
+      },
+      "shared_inspection_documents_across_current_sites": 11,
+      "python_files_ast_checked": [
+        "apps/orphan_well_explorer/app.py",
+        "apps/orphan_well_explorer/build_web.py",
+        "apps/orphan_well_explorer/prepare_data.py",
+        "apps/orphan_well_explorer/site_data.py"
+      ]
+    },
+    "raw_attribute_check": {
+      "MIT": {
+        "matched_rows": 429,
+        "matched_wells": 149,
+        "nonblank_field_coverage": {
+          "WellTestStatus": {
+            "rows": 429,
+            "wells": 149
+          },
+          "TestType": {
+            "rows": 429,
+            "wells": 149
+          },
+          "Casing Before": {
+            "rows": 419,
+            "wells": 146
+          },
+          "Initial Tubing": {
+            "rows": 330,
+            "wells": 107
+          },
+          "FinalTubing": {
+            "rows": 329,
+            "wells": 106
+          },
+          "StartCasing": {
+            "rows": 429,
+            "wells": 149
+          },
+          "Casing5Minutes": {
+            "rows": 420,
+            "wells": 149
+          },
+          "Casing10Minutes": {
+            "rows": 420,
+            "wells": 149
+          },
+          "FinalCasing": {
+            "rows": 429,
+            "wells": 149
+          },
+          "LossGain": {
+            "rows": 426,
+            "wells": 147
+          },
+          "PlugDepth": {
+            "rows": 195,
+            "wells": 115
+          },
+          "PerforationInterval": {
+            "rows": 404,
+            "wells": 148
+          },
+          "OpenHoleInterval": {
+            "rows": 174,
+            "wells": 87
+          }
+        },
+        "caution": "Nonblank fields are not validated measurements; units, semantics, dates and placeholders still need auditing."
+      },
+      "Spills.csv": {
+        "matched_rows": 443,
+        "nonblank_field_coverage": {
+          "SpillAmount": 360,
+          "Description": 426,
+          "SpillLocation": 421,
+          "CorrAct": 441
+        },
+        "caution": "Raw nonblank fields only; validate condition meaning, attribution, units and pre-rank availability."
+      },
+      "Environmental.csv": {
+        "matched_rows": 116,
+        "nonblank_field_coverage": {
+          "EstimatedSpillVolume": 9,
+          "Type": 49,
+          "Description": 9,
+          "CorrAct": 105
+        },
+        "caution": "Raw nonblank fields only; validate condition meaning, attribution, units and pre-rank availability."
+      },
+      "Bradenheads.csv": {
+        "matched_rows": 848,
+        "nonblank_field_coverage": {
+          "Comments": 509,
+          "CorrAct": 53
+        },
+        "caution": "Raw nonblank fields only; validate condition meaning, attribution, units and pre-rank availability."
+      },
+      "Locations.csv": {
+        "matched_rows": 43597,
+        "nonblank_field_coverage": {
+          "LocDetail": 39384,
+          "Status": 14496,
+          "EquipNum": 19458,
+          "CorrAct": 3892
+        },
+        "caution": "Raw nonblank fields only; validate condition meaning, attribution, units and pre-rank availability."
+      }
+    }
+  },
+  "limitations": [
+    "No model training, app execution, browser testing, backend integration or external link verification performed.",
+    "App data is a full-history display snapshot, not an approved historical training table."
+  ]
+}

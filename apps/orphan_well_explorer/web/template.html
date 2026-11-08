@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado Orphan Well Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>/*__LEAFLET_CSS__*/</style>
+<style>
+/* Layout: header + guardrail band, filter row, then map (left) and site panel (right); stacks on phones.
+   Palette follows the team's slide deck (sand, slate, rank colors). */
+:root {
+  --bg: #f5f0e8;
+  --surface: #ffffff;
+  --ink: #1f2a2f;
+  --muted: #5f686c;
+  --line: #e1d8cd;
+  --tint: #efe8de;
+  --accent: #d47945;
+  --rust: #7a3420;
+  --low: #6f8357;
+  --medium: #5d788f;
+  --high: #d47945;
+  --none: #a39b90;
+  --land: #ebe4d8;
+  --land-line: #c9bfb1;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151b1e; --surface: #1e2629; --ink: #ece6dc; --muted: #a2a9ac; --line: #334045;
+    --tint: #252f33; --accent: #e08a58; --rust: #e0866a; --low: #93a879; --medium: #86a2ba;
+    --high: #e08a58; --none: #7c8487; --land: #222b2f; --land-line: #3d4a50; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151b1e; --surface: #1e2629; --ink: #ece6dc; --muted: #a2a9ac; --line: #334045;
+  --tint: #252f33; --accent: #e08a58; --rust: #e0866a; --low: #93a879; --medium: #86a2ba;
+  --high: #e08a58; --none: #7c8487; --land: #222b2f; --land-line: #3d4a50; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-body); display: flex; flex-direction: column; }
+header { padding: 14px 20px 10px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
+h1 { font: 700 22px/1.15 var(--font-display); margin: 0; text-wrap: balance; letter-spacing: .01em; }
+.sub { color: var(--muted); font-size: 13px; }
+.guard { margin: 0 20px; padding: 8px 12px; border-left: 4px solid var(--rust); background: var(--tint); font-size: 13px; }
+.guard b { color: var(--rust); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 12px 20px; align-items: end; }
+.filters label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+select, input[type=search] { font: 14px var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 150px; }
+input[type=search] { min-width: 220px; }
+select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); }
+.checks label { flex-direction: row; align-items: center; gap: 5px; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; padding: 0 20px 14px; }
+#map { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); min-height: 420px; position: relative; }
+.leaflet-container { background: var(--bg); font-family: var(--font-body); }
+.legend { position: absolute; left: 10px; bottom: 10px; z-index: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 12px; display: grid; gap: 4px; max-width: 260px; }
+.legend .t { font-weight: 600; }
+.legend .n { color: var(--muted); font-size: 11px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.credit { position: absolute; right: 10px; bottom: 10px; z-index: 500; font-size: 11px; color: var(--muted); background: var(--surface); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); }
+aside { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 700 18px/1.2 var(--font-display); margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 6px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.tile { background: var(--tint); border-radius: 6px; padding: 8px 10px; }
+.tile .v { font: 700 22px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 12px; color: var(--muted); }
+.ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+.pill.Low { background: var(--low); } .pill.Medium { background: var(--medium); } .pill.High { background: var(--high); }
+.pill.none { background: transparent; color: var(--muted); border: 1px dashed var(--none); font-weight: 600; }
+.probbar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; font-size: 11px; font-weight: 700; color: #fff; }
+.probbar div { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+.factor { display: grid; grid-template-columns: 130px 1fr; gap: 8px; align-items: center; font-size: 12px; }
+.factor .bar { position: relative; height: 12px; }
+.factor .bar::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid var(--line); }
+.factor .bar span { position: absolute; top: 0; height: 12px; border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hist td:first-child { width: 48%; } .hist td.num { width: 14%; padding-right: 12px; }
+.zero { color: var(--muted); }
+.events { display: grid; gap: 8px; }
+.ev { border-left: 3px solid var(--line); padding: 2px 0 2px 8px; font-size: 12px; }
+.ev .h { font-weight: 600; }
+.ev .d { color: var(--muted); font-variant-numeric: tabular-nums; }
+.note { font-size: 12px; color: var(--muted); }
+.gap { font-size: 12px; background: var(--tint); border-radius: 6px; padding: 8px 10px; }
+a { color: var(--medium); }
+button.link { background: none; border: 0; padding: 0; color: var(--medium); font: inherit; cursor: pointer; text-decoration: underline; }
+.empty-msg { color: var(--muted); }
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+  #map { height: 60vh; }
+  body { height: auto; }
+  html { height: auto; }
+}
+@media (max-width: 420px) {
+  header, .filters, main { padding-left: 16px; padding-right: 16px; }
+  .guard { margin: 0 16px; }
+  select, input[type=search] { min-width: 0; width: 100%; }
+  .filters label { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Colorado Orphan Well Explorer</h1>
+  <span class="sub" id="sub"></span>
+</header>
+<div class="guard"><b>Decision support only.</b> Ranks shown here are preliminary and for staff review. They are not an order to plug a well or a final regulatory determination.</div>
+
+<div class="filters">
+  <label for="colorBy">Color sites by
+    <select id="colorBy"></select>
+  </label>
+  <label for="rankFilter">Rank
+    <select id="rankFilter"></select>
+  </label>
+  <label for="county">County
+    <select id="county"><option value="">All counties</option></select>
+  </label>
+  <label for="field">Oil &amp; gas field
+    <select id="field"><option value="">All fields</option></select>
+  </label>
+  <label for="search">Find a site
+    <input type="search" id="search" placeholder="Location ID, API or well name" list="searchList" autocomplete="off">
+  </label>
+  <div>
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px">Only sites with records of</div>
+    <div class="checks">
+      <label for="f_spills"><input type="checkbox" id="f_spills"> Spills</label>
+      <label for="f_bradenhead"><input type="checkbox" id="f_bradenhead"> Bradenhead</label>
+      <label for="f_environmental"><input type="checkbox" id="f_environmental"> Environmental</label>
+      <label for="f_mit"><input type="checkbox" id="f_mit"> MIT tests</label>
+    </div>
+  </div>
+</div>
+<datalist id="searchList"></datalist>
+
+<main>
+  <div id="map">
+    <div class="legend" id="legend"></div>
+    <div class="credit">Data: USGS DOWDB 2026 · ECMC · Census county lines</div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const SITES = /*__SITES__*/;
+const COUNTIES = /*__COUNTIES__*/;
+const BUILT = "/*__BUILT__*/";
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const RANKS = ["Low", "Medium", "High"];
+const hasRanks = SITES.some(s => s.official_rank || s.predicted_rank);
+const hasPred = SITES.some(s => s.predicted_rank);
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function evidenceClass(s) {
+  if (s.spills || s.bradenhead || s.environmental) return "integrity";
+  if (s.corrective_actions) return "corrective";
+  return "none";
+}
+function disagreement(s) {
+  if (!s.official_rank || !s.predicted_rank) return null;
+  if (s.official_rank === s.predicted_rank) return "agree";
+  if (s.official_rank === "High" && s.predicted_rank === "Low") return "most";
+  if (s.official_rank === "High" && s.predicted_rank === "Medium") return "higher";
+  return "other";
+}
+const MODES = {
+  official: { label: "Official rank", key: s => s.official_rank || "none",
+    items: () => [["High", "--high", "High"], ["Medium", "--medium", "Medium"], ["Low", "--low", "Low"], ["none", "--none", "Not yet ranked"]] },
+  predicted: { label: "Model rank", key: s => s.predicted_rank || "none",
+    items: () => [["High", "--high", "High"], ["Medium", "--medium", "Medium"], ["Low", "--low", "Low"], ["none", "--none", "No prediction yet"]] },
+  disagree: { label: "Official vs. model", key: s => disagreement(s) || "none",
+    items: () => [["most", "--rust", "High predicted as Low (most consequential)"], ["higher", "--high", "High predicted as Medium"], ["other", "--medium", "Other disagreement"], ["agree", "--low", "Model agrees"], ["none", "--none", "Not comparable yet"]] },
+  evidence: { label: "Records on file", key: evidenceClass,
+    items: () => [["integrity", "--high", "Spill, Bradenhead or environmental record"], ["corrective", "--medium", "Corrective action only"], ["none", "--none", "None of these"]],
+    note: "Counts records, not risk. A record can be routine documentation." },
+};
+
+// ---------- controls ----------
+const colorBy = $("colorBy");
+for (const [k, m] of Object.entries(MODES)) {
+  if (!hasRanks && k !== "evidence") continue;
+  if (!hasPred && (k === "predicted" || k === "disagree")) continue;
+  colorBy.add(new Option(m.label, k));
+}
+colorBy.value = hasRanks ? "official" : "evidence";
+
+const rankFilter = $("rankFilter");
+if (hasRanks) {
+  rankFilter.add(new Option("All ranks", ""));
+  for (const r of ["High", "Medium", "Low"]) rankFilter.add(new Option("Official: " + r, "o:" + r));
+  if (hasPred) for (const r of ["High", "Medium", "Low"]) rankFilter.add(new Option("Model: " + r, "p:" + r));
+} else {
+  rankFilter.add(new Option("Not yet ranked", ""));
+  rankFilter.disabled = true;
+}
+const uniq = a => [...new Set(a.filter(Boolean))].sort();
+for (const c of uniq(SITES.map(s => s.county))) $("county").add(new Option(c, c));
+for (const f of uniq(SITES.map(s => s.field))) $("field").add(new Option(f, f));
+const dl = $("searchList");
+SITES.slice(0, 2000).forEach(s => {
+  const o = document.createElement("option");
+  o.value = s.id; o.label = s.wells.map(w => w.name).join(", ") + " · " + s.county;
+  dl.appendChild(o);
+});
+
+// ---------- map ----------
+const map = L.map("map", { preferCanvas: true, zoomSnap: 0.25, attributionControl: false, minZoom: 6 });
+const countyLayer = L.geoJSON(COUNTIES, {
+  style: () => ({ color: css("--land-line"), weight: 0.8, fillColor: css("--land"), fillOpacity: 1 }),
+  onEachFeature: (f, l) => l.bindTooltip(f.properties.name + " County", { sticky: true, direction: "top", opacity: 0.9 }),
+}).addTo(map);
+map.fitBounds(countyLayer.getBounds(), { padding: [8, 8] });
+map.setMaxBounds(countyLayer.getBounds().pad(0.4));
+
+let markers = [];
+let selected = null;
+let ring = null;
+
+function color(s) {
+  const mode = MODES[colorBy.value];
+  const item = mode.items().find(i => i[0] === mode.key(s));
+  return css(item ? item[1] : "--none");
+}
+function visible(s) {
+  const rf = rankFilter.value;
+  if (rf.startsWith("o:") && s.official_rank !== rf.slice(2)) return false;
+  if (rf.startsWith("p:") && s.predicted_rank !== rf.slice(2)) return false;
+  if ($("county").value && s.county !== $("county").value) return false;
+  if ($("field").value && s.field !== $("field").value) return false;
+  if ($("f_spills").checked && !s.spills) return false;
+  if ($("f_bradenhead").checked && !s.bradenhead) return false;
+  if ($("f_environmental").checked && !s.environmental) return false;
+  if ($("f_mit").checked && !s.mit_tests) return false;
+  return true;
+}
+function draw() {
+  markers.forEach(m => m.remove());
+  markers = [];
+  const vis = SITES.filter(visible);
+  // draw gray first so colored points sit on top
+  const order = s => (MODES[colorBy.value].key(s) === "none" ? 0 : 1);
+  vis.slice().sort((a, b) => order(a) - order(b)).forEach(s => {
+    const m = L.circleMarker([s.lat, s.lon], {
+      radius: 4 + Math.min(s.n_wells - 1, 3), weight: 0.6, color: css("--surface"),
+      fillColor: color(s), fillOpacity: 0.9,
+    }).addTo(map);
+    m.bindTooltip(`Site ${s.id} · ${esc(s.wells[0].name)}${s.n_wells > 1 ? ` +${s.n_wells - 1}` : ""}`, { direction: "top", offset: [0, -4] });
+    m.on("click", () => select(s.id));
+    markers.push(m);
+  });
+  legend(vis);
+  if (!selected) summary(vis);
+  $("sub").textContent = `${fmt(vis.length)} of ${fmt(SITES.length)} sites shown`;
+}
+function legend(vis) {
+  const mode = MODES[colorBy.value];
+  const counts = {};
+  vis.forEach(s => { const k = mode.key(s); counts[k] = (counts[k] || 0) + 1; });
+  $("legend").innerHTML = `<div class="t">${esc(mode.label)}</div>` +
+    mode.items().map(([k, v, label]) => `<div><span class="dot" style="background:${css(v)}"></span>${esc(label)} <span class="n">(${fmt(counts[k] || 0)})</span></div>`).join("") +
+    (mode.note ? `<div class="n">${esc(mode.note)}</div>` : "") +
+    `<div class="n">Larger dot = site with more wells</div>`;
+}
+
+// ---------- panel ----------
+function summary(vis) {
+  const wells = vis.reduce((a, s) => a + s.n_wells, 0);
+  const n = k => vis.filter(s => s[k] > 0).length;
+  const insp = vis.filter(s => s.inspections > 0).length;
+  const counties = new Map();
+  vis.forEach(s => counties.set(s.county, (counties.get(s.county) || 0) + 1));
+  const top = [...counties].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  $("panel").innerHTML = `
+    <div><h2>Orphaned sites in view</h2><div class="note">Click a site on the map, or search by Location ID, API or well name.</div></div>
+    <div class="tiles">
+      <div class="tile"><div class="v">${fmt(vis.length)}</div><div class="l">sites (ECMC Location IDs)</div></div>
+      <div class="tile"><div class="v">${fmt(wells)}</div><div class="l">documented orphaned wells</div></div>
+      <div class="tile"><div class="v">${fmt(insp)}</div><div class="l">sites with inspection history</div></div>
+      <div class="tile"><div class="v">${fmt(n("spills"))}</div><div class="l">sites with spill records</div></div>
+      <div class="tile"><div class="v">${fmt(n("bradenhead"))}</div><div class="l">sites with Bradenhead records</div></div>
+      <div class="tile"><div class="v">${fmt(n("mit_tests"))}</div><div class="l">sites with MIT tests</div></div>
+    </div>
+    <div><h3>Most sites by county</h3><table>${top.map(([c, k]) => `<tr><td>${esc(c)}</td><td class="num">${fmt(k)}</td></tr>`).join("")}</table></div>
+    ${hasRanks ? "" : `<div class="gap"><b>Priority ranks not loaded yet.</b> Once Colorado's Low / Medium / High ranks (FY 2026-27 orphaned-site list) and the model's predictions are added, sites take rank colors and the official-vs-model view turns on.</div>`}
+    <div class="note">Built ${esc(BUILT)} from the USGS 2026 Documented Orphaned Well Database and ECMC well, inspection and MIT downloads. Points are documented wells only; site location is the average of its wells.</div>`;
+}
+
+function rankBlock(s) {
+  const pill = r => r ? `<span class="pill ${r}">${r.toUpperCase()}</span>` : `<span class="pill none">NOT YET</span>`;
+  let h = `<div><h3>Priority rank</h3><div class="ranks">
+    <div><div class="note">Official (staff)${s.rank_fiscal_year ? " · " + esc(s.rank_fiscal_year) : ""}</div>${pill(s.official_rank)}</div>
+    <div><div class="note">Model prediction</div>${pill(s.predicted_rank)}</div></div></div>`;
+  if (s.probs) {
+    const p = s.probs;
+    h += `<div><h3>Model confidence</h3><div class="probbar">` +
+      ["High", "Medium", "Low"].map(r => `<div style="width:${(p[r] * 100).toFixed(1)}%;background:var(--${r.toLowerCase()})">${p[r] >= 0.12 ? r + " " + Math.round(p[r] * 100) + "%" : ""}</div>`).join("") +
+      `</div><div class="note">${["High", "Medium", "Low"].map(r => r + " " + Math.round(p[r] * 100) + "%").join(" · ")}</div></div>`;
+  }
+  if (s.top_factors && s.top_factors.length) {
+    const mx = Math.max(...s.top_factors.map(f => Math.abs(f.value)), 1e-9);
+    h += `<div><h3>Why the model leans ${esc(s.predicted_rank || "")}</h3><div style="display:grid;gap:5px">` +
+      s.top_factors.map(f => {
+        const w = Math.abs(f.value) / mx * 50;
+        return `<div class="factor"><span>${esc(f.name)}</span><div class="bar"><span style="${f.value >= 0 ? `left:50%` : `left:${50 - w}%`};width:${w}%;background:var(${f.value >= 0 ? "--high" : "--low"})"></span></div></div>`;
+      }).join("") + `</div><div class="note" style="text-align:right">← toward lower priority · toward higher priority →</div></div>`;
+  }
+  if (!s.official_rank && !s.predicted_rank) {
+    h += `<div class="note">This site has no rank loaded yet. Ranks come from Colorado's annual orphaned-site list and the trained model.</div>`;
+  }
+  return h;
+}
+
+function select(id, pan = true) {
+  const s = SITES.find(x => x.id === String(id));
+  if (!s) return false;
+  selected = s;
+  if (ring) ring.remove();
+  ring = L.circleMarker([s.lat, s.lon], { radius: 11, weight: 2.5, color: css("--ink"), fill: false, interactive: false }).addTo(map);
+  if (pan) map.setView([s.lat, s.lon], Math.max(map.getZoom(), 9));
+  try { history.replaceState(null, "", "#site-" + s.id); } catch (e) { /* hash routing optional */ }
+  const row = (label, n, extra = "") => `<tr><td>${label}</td><td class="num ${n ? "" : "zero"}">${fmt(n)}</td><td class="note">${extra}</td></tr>`;
+  const docLabel = "";
+  $("panel").innerHTML = `
+    <div><button class="link" id="back">← All sites in view</button></div>
+    <div><h2>Site ${esc(s.id)}</h2><div class="note">${esc(s.county)} County${s.field ? " · " + esc(s.field) + " field" : ""} · ${s.n_wells} well${s.n_wells > 1 ? "s" : ""}</div></div>
+    ${rankBlock(s)}
+    <div><h3>Wells at this site</h3><table>
+      <tr><th>API10</th><th>Name</th><th>Type</th><th>ECMC status</th></tr>
+      ${s.wells.map(w => `<tr><td>${w.scout_card ? `<a href="${esc(w.scout_card)}" target="_blank" rel="noopener">${esc(w.api10)}</a>` : esc(w.api10)}</td><td>${esc(w.name)}</td><td>${esc(w.type)}</td><td>${esc(w.ecmc_status || "–")}${w.status_date ? `<div class="note">${esc(w.status_date)}</div>` : ""}</td></tr>`).join("")}
+    </table><div class="note">API links open the ECMC facility record.</div></div>
+    <div><h3>Regulatory history</h3><table class="hist">
+      <tr><th>Record type</th><th class="num">Count</th><th>Dates</th></tr>
+      ${row("Inspections", s.inspections, s.first_inspection ? `${s.first_inspection} to ${s.last_inspection}` : "")}
+      ${row("Corrective actions", s.corrective_actions, docLabel)}
+      ${row("Spills", s.spills, docLabel)}
+      ${row("Environmental observations", s.environmental, docLabel)}
+      ${row("Bradenhead", s.bradenhead, docLabel)}
+      ${row("Stormwater issues", s.stormwater_issues)}
+      ${row("Complaints", s.complaints, docLabel)}
+      ${row("MIT tests", s.mit_tests, s.mit_last ? `last ${esc(s.mit_last.date || "")}: ${esc(s.mit_last.status || "")} ${s.mit_last.test_type ? "(" + esc(s.mit_last.test_type) + ")" : ""}` : "")}
+    </table><div class="note">Counts are inspection documents with at least one record of that type; MIT counts are tests. A record is not necessarily a problem: read the notes.</div></div>
+    <div><h3>Most recent inspection notes</h3>${s.events.length ? `<div class="events">${s.events.map(e => `<div class="ev"><span class="h">${esc(e.type)}</span> <span class="d">${esc(e.date || "")}</span><div>${esc(e.text)}</div></div>`).join("")}</div>` : `<div class="empty-msg">No notes on file.</div>`}</div>
+    <div class="gap"><b>Not in public data:</b> site visits, photos, landowner issues and project complexity. Staff consider these; this view cannot show them.</div>`;
+  $("back").onclick = () => { selected = null; if (ring) ring.remove(); ring = null; try { history.replaceState(null, "", " "); } catch (e) {} draw(); };
+  return true;
+}
+
+// ---------- events ----------
+["colorBy", "rankFilter", "county", "field", "f_spills", "f_bradenhead", "f_environmental", "f_mit"].forEach(id =>
+  $(id).addEventListener("change", () => { draw(); if (selected) select(selected.id, false); }));
+$("county").addEventListener("change", e => {
+  const v = e.target.value;
+  if (!v) return map.fitBounds(countyLayer.getBounds(), { padding: [8, 8] });
+  const pts = SITES.filter(s => s.county === v).map(s => [s.lat, s.lon]);
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 10 });
+});
+function find(q) {
+  q = q.trim().toLowerCase().replace(/-/g, "");
+  if (!q) return null;
+  return SITES.find(s => s.id === q) ||
+    SITES.find(s => s.wells.some(w => w.api10 === q.slice(0, 10))) ||
+    SITES.find(s => s.wells.some(w => (w.name || "").toLowerCase().replace(/-/g, "").includes(q)));
+}
+$("search").addEventListener("change", e => { const s = find(e.target.value); if (s) select(s.id); });
+$("search").addEventListener("keydown", e => { if (e.key === "Enter") { const s = find(e.target.value); if (s) select(s.id); } });
+function fromHash() { const m = location.hash.match(/^#site-(\d+)$/); if (m) select(m[1]); }
+window.addEventListener("hashchange", fromHash);
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { countyLayer.setStyle({ color: css("--land-line"), fillColor: css("--land") }); draw(); });
+
+draw();
+fromHash();
+</script>
+</body>
+</html>

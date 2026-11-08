@@ -1,0 +1,84 @@
+                                               Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 386        390933                  PETRO-LEWIS CORP - 68900                     1          Planned         Piceance          Mesa      Medium
+ 387        391537                    THINK OIL INC - 87815                       0         In Progress       Sand Wash         Moffat      Medium
+ 388        391788                 DOLEZAL JR* GEORGE - 24580                    1          Planned        Sand Wash         Moffat        Low
+ 389        392233                    THINK OIL INC - 87815                       0         In Progress       Sand Wash         Moffat      Medium
+ 390        392479              VITRUVIAN EXPLORATION LLC - 10026                 0         In Progress       Sand Wash         Moffat        Low
+ 391        392480              VITRUVIAN EXPLORATION LLC - 10026                 0         In Progress       Sand Wash         Moffat        Low
+ 392        392678                 VAUGHEY & VAUGHEY - 92950                    1          Planned         Paradox        Montezuma     High
+ 393        392785                   ANDERSON* MAC T. - 2989                     1          Planned         Paradox        Montezuma      Low
+ 394        392920                DICKINSON EXPLORATION - 24300                   1          Planned         Paradox        Montezuma    Medium
+ 395        392976                  VINCENT*GEORGE A. - 93369                    0         In Progress        Paradox        Montezuma    Medium
+ 396        392984              BEAVER MESA EXPLORATION CO - 6988                 0          Planned         Paradox        Montezuma      Low
+ 397        393006                   WOOSLEY OIL CO - 97500                      1         In Progress        Paradox        Montezuma     High
+ 398        393011                 MESA VERDE DRILLING - 56860                    1          Planned         Paradox        Montezuma    Medium
+ 399        393128                   WOOSLEY OIL CO - 97500                      0         In Progress        Paradox        Montezuma    Medium
+ 400        393222               MCCORMICK OIL & GAS, INC - 55093                  0         In Progress        Paradox        Montezuma     High
+ 401        393625           NORTHWESTERN MINING & PETRO CO - 64708              1          Planned      Denver-Julesburg      Morgan      Medium
+ 402        393754                     ADKINS OIL CO - 650                       0         In Progress     Denver-Julesburg      Morgan      Medium
+ 403        393756             BRITISH AMERICAN OIL PROD CO - 10558                1          Planned      Denver-Julesburg      Morgan       Low
+ 404        393798                   GUIDA* ARTHUR M - 36400                     0          Planned      Denver-Julesburg      Morgan       Low
+ 405        393804                  CUTLASS OIL CORP - 22130                     1          Planned      Denver-Julesburg      Morgan       Low
+ 406        393863                      HUNT*H.L. - 42320                        0          Planned      Denver-Julesburg      Morgan      Medium
+ 407        393867                 OKMAR OIL COMPANY - 65852                    0          Planned      Denver-Julesburg      Morgan      Medium
+ 408        393868                      HUNT*H.L. - 42320                        0         In Progress     Denver-Julesburg      Morgan      Medium
+ 409        393871                  MONSANTO OIL CO - 59500                     0          Planned      Denver-Julesburg      Morgan      Medium
+ 410        393879                      HUNT*H.L. - 42320                        0         In Progress     Denver-Julesburg      Morgan      Medium
+ 411        393880                      HUNT*H.L. - 42320                        0          Planned      Denver-Julesburg      Morgan      Medium
+ 412        393893                      HUNT*H.L. - 42320                        0         In Progress     Denver-Julesburg      Morgan      Medium
+ 413        393896                      HUNT*H.L. - 42320                        1          Planned      Denver-Julesburg      Morgan      Medium
+ 414        393909                    OKMAR OIL CO - 65850                       0          Planned      Denver-Julesburg      Morgan      Medium
+ 415        393968                 SKAER ENTERPRISES - 79395                    0          Planned      Denver-Julesburg      Morgan       Low
+ 416        394231                 SHERROD & APPERSON - 78410                   0         In Progress     Denver-Julesburg      Morgan       High
+ 417        394318              SOUTHERN STATES PETR CORP - 81200                0          Planned      Denver-Julesburg      Morgan      Medium
+ 418        394331                 SHERROD & APPERSON - 78410                   0         In Progress     Denver-Julesburg      Morgan       High
+ 419        394416                GULF OIL CORPORATION - 36600                   0          Planned      Denver-Julesburg      Morgan      Medium
+ 420        394420                  DIVERSIFIED IND OP - 24460                     0          Planned      Denver-Julesburg      Morgan      Medium
+ 421        394430                GULF OIL CORPORATION - 36600                   0          Planned      Denver-Julesburg      Morgan       Low
+ 422        394438                  DIVERSIFIED IND OP - 24460                     0          Planned      Denver-Julesburg      Morgan      Medium
+ 423        394561            GRIFFEX, VESSELS, BASS & BROWN - 35996               1          Planned      Denver-Julesburg      Morgan      Medium
+ 424        394622                 PRAIRIE OIL & GAS CO - 100859                    1          Planned      Denver-Julesburg      Morgan       High
+ 425        394650                 STOUT OIL COMPANY - 100350                    0          Planned      Denver-Julesburg      Morgan      Medium
+ 426        394656            GEORGE & WRATHER OIL COMPANY - 33788               1          Planned      Denver-Julesburg      Morgan      Medium
+ 427        394744                      DYER* J G - 25900                        1          Planned      Denver-Julesburg      Morgan       High
+ 428        394748                      DYER* J G - 25900                        1          Planned      Denver-Julesburg      Morgan       High
+ 429        394990           SUNSET PLUGGING & EQUIPMENT INC - 84935              0          Planned      Denver-Julesburg      Morgan      Medium
+ 430        395007                 SKAER ENTERPRISES - 79395                    0          Planned      Denver-Julesburg      Morgan      Medium
+ 431        395239                   BURNS* THOMAS B - 11950                     0          Planned      Denver-Julesburg      Morgan      Medium
+ 432        395310             PAN AMERICAN PETROLEUM CORP - 66802               1          Planned      Denver-Julesburg      Morgan      Medium
+ 433        395905                 SHERROD & APPERSON - 78410                   1          Planned      Denver-Julesburg      Morgan       High
+ 434        395925             SOUTH TEXAS DEVELOPMENT CO - 81208                0          Planned      Denver-Julesburg      Morgan      Medium
+ 435        395944             SOUTH TEXAS DEVELOPMENT CO - 81208                0          Planned      Denver-Julesburg      Morgan      Medium
+ 436        395967                     FULTON*R.H. - 31408                        0          Planned      Denver-Julesburg       Otero      Medium
+ 437        396305              KISSINGER PETROLEUM CORP - 48688                 0          Planned     Hugoton Embayment     Prowers     Medium
+ 438        397258           OLD OPERATORS - STATUS UNKNOWN - 99999              1          Planned         Piceance        Rio Blanco      Low
+ 439        398629           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 440        398906                RAVEN OIL & REFINING CO - 73475                  0          Planned         Piceance        Rio Blanco      Low
+ 441        399041             LUBAUER PETROLEUM COMPANT - 51408                1          Planned         Piceance        Rio Blanco      Low
+ 442        399110             LUBAUER PETROLEUM COMPANT - 51408                0          Planned         Piceance        Rio Blanco      Low
+ 443        399503                  READ & STEVENS INC - 73670                    0         In Progress        Paradox        San Miguel      High
+ 444        399930                  ALLISON ESTATE* B F - 1300                     0          Planned      Denver-Julesburg     Washington    Medium
+ 445        399934                  ALLISON ESTATE* B F - 1300                     0          Planned      Denver-Julesburg     Washington      Low
+ 446        400207                    WENIG, ET AL - 100619                       0         In Progress     Denver-Julesburg     Washington      High
+ 447        400833                  TRIANGLE J OIL CO - 89750                     1          Planned      Denver-Julesburg     Washington      Low
+ 448        400864                   SNOWDEN OIL CO - 80405                      1          Planned      Denver-Julesburg     Washington      Low
+ 449        400873                   PETROLEUM INC - 69451                      0          Planned      Denver-Julesburg     Washington    Medium
+ 450        400874                COLTEX PETROLEUM INC - 18712                   0          Planned      Denver-Julesburg     Washington    Medium
+ 451        400927                    CARTER OIL CO - 14460                      0          Planned      Denver-Julesburg     Washington    Medium
+ 452        401073                  STUARCO OIL CO INC - 83540                    0          Planned      Denver-Julesburg     Washington    Medium
+ 453        401553                  SULLIVAN & TAYLOR - 85630                     0         In Progress     Denver-Julesburg     Washington      High
+ 454        401730                   KOCH* DELBERT - 10603                      1          Planned      Denver-Julesburg     Washington    Medium
+ 455        402738                 ATLANTIC RICHFIELD CO - 5050                    0          Planned      Denver-Julesburg     Washington      Low
+ 456        402779                    SUMMIT OIL CO - 83700                       0         In Progress     Denver-Julesburg     Washington      High
+ 457        403263              RAINBOW DRILLING COMPANY - 73111                 0          Planned      Denver-Julesburg     Washington      Low
+ 458        403467                      EXAL INC - 100015                        0         In Progress     Denver-Julesburg     Washington      High
+ 459        403799                    KINCAID* RAY W - 47745                      0         In Progress     Denver-Julesburg     Washington      High
+ 460        403850             FRONTIER O & G CO OF TEXAS INC - 31290               0          Planned      Denver-Julesburg     Washington    Medium
+ 461        404838                   GUIDA* ARTHUR M - 36400                     0          Planned      Denver-Julesburg       Weld       Medium
+ 462        404883                       UNKNOWN - 1                          0         In Progress     Denver-Julesburg       Weld        Low

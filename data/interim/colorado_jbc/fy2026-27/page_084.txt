@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                     Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                               Remaining Wells
+             Count    Location ID           Operator Name and Number                                to Plug       Site Status         Basin            County      Priority Rank
+               274       314029          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               275       314030          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               276       314031          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               277       314032          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               278       314033          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               279       314034          OMIMEX PETROLEUM INC - 66190              0         In Progress     Denver-Julesburg        Phillips         Medium
+               280       314035          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               281       314036          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               282       314037              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               283       314038              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               284       314039              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               285       314041              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               286       314042              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               287       314043              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               288       314045          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               289       314046          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               290       314047              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               291       314048              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               292       314049              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               293       314050          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               294       314051          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               295       314052          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               296       314053          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               297       314054          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               298       314055          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               299       314056          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               300       314057          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               301       314058          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               302       314059          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               303       314061          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               304       314062          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               305       314063              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips         Medium
+               306       314064              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               307       314065              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               308       314067              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               309       314068              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               310       314069              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               311       314071              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               312       314072              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               313       314073              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               314       314074              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               315       314075              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               316       314076              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               317       314077              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               318       314078          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               319       314079              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               320       314082          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               321       314083          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               322       314086          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               323       314087          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               324       314088          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               325       314089          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               326       314090              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               327       314091          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               328       314092          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               329       314093              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               330       314095          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               331       314098          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips         Medium
+               332       314101          OMIMEX PETROLEUM INC - 66190              0          Planned      Denver-Julesburg        Phillips          Low
+               333       314102          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               334       314103          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               335       314114              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               336       314115              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               337       314117              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               338       314121          OMIMEX PETROLEUM INC - 66190              0          Planned      Denver-Julesburg        Phillips          Low
+               339       314122          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               340       314123              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               341       314124              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+
+
+
+Site List as of 7/1/2025

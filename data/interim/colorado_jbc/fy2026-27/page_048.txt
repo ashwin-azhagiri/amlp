@@ -1,0 +1,40 @@
+FY25 Expenditure Trends by Funding Source
+ECMC retained the services of more than 30 contractors in FY25. Comparing contract
+costs from FY24 to FY25, spending from all funding sources increased, except for
+Federal IIJA expenditures:
+
+    •                                            Bond expenditures increased from $767,371 to $834,026
+    •                                            Orphan Well Mitigation Enterprise increased from $242,949 to $8,113,338
+    •                                            Federal IIJA grant program expenditures decreased from $10,136,116 to
+         $5,872,956
+    •                                            Federal BLM grant program expenditures increas  ed from zero to $509,637
+
+FY25 bond spending and Enterprise spending were both all -time highs for the
+program. FY25 was the first year of contractual spending for the BLM grant.
+Fiscal Year 2025 Program Metrics
+Table 1
+For orphaned sites with work performe d in FY25, Table 1 summarizes tasks by the
+county where the work was performed, the project and task name, the task status,
+and the site status. The site status complements the site list found in Table 4. Entries
+on Table 1 are grouped by site where more than one task was performed in FY25. “In
+Progress” tasks may have commenced in a prior fiscal year and may have work
+extending into future fiscal years. Small projects may contain one or more tasks for a
+single well, while large projects may consist of multiple tasks at many different
+orphaned sites throughout the state.
+The following work categories correspond to work types shown in the Project and Task
+Name data field:
+
+    •                                            PLUG represents well plugging and related activities, including wellsite access,
+         environmental sampling at the wellhead, laboratory analysis, and methane
+         monitoring
+    •                                            OFFL represents off-location flowline abandonment and related activities, and
+         environmental sampling and analysis
+    •                                            DCOM represents equipment decommissioning activities, including production
+         equipment removal, on-location flowline abandonment and environmental
+         sampling and analysis
+    •                                            ESAM represents environmental sampling and analysis that is not otherwise
+         included with P LUG, OFFL, or DCOM work
+    •                                            EREM represents environmental remediation
+    •                                            RECL represents surface reclamation, stormwater controls, and weed
+         management
+    •                                            OTHR represents other work not specified above

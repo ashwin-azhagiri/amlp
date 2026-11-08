@@ -1,0 +1,81 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+              1799      450509            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1800      450510            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1801      450511            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1802      450512            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1803      450513            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1804      450514            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1805      450516            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg      Washington         Low
+              1806      450648     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1807      450649     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1808      450650     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance            Mesa           High
+              1809      450837          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg       Arapahoe         Low
+              1810      452634     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance           Garfield        Medium
+              1811      453364        CANFIELD DRILLING COMPANY - 100382            0         In Progress        Piceance            Mesa           High
+              1812      453726         NONSUCH NATURAL GAS INC - 10163             0          Planned         Piceance           Garfield        Medium
+              1813      453924        HONOLULU EXP & DRLG CORP - 41608            0          Planned         San Juan          La Plata        Medium
+              1814      454456    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                            0         In Progress     Denver-Julesburg        Adams         Medium
+                                                            LLC - 87195
+              1815      455328            CM PRODUCTION LLC - 10352                0          Planned      Denver-Julesburg        Logan         Medium
+              1816      455330            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg      Washington       Medium
+              1817      455407           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg        Adams          High
+              1818      456609    TEXACO EXPLORATION AND PRODUCTION INC -                            0         In Progress       Sand Wash          Moffat         Medium
+                                                               86900
+              1819      457738           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg         Weld         Medium
+              1820      457744           TUDEX PETROLEUM INC - 90615               0         In Progress     Denver-Julesburg        Adams         Medium
+              1821      458840    TEXAS TEA OF COLORADO LLC DBA TEXAS TEA                            0         In Progress     Denver-Julesburg         Weld         Medium
+                                                            LLC - 87195
+              1822      461667        DONNELLY CASING PULLING CO - 24775            0         In Progress     Denver-Julesburg        Logan         Medium
+              1823      463312    ENERGY & CARBON MANAGEMENT COMMISSION                              0         In Progress     Denver-Julesburg        Logan          High
+                                                                - 5
+              1824      463771          PHOENIX RESOURCES LLC - 10691              0          Planned     Hugoton Embayment       Baca           Low
+              1825      464922            CM PRODUCTION LLC - 10352                0         In Progress     Denver-Julesburg        Logan         Medium
+              1826      469308         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Elbert         Medium
+              1827      470835         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams          Low
+              1828      470846         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              1829      470931      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Adams         Medium
+              1830      474382      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg         Weld           Low
+              1831      474545           PROSPECT ENERGY LLC - 10312               0         In Progress     Denver-Julesburg        Larimer        Medium
+              1832      475126             MONSANTO OIL CO - 59500                 0          Planned         North Park          Jackson          High
+              1833      475467                 HOLGATE - 40548                     1         In Progress        San Juan          La Plata        Medium
+              1834      475494          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Adams          Low
+              1835      475501          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Adams         Medium
+              1836      475504          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Adams         Medium
+              1837      475512          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg        Elbert           Low
+              1838      475515          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1839      475516          BEHRENS RESOURCES INC - 10695             0         In Progress     Denver-Julesburg       Arapahoe        Medium
+              1840      475581            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Elbert         Medium
+              1841      475600            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           Low
+              1842      475614            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg         Weld           Low
+              1843      475621            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld           Low
+              1844      475625            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+              1845      475628            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg         Weld         Medium
+              1846      476678        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              1847      476687        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              1848      476715          PHOENIX RESOURCES LLC - 10691              0          Planned      Denver-Julesburg         Weld           Low
+              1849      476971     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco         High
+              1850      476981     OLD OPERATORS - STATUS UNKNOWN - 99999         0          Planned         Piceance          Rio Blanco         Low
+              1851      476982     OLD OPERATORS - STATUS UNKNOWN - 99999         0          Planned         Piceance          Rio Blanco         Low
+              1852      477278          BENCHMARK ENERGY LLC - 10380              0          Planned      Denver-Julesburg        Logan         Medium
+              1853      477324           ATOM PETROLEUM LLC - 10434               0         In Progress        Paradox          Montezuma       Medium
+              1854      477374         SMITH OIL PROPERTIES INC - 79905             0          Planned      Denver-Julesburg         Weld         Medium
+              1855      477399             RUTH* ULA PEARL - 90902                 0         In Progress     Denver-Julesburg        Logan         Medium
+              1856      477568              X FIELD GAS LLC - 10372                  0          Planned        Sand Wash          Moffat           Low
+              1857      477719          BENCHMARK ENERGY LLC - 10380              0          Planned      Denver-Julesburg        Logan         Medium
+              1858      477958         PETROSHARE CORPORATION - 10454             0         In Progress     Denver-Julesburg        Adams         Medium
+              1859      478106     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1860      478107     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1861      478108     OLD OPERATORS - STATUS UNKNOWN - 99999         1          Planned         Piceance          Rio Blanco       Medium
+              1862      478109     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1863       478111     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1864      478967     OLD OPERATORS - STATUS UNKNOWN - 99999         0          Planned         Piceance          Rio Blanco         Low
+
+
+Site List as of 7/1/2025

@@ -1,0 +1,80 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                              Remaining Wells
+             Count    Location ID           Operator Name and Number                               to Plug       Site Status         Basin            County      Priority Rank
+               206       313101              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat          High
+               207       313113              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               208       313115              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               209       313116              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               210       313140      SANTA FE NATURAL RESOURCES INC - 10525          1         In Progress       Sand Wash          Moffat          High
+               211       313163         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               212       313164         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               213       313166         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               214       313167         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               215       313185              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               216       313194         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               217       313232              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               218       313233              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               219       313274         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               220       313278              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               221       313279              ENTEK GRB LLC - 10323                  0         In Progress       Sand Wash          Moffat         Medium
+               222       313290         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               223       313299         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               224       313325         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               225       313335         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               226       313340      TATONKA OIL AND GAS COMPANY INC - 10190         0         In Progress       Sand Wash          Moffat         Medium
+               227       313357         WOLVERINE RESOURCES LLC - 10677             0         In Progress       Sand Wash          Moffat         Medium
+               228       313424     MONUMENT GLOBAL RESOURCES INC - 10430         0          Planned          Paradox          Montezuma       Medium
+               229       313425     MONUMENT GLOBAL RESOURCES INC - 10430         0         In Progress        Paradox          Montezuma        High
+               230       313426     MONUMENT GLOBAL RESOURCES INC - 10430         1         In Progress        Paradox          Montezuma       Medium
+               231       313427     MONUMENT GLOBAL RESOURCES INC - 10430         1          Planned          Paradox          Montezuma        High
+               232       313442     MONUMENT GLOBAL RESOURCES INC - 10430         1          Planned          Paradox          Montezuma       Medium
+               233       313454     MONUMENT GLOBAL RESOURCES INC - 10430         1         In Progress        Paradox          Montezuma       Medium
+               234       313456           HUMISTON* G EVERETT - 41810               0         In Progress        Paradox          Montezuma       Medium
+               235       313838            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Morgan        Medium
+               236       313886            SMITH ENERGY CORP - 70385                1          Planned      Denver-Julesburg        Morgan        Medium
+               237       313892            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg        Morgan          Low
+               238       313896            SMITH ENERGY CORP - 70385                1          Planned      Denver-Julesburg        Morgan        Medium
+               239       313899      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Morgan        Medium
+               240       313909            SMITH ENERGY CORP - 70385                0         In Progress     Denver-Julesburg        Morgan          High
+               241       313925      PAINTED PEGASUS PETROLEUM LLC - 10711          0         In Progress     Denver-Julesburg        Morgan        Medium
+               242       313929      PAINTED PEGASUS PETROLEUM LLC - 10711          0          Planned      Denver-Julesburg        Morgan          Low
+               243       313943            SMITH ENERGY CORP - 70385                0          Planned      Denver-Julesburg        Morgan          Low
+               244       313989                  UNKNOWN - 1                      1         In Progress        Paradox            Ouray          High
+               245       313992         HACKATHORN DRILLING CO - 100997             1         In Progress        Paradox            Ouray          High
+               246       313997              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               247       313998          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               248       313999          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               249       314000              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips         Medium
+               250       314001              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               251       314002          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               252       314003              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               253       314004              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               254       314005              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               255       314006              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               256       314007              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               257       314008          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               258       314009          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               259       314010          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips         Medium
+               260       314011              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               261       314012              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               262       314013              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               263       314014              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               264       314016              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips          Low
+               265       314017              WME YATES LLC - 10751                  1         In Progress     Denver-Julesburg        Phillips         Medium
+               266       314018          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               267       314019          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               268       314020          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               269       314021          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               270       314025          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               271       314026          OMIMEX PETROLEUM INC - 66190              1          Planned      Denver-Julesburg        Phillips          Low
+               272       314027          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+               273       314028          OMIMEX PETROLEUM INC - 66190              1         In Progress     Denver-Julesburg        Phillips          Low
+
+
+
+Site List as of 7/1/2025

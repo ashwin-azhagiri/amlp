@@ -1,0 +1,73 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                   Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                      (by Site ID)
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Drone survey
+                          319645, 001-06072
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Bradenhead test, methane
+                          319646, 001-06084                                                                                    monitoring, drone survey
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Bradenhead test, methane
+                          319648, 001-06094                                                                                    monitoring, drone survey
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Bradenhead test, methane
+                          319649, 001-06115                                                                                    monitoring, drone survey
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Bradenhead test, methane
+                          319650, 001-06133                                                                                    monitoring, drone survey
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Bradenhead test, methane
+                          319652, 001-06142                                                                                    monitoring, drone survey
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Drone survey
+                          319653, 001-06146
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Drone survey
+                          319656, 001-06156
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Drone survey
+                          319660, 001-06170
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Drone survey
+                          319661, 001-06171
+ Adams            Painted Pegasus Bond Claim: PLUG, OFFL;                           In Progress         In Progress      FY2024-25: Drone survey
+                          319685, 001-06276
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                           In Progress         In Progress      FY2024-25: Plugged well
+                          319731, 001-06568
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                           In Progress         In Progress      FY2024-25: Plugged well
+                          319742, 001-06617
+ Adams            Painted Pegasus Bond Claim: RECL; 319752      In Progress         In Progress      FY2021-22 and FY2022-23: Plugged well,
+                                                                                                                               abandoned flowlines, sampling and analysis;
+                                                                                                                               FY2023-24: Commenced final reclamation;
+                                                                                                                               FY2024-25: Reclamation maintenance and
+                                                                                                                               monitoring
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                           In Progress         In Progress      FY2024-25: Plugged well
+                          319774, 001-06721
+ Adams            Behrens Bond Claim: PLUG, DCOM; 319845,                           In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          001-06956                                                                                            disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                               control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                               mobilized for plugging
+ Adams            Energy Search Bond Claim: EREM; 319856       In Progress         In Progress      FY2019-20 Plugged well; FY2020-21: Removed
+                                                                                                                               drums; FY2020-21 and FY2021-22: Abandoned
+                                                                                                                               flowlines, decommissioned production
+                                                                                                                               equipment; FY2022-23: Commenced interim
+                                                                                                                               reclamation; FY2023-24: Reclamation
+                                                                                                                               maintenance and monitoring; FY2022-23 through
+                                                                                                                               FY2024-25: Environmental remediation, sampling
+                                                                                                                               and analysis
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                           In Progress         In Progress      FY2024-25: Plugged well
+                          319876, 001-07100
+ Adams            Behrens Bond Claim: PLUG, DCOM, OFFL;                             In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          319883, 001-07169                                                                                    disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                               control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                               mobilized for plugging
+ Adams            Painted Pegasus Bond Claim: PLUG; 319919,                         In Progress         In Progress      FY2024-25: Methane monitoring
+                          001-07295
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                           In Progress         In Progress      FY2024-25: Plugged well
+                          319929, 001-07320
+ Adams            Smith Energy Corp Bond Claim: PLUG,                               Completed        In Progress      FY2023-24: Plugged well, abandoned flowlines,
+                          DCOM; 319943, 001-07365                                                                              decommissioned production equipment; FY2022-
+                                                                                                                               23 through FY2024-25: Sampling and analysis
+ Adams            Behrens Bond Claim: PLUG, OFFL; 319972,                           In Progress         In Progress      FY2024-25: Weed control, ESA-NHPA compliance,
+                          001-07466                                                                                            mobilized for plugging
+ Adams            Behrens Bond Claim: PLUG OFFL; 320010,                            In Progress         In Progress      FY2024-25: Weed control, ESA-NHPA compliance,
+                          001-07654                                                                                            mobilized for plugging
+ Adams            Behrens Bond Claim: PLUG, OFFL; 320017,                           In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          001-07672                                                                                            disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                               control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                               mobilized for plugging
+ Adams            Painted Pegasus Bond Claim: PLUG, DCOM;                           Completed        In Progress      FY2023-24: Repaired leak, drained tank,
+                          320029, 001-07719                                                                                    disposal; FY2024-25: Plugged well, abandoned
+                                                                                                                               flowlines, decommissioned production
+                                                                                                                               equipment, sampling and analysis

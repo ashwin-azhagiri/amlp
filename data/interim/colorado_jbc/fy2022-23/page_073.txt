@@ -1,0 +1,84 @@
+                                              Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 78        312986                 STEHLE OIL COMPANY - 82440                    1          Planned        Sand Wash         Moffat      Medium
+ 79        312997            SANTA FE NATURAL RESOURCES INC - 10525               1          Planned        Sand Wash         Moffat        Low
+ 80        313101                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat      Medium
+ 81        313113                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat        Low
+ 82        313115                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat      Medium
+ 83        313116                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat        Low
+ 84        313117                    ENTEK GRB LLC - 10323                      1          Planned        Sand Wash         Moffat        Low
+ 85        313140            SANTA FE NATURAL RESOURCES INC - 10525               1          Planned        Sand Wash         Moffat      Medium
+ 86        313185                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat        Low
+ 87        313221              JULANDER ENERGY COMPANY - 44204                 0         In Progress       Sand Wash         Moffat      Medium
+ 88        313232                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat        Low
+ 89        313233                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat      Medium
+ 90        313278                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat        Low
+ 91        313279                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Moffat        Low
+ 92        313340            TATONKA OIL AND GAS COMPANY INC - 10190               0         In Progress       Sand Wash         Moffat        Low
+ 93        313360                    ENTEK GRB LLC - 10323                      1          Planned        Sand Wash         Moffat      Medium
+ 94        313363              JULANDER ENERGY COMPANY - 44204                 0         In Progress       Sand Wash         Moffat      Medium
+ 95        313399            SANTA FE NATURAL RESOURCES INC - 10525               1          Planned        Sand Wash         Moffat      Medium
+ 96        313424           MONUMENT GLOBAL RESOURCES INC - 10430              0          Planned         Paradox        Montezuma      Low
+ 97        313425           MONUMENT GLOBAL RESOURCES INC - 10430              0         In Progress        Paradox        Montezuma     High
+ 98        313426           MONUMENT GLOBAL RESOURCES INC - 10430              1         In Progress        Paradox        Montezuma    Medium
+ 99        313427           MONUMENT GLOBAL RESOURCES INC - 10430              1          Planned         Paradox        Montezuma     High
+ 100        313428           MONUMENT GLOBAL RESOURCES INC - 10430              1          Planned         Paradox        Montezuma    Medium
+ 101        313429           MONUMENT GLOBAL RESOURCES INC - 10430              1          Planned         Paradox        Montezuma    Medium
+ 102        313454           MONUMENT GLOBAL RESOURCES INC - 10430              1          Planned         Paradox        Montezuma    Medium
+ 103        313456                 HUMISTON* G EVERETT - 41810                   1          Planned         Paradox        Montezuma    Medium
+ 104        313483                 ATOM PETROLEUM LLC - 10434                    0         In Progress        Paradox        Montezuma    Medium
+ 105        313501                  WOLCOTT* DEAN E - 97200                     0         In Progress        Paradox        Montezuma    Medium
+ 106        313502                   WOOSLEY OIL CO - 97500                      0         In Progress        Paradox        Montezuma    Medium
+ 107        313628                 ATOM PETROLEUM LLC - 10434                    0         In Progress        Paradox        Montezuma    Medium
+ 108        313989                       UNKNOWN - 1                          1          Planned         Paradox          Ouray      Medium
+ 109        313992               HACKATHORN DRILLING CO - 100997                  1          Planned         Paradox          Ouray      Medium
+ 110        314338               CALIFORNIA OIL GROUP, LTD - 12950                  0         In Progress        Piceance        Rio Blanco     Medium
+ 111        314522                 STEHLE OIL COMPANY - 82440                    1          Planned         Piceance        Rio Blanco      High
+ 112        314736                    TOLES* JOHN R - 88580                       0         In Progress        Piceance        Rio Blanco      Low
+ 113        315412                 STEHLE OIL COMPANY - 82440                    1          Planned         Piceance        Rio Blanco      Low
+ 114        315653              NORTHSTAR GAS COMPANY INC - 64310                1         In Progress        Piceance        Rio Blanco      Low
+ 115        316200           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 116        316205           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 117        316228           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 118        316240           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 119        316316           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 120        316599           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 121        316600           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 122        316612           PETROHUNTER OPERATING COMPANY - 10200              0         In Progress        Piceance        Rio Blanco     Medium
+ 123        316781                    ENTEK GRB LLC - 10323                      1          Planned        Sand Wash         Routt      Medium
+ 124        316791                    ENTEK GRB LLC - 10323                      1         In Progress       Sand Wash         Routt      Medium
+ 125        316792                PINE RIDGE OIL & GAS LLC - 10276                  0          Planned        Sand Wash         Routt        Low
+ 126        316883                  RICKER FARMS INC - 74546                     1          Planned      Denver-Julesburg      Sedgwick     Medium
+ 127        317041                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg     Washington      Low
+ 128        317043                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg     Washington      High
+ 129        317120                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg     Washington      High
+ 130        317183      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg     Washington    Medium
+ 131        317235                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg     Washington    Medium
+ 132        317255                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg     Washington    Medium
+ 133        317287      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg     Washington      High
+ 134        317288      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg     Washington      High
+ 135        317289      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg     Washington    Medium
+ 136        317310           P & M PETROLEUM MANAGEMENT LLC - 66565              1          Planned      Denver-Julesburg     Washington    Medium
+ 137        317369                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg     Washington    Medium
+ 138        318231       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Weld        High
+ 139        318452       TEXAS TEA OF COLORADO LLC DBA TEXAS TEA LLC - 87195         0         In Progress     Denver-Julesburg       Weld        High
+ 140        319247               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Weld       Medium
+ 141        319377               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Weld       Medium
+ 142        319549               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Weld       Medium
+ 143        319655                   RUTH* ULA PEARL - 90902                      0         In Progress     Denver-Julesburg       Adams       High
+ 144        319667      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams       High
+ 145        319681               PETROSHARE CORPORATION - 10454                 0          Planned      Denver-Julesburg       Adams      Medium
+ 146        319733               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 147        319740               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 148        319812      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0          Planned      Denver-Julesburg       Adams      Medium
+ 149        319813      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams       High
+ 150        319856      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams       High
+ 151        319874      ENERGY SEARCH CO ADBA ENERGY SEARCH CO INC - 27635         0         In Progress     Denver-Julesburg       Adams       High
+ 152        320052               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams      Medium
+ 153        320120               PETROSHARE CORPORATION - 10454                 1          Planned      Denver-Julesburg       Adams       Low
+ 154        320129                 TUDEX PETROLEUM INC - 90615                   0         In Progress     Denver-Julesburg       Adams      Medium

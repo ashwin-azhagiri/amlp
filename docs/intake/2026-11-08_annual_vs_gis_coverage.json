@@ -1,0 +1,108 @@
+{
+  "annual_fy2026_27_snapshot": "2025-07-01",
+  "annual_location_ids": 1897,
+  "current_gis_retrieved": "2026-11-08",
+  "all_current_gis_location_ids": 3045,
+  "annual_ids_present_in_current_gis": 1871,
+  "annual_ids_missing_from_current_gis": [
+    "103718",
+    "104569",
+    "116258",
+    "116260",
+    "116262",
+    "116315",
+    "117615",
+    "118264",
+    "118951",
+    "314101",
+    "314121",
+    "412183",
+    "427282",
+    "438788",
+    "441045",
+    "447957",
+    "450508",
+    "450509",
+    "450510",
+    "450511",
+    "450512",
+    "450513",
+    "450514",
+    "450516",
+    "456609",
+    "481500"
+  ],
+  "current_gis_location_ids_absent_from_annual_table": 1174,
+  "candidate_current_open_ranked_location_ids": 2250,
+  "annual_and_current_open_ranked_overlap": 1858,
+  "annual_not_in_current_open_ranked": 39,
+  "current_open_ranked_not_in_annual": 392,
+  "annual_sites_current_status_sets": [
+    {
+      "statuses": [
+        "Completed"
+      ],
+      "sites": 3
+    },
+    {
+      "statuses": [
+        "Completed",
+        "Plugged"
+      ],
+      "sites": 8
+    },
+    {
+      "statuses": [
+        "Federal"
+      ],
+      "sites": 1
+    },
+    {
+      "statuses": [
+        "In_Progress"
+      ],
+      "sites": 126
+    },
+    {
+      "statuses": [
+        "In_Progress",
+        "Plugged"
+      ],
+      "sites": 663
+    },
+    {
+      "statuses": [
+        "In_Progress",
+        "Plugged",
+        "Unplugged"
+      ],
+      "sites": 1
+    },
+    {
+      "statuses": [
+        "In_Progress",
+        "Unplugged"
+      ],
+      "sites": 403
+    },
+    {
+      "statuses": [
+        "Planned"
+      ],
+      "sites": 321
+    },
+    {
+      "statuses": [
+        "Planned",
+        "Unplugged"
+      ],
+      "sites": 345
+    }
+  ],
+  "annual_vs_current_category_comparison": {
+    "same_category": 1502,
+    "different_category": 368,
+    "current_rank_missing": 1
+  },
+  "note": "Within-GIS score/category alignment does not imply the current category equals the July 2025 annual table category. These snapshots differ in date, coverage and active/jurisdiction status."
+}

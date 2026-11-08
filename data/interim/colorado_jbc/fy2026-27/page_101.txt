@@ -1,0 +1,82 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25 Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                              to Plug       Site Status         Basin            County      Priority Rank
+              1401      394651              DELTA DRILLING - 23460                  0          Planned      Denver-Julesburg        Morgan          Low
+              1402      394656      GEORGE & WRATHER OIL COMPANY - 33788          1          Planned      Denver-Julesburg        Morgan        Medium
+              1403      394744                DYER* J G - 25900                    0         In Progress     Denver-Julesburg        Morgan          High
+              1404      394748                DYER* J G - 25900                    0         In Progress     Denver-Julesburg        Morgan          High
+              1405      394866     UNITED STATES SMELTING REFINING & MINING                          0          Planned      Denver-Julesburg        Morgan          Low
+                                                        COMPANY - 90900
+              1406      394868     UNITED STATES SMELTING REFINING & MINING                          0          Planned      Denver-Julesburg        Morgan          Low
+                                                        COMPANY - 90900
+              1407      394871     UNITED STATES SMELTING REFINING & MINING                          0          Planned      Denver-Julesburg        Morgan          Low
+                                                        COMPANY - 90900
+              1408      394972            TOLTEK DRILLING CO - 88850                0          Planned      Denver-Julesburg        Morgan          Low
+              1409      394990     SUNSET PLUGGING & EQUIPMENT INC - 84935         0          Planned      Denver-Julesburg        Morgan        Medium
+              1410      395007            SKAER ENTERPRISES - 79395                0          Planned      Denver-Julesburg        Morgan        Medium
+              1411      395183        BEAVER MESA EXPLORATION CO - 6988            1          Planned      Denver-Julesburg        Morgan        Medium
+              1412      395239             BURNS* THOMAS B - 11950                 0          Planned      Denver-Julesburg        Morgan        Medium
+              1413      395310       PAN AMERICAN PETROLEUM CORP - 66802          1          Planned      Denver-Julesburg        Morgan        Medium
+              1414      395366           REGAL PETROLEUM LTD - 73980               0          Planned      Denver-Julesburg        Morgan          Low
+              1415      395458           REGAL PETROLEUM LTD - 73980               0          Planned      Denver-Julesburg        Morgan          Low
+              1416      395552           REGAL PETROLEUM LTD - 73980               0          Planned      Denver-Julesburg        Morgan          Low
+              1417      395905           SHERROD & APPERSON - 78410               1          Planned      Denver-Julesburg        Morgan          High
+              1418      395906         MILLIRON OIL CORPORATION - 100290            0          Planned      Denver-Julesburg        Morgan          Low
+              1419      395925       SOUTH TEXAS DEVELOPMENT CO - 81208           0          Planned      Denver-Julesburg        Morgan        Medium
+              1420      395927           CHITTIM & ALLARDYCE - 100383               0          Planned      Denver-Julesburg        Morgan          Low
+              1421      395944       SOUTH TEXAS DEVELOPMENT CO - 81208           0          Planned      Denver-Julesburg        Morgan        Medium
+              1422      395961    IMPERIAL PRODUCTION CORPORATION - 100756        0          Planned      Denver-Julesburg        Otero           Low
+              1423      395967               FULTON*R.H. - 31408                   0          Planned      Denver-Julesburg        Otero           High
+              1424      396305        KISSINGER PETROLEUM CORP - 48688            0          Planned     Hugoton Embayment      Prowers          High
+              1425      396419     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                               8005
+              1426      396428     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                               8005
+              1427      396515     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment      Prowers          Low
+                                                               8005
+              1428      396547         TROJAN OIL & GAS COMPANY - 90250             0          Planned     Hugoton Embayment      Prowers          High
+              1429      396640           D & D RESOURCES INC - 22315               1          Planned         Piceance          Rio Blanco         Low
+              1430      397258     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1431      397326     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco       Medium
+              1432      397327       LUBAUER PETROLEUM COMPANT - 51408           0         In Progress        Piceance          Rio Blanco       Medium
+              1433      397405     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco         Low
+              1434      397708           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1435      398014           D & D RESOURCES INC - 22315               1          Planned         Piceance          Rio Blanco       Medium
+              1436      398070      AMERICAN RESOURCES MGMT CORP - 2250          0         In Progress        Piceance          Rio Blanco         High
+              1437      398078           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1438      398102           D & D RESOURCES INC - 22315               1          Planned         Piceance          Rio Blanco         Low
+              1439      398103           D & D RESOURCES INC - 22315               1          Planned         Piceance          Rio Blanco         Low
+              1440      398126           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1441      398147           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1442      398232           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1443      398298           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1444      398306           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1445      398307           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1446      398310           D & D RESOURCES INC - 22315               0          Planned         Piceance          Rio Blanco         Low
+              1447      398629     PETROHUNTER OPERATING COMPANY - 10200         0         In Progress        Piceance          Rio Blanco         High
+              1448      398854     OLD OPERATORS - STATUS UNKNOWN - 99999         0         In Progress        Piceance          Rio Blanco         Low
+              1449      398906          RAVEN OIL & REFINING CO - 73475              0          Planned         Piceance          Rio Blanco         Low
+              1450      398997             WOOSLEY OIL CO - 97500                 0         In Progress        Piceance          Rio Blanco         High
+              1451      399198            ALLEN OIL & GAS LLC - 1257                0         In Progress       Sand Wash           Routt           High
+              1452      399201            ALLEN OIL & GAS LLC - 1257                0         In Progress       Sand Wash           Routt           High
+              1453      399203            ALLEN OIL & GAS LLC - 1257                0         In Progress       Sand Wash           Routt           High
+              1454      399205            ALLEN OIL & GAS LLC - 1257                0         In Progress       Sand Wash           Routt           High
+              1455      399206            ALLEN OIL & GAS LLC - 1257                0         In Progress       Sand Wash           Routt           High
+              1456      399703       MILE HI DRILLING CORPORATION - 57435           0          Planned      Denver-Julesburg      Washington         Low
+              1457      399930            ALLISON ESTATE* B F - 1300                0          Planned      Denver-Julesburg      Washington       Medium
+              1458      399934            ALLISON ESTATE* B F - 1300                0          Planned      Denver-Julesburg      Washington       Medium
+              1459      399961            INLAND DRILLING CO - 43126                0          Planned      Denver-Julesburg      Washington         Low
+              1460      399974              VESSELS* TOM - 93206                  0          Planned      Denver-Julesburg      Washington         Low
+              1461      400117          H & R WELL SERVICES INC - 36980              0          Planned      Denver-Julesburg      Washington         Low
+              1462      400133          H & R WELL SERVICES INC - 36980              0          Planned      Denver-Julesburg      Washington         Low
+              1463      400207               WENIG, ET AL - 100619                   0         In Progress     Denver-Julesburg      Washington        High
+              1464      400355               CONTINENTAL - 19695                   0          Planned      Denver-Julesburg      Washington         Low
+
+
+
+Site List as of 7/1/2025

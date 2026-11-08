@@ -1,0 +1,74 @@
+{
+  "checked_on": "2026-11-08",
+  "source_manifest": "2026-11-08_colorado_downloads.json",
+  "method": "Standard-library DBF parse, excluding deleted rows. Site group=(TypeID, SiteID); positive CountUnplu on any row; exclude any Federal row for non-federal groups. Match normalized API and, only for Location ID groups, SiteID=Loc_ID. Spud date parses as YYYYMMDD in (1800-01-01, retrieval date]; depths numeric >0.",
+  "owp_feature_rows": 5350,
+  "well_spot_rows": 124471,
+  "all_unique_type_site_groups": 3058,
+  "all_ranked_groups": 3018,
+  "all_groups_conflicting_rank": 0,
+  "positive_unplugged_groups": {
+    "site_groups": 1362,
+    "availability": {
+      "any_identifier_match": 1362,
+      "any_valid_spud_date": 1067,
+      "any_positive_measured_depth": 1334,
+      "spud_and_depth_at_site": 1056,
+      "spud_and_depth_same_well": 1055,
+      "one_unambiguous_rank": 1354,
+      "any_positive_vertical_depth": 485
+    },
+    "priority_class_counts": {
+      "High": 89,
+      "Low": 664,
+      "Medium": 601
+    }
+  },
+  "nonfederal_positive_unplugged_groups": {
+    "site_groups": 965,
+    "availability": {
+      "any_identifier_match": 965,
+      "any_valid_spud_date": 914,
+      "any_positive_measured_depth": 950,
+      "spud_and_depth_at_site": 907,
+      "spud_and_depth_same_well": 907,
+      "one_unambiguous_rank": 958,
+      "any_positive_vertical_depth": 283
+    },
+    "priority_class_counts": {
+      "High": 85,
+      "Low": 423,
+      "Medium": 450
+    }
+  },
+  "nonfederal_positive_unplugged_location_groups_in_supplied_usgs_cohort": {
+    "site_groups": 766,
+    "availability": {
+      "any_identifier_match": 766,
+      "any_valid_spud_date": 738,
+      "any_positive_measured_depth": 754,
+      "spud_and_depth_at_site": 732,
+      "spud_and_depth_same_well": 732,
+      "one_unambiguous_rank": 766,
+      "any_positive_vertical_depth": 245
+    },
+    "priority_class_counts": {
+      "High": 84,
+      "Low": 297,
+      "Medium": 385
+    }
+  },
+  "supplied_usgs_cohort": {
+    "wells": 1302,
+    "sites": 1281,
+    "wells_matching_current_well_gis": 1302,
+    "wells_with_valid_spud_date": 1019,
+    "wells_with_positive_measured_depth": 1265
+  },
+  "limitations": [
+    "Current snapshot availability only; not historical validity, predictive signal or a finalized training dataset.",
+    "Site availability means at least one matched well; wells matched by Location ID may extend beyond the supplied USGS orphan cohort.",
+    "Missingness, units, implausible values, historical ranking dates, joint complete coverage and related-site splits require further validation.",
+    "These November snapshots differ from the September audit; counts are not interchangeable."
+  ]
+}

@@ -1,0 +1,62 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                    Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                        (by Site ID)
+ Phillips            Yates Bond Claim: PLUG; 314144, 095-06236     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314145, 095-06237     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314146, 095-06238     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314148, 095-06240     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314149, 095-06241     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314150, 095-06242     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314151, 095-06267     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314152, 095-06244     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314154, 095-06246     In Progress         In Progress      FY2023-24 and FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314157, 095-06249     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314158, 095-06305     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314160, 095-06252     In Progress         In Progress      FY2023-24 and FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 314161, 095-06253     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 415177, 095-06266     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 415191, 095-06264     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 415204, 095-06088     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 415253, 095-06270     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 415457, 095-06271     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 416083, 095-06273     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 416342, 095-06274     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 416935, 095-06275     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Omimex Petroleum Bond Claim: PLUG,                              In Progress         In Progress      FY2024-25: Well shut-in, bradenhead tests
+                          DCOM; 417190, 095-06213
+ Phillips            Omimex Petroleum Bond Claim: PLUG,                              In Progress         In Progress      FY2024-25: Well shut-in, bradenhead tests
+                          DCOM; 417220, 095-06192
+ Phillips            Omimex Petroleum Bond Claim: PLUG,                              In Progress         In Progress      FY2024-25: Well shut-in, bradenhead tests
+                          DCOM; 417233, 095-06279
+ Phillips            Yates Bond Claim: PLUG; 417290, 095-06280     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Omimex Petroleum Bond Claim: PLUG,                              In Progress         In Progress      FY2024-25: Well shut-in, bradenhead tests
+                          DCOM; 418084, 095-06284
+ Phillips            Yates Bond Claim: PLUG; 418347, 095-06287     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Omimex Petroleum Bond Claim: PLUG,                              In Progress         In Progress      FY2024-25: Well shut-in, bradenhead tests
+                          DCOM; 418466, 095-06289
+ Phillips            Yates Bond Claim: PLUG; 418919, 095-06243     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420105, 095-06292     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420479, 095-06295     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420481, 095-06293     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420677, 095-06294     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420799, 095-06296     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420857, 095-06298     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 420894, 095-06299     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421342, 095-06303     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421358, 095-06304     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421361, 095-06306     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421365, 095-06250     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421366, 095-06302     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421437, 095-06307     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 421511, 095-06308     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423140, 095-06309     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423162, 095-06310     In Progress         In Progress      FY2024-25: Bradenhead test, methane
+                                                                                                                                monitoring
+ Phillips            Yates Bond Claim: PLUG; 423417, 095-06311     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423419, 095-06313     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423431, 095-06312     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423517, 095-06314     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423623, 095-06315     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 423760, 095-06316     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 424059, 095-06317     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 424280, 095-06320     In Progress         In Progress      FY2024-25: Methane monitoring

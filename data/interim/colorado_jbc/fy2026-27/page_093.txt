@@ -1,0 +1,81 @@
+ECMC Orphaned Well Program                                                    Table 4 - FY25   Annual Report
+
+
+
+
+           Annual Orphaned Site List as of July 1, 2025
+                                                                                             Remaining Wells
+             Count    Location ID           Operator Name and Number                              to Plug       Site Status         Basin            County      Priority Rank
+              864       324696        PARK ENERGY PETROLEUM LLC - 10126            1          Planned         North Park          Jackson          Low
+              865       324701              FAHEY OIL & GAS - 28780                  1          Planned         North Park          Jackson        Medium
+              866       324702           GILS HOT OIL SERVICE - 34162               1          Planned         North Park          Jackson        Medium
+              867       324703              FAHEY OIL & GAS - 28780                  1          Planned         North Park          Jackson        Medium
+              868       324788               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              869       324793               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              870       324794               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa           Low
+              871       324802               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa           Low
+              872       324803               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa           Low
+              873       324805               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              874       324821               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              875       324824               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              876       324828               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              877       324833     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              878       324834               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              879       324836               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              880       324839     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              881       324841     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              882       324843               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              883       324845     BERRY* WALTER V DBA BERRY ENERGY INC -                            0          Planned     Hugoton Embayment       Kiowa           Low
+                                                               8005
+              884       324847               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa           Low
+              885       324848               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              886       324859            OKT RESOURCES LLC - 10143                0          Planned     Hugoton Embayment       Kiowa           Low
+              887       324865               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              888       324900               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              889       324902               CHEMCO INC - 16520                   1          Planned     Hugoton Embayment       Kiowa         Medium
+              890       324934             GROSS* MELVIN R - 36097                 1          Planned     Hugoton Embayment     Kit Carson         Low
+              891       325084    ALAN HOWARD KARCHMER LIVING TRUST - 46220        1          Planned         San Juan          La Plata        Medium
+              892       325093        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              893       325110        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              894       325111        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              895       325120             TAYLOR* WILLIAM M - 10353                 0         In Progress        San Juan          La Plata          High
+              896       325121        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              897       325132        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              898       325133        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              899       325134        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              900       325208         NORTHWEST PIPELINE CORP - 64650             1         In Progress        San Juan          La Plata          High
+              901       325224        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              902       325230        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              903       325231        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              904       325247        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              905       325267        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              906       325281        RED MESA HOLDINGS/O&G LLC - 10254            0          Planned         San Juan          La Plata        Medium
+              907       325284        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              908       325286        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              909       325288        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              910       325297        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+               911       325302        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              912       325304        RED MESA HOLDINGS/O&G LLC - 10254            0          Planned         San Juan          La Plata        Medium
+              913       325306        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              914       325308        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              915       325313        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              916       325346        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              917       325352        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              918       325354             REYNOLDS* NOEL - 74500                 0         In Progress        San Juan          La Plata          High
+              919       325362        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              920       325376        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              921       325410               MORLEY* MAE - 60535                   1          Planned         San Juan          La Plata          Low
+              922       325441        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              923       325450        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              924       325469        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata        Medium
+              925       325470               MORLEY* MAE - 60535                   1          Planned         San Juan          La Plata          Low
+              926       325506        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              927       325511        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              928       325520        RED MESA HOLDINGS/O&G LLC - 10254            0         In Progress        San Juan          La Plata          High
+              929       325526        RED MESA HOLDINGS/O&G LLC - 10254            0          Planned         San Juan          La Plata        Medium
+
+
+Site List as of 7/1/2025

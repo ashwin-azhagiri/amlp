@@ -1,0 +1,51 @@
+{
+  "snapshot_id": "gis_2026_11_08",
+  "cutoff": "2026-11-08",
+  "recent_start": "2023-11-08",
+  "features": {
+    "remaining_wells": {
+      "source": "harm_site_snapshots.remaining_wells",
+      "units": "count",
+      "aggregation": "source site count; invalid values NULL"
+    },
+    "linked_well_count": {
+      "source": "harm_well_observations current GIS",
+      "units": "count",
+      "aggregation": "distinct unambiguously attributed API10; no matching evidence NULL"
+    },
+    "oldest_well_age": {
+      "source": "current GIS spud_date",
+      "units": "years",
+      "aggregation": "maximum valid age; days/365.25"
+    },
+    "median_measured_depth": {
+      "source": "current GIS measured_depth / Max_MD",
+      "units": "feet",
+      "aggregation": "median per unique API; conflicting values NULL"
+    },
+    "median_vertical_depth": {
+      "source": "current GIS vertical_depth / Max_TVD",
+      "units": "feet",
+      "aggregation": "median per unique API; paired TVD>MD NULL"
+    },
+    "predominant_well_class": {
+      "source": "current GIS well_class",
+      "units": "categorical",
+      "aggregation": "mode of unique APIs; ties Mixed"
+    },
+    "inspection_recency_days": {
+      "source": "harm_inspections inspection_date and direct location_id",
+      "units": "days",
+      "aggregation": "cutoff minus latest eligible date; no known history NULL"
+    },
+    "recent_inspection_count": {
+      "source": "harm_inspections inspection_id and direct location_id",
+      "units": "count",
+      "aggregation": "distinct documents in 3-year window; zero only with older known history, otherwise NULL"
+    }
+  },
+  "unit_evidence": "docs/orphaned_well_feasibility.md:33 records well GIS metadata depth units as feet; physical well class retained as source category",
+  "unit_evidence_limitation": "Current WELLS_SHP.ZIP contains no XML metadata; feet follows the prior documented official-schema audit, not a newly retained unit annotation.",
+  "optional_features": "Corrective-action and spill interpretation omitted from first build, as permitted by PLAN.",
+  "limitation": "Inspection export availability/version dates unknown; event cutoff is not proof of pre-ranking knowledge. Current scores have unknown assignment date."
+}

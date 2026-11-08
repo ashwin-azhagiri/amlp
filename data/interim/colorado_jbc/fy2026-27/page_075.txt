@@ -1,0 +1,70 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                  Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                     (by Site ID)
+ Weld              Painted Pegasus Bond Claim: PLUG, OFFL;                         Completed        In Progress      FY2023-24: Plugged well, abandoned flowlines;
+                         333133, 123-09195                                                                                    FY2023-24 and FY2024-25: Decommissioned
+                                                                                                                              production equipment, sampling and analysis
+ Weld              O & E - State #1: RECL; 405215               Completed        Completed      FY2024-25: Passed final reclamation field
+                                                                                                                              inspection
+ Weld              Hughes* CW - State-Cervi #1: RECL; 406415     Completed        Completed      FY2019-20: Plugged well; FY2024-25: Passed final
+                                                                                                                              reclamation field inspection
+ Weld              Smith Energy Corp Bond Claim: DCOM;                             Completed        In Progress      FY2023-24: Abandoned flowlines,
+                         475621                                                                                               decommissioned production equipment; FY2022-
+                                                                                                                              23 through FY2024-25: Sampling and analysis
+ Weld              Smith Energy Corp Bond Claim: DCOM;                             Completed        In Progress      FY2022-23 through FY2024-25: Sampling and
+                         475625                                                                                               analysis
+ Weld              Smith Energy Corp Bond Claim: DCOM;                             Completed        In Progress      FY2023-24: Decommissioned production
+                         475628                                                                                               equipment; FY2022-23 through FY2024-25:
+                                                                                                                              Sampling and analysis
+ Weld              Painted Pegasus Bond Claim: DCOM; 484946     Completed        In Progress      FY2023-24 and FY2024-25: Decommissioned
+                                                                                                                              production equipment, sampling and analysis
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 302959, 125-02376
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336746, 125-09364
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336813, 125-09452
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336816, 125-09455
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336843, 125-09486
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336852, 125-09495
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336856, 125-09499
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336876, 125-09529
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336914, 125-09569
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336915, 125-09570
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336958, 125-09613
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 336966, 125-09621
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337040, 125-09728
+ Yuma             Omimex Petroleum Bond Claim: ESAM;                               In Progress         In Progress      FY2024-25: Sampling and analysis
+                         337202
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337241, 125-09954
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337242, 125-09955
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337244, 125-09957
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337245, 125-09958
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337296, 125-10015
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337393, 125-10151
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337397, 125-10155
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337601, 125-10387
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337608, 125-10396
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337609, 125-10397
+ Yuma             Omimex Petroleum Bond Claim: PLUG,                               In Progress         In Progress      FY2024-25: Plugged well, sampling and analysis
+                         DCOM; 337621, 125-10409

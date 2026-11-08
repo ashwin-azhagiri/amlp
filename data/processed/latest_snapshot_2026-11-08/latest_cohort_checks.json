@@ -1,0 +1,57 @@
+{
+  "snapshot_basis": "retrieval date 2026-11-08, source Last-Modified 2026-11-07; no claim of rank assignment date",
+  "cohort_rule": "TypeID=Location ID; any Planned/In_Progress row; exclude any Completed/Federal row; one unambiguous score/rank per site",
+  "ranked_open": {
+    "sites": 2250,
+    "class_counts": {
+      "Medium": 983,
+      "Low": 758,
+      "High": 509
+    },
+    "class_percentages": {
+      "Medium": 43.69,
+      "Low": 33.69,
+      "High": 22.62
+    },
+    "has_current_gis_wells": 2150,
+    "age_and_depth": 1884
+  },
+  "ranked_with_remaining_wells": {
+    "sites": 958,
+    "class_counts": {
+      "Medium": 450,
+      "Low": 423,
+      "High": 85
+    },
+    "class_percentages": {
+      "Medium": 46.97,
+      "Low": 44.15,
+      "High": 8.87
+    },
+    "has_current_gis_wells": 958,
+    "age_and_depth": 905
+  },
+  "ranked_without_remaining_wells": {
+    "sites": 1292,
+    "class_counts": {
+      "Medium": 533,
+      "Low": 335,
+      "High": 424
+    },
+    "class_percentages": {
+      "Medium": 41.25,
+      "Low": 25.93,
+      "High": 32.82
+    },
+    "has_current_gis_wells": 1192,
+    "age_and_depth": 979
+  },
+  "unranked_open_sites_retained_separately": 13,
+  "score_category_alignment": "All ranked cohort scores map exactly to category thresholds",
+  "physical_join_rule": "Current GIS Loc_ID -> target Location ID; associated wells are not automatically all orphan wells",
+  "limitations": [
+    "Candidate operational cohort, not a substitute for the July 2025 annual population.",
+    "Depth units/plausibility and condition semantics require validation before modeling.",
+    "Current snapshot imitation does not validate future-event prediction."
+  ]
+}

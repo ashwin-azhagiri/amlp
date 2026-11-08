@@ -1,0 +1,84 @@
+                                               Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 309        378875               TROJAN OIL & GAS COMPANY - 90250                 0         In Progress    Hugoton Embayment      Baca        High
+ 310        378878                 HORIZON OIL & GAS CO - 41150                    0          Planned     Hugoton Embayment      Baca       Medium
+ 311        378902                WAKEFIELD DRILLING CO - 93820                   1          Planned     Hugoton Embayment      Baca        High
+ 312        380059                 HRC OPERATING LLC - 100125                    0         In Progress     Denver-Julesburg     Broomfield      High
+ 313        381369              MINERALS ENGINEERING CO - 1001003                 0         In Progress        Piceance          Delta       Medium
+ 314        381727              CHANCELLOR EXPLORATION CO - 15601                1          Planned      Denver-Julesburg       Elbert      Medium
+ 315        382128                     HABCO, INC - 37000                        0          Planned      Denver-Julesburg       Elbert      Medium
+ 316        382341              CHANCELLOR EXPLORATION CO - 15601                0          Planned      Denver-Julesburg      El Paso      Medium
+ 317        382392        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress   Canon City Embayment    Fremont       High
+ 318        382448                    GEARY OIL CO - 33180                       1         In Progress   Canon City Embayment    Fremont       High
+ 319        382573                PINE RIDGE OIL & GAS LLC - 10276                  0          Planned    Canon City Embayment    Fremont       Low
+ 320        382714                       UNKNOWN - 1                          1          Planned         Piceance         Garfield       Low
+ 321        384179               GERMANY INVESTMENT CO - 33850                  0          Planned     Hugoton Embayment      Kiowa        Low
+ 322        384249               CIMARRON OIL & GAS CO INC - 17070                  0          Planned     Hugoton Embayment      Kiowa      Medium
+ 323        384344                PLANET ASSOCIATES INC - 70600                   0         In Progress    Hugoton Embayment      Kiowa        Low
+ 324        384363               CIMARRON OIL & GAS CO INC - 17070                  0          Planned     Hugoton Embayment      Kiowa      Medium
+ 325        384421                PLANET ASSOCIATES INC - 70600                   1          Planned     Hugoton Embayment      Kiowa      Medium
+ 326        384432               MIDWEST ENTERPRISES INC - 57145                  0          Planned     Hugoton Embayment      Kiowa      Medium
+ 327        384925             FIVE FIELDS OIL COMPANY* THE - 100659                1          Planned     Hugoton Embayment    Kit Carson     Medium
+ 328        385255                 SUPRON ENERGY CORP - 85150                   0          Planned         San Juan         La Plata     Medium
+ 329        385262                  OCEAN OIL COMPANY - 65025                    1         In Progress        San Juan         La Plata       High
+ 330        385282                  COMPASS EXPL INC - 19000                     1         In Progress        San Juan         La Plata     Medium
+ 331        385290           GREAT WESTERN DRILLING COMPANY - 35600              0         In Progress        San Juan         La Plata       High
+ 332        385297                   D & B VENTURES - 22111                      1          Planned         San Juan         La Plata     Medium
+ 333        385310                   TAYLOR* LLOYD B - 85620                      0          Planned         San Juan         La Plata     Medium
+ 334        385320              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 335        385332              RED MESA HOLDINGS/O&G LLC - 10254                 0         In Progress        San Juan         La Plata     Medium
+ 336        385333              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 337        385368                   REYNOLDS* NOEL - 74500                      0         In Progress        San Juan         La Plata     Medium
+ 338        385403                   MERIDIAN OIL INC - 56530                      1         In Progress        San Juan         La Plata       High
+ 339        385407                NORTHWEST PROD CORP - 64675                   1          Planned         San Juan         La Plata       High
+ 340        385414                   ANDERSON* MAC T. - 2989                     0          Planned         San Juan         La Plata       High
+ 341        385439              OCCIDENTAL PETROLEUM CORP - 65021                0         In Progress        San Juan         La Plata       High
+ 342        385467              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 343        385528                    STAVER* JOHN - 82275                       1          Planned         San Juan         La Plata       High
+ 344        385598               HATHAWAY OPERATORS, INC - 38550                  1          Planned         San Juan         La Plata     Medium
+ 345        385662              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 346        385931              RED MESA HOLDINGS/O&G LLC - 10254                 1          Planned         San Juan         La Plata     Medium
+ 347        385965                       UNKNOWN - 1                          0         In Progress        San Juan         La Plata       High
+ 348        386058                       UNKNOWN - 1                          0          Planned      Denver-Julesburg      Larimer      Medium
+ 349        386083              ALPHA-OMEGA EXPLORATION CO - 1372                1         In Progress     Denver-Julesburg      Larimer       High
+ 350        386316       COLORADO FUEL AND IRON CORPORATION* THE - 100743          1          Planned          Raton         Las Animas    Medium
+ 351        386334                   SULLIVAN* BRUCE - 83685                      1          Planned          Raton         Las Animas    Medium
+ 352        386336               LEWIS DRILLING COMPANY - 100925                  1          Planned          Raton         Las Animas    Medium
+ 353        386420                  CITY OF TRINIDAD - 100917                     0         In Progress         Raton         Las Animas      High
+ 354        386421                 TOPAZ SOUTHWEST INC - 88940                   0         In Progress         Raton        LAS ANIMAS    Medium
+ 355        386427                 TOPAZ SOUTHWEST INC - 88940                   0         In Progress         Raton         Las Animas    Medium
+ 356        386860                       UNKNOWN - 1                          0          Planned      Denver-Julesburg       Lincoln       High
+ 357        387263                   TRIGOOD OIL CO - 89990                      0          Planned      Denver-Julesburg       Logan      Medium
+ 358        387436                   TRIGOOD OIL CO - 89990                      0          Planned      Denver-Julesburg       Logan      Medium
+ 359        387444                   TRIGOOD OIL CO - 89990                      0          Planned      Denver-Julesburg       Logan      Medium
+ 360        387462                   TRIGOOD OIL CO - 89990                      0          Planned      Denver-Julesburg       Logan      Medium
+ 361        387466                 AMAX PETROLEUM CORP - 1600                   0          Planned      Denver-Julesburg       Logan      Medium
+ 362        387767                    CARTER OIL CO - 14460                      0          Planned      Denver-Julesburg       Logan      Medium
+ 363        388009               FALCON SEABOARD DRLG CO - 28810                 0          Planned      Denver-Julesburg       Logan      Medium
+ 364        388282        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress     Denver-Julesburg       Logan      Medium
+ 365        388374              DONNELLY CASING PULLING CO - 24775                0         In Progress     Denver-Julesburg       Logan        Low
+ 366        388480               PEASE OIL & GAS COMPANY - 68050                  0          Planned      Denver-Julesburg       Logan      Medium
+ 367        388482                 SKELLY OIL COMPANY - 79460                    0          Planned      Denver-Julesburg       Logan        Low
+ 368        388496             BRITISH AMERICAN OIL PROD CO - 10558                0          Planned      Denver-Julesburg       Logan      Medium
+ 369        388635                  TOLTEK DRILLING CO - 88850                    0          Planned      Denver-Julesburg       Logan      Medium
+ 370        388731                 MILINDA OIL COMPANY - 57450                    0         In Progress     Denver-Julesburg       Logan      Medium
+ 371        388933              BEAVER MESA EXPLORATION CO - 6988                 0          Planned      Denver-Julesburg       Logan      Medium
+ 372        389028                      CHAIN OIL - 13000                        0          Planned      Denver-Julesburg       Logan      Medium
+ 373        389042                      CHAIN OIL - 13000                        0          Planned      Denver-Julesburg       Logan      Medium
+ 374        389133              SINCLAIR OIL & GAS COMPANY - 100835                 0          Planned      Denver-Julesburg       Logan      Medium
+ 375        389137              SINCLAIR OIL & GAS COMPANY - 100835                 0          Planned      Denver-Julesburg       Logan        Low
+ 376        389140             ANDERSON-PRICHARD OIL CORP - 100303                0          Planned      Denver-Julesburg       Logan      Medium
+ 377        389243                    J & L OIL CORP - 44100                       0         In Progress     Denver-Julesburg       Logan      Medium
+ 378        389245                    J & L OIL CORP - 44100                       0         In Progress     Denver-Julesburg       Logan        Low
+ 379        389425                     ZEXCO LTD - 98385                        0          Planned      Denver-Julesburg       Logan        Low
+ 380        389988                  KEBA OIL & GAS CO - 46350                     0          Planned      Denver-Julesburg       Logan        Low
+ 381        390294                BENCHMARK ENERGY LLC - 10380                  0         In Progress     Denver-Julesburg       Logan       High
+ 382        390382                 SKAER ENTERPRISES - 79395                    0          Planned      Denver-Julesburg       Logan      Medium
+ 383        390446                 SOUTHWEST SITES INC - 81417                    0          Planned      Denver-Julesburg       Logan      Medium
+ 384        390771              CHANCELLOR EXPLORATION CO - 15601                0          Planned      Denver-Julesburg       Logan      Medium
+ 385        390877        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress        Piceance          Mesa        High

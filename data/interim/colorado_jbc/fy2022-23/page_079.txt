@@ -1,0 +1,15 @@
+                                              Table 4 - FY21 Annual Report Orphaned Well Program
+
+
+
+
+Count      Location ID                       Operator                     Remaining Wells to Plug        Site Status         Basin          County     Priority Rank
+
+ 540        463312        COLORADO OIL & GAS CONSERVATION COMMISSION - 5           0         In Progress     Denver-Julesburg       Logan       High
+ 541        464922                  CM PRODUCTION LLC - 10352                    0         In Progress     Denver-Julesburg       Logan      Medium
+ 542        470835               PETROSHARE CORPORATION - 10454                 0          Planned      Denver-Julesburg       Adams       Low
+ 543        475034           OLD OPERATORS - STATUS UNKNOWN - 99999              1          Planned         Piceance        Rio Blanco     Medium
+ 544        475126                  MONSANTO OIL CO - 59500                     0          Planned        North Park         Jackson     Medium
+ 545        477719                BENCHMARK ENERGY LLC - 10380                  0          Planned      Denver-Julesburg       Logan        Low
+ 546        477958               PETROSHARE CORPORATION - 10454                 0          Planned      Denver-Julesburg       Adams      Medium
+ 547        479190               PETROSHARE CORPORATION - 10454                 0          Planned      Denver-Julesburg       Adams       Low

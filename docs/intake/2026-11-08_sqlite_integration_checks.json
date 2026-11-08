@@ -1,0 +1,104 @@
+{
+  "database": "data/amlp.sqlite",
+  "database_bytes": 4836962304,
+  "pipeline_state": {
+    "raw": "complete",
+    "harmonized": "complete",
+    "ml": "not_built"
+  },
+  "raw_table_count": 46,
+  "raw_row_count": 6532911,
+  "native_grain_reconciliations": {
+    "harm_usgs_inventory": 130121,
+    "harm_inspection_wells": 699984,
+    "harm_mit_tests": 15424,
+    "harm_production_reports": 1363107,
+    "harm_dad_inspection_observations": 125491,
+    "harm_inspection_children": 3624495,
+    "inspection_parent_source_rows_accounted_for": 266557
+  },
+  "annual_site_counts": {
+    "annual_2021_07_01": 547,
+    "annual_2025_07_01": 1897
+  },
+  "latest_ranked_class_counts": {
+    "High": 509,
+    "Low": 758,
+    "Medium": 983
+  },
+  "complete_gis_score_category_pairs": {
+    "gis_2025_11_10": 2299,
+    "gis_2026_11_08": 3018
+  },
+  "source_artifact_hashes_verified": 18,
+  "raw_mutation_guard_triggers": 138,
+  "integrity_check": "ok",
+  "post_build_integrity_method": "quick_check",
+  "foreign_key_check": "ok (builder full check; projection-only correction changed no keys)",
+  "targeted_latest_label_lookup_ms": 0.396,
+  "latest_distribution_query_ms": 3.146,
+  "quality_flagged_rows_by_table": {
+    "harm_owp_assets": {
+      "rows": 10472,
+      "with_flags": 0
+    },
+    "harm_site_snapshots": {
+      "rows": 8557,
+      "with_flags": 0
+    },
+    "harm_site_labels": {
+      "rows": 8557,
+      "with_flags": 3279
+    },
+    "harm_well_observations": {
+      "rows": 248907,
+      "with_flags": 125351
+    },
+    "harm_usgs_inventory": {
+      "rows": 130121,
+      "with_flags": 128819
+    },
+    "harm_inspections": {
+      "rows": 266557,
+      "with_flags": 2593
+    },
+    "harm_inspection_wells": {
+      "rows": 699984,
+      "with_flags": 102481
+    },
+    "harm_site_well_links": {
+      "rows": 721917,
+      "with_flags": 925
+    },
+    "harm_inspection_children": {
+      "rows": 3624495,
+      "with_flags": 890506
+    },
+    "harm_mit_tests": {
+      "rows": 15424,
+      "with_flags": 0
+    },
+    "harm_production_reports": {
+      "rows": 1363107,
+      "with_flags": 2
+    },
+    "harm_dad_inspection_observations": {
+      "rows": 125491,
+      "with_flags": 131
+    },
+    "harm_dad_activity_observations": {
+      "rows": 38432,
+      "with_flags": 196
+    },
+    "harm_dad_county_summaries": {
+      "rows": 4692,
+      "with_flags": 0
+    }
+  },
+  "ml_dataset_versions": 0,
+  "limitations": [
+    "No model trained; harmonized rows are not yet ML features.",
+    "Source-quality flags are retained, not a promise of complete/accurate historical data.",
+    "Local query timings are illustrative, not a production concurrency benchmark."
+  ]
+}

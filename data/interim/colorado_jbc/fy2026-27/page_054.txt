@@ -1,0 +1,72 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                  Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                      (by Site ID)
+ Adams            Petroshare Bond Claim: DCOM; 470846         Completed        In Progress      FY2023-24: Decommissioned production
+                                                                                                                              equipment; FY2022-23 through FY2024-25:
+                                                                                                                              Sampling and analysis
+ Adams            Painted Pegasus Bond Claim: OFFL; 470931      In Progress         In Progress      FY2024-25: Drone survey
+ Adams            Behrens Bond Claim: OFFL; 475494            In Progress         In Progress      FY2024-25: Weed control, ESA-NHPA compliance
+ Adams            Behrens Bond Claim: RECL; 475494            In Progress         In Progress      FY2024-25: Weed control, ESA-NHPA compliance
+ Adams            Behrens Bond Claim: DCOM; 475501            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal, weed control; FY2024-25: ESA-NHPA
+                                                                                                                              compliance; Commenced production equipment
+                                                                                                                              decommissioning
+ Adams            Behrens Bond Claim: DCOM; 475504            In Progress         In Progress                                  FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal; FY2022-23 and FY2024-25: weed control;
+                                                                                                                              FY2024-25: ESA-NHPA compliance, commenced
+                                                                                                                              production equipment decommissioning
+ Adams            Behrens Bond Claim: RECL; 475504            In Progress         In Progress                                  FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal; FY2022-23 and FY2024-25: weed control;
+                                                                                                                              FY2024-25: ESA-NHPA compliance, commenced
+                                                                                                                              production equipment decommissioning
+ Adams            Behrens Bond Claim: DCOM; 483028            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal, weed control; FY2024-25: ESA-NHPA
+                                                                                                                              compliance
+ Arapahoe          Behrens Bond Claim: PLUG, OFFL; 320643,                          In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          005-06325                                                                                           disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: RECL; 320643            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: PLUG, DCOM; 320651,                          In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          005-06345                                                                                           disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: RECL; 320651            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Becca Oil Bond Claim: PLUG; 320660, 005-                         In Progress         In Progress      FY2024-25: Stratigraphy review
+                          06421
+ Arapahoe          Fahey Bond Claim: PLUG, OFFL; 320666,                            Completed        In Progress      FY2024-25: Plugged well, abandoned flowlines,
+                          005-06445                                                                                           decommissioned production equipment, sampling
+                                                                                                                              and analysis
+ Arapahoe          Fahey Bond Claim: PLUG, OFFL; 320669,                            Completed        In Progress      FY2024-25: Plugged well, abandoned flowlines,
+                          005-06466                                                                                           decommissioned production equipment, sampling
+                                                                                                                              and analysis
+ Arapahoe                 Smith Energy Corp Bond Claim: PLUG, OFFL,                 Completed        In Progress      FY2023-24: Abandoned flowlines, decomissioned
+                          DCOM; 320680, 005-06529                                                                             production equipment; FY2022-23 through
+                                                                                                                              FY2024-25: Sampling and analysis; FY2024-25:
+                                                                                                                              Plugged well
+ Arapahoe          Behrens Bond Claim: PLUG, OFFL; 320684,                          In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          005-06545                                                                                           disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: RECL; 320684            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: PLUG, OFFL, DCOM;                            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          320694, 005-06569                                                                                   disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: RECL; 320694            In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                                                                                                                              disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging
+ Arapahoe          Behrens Bond Claim: PLUG, DCOM; 320722,                          In Progress         In Progress      FY2022-23: Gauged and drained tanks, waste
+                          005-06738                                                                                           disposal; FY2022-23 and FY2024-25: Weed
+                                                                                                                              control; FY2024-25: ESA-NHPA compliance,
+                                                                                                                              mobilized for plugging

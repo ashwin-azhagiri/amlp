@@ -1,0 +1,59 @@
+ Annual Report of Orphaned Well Site Work In Progress or Completed for Fiscal Year 2024-2025
+                                                                                                                                    Orphaned Site Work and Planning Comments
+        County                  Project and Task                Task Status        Site Status                                                       (by Site ID)
+ Phillips            Yates Bond Claim: PLUG; 426974, 095-06388     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 426976, 095-06387     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 426987, 095-06401     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 426989, 095-06398     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 426991, 095-06400     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 426992, 095-06396     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 426994, 095-06399     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427002, 095-06397     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427127, 095-06406     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427132, 095-06405     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427200, 095-06407     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427201, 095-06408     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427216, 095-06409     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427285, 095-06410     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427339, 095-06412     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427344, 095-06415     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427345, 095-06413     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427352, 095-06411     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427361, 095-06420     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427362, 095-06418     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427365, 095-06419     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427411, 095-06425     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427412, 095-06423     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427414, 095-06422     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427474, 095-06426     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427548, 095-06427     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427551, 095-06429     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427564, 095-06431     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 427566, 095-06433     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428008, 095-06435     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428024, 095-06438     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428181, 095-06444     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428185, 095-06443     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428228, 095-06449     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428233, 095-06447     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428234, 095-06448     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428236, 095-06445     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428316, 095-06450     In Progress         In Progress      FY2023-24 and FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428328, 095-06326     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Yates Bond Claim: PLUG; 428343, 095-06456     In Progress         In Progress      FY2024-25: Methane monitoring
+ Phillips            Omimex Petroleum Bond Claim: PLUG,                              In Progress         In Progress      FY2024-25: Plugged well, abandoned flowlines
+                          DCOM; 439184, 095-06467
+ Phillips, Yuma      Omimex Petroleum Bond Claim: OTHR;                              In Progress         In Progress      FY2024-25: Field inspections
+                          Ballyneal Field
+ Rio Blanco         Unknown Operators - Rangely Field: PLUG;                         Completed        In Progress      FY2023-24: Plugged well; FY2023-24 and FY2024-
+                          311791, 103-12495                                                                                     25: Sampling and analysis
+ Rio Blanco         Petrohunter Bond Claim: RECL; 316205         In Progress         In Progress      FY2019-20: Bradenhead test; FY2020-21: Plugged
+                                                                                                                                well, abandoned flowlines, decommissioned
+                                                                                                                                production equipment; FY2022-23: Commenced
+                                                                                                                                final reclamation; FY2024-25: Reclamation
+                                                                                                                                maintenance and monitoring
+ Rio Blanco         Petrohunter Bond Claim: RECL; 316228         In Progress         In Progress      FY2019-20: Bradenhead test; FY2020-21: Plugged
+                                                                                                                                well, abandoned flowlines, decommissioned
+                                                                                                                                production equipment, commenced final
+                                                                                                                                reclamation; FY2021-22, FY2023-24 and FY2024-
+                                                                                                                                25: Reclamation maintenance and monitoring
