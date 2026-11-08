@@ -1,0 +1,32 @@
+{
+  "Multinomial logistic regression | with geography": {
+    "f1_macro": 0.508,
+    "balanced_accuracy": 0.532,
+    "accuracy": 0.573
+  },
+  "Random forest | with geography": {
+    "f1_macro": 0.549,
+    "balanced_accuracy": 0.558,
+    "accuracy": 0.637
+  },
+  "Gradient boosting | with geography": {
+    "f1_macro": 0.548,
+    "balanced_accuracy": 0.548,
+    "accuracy": 0.614
+  },
+  "Multinomial logistic regression | without geography": {
+    "f1_macro": 0.523,
+    "balanced_accuracy": 0.542,
+    "accuracy": 0.574
+  },
+  "Random forest | without geography": {
+    "f1_macro": 0.505,
+    "balanced_accuracy": 0.515,
+    "accuracy": 0.582
+  },
+  "Gradient boosting | without geography": {
+    "f1_macro": 0.517,
+    "balanced_accuracy": 0.519,
+    "accuracy": 0.565
+  }
+}

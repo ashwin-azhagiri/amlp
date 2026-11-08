@@ -1,0 +1,688 @@
+location_id,county,project,work_codes,task_status,site_status_fy25,apis,comments
+319645,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06072,FY2024-25: Drone survey
+319646,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06084,"FY2024-25: Bradenhead test, methane monitoring, drone survey"
+319648,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06094,"FY2024-25: Bradenhead test, methane monitoring, drone survey"
+319649,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06115,"FY2024-25: Bradenhead test, methane monitoring, drone survey"
+319650,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06133,"FY2024-25: Bradenhead test, methane monitoring, drone survey"
+319652,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06142,"FY2024-25: Bradenhead test, methane monitoring, drone survey"
+319653,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06146,FY2024-25: Drone survey
+319656,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06156,FY2024-25: Drone survey
+319660,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06170,FY2024-25: Drone survey
+319661,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06171,FY2024-25: Drone survey
+319685,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-06276,FY2024-25: Drone survey
+319731,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-06568,FY2024-25: Plugged well
+319742,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-06617,FY2024-25: Plugged well
+319752,Adams,Painted Pegasus Bond Claim,RECL,In Progress,In Progress,,"FY2021-22 and FY2022-23: Plugged well, abandoned flowlines, sampling and analysis; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+319774,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-06721,FY2024-25: Plugged well
+319845,Adams,Behrens Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-06956,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+319856,Adams,Energy Search Bond Claim,EREM,In Progress,In Progress,,"FY2019-20 Plugged well; FY2020-21: Removed drums; FY2020-21 and FY2021-22: Abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced interim reclamation; FY2023-24: Reclamation maintenance and monitoring; FY2022-23 through FY2024-25: Environmental remediation, sampling and analysis"
+319876,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-07100,FY2024-25: Plugged well
+319883,Adams,Behrens Bond Claim,PLUG;OFFL;DCOM,In Progress,In Progress,05-001-07169,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+319919,Adams,Painted Pegasus Bond Claim,PLUG,In Progress,In Progress,05-001-07295,FY2024-25: Methane monitoring
+319929,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-07320,FY2024-25: Plugged well
+319943,Adams,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-07365,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+319972,Adams,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-07466,"FY2024-25: Weed control, ESA-NHPA compliance, mobilized for plugging"
+320010,Adams,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-07654,"FY2024-25: Weed control, ESA-NHPA compliance, mobilized for plugging"
+320017,Adams,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-07672,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320029,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-07719,"FY2023-24: Repaired leak, drained tank, disposal; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320047,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-07777,"FY2024-25: Plugged well, abandoned flowlines, sampling and analysis"
+320051,Adams,Behrens Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-07807,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320063,Adams,Behrens Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-07876,"FY2022-23: Gauged and drained tanks, waste disposal, weed control; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320067,Adams,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-07888,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320080,Adams,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-07957,"FY2024-25: Weed control, ESA-NHPA compliance, mobilized for plugging"
+320087,Adams,Behrens Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-07981,"FY2022-23: Weed control; FY2024-25: Plugged well, abandoned flowlines; sampling and analysis, commenced interim reclamation"
+320087,Adams,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Weed control; FY2024-25: Plugged well, abandoned flowlines; sampling and analysis, commenced interim reclamation"
+320098,Adams,Fahey Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-08004,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320104,Adams,Behrens Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-08052,"FY2022-23: Weed control; FY2024-25: Plugged well, abandoned flowlines, sampling and analysis"
+320115,Adams,Behrens Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-08108,"FY2022-23: Weed control; FY2024-25: Plugged well, abandoned flowlines, sampling and analysis"
+320123,Adams,Behrens Bond Claim,PLUG;OFFL;DCOM,In Progress,In Progress,05-001-08148,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320129,Adams,Tudex Petroleum Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Abandoned flowlines; FY2018-19: Decomissioned production equipment; FY2019-20: Plugged well, sampling and analysis, environmental remediation; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+320133,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-08187,FY2024-25: Methane monitoring
+320135,Adams,McClane Bond Claim,PLUG;OFFL;DCOM,Completed,In Progress,05-001-08191,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320141,Adams,Petroshare Bond Claim,EREM,In Progress,In Progress,,"FY2021-22: Plugging design; FY2021-22 and FY2022-23: Plugged well; FY2022-23: Abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2023-24 and FY2024-25: Environmental remediation"
+320152,Adams,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-08234,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+320165,Adams,Petroshare Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-08275,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+320182,Adams,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-08342,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+320187,Adams,Piland Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-08357,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320214,Adams,Petroshare Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Plugged well, abandoned flowlines, sampling and analysis; FY2024-25: Commenced final reclamation"
+320220,Adams,Petroshare Bond Claim,RECL,In Progress,In Progress,,FY2022-23: Abandoned flowlines; FY2024-25: Commenced final reclamation
+320267,Adams,Energy Search Bond Claim,EREM,In Progress,In Progress,,"FY2020-21: Plugged well; FY2021-22: Abandoned flowlines, decommissioned production equipment; FY2021-22 through FY2024-25: Environmental remediation, sampling and analysis"
+320268,Adams,Energy Search Bond Claim,EREM,In Progress,In Progress,,"FY2020-21: Plugged well; FY2021-22: Abandoned flowlines; FY2022-23 through FY2024-25: Environmental remediation, sampling and analysis"
+320289,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,Completed,In Progress,05-001-08878,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320297,Adams,Danmar Production Bond Claim,PLUG;OFFL;DCOM,Completed,In Progress,05-001-08898,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320321,Adams,Schreider & Company Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-09004,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320322,Adams,Schreider & Company Bond Claim,OFFL;OTHR,In Progress,In Progress,,FY2024-25: Methane monitoring
+320324,Adams,Schreider & Company Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-09010,"FY2024-25: Decommissioned production equipment, abandoned flowlines, sampling and analysis"
+320327,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-09019,FY2024-25: Methane monitoring
+320349,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-09077,FY2024-25: Methane monitoring
+320355,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-09093,FY2024-25: Methane monitoring
+320360,Adams,Petroshare Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2024-25: Commenced interim reclamation
+320376,Adams,Petroshare Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Plugged well, abandoned flowlines, sampling and analysis; FY2024-25: Commenced final reclamation"
+320382,Adams,Painted Pegasus Bond Claim,PLUG,In Progress,In Progress,05-001-09162,FY2024-25: Methane monitoring
+320386,Adams,Painted Pegasus Bond Claim,PLUG,In Progress,In Progress,05-001-09173,FY2024-25: Methane monitoring
+320387,Adams,Painted Pegasus Bond Claim,PLUG,In Progress,In Progress,05-001-09185,FY2024-25: Methane monitoring
+320388,Adams,Petroshare Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Plugged well, abandoned flowlines, sampling and analysis; FY2024-25: Commenced final reclamation"
+320434,Adams,Painted Pegasus Bond Claim,PLUG;DCOM,In Progress,In Progress,05-001-09309,FY2024-25: Methane monitoring
+320452,Adams,Tudex Petroleum Bond Claim,RECL,In Progress,In Progress,,FY2017-18: Abandoned flowlines; FY2018-19: Decommissioned production equipment; FY2019- 20: Plugged well; FY2022-23: Commenced final reclamation; ; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring
+320491,Adams,Petroshare Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Plugging design; FY2022-23: Plugged well, abandoned flowlines, sampling and analysis; FY2024-25: Commenced final reclamation"
+320523,Adams,Painted Pegasus Bond Claim,PLUG;OFFL,In Progress,In Progress,05-001-09533,"FY2024-25: Plugged well, abandoned flowlines, sampling and analysis"
+320554,Adams,Painted Pegasus Bond Claim,DCOM,In Progress,In Progress,,"FY2024-25: Drained tank, disposal"
+333070,Adams,Energy Search Bond Claim,RECL,Completed,Completed,,"FY2018-19 and FY2019-20: Plugged well, disconnected flowlines; FY2020-21: Removed flowlines; FY2021-22 and FY2022-23: Removed additional flowlines; FY2022-23: Commenced interim reclamation; FY2022-23 and FY2023-24: Environmental remediation, sampling and analysis; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring; FY2024-25: Passed final reclamation field inspection"
+428424,Adams,Behrens Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-09744,"FY2022-23: Weed control; FY2024-25: Plugged two wells, abandoned flowlines, sampling and analysis"
+428424,Adams,Behrens Bond Claim,PLUG;OFFL,Completed,In Progress,05-001-09745,"FY2022-23: Weed control; FY2024-25: Plugged two wells, abandoned flowlines, sampling and analysis"
+429664,Adams,Behrens Bond Claim,DCOM,Completed,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal, weed control; FY2024-25: Decommissioned production equipment, sampling and analysis"
+470846,Adams,Petroshare Bond Claim,DCOM,Completed,In Progress,,FY2023-24: Decommissioned production equipment; FY2022-23 through FY2024-25: Sampling and analysis
+470931,Adams,Painted Pegasus Bond Claim,OFFL,In Progress,In Progress,,FY2024-25: Drone survey
+475494,Adams,Behrens Bond Claim,OFFL,In Progress,In Progress,,"FY2024-25: Weed control, ESA-NHPA compliance"
+475494,Adams,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2024-25: Weed control, ESA-NHPA compliance"
+475501,Adams,Behrens Bond Claim,DCOM,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal, weed control; FY2024-25: ESA-NHPA compliance; Commenced production equipment decommissioning"
+475504,Adams,Behrens Bond Claim,DCOM,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control; FY2024-25: ESA-NHPA compliance, commenced production equipment decommissioning"
+475504,Adams,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control; FY2024-25: ESA-NHPA compliance, commenced production equipment decommissioning"
+483028,Adams,Behrens Bond Claim,DCOM,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal, weed control; FY2024-25: ESA-NHPA compliance"
+320643,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-06325,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320643,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320651,Arapahoe,Behrens Bond Claim,PLUG;DCOM,In Progress,In Progress,05-005-06345,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320651,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320660,Arapahoe,Becca Oil Bond Claim,PLUG,In Progress,In Progress,05-005-06421,FY2024-25: Stratigraphy review
+320666,Arapahoe,Fahey Bond Claim,PLUG;OFFL,Completed,In Progress,05-005-06445,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320669,Arapahoe,Fahey Bond Claim,PLUG;OFFL,Completed,In Progress,05-005-06466,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320680,Arapahoe,Smith Energy Corp Bond Claim,PLUG;OFFL;DCOM,Completed,In Progress,05-005-06529,"FY2023-24: Abandoned flowlines, decomissioned production equipment; FY2022-23 through FY2024-25: Sampling and analysis; FY2024-25: Plugged well"
+320684,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-06545,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320684,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320694,Arapahoe,Behrens Bond Claim,PLUG;OFFL;DCOM,In Progress,In Progress,05-005-06569,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320694,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320722,Arapahoe,Behrens Bond Claim,PLUG;DCOM,In Progress,In Progress,05-005-06738,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320722,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320744,Arapahoe,Fahey Bond Claim,PLUG;OFFL,Completed,In Progress,05-005-06835,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+320746,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-06859,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320746,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320748,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-06866,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320748,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320749,Arapahoe,Behrens Bond Claim,PLUG,In Progress,In Progress,05-005-06867,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control; FY2024-25: ESA-NHPA compliance, stratigraphy review"
+320749,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control; FY2024-25: ESA-NHPA compliance, stratigraphy review"
+320751,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-06876,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320751,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320754,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-06892,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320754,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: Weed control; FY2024-25: ESA-NHPA compliance, mobilized for plugging"
+320758,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,FY2024-25: Weed control
+426608,Arapahoe,Behrens Bond Claim,PLUG;OFFL,In Progress,In Progress,05-005-07176,"FY2024-25: Weed control, ESA-NHPA compliance, mobilized for plugging"
+426608,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2024-25: Weed control, ESA-NHPA compliance, mobilized for plugging"
+450837,Arapahoe,Behrens Bond Claim,DCOM,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control; FY2024-25: ESA-NHPA compliance"
+450837,Arapahoe,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control; FY2024-25: ESA-NHPA compliance"
+475515,Arapahoe,Behrens Bond Claim,DCOM,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal, weed control; FY2024-25: ESA-NHPA compliance"
+475516,Arapahoe,Behrens Bond Claim,DCOM,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal, weed control; FY2024-25: ESA-NHPA compliance"
+486300,Arapahoe,Fahey Bond Claim,DCOM,Completed,In Progress,,"FY2024-25: Decommissioned production equipment, sampling and analysis"
+486301,Arapahoe,Becca Oil Bond Claim,DCOM,Completed,In Progress,,"FY2024-25: Abandoned flowlines, Decommissioned production equipment, sampling and analysis"
+488122,Arapahoe,Behrens Bond Claim,DCOM,In Progress,In Progress,,FY2024-25: ESA-NHPA compliance
+321033,Baca,P&M Petroleum Management Bond Claim,PLUG,In Progress,In Progress,05-009-06247,FY2022-23: Field inspection; FY2024-25: Stratigraphy review
+321070,Baca,Schreider & Company Bond Claim,PLUG,In Progress,In Progress,05-009-06368,FY2024-25: Stratigraphy review
+379784,Boulder,Tanaka #1-11,EREM,In Progress,In Progress,,"FY2023-24: Plugged well, abandoned flowline; FY2023-24 and FY2024-25: Sampling and analysis, environmental remediation"
+489821,Boulder,Inland #2,EREM,In Progress,In Progress,,FY2024-25: Sampling and analysis
+321499,Broomfield,Natural Resource Group Bond Claim,PLUG,Completed,In Progress,05-014-08698,FY2021-22: Equipment intervention; FY2022-23: Abandoned flowlines; FY2022-23 and FY2023-24: Deecommissioned production equipment; FY2023- 24: Plugged well; FY2022-23 through FY2024-25: Sampling and analysis
+430382,Cheyenne,High Plains Bond Claim,PLUG;DCOM,Completed,In Progress,05-017-07727,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+322010,Delta,Fram Bond Claim,PLUG,Completed,In Progress,05-029-06100,"FY2022-23: Environmental workplan; FY2023-24 Sampling and analysis; FY2024-25: Plugged well, sampling and analysis"
+322010,Delta,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24 Sampling and analysis; FY2024-25: Plugged well, sampling and analysis"
+322011,Delta,Fram Bond Claim,PLUG,Completed,In Progress,05-029-06101,FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well
+322012,Delta,Fram Bond Claim,PLUG,Completed,In Progress,05-029-06102,FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well
+322143,Elbert,Behrens Bond Claim,RECL,In Progress,In Progress,,FY2024-25: Weed control
+322144,Elbert,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control"
+322145,Elbert,Behrens Bond Claim,RECL,In Progress,In Progress,,FY2024-25: Weed control
+322164,Elbert,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-039-06353,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis; FY2024-25: Environmental remediation"
+322164,Elbert,Smith Energy Corp Bond Claim,EREM,In Progress,In Progress,,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis; FY2024-25: Environmental remediation"
+322172,Elbert,Smith Energy Corp Bond Claim,DCOM,Completed,In Progress,,FY2020-21 and FY2022-23: Decommissioned production equipment; FY2022-23: Plugged well; FY2022-23 through FY2024-25: Sampling and analysis
+322175,Elbert,Smith Energy Corp Bond Claim,PLUG;OFFL,Completed,In Progress,05-039-06406,"FY2023-24: Plugged well, abandoned flowlines; FY2022-23 to FY2024-25: Sampling and analysis"
+322177,Elbert,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-039-06443,"FY2022-23: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+322186,Elbert,Smith Energy Corp Bond Claim,PLUG;OFFL,Completed,In Progress,05-039-06510,FY2022-23: Abandoned flowlines; FY2022-23 and FY2023-24: Sampling and analysis; FY2024-25: Plugged well
+322198,Elbert,Smith Energy Corp Bond Claim,PLUG;OFFL,Completed,In Progress,05-039-06571,"FY2022-23: Stratigraphy review, abandoned flowlines; FY2022-23 through FY2024-25: Sampling and analysis; FY2024-25: Plugged well"
+322199,Elbert,Smith Energy Corp Bond Claim,PLUG;OFFL,Completed,In Progress,05-039-06574,FY2022-23: Abandoned flowlines; FY2022-23 and FY2023-24: Sampling and analysis; FY2024-25: Plugged well
+475512,Elbert,Behrens Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Gauged and drained tanks, waste disposal; FY2022-23 and FY2024-25: weed control"
+475581,Elbert,Smith Energy Corp Bond Claim,DCOM,In Progress,In Progress,,FY2022-23: Decommissioned production equipment; FY2022-23 through FY2024-25: Sampling and analysis
+383675,Huerfano,Pressey Wells,PLUG,In Progress,In Progress,05-055-05016,FY2024-25: Drone survey
+383676,Huerfano,Pressey Wells,PLUG,In Progress,In Progress,05-055-60010,FY2024-25: Drone survey
+424448,Huerfano,Tompkins & Sons Pad,PLUG,In Progress,In Progress,05-055-05014,FY2024-25: Drone survey
+424448,Huerfano,Tompkins & Sons Pad,PLUG,In Progress,In Progress,05-055-05017,FY2024-25: Drone survey In Progress FY2016-17 through FY2024-25: Biannual groundwater sampling
+324599,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Temporarily abandoned the well, waste disposal, sampling and analysis; FY2019-20: Plugged well, disconnected flowline, FY2019-20 and FY2020-21: Environmental remediation, sampling and analysis; FY2022-23: Commenced interim reclamation, sampling and analysis; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+324600,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2024-25: Commenced interim reclamation
+324605,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2024-25: Commenced interim reclamation
+324623,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2016-17: Wellhead repair; FY2021-22: Plugged well; FY2024-25: Commenced final reclamation
+324624,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2023-24: Commenced interim reclamation; FY2024-25: Reclamation maintenance and monitoring
+324626,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Temporarily abandoned well, performed mechanical integrity test; FY2021-22: Plugged well; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+324627,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2022-23: Commenced interim reclamation; FY2024-25: Reclamation maintenance and monitoring
+324628,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2024-25: Commenced final reclamation
+324630,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Temporarily abandoned well, performed mechanical integrity test, sampling and analysis; FY2021-22: Plugged well; FY2023- 24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+324632,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Plugged, and decommissioned production equipment; FY2024-25: Commenced interim reclamation"
+324633,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2024-25: Commenced final reclamation
+324634,Jackson,CM Production Bond Claim,EREM,In Progress,In Progress,,"FY2016-17 and FY2017-18: Drained tanks, waste disposal; FY2017-18: Soil sampling and analysis; FY2018-19 and FY2019-20: Plugged one well, closed two pits, sampling and analysis; FY2020-21 and FY2021-22: Plugged two wells, abandoned flowlines for the entire field, decommissioned central production facility, sampling and analysis; FY2022-23: Sampling and analysis, commenced interim reclamation; FY2023-24 and FY2024-25: Sampling and analysis, environmental remediation, reclamation maintenance and monitoring"
+324634,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2016-17 and FY2017-18: Drained tanks, waste disposal; FY2017-18: Soil sampling and analysis; FY2018-19 and FY2019-20: Plugged one well, closed two pits, sampling and analysis; FY2020-21 and FY2021-22: Plugged two wells, abandoned flowlines for the entire field, decommissioned central production facility, sampling and analysis; FY2022-23: Sampling and analysis, commenced interim reclamation; FY2023-24 and FY2024-25: Sampling and analysis, environmental remediation, reclamation maintenance and monitoring"
+324635,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2020-21: Wellhead repair; FY2021-22: Plugged well; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring
+324637,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2024-25: Commenced final reclamation
+324638,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2016-17: Mechanical integrity test; FY2021-22: Plugged well; FY2024-25: Commenced final reclamation
+324640,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Temporarily abandoned well, performed mechanical integrity test; FY2019-20: Wellhead repair; FY2021-22: Plugged well; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+324672,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,FY2021-22: Plugged well; FY2022-23: Commenced interim reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring
+324673,Jackson,Fahey Bond Claim,PLUG;OFFL,In Progress,In Progress,05-057-06280,FY2024-25: Stratigraphy review
+324674,Jackson,Gils Hot Oil Service Bond Claim,PLUG;DCOM,In Progress,In Progress,05-057-06281,FY2024-25: Stratigraphy review
+333074,Jackson,CM Production Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Plugged two wells, decommissioned production equipment, sampling and analysis, environmental remediation; FY2022-23: Commenced interim reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+306985,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring
+306986,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2020-21: Plugged well, abandoned flowlines, sampling and analysis; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325111,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Loaded well and disconnected flowlines from well, installed stormwater controls; FY2019-20: Bradenhead test; FY2020-21 Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325120,La Plata,Taylor* William Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Gauged and sampled tanks; FY2019- 20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325121,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325133,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2024-25: Commenced final reclamation
+325208,La Plata,McCulloch #4,PLUG,In Progress,In Progress,05-067-05620,"FY2016-17: Installed wellhead valves, soil gas survey; FY2017-18: Sampling and analysis; FY2024-25: Field inspection"
+325208,La Plata,McCulloch #4,RECL,In Progress,In Progress,,"FY2016-17: Installed wellhead valves, soil gas survey; FY2017-18: Sampling and analysis; FY2024-25: Field inspection"
+325224,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2018-19: Installed Stormwater BMPs; FY2019- 20: Bradenhead test, plugged well; FY2020-21: Abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325286,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2016-17 and FY2017-18: Gauged and sampled liquids in tanks; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325288,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring
+325297,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2014-15: Repaired wellhead; FY2016-17: Gauged and sampled liquids in tank(s); FY2017- 18: Loaded well, disconnected flowlines from well; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325306,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2024-25: Commenced final reclamation
+325354,La Plata,Reynolds* Noel Bond Claim,RECL,In Progress,In Progress,,"FY2018-19: Sampling and analysis; FY2019-20: Plugged well, removed flowlines, sampling and analysis; FY2022-23: Environmental remediation, sampling and analysis, commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325362,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Surface owner notice; FY2022-23: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: Commenced final reclamation"
+325441,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Surface owner notice; FY2022-23: Plugged well, abandoned flowlines, sampling and analysis; FY2024-25: Commenced final reclamation"
+325469,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2023-24 and FY2024-25: Commenced final reclamation
+325520,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Surface owner notice; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: ESA-NHPA compliance, commenced final reclamation"
+325573,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: ESA-NHPA compliance, commenced final reclamation"
+325628,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+325745,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Loaded well and disconnected flowlines from well, gauged liquid in tanks, sampling and analysis; FY2020-21: Bradenhead test; FY2021-22: Plugged well; FY2022-23: Commenced final reclamation; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+333796,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2018-19: Installed Stormwater BMPs; FY2019- 20: Bradenhead tests, plugged two wells; FY2020- 21: Abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+333797,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+333799,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Loaded well and disconnected flowlines from well; FY2020-21: Bradenhead test; FY2021-22: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+334030,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Surface owner notice, commenced final reclamation; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: Reclamation maintenance and monitoring"
+385255,La Plata,Virbeth Land Co #1,RECL,In Progress,In Progress,,"FY2022-23: Sampling and analysis, closed pit, commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+385262,La Plata,Stewart #1,PLUG,Completed,In Progress,05-067-05054,"FY2020-21: Surface owner notice, FY2022-23: Sampling and analysis, FY2023-24 and FY2024-25: Surface owner meetings; FY2024-25: Plugged well, abandoned flowlines, sampling and analysis, commenced final reclamation"
+385262,La Plata,Stewart #1,RECL,In Progress,In Progress,,"FY2020-21: Surface owner notice, FY2022-23: Sampling and analysis, FY2023-24 and FY2024-25: Surface owner meetings; FY2024-25: Plugged well, abandoned flowlines, sampling and analysis, commenced final reclamation"
+385297,La Plata,D & B Ventures - Ferguson #1,RECL,In Progress,In Progress,,"FY2022-23: Plugged well, commenced final reclamation; FY2022-23 and FY2023-24: Sampling and analysis; FY2024-25: Reclamation maintenance and monitoring"
+385310,La Plata,K-F #1,RECL,In Progress,In Progress,,FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring
+385332,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2019-20 and FY2020-21: Decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring
+385368,La Plata,Reynolds* Noel Bond Claim,RECL,In Progress,In Progress,,"FY2017-18: Repaired wellhead, installed pressure gauge; FY2019-20: Sampling and analysis; FY2020- 21: Plugged well, commenced final reclamation; FY2021-22 through FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+385428,La Plata,McCulloch #1,PLUG,In Progress,In Progress,05-067-05623,FY2024-25: Field inspection
+385511,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring
+385528,La Plata,Kettle #1,RECL,In Progress,In Progress,,FY2022-23: Commenced interim reclamation; FY2024-25: Reclamation maintenance and monitoring
+385662,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Surface owner notice; FY2023-24: Plugged well, sampling and analysis; FY2024-25: ESA-NHPA compliance, commenced final reclamation"
+385931,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Surface owner notice; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis, environmental remediation; FY2024- 25: Commenced final reclamation"
+412856,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Surface owner notice; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: ESA-NHPA compliance, commenced final reclamation"
+412925,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Surface owner notice; FY2023-24: Plugged well, removed unused equipment, sampling and analysis; FY2024-25: Commenced final reclamation"
+417688,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,FY2022-23: Commenced interim reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring
+424598,La Plata,Red Mesa Holdings Bond Claim,RECL,In Progress,In Progress,,"FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23: Commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+307055,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05108,"FY2024-25: Drain fluids, waste disposal"
+307057,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05121,"FY2024-25: Drain fluids, waste disposal"
+307058,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05124,"FY2024-25: Drain fluids, waste disposal"
+307059,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05125,"FY2024-25: Drain fluids, waste disposal"
+307059,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06400,"FY2024-25: Drain fluids, waste disposal"
+307060,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05129,"FY2024-25: Drain fluids, waste disposal"
+307061,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05132,"FY2024-25: Drain fluids, waste disposal"
+307062,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05133,"FY2024-25: Drain fluids, waste disposal"
+307063,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05134,"FY2024-25: Drain fluids, waste disposal"
+307064,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05135,"FY2024-25: Drain fluids, waste disposal"
+307065,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05136,"FY2024-25: Drain fluids, waste disposal"
+307114,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06083,"FY2024-25: Drain fluids, waste disposal"
+307119,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06094,"FY2024-25: Drain fluids, waste disposal"
+307120,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06095,"FY2024-25: Drain fluids, waste disposal"
+307138,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06137,"FY2024-25: Drain fluids, waste disposal"
+307176,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06255,"FY2024-25: Drain fluids, waste disposal"
+307184,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06284,"FY2024-25: Drain fluids, waste disposal"
+307186,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06287,"FY2024-25: Drain fluids, waste disposal"
+307193,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06301,"FY2024-25: Drain fluids, waste disposal"
+307194,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06302,"FY2024-25: Drain fluids, waste disposal"
+307195,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06303,"FY2024-25: Drain fluids, waste disposal"
+307196,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06306,"FY2024-25: Drain fluids, waste disposal"
+307200,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06310,"FY2024-25: Drain fluids, waste disposal"
+307201,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06312,"FY2024-25: Drain fluids, waste disposal"
+307202,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06313,"FY2024-25: Drain fluids, waste disposal"
+307210,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06332,"FY2024-25: Drain fluids, waste disposal"
+307251,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-60032,"FY2024-25: Drain fluids, waste disposal"
+307252,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-60033,"FY2024-25: Drain fluids, waste disposal"
+311271,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05114,"FY2024-25: Drain fluids, waste disposal"
+311272,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06250,"FY2024-25: Drain fluids, waste disposal"
+311272,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06252,"FY2024-25: Drain fluids, waste disposal"
+333077,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-05113,"FY2024-25: Drain fluids, waste disposal, stratigraphy review"
+333077,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06251,"FY2024-25: Drain fluids, waste disposal, stratigraphy review"
+333078,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06285,"FY2024-25: Drain fluids, waste disposal"
+333078,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06289,"FY2024-25: Drain fluids, waste disposal"
+333083,Larimer,Prospect Energy Bond Claim,PLUG,In Progress,In Progress,05-069-06253,"FY2024-25: Drain fluids, waste disposal"
+333083,Larimer,Prospect Energy Bond Claim,PLUG,In Progress,In Progress,05-069-06254,"FY2024-25: Drain fluids, waste disposal"
+333083,Larimer,Prospect Energy Bond Claim,PLUG,In Progress,In Progress,05-069-06257,"FY2024-25: Drain fluids, waste disposal"
+333083,Larimer,Prospect Energy Bond Claim,DCOM,In Progress,In Progress,,"FY2024-25: Drain fluids, waste disposal"
+333086,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06256,"FY2024-25: Drain fluids, waste disposal"
+333086,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06258,"FY2024-25: Drain fluids, waste disposal"
+333087,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06311,"FY2024-25: Drain fluids, waste disposal"
+333087,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06315,"FY2024-25: Drain fluids, waste disposal"
+333087,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06316,"FY2024-25: Drain fluids, waste disposal"
+333087,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06317,"FY2024-25: Drain fluids, waste disposal"
+333087,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06318,"FY2024-25: Drain fluids, waste disposal"
+333089,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06076,"FY2024-25: Drain fluids, waste disposal"
+333089,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06297,"FY2024-25: Drain fluids, waste disposal"
+416983,Larimer,Prospect Energy Bond Claim,PLUG;DCOM,In Progress,In Progress,05-069-06399,"FY2024-25: Drain fluids, waste disposal"
+419639,Larimer,Ranchers Bond Claim,RECL,In Progress,In Progress,,"FY2015-16 through FY2017-18: Engineering design, sampling and analysis; FY2016-17 and FY2017-18: Weed control; FY2018-19: Re-sealed breached landfill cover, commenced final reclamation; FY2019-20 through FY2024-25: Reclamation maintenance and monitoring"
+474545,Larimer,Prospect Energy Bond Claim,DCOM,In Progress,In Progress,,"FY2024-25: Drain fluids, waste disposal"
+482538,Larimer,Prospect Energy Bond Claim,DCOM,In Progress,In Progress,,"FY2024-25: Drain fluids, waste disposal"
+307904,Las Animas,Natural Resource Group Bond Claim,PLUG,In Progress,In Progress,05-071-07234,"FY2024-25: Bradenhead test, methane monitoring"
+308385,Las Animas,Presco Inc Bond Claim,RECL,In Progress,In Progress,,FY2024-25: Commenced final reclamation In Progress FY2024-25: Drone survey
+312158,Logan,Benchmark Energy Bond Claim,RECL,In Progress,In Progress,,"FY2016-17 and FY2017-18: Plugged well and disconnected flowlines; FY2018-19: Abandoned flowlines, sampling and analysis; FY2018-19 and FY2019-20: Remediation, commenced final reclamation; FY2022-23 and FY2023-24: Sampling and analysis; FY2020-21, FY2022-23, FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+312160,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-05995,FY2021-22: Plugged well; FY2022-23 and FY2023- 24: Sampling and analysis; FY2023-24 and FY2024- 25: Drone magnetometer survey
+312161,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-06000,"FY2017-18: Plugged well, disconnected flowlines; FY2019-20: Abandoned flowlines; FY2020-21: Commenced final reclamation; FY2023-24 and FY2024-25: Drone magnetometer survey"
+312162,Logan,Benchmark Energy Bond Claim,RECL,In Progress,In Progress,,"FY2018-19: Plugged well, disconnected flowlines; FY2019-20 and FY2020-21: Abandoned on-location flowlines, decommissioned production equipment, FY2022-23 and FY2023-24: Commenced interim reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+312164,Logan,Benchmark Energy Bond Claim,RECL,In Progress,In Progress,,"FY2020-21: Plugged well; FY2022-23 and FY2023- 24: Sampling and analysis, commenced interim reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring"
+312167,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-06041,FY2021-22: Plugged well; FY2022-23 and FY2023- 24: Sampling and analysis; FY2023-24 and FY2024- 25: Drone magnetometer survey
+312168,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-06043,FY2021-22: Plugged well; FY2022-23 and FY2023- 24: Sampling and analysis; FY2023-24 and FY2024- 25: Drone magnetometer survey
+312172,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-06082,"FY2022-23: Surface owner notice; FY2023-24: Excavation to locate well, methane monitoring; FY2023-24 and FY2024-25: Drone magnetometer survey; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+312173,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-06087,FY2021-22: Plugged well; FY2022-23 and FY2023- 24: Sampling and analysis; FY2023-24 and FY2024- 25: Drone magnetometer survey
+312190,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-06176,FY2020-21: Sampling and analysis; FY2021-22: Plugged well; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24 and FY2024-25: Drone magnetometer survey
+312297,Logan,Springdale Bond Claim,PLUG;OFFL,Completed,In Progress,05-075-09254,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+312298,Logan,Springdale Bond Claim,PLUG;OFFL,Completed,In Progress,05-075-09256,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: ESA-NHPA compliance"
+312303,Logan,Springdale Bond Claim,PLUG;OFFL,Completed,In Progress,05-075-09268,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: ESA-NHPA compliance"
+312304,Logan,Springdale Bond Claim,PLUG;OFFL,Completed,In Progress,05-075-09269,"FY2023-24: Stratigraphy review; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+312326,Logan,Energy Investment Partners Bond Claim,PLUG;DCOM,Completed,In Progress,05-075-09347,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+312345,Logan,Benchmark Energy Bond Claim,PLUG;OFFL,In Progress,In Progress,05-075-60014,"FY2021-22: Plugged well, commenced interim reclamation; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24 and FY2024-25: Drone magnetometer survey"
+312345,Logan,Benchmark Energy Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Plugged well, commenced interim reclamation; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24 and FY2024-25: Drone magnetometer survey"
+388480,Logan,Pease Bond Claim,EREM,In Progress,In Progress,,FY2023-24 and FY2024-25: Sampling and analysis
+389519,Logan,South Texas Development,PLUG,Completed,In Progress,05-075-08141,"FY2024-25: Plugged well, sampling and analysis"
+450399,Logan,Benchmark Energy Bond Claim,DCOM,In Progress,In Progress,,"FY2018-19 and FY2019-20: abandoned flowlines, removed junk and debris from former storage yard; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24 and FY2024-25: Drone magnetometer survey"
+450426,Logan,Benchmark Energy Bond Claim,RECL,In Progress,In Progress,,FY2022-23 and FY2023-24: Sampling and analysis; FY2024-25: Weed control
+486302,Logan,Springdale Bond Claim,RECL,In Progress,In Progress,,"FY2023-24: Abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2024-25: ESA-NHPA compliance, commenced interim reclamation"
+311749,Mesa,Fram Bond Claim,PLUG,Completed,In Progress,05-077-09459,"FY2022-23: Environmental workplan; FY2023-24: Plugged well; FY2023-24 and FY2024-25: Sampling and analysis, commenced final reclamation"
+311749,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24: Plugged well; FY2023-24 and FY2024-25: Sampling and analysis, commenced final reclamation"
+312708,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-08863,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment"
+312709,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-08864,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+312709,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+312710,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-08872,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+312710,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+312716,Mesa,Fram Bond Claim,PLUG,Completed,In Progress,05-077-08940,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Plugged well, sampling and analysis"
+312744,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09474,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Plugged two wells, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+312744,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-10217,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Plugged two wells, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+334471,Mesa,Fram Bond Claim,PLUG,Completed,In Progress,05-077-08794,"FY2022-23: Environmental workplan; FY2024-25: Plugged well, sampling and analysis"
+334472,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-08922,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged two wells, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+334472,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09311,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged two wells, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+334472,Mesa,Fram Bond Claim,EREM,Completed,In Progress,,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged two wells, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+334472,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged two wells, abandoned flowlines, decommissioned production equipment, commenced final reclamation"
+334475,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,FY2022-23: Environmental workplan; FY2023-24 Sampling and analysis; FY2024-25: Commenced final reclamation
+334480,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-08932,"FY2022-23: Environmental workplan; FY2023-24: Plugged five wells, abandoned flowlines; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334480,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09470,"FY2022-23: Environmental workplan; FY2023-24: Plugged five wells, abandoned flowlines; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334480,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09471,"FY2022-23: Environmental workplan; FY2023-24: Plugged five wells, abandoned flowlines; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334480,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09473,"FY2022-23: Environmental workplan; FY2023-24: Plugged five wells, abandoned flowlines; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334480,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09475,"FY2022-23: Environmental workplan; FY2023-24: Plugged five wells, abandoned flowlines; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334480,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24: Plugged five wells, abandoned flowlines; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334481,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09325,"FY2022-23: Environmental workplan; FY2023-24: Plugged three wells, abandoned flowlines, decommissioned production equipment; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+334481,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09326,"FY2022-23: Environmental workplan; FY2023-24: Plugged three wells, abandoned flowlines, decommissioned production equipment; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+334481,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09327,"FY2022-23: Environmental workplan; FY2023-24: Plugged three wells, abandoned flowlines, decommissioned production equipment; FY2023- 24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+334483,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-09350,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334483,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24 and FY2024-25: Sampling and analysis; FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis, commenced final reclamation"
+334484,Mesa,Fram Bond Claim,PLUG,Completed,In Progress,05-077-08886,"FY2022-23: Environmental workplan; FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis, decommissioned production equipment"
+334484,Mesa,Fram Bond Claim,PLUG,Completed,In Progress,05-077-09314,"FY2022-23: Environmental workplan; FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis, decommissioned production equipment"
+334485,Mesa,Fram Bond Claim,PLUG;DCOM,Completed,In Progress,05-077-08885,"FY2022-23: Environmental workplan; FY2023-24: Plugged well; FY2023-24 and FY2024-25: Sampling and analysis, commenced final reclamation"
+334485,Mesa,Fram Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2023-24: Plugged well; FY2023-24 and FY2024-25: Sampling and analysis, commenced final reclamation"
+334508,Mesa,McDaniel #1-11,RECL,Completed,Completed,,"FY2022-23: Stratigraphy review, plugged well, sampling and analysis; FY2024-25: Passed final reclamation field inspection"
+390918,Mesa,Gasco-Garner #1,PLUG,Completed,In Progress,05-077-08001,"FY2022-23 and FY2023-24: Excavations to locate the plugged well; FY2024-25: Sampling and analysis, methane monitoring"
+390918,Mesa,Gasco-Garner #1,RECL,In Progress,In Progress,,"FY2022-23 and FY2023-24: Excavations to locate the plugged well; FY2024-25: Sampling and analysis, methane monitoring"
+390933,Mesa,Currier #7-2,PLUG,Completed,In Progress,05-077-08022,"FY2024-25: Plugged well, sampling and analysis"
+414680,Mesa,Fram Bond Claim,DCOM,Completed,In Progress,,FY2022-23: Environmental workplan; FY2024-25: Decommissioned compressor station
+417723,Mesa,Alanco Bond Claim,DCOM,Completed,In Progress,,"FY2023-24: Plugged well; FY2024-25: Decommissioned injection equipment, sampling and analysis"
+428668,Mesa,Curtis - Mann #1,RECL,In Progress,In Progress,,"FY2021-22: Construct access to the site for plugging, surface owner notice; FY2022-23: Plugged well, sampling and analysis; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+428669,Mesa,Lloyd and Lowell #1,RECL,In Progress,In Progress,,"FY2016-17: Installed fence, downhole camera survey, wetlands determination and permitting; FY2017-18: Plugged well; FY2018-19 and FY2019- 20 and FY2024-25: Sampling and analysis; FY2024- 25: Commenced final reclamation"
+428671,Mesa,DB Orphan Pasture #1,RECL,Completed,Completed,,"FY2010-11 through FY2013-14: Access feasibility study, constructed access road, re-routed irrigation, built well pad, installed pasture fences, plugged well, sampling and analysis, commenced interim reclamation; FY2019-20 and FY2020-21: Sampling and analysis for remedial design; FY2021-22:: Remediation, commenced final reclamation; FY2023-24 and FY2024-25: Reclamation maintenance and monitoring; FY2024-25: Passed final reclamation field inspection"
+448934,Mesa,Lake/Brown House #1,RECL,Completed,Completed,,"FY2021-22: Surface owner notice; FY2022-23: Plugged well, sampling and analysis; FY2023-24: Commenced final reclamation; FY2024-25: Passed final reclamation field inspection"
+486435,Mesa,Fram Bond Claim,DCOM,In Progress,In Progress,,"FY2024-25: Decommissioned production equipment, sampling and analysis"
+312869,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06035,FY2024-25: Commenced production equipment decommissioning
+312900,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06153,FY2024-25: Commenced production equipment decommissioning
+312901,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06155,"FY2024-25: Commenced production equipment decommissioning, environmental remediation"
+312901,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2024-25: Commenced production equipment decommissioning, environmental remediation"
+312912,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06179,FY2024-25: Commenced production equipment decommissioning
+312919,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplans for plugging and equipment decommissioning; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2024-25: Environmental remediation"
+312920,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06197,FY2024-25: Commenced production equipment decommissioning
+312921,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06199,FY2024-25: Commenced production equipment decommissioning
+312929,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06238,FY2024-25: Commenced production equipment decommissioning
+312931,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06242,FY2021-22: Wellhead repair; FY2024-25: Commenced production equipment decommissioning
+312933,Moffat,Wolverine Bond Claim,PLUG;DCOM,Completed,In Progress,05-081-06253,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2024-25: Decommissioned production equipment, environmental remediation"
+312933,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2024-25: Decommissioned production equipment, environmental remediation"
+312943,Moffat,X Field Bond Claim,PLUG,In Progress,In Progress,05-081-06329,FY2024-25: Stratigraphy review
+312948,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2024- 25: Environmental remediation"
+312973,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06469,"FY2022-23: Environmental workplans for plugging and equipment decommissioning, sampling and analysis; FY2024-25: Commenced production equipment decommissioning"
+313048,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplans for plugging and equipment decommissioning; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2024- 25: Environmental remediation"
+313117,Moffat,Entek GRB Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-06994,FY2024-25: Commenced decommissioning production equipment
+313164,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-07127,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, environmental remediation"
+313164,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, environmental remediation"
+313167,Moffat,Wolverine Bond Claim,PLUG;DCOM,Completed,In Progress,05-081-07131,"FY2022-23: Environmental workplan; FY2022-23 to FY2024-25: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment; FY2024-25: Environmental remediation"
+313167,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2022-23 to FY2024-25: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment; FY2024-25: Environmental remediation"
+313194,Moffat,Wolverine Bond Claim,PLUG;DCOM,Completed,In Progress,05-081-07184,"FY2022-23: Environmental workplan; FY2022-23 to FY2024-25: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+313274,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplans for plugging and equipment decommissioning; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2024- 25: Environmental remediation"
+313290,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplans for plugging and equipment decommissioning; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2024- 25: Environmental remediation"
+313299,Moffat,Wolverine Bond Claim,PLUG;DCOM,Completed,In Progress,05-081-07317,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, environmental remediation"
+313299,Moffat,Wolverine Bond Claim,EREM,In Progress,In Progress,,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, environmental remediation"
+313323,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-07345,FY2024-25: Decommissioned production equipment
+313357,Moffat,Wolverine Bond Claim,PLUG;DCOM,Completed,In Progress,05-081-07389,"FY2022-23: Environmental workplan; FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment"
+313360,Moffat,Entek GRB Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-07395,FY2023-24: Sampling and analysis; FY2024-25: Commenced decommissioning production equipment
+313366,Moffat,Wolverine Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-07401,FY2024-25: Decommissioned production equipment
+419408,Moffat,Entek GRB Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-07624,FY2024-25: Commenced decommissioning production equipment
+421159,Moffat,Entek GRB Bond Claim,PLUG;DCOM,In Progress,In Progress,05-081-07641,"FY2023-24: Sampling and analysis, environmental remediation; FY2024-25: Commenced decommissioning production equipment"
+424085,Moffat,Santa Fe Resources Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Abandoned flowlines, decommissioned production equipment, sampling and analysis; FY2022-23: Plugged well, methane monitoring, commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+430051,Moffat,Santa Fe Resources Bond Claim,RECL,In Progress,In Progress,,"FY2021-22: Plugged well, abandoned flowlines, decommissioned production equipment; FY2024- 25: Commenced final reclamation"
+487132,Moffat,Wolverine Bond Claim,DCOM,Completed,In Progress,,FY2024-25: Decommissioned production equipment
+487134,Moffat,Wolverine Bond Claim,DCOM,Completed,In Progress,,FY2024-25: Decommissioned production equipment
+313426,Montezuma,Monument Global Bond Claim,PLUG;OFFL,In Progress,In Progress,05-083-05148,"FY2020-21, FY2022-23 and FY2024-25: Field inspections"
+313454,Montezuma,Monument Global Bond Claim,PLUG;DCOM,In Progress,In Progress,05-083-06068,FY2022-23: Field inspection; FY2023-24: Stratigraphy review; FY2023-24 and FY2024-25: Planning meetings with Tribe and Surface Owner
+313456,Montezuma,Humiston* G Everett Bond Claim,RECL,In Progress,In Progress,,FY2022-23: Sampling and analysis; FY2023-24: Plugged well; FY2024-25: Commenced final reclamation
+393006,Montezuma,Woosley Oil Bond Claim,RECL,In Progress,In Progress,,"FY2002-03: Installed riser, decommissioned production equipment, removed trash and debris, interim reclamation; FY2022-23: Sampling and analysis; FY2023-24: Plugged two wells, abandoned flowlines; FY2024-25: Commenced final reclamation"
+393053,Montezuma,Point Lookout Bond Claim,RECL,In Progress,In Progress,,FY1998-99: Plugged well; FY2024-25: Reclamation field inspection
+313997,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06040,FY2024-25: Methane monitoring
+314000,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06069,FY2023-24 and FY2024-25: Methane monitoring
+314001,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06070,FY2024-25: Methane monitoring
+314002,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06072,"FY2024-25: Well shut-in, bradenhead tests"
+314003,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06073,FY2024-25: Methane monitoring
+314004,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06074,FY2024-25: Methane monitoring
+314005,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06075,FY2024-25: Methane monitoring
+314006,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06076,FY2024-25: Methane monitoring
+314007,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06077,FY2024-25: Methane monitoring
+314009,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06080,"FY2024-25: Well shut-in, bradenhead tests"
+314011,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06083,FY2024-25: Methane monitoring
+314012,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06084,"FY2024-25: Bradenhead test, methane monitoring"
+314013,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06087,FY2024-25: Methane monitoring
+314014,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06222,FY2024-25: Methane monitoring
+314016,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06090,FY2024-25: Methane monitoring
+314017,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06091,FY2023-24 and FY2024-25: Methane monitoring
+314018,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06092,"FY2024-25: Well shut-in, bradenhead tests"
+314020,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06095,"FY2024-25: Well shut-in, bradenhead tests"
+314021,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06096,"FY2024-25: Well shut-in, bradenhead tests"
+314025,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06100,"FY2024-25: Well shut-in, bradenhead tests"
+314027,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06115,"FY2024-25: Well shut-in, bradenhead tests"
+314028,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06116,"FY2024-25: Well shut-in, bradenhead tests"
+314034,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06123,"FY2024-25: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis"
+314037,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06126,FY2024-25: Methane monitoring
+314038,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06127,FY2024-25: Methane monitoring
+314039,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06128,FY2024-25: Methane monitoring
+314041,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06130,FY2024-25: Methane monitoring
+314042,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06131,FY2024-25: Methane monitoring
+314043,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06132,FY2024-25: Methane monitoring
+314047,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06137,FY2024-25: Methane monitoring
+314048,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06138,FY2023-24 and FY2024-25: Methane monitoring
+314049,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06139,FY2024-25: Methane monitoring
+314050,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06140,"FY2024-25: Well shut-in, bradenhead tests"
+314051,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06141,"FY2024-25: Well shut-in, bradenhead tests"
+314052,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06142,"FY2024-25: Well shut-in, bradenhead tests"
+314053,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06143,"FY2024-25: Well shut-in, bradenhead tests"
+314054,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06144,"FY2024-25: Well shut-in, bradenhead tests"
+314055,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06146,"FY2024-25: Well shut-in, bradenhead tests"
+314056,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06147,"FY2024-25: Well shut-in, bradenhead tests"
+314057,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06148,"FY2024-25: Well shut-in, bradenhead tests"
+314063,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06154,FY2024-25: Methane monitoring
+314064,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06155,FY2024-25: Methane monitoring
+314065,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06156,FY2024-25: Methane monitoring
+314067,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06158,FY2024-25: Methane monitoring
+314068,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06159,FY2024-25: Methane monitoring
+314069,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06160,FY2024-25: Methane monitoring
+314071,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06162,FY2023-24 and FY2024-25: Methane monitoring
+314072,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06163,FY2024-25: Methane monitoring
+314073,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06164,FY2024-25: Methane monitoring
+314074,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06165,FY2024-25: Methane monitoring
+314075,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06166,FY2024-25: Methane monitoring
+314076,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06167,FY2023-24 and FY2024-25: Methane monitoring
+314077,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06168,FY2024-25: Methane monitoring
+314078,Phillips,Omimex Petroleum Bond Claim,ESAM,In Progress,In Progress,,FY2024-25: Sampling and analysis
+314079,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06170,FY2024-25: Methane monitoring
+314086,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06177,"FY2024-25: Well shut-in, bradenhead tests"
+314087,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06178,"FY2024-25: Well shut-in, bradenhead tests"
+314088,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06179,"FY2024-25: Well shut-in, bradenhead tests"
+314090,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06181,FY2024-25: Methane monitoring
+314091,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06182,"FY2024-25: Well shut-in, bradenhead tests"
+314093,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06184,FY2024-25: Methane monitoring
+314095,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06186,"FY2024-25: Well shut-in, bradenhead tests"
+314098,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06189,"FY2024-25: Well shut-in, bradenhead tests"
+314114,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06206,FY2024-25: Methane monitoring
+314115,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06207,FY2024-25: Methane monitoring
+314117,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06209,FY2024-25: Methane monitoring
+314123,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06215,FY2024-25: Methane monitoring
+314124,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06216,FY2024-25: Methane monitoring
+314130,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06290,FY2024-25: Methane monitoring
+314135,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06227,"FY2024-25: Well shut-in, bradenhead tests"
+314136,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06228,"FY2024-25: Well shut-in, bradenhead tests"
+314137,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06229,FY2023-24 and FY2024-25: Methane monitoring
+314139,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06231,FY2024-25: Methane monitoring
+314140,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06232,FY2024-25: Methane monitoring
+314141,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06233,FY2024-25: Methane monitoring
+314143,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06235,FY2024-25: Methane monitoring
+314144,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06236,FY2024-25: Methane monitoring
+314145,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06237,FY2024-25: Methane monitoring
+314146,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06238,FY2024-25: Methane monitoring
+314148,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06240,FY2024-25: Methane monitoring
+314149,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06241,FY2024-25: Methane monitoring
+314150,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06242,FY2024-25: Methane monitoring
+314151,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06267,FY2024-25: Methane monitoring
+314152,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06244,FY2024-25: Methane monitoring
+314154,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06246,FY2023-24 and FY2024-25: Methane monitoring
+314157,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06249,FY2024-25: Methane monitoring
+314158,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06305,FY2024-25: Methane monitoring
+314160,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06252,FY2023-24 and FY2024-25: Methane monitoring
+314161,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06253,FY2024-25: Methane monitoring
+415177,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06266,FY2024-25: Methane monitoring
+415191,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06264,FY2024-25: Methane monitoring
+415204,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06088,FY2024-25: Methane monitoring
+415253,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06270,FY2024-25: Methane monitoring
+415457,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06271,FY2024-25: Methane monitoring
+416083,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06273,FY2024-25: Methane monitoring
+416342,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06274,FY2024-25: Methane monitoring
+416935,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06275,FY2024-25: Methane monitoring
+417190,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06213,"FY2024-25: Well shut-in, bradenhead tests"
+417220,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06192,"FY2024-25: Well shut-in, bradenhead tests"
+417233,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06279,"FY2024-25: Well shut-in, bradenhead tests"
+417290,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06280,FY2024-25: Methane monitoring
+418084,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06284,"FY2024-25: Well shut-in, bradenhead tests"
+418347,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06287,FY2024-25: Methane monitoring
+418466,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06289,"FY2024-25: Well shut-in, bradenhead tests"
+418919,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06243,FY2024-25: Methane monitoring
+420105,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06292,FY2024-25: Methane monitoring
+420479,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06295,FY2024-25: Methane monitoring
+420481,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06293,FY2024-25: Methane monitoring
+420677,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06294,FY2024-25: Methane monitoring
+420799,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06296,FY2024-25: Methane monitoring
+420857,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06298,FY2024-25: Methane monitoring
+420894,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06299,FY2024-25: Methane monitoring
+421342,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06303,FY2024-25: Methane monitoring
+421358,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06304,FY2024-25: Methane monitoring
+421361,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06306,FY2024-25: Methane monitoring
+421365,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06250,FY2024-25: Methane monitoring
+421366,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06302,FY2024-25: Methane monitoring
+421437,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06307,FY2024-25: Methane monitoring
+421511,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06308,FY2024-25: Methane monitoring
+423140,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06309,FY2024-25: Methane monitoring
+423162,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06310,"FY2024-25: Bradenhead test, methane monitoring"
+423417,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06311,FY2024-25: Methane monitoring
+423419,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06313,FY2024-25: Methane monitoring
+423431,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06312,FY2024-25: Methane monitoring
+423517,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06314,FY2024-25: Methane monitoring
+423623,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06315,FY2024-25: Methane monitoring
+423760,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06316,FY2024-25: Methane monitoring
+424059,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06317,FY2024-25: Methane monitoring
+424280,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06320,FY2024-25: Methane monitoring
+424283,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06319,FY2024-25: Methane monitoring
+424293,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06321,FY2024-25: Methane monitoring
+424296,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06322,FY2024-25: Methane monitoring
+424520,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06323,FY2024-25: Methane monitoring
+424582,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06325,FY2024-25: Methane monitoring
+424631,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06331,FY2024-25: Methane monitoring
+424667,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06330,FY2024-25: Methane monitoring
+424683,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06328,FY2024-25: Methane monitoring
+424686,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06329,FY2024-25: Methane monitoring
+424778,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06358,FY2024-25: Methane monitoring
+424872,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06333,FY2024-25: Methane monitoring
+424880,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06336,FY2024-25: Methane monitoring
+424881,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06334,FY2024-25: Methane monitoring
+424890,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06335,FY2024-25: Methane monitoring
+424908,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06337,FY2024-25: Methane monitoring
+424925,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06338,FY2024-25: Methane monitoring
+424927,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06340,FY2024-25: Methane monitoring
+424931,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06341,FY2024-25: Methane monitoring
+424937,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06342,FY2024-25: Methane monitoring
+424963,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06343,FY2024-25: Methane monitoring
+425047,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06344,FY2023-24 and FY2024-25: Methane monitoring
+425125,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06345,FY2024-25: Methane monitoring
+425139,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06346,FY2024-25: Methane monitoring
+425156,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06350,FY2024-25: Methane monitoring
+425158,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06348,FY2024-25: Methane monitoring
+425160,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06347,FY2024-25: Methane monitoring
+425207,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06354,FY2024-25: Methane monitoring
+425238,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06351,FY2024-25: Methane monitoring
+425242,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06352,FY2024-25: Methane monitoring
+425272,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06356,FY2024-25: Methane monitoring
+425291,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06355,FY2024-25: Methane monitoring
+425398,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06380,FY2024-25: Methane monitoring
+425405,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06357,FY2024-25: Methane monitoring
+425412,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06359,FY2024-25: Methane monitoring
+425425,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06361,FY2024-25: Methane monitoring
+425436,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06363,FY2024-25: Methane monitoring
+425447,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06208,FY2024-25: Methane monitoring
+425589,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06367,FY2024-25: Methane monitoring
+425648,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06369,FY2024-25: Methane monitoring
+426063,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06371,FY2024-25: Methane monitoring
+426210,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06374,FY2024-25: Methane monitoring
+426219,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06375,FY2024-25: Methane monitoring
+426223,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06373,FY2024-25: Methane monitoring
+426329,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06377,FY2024-25: Methane monitoring
+426333,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06378,FY2024-25: Methane monitoring
+426335,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06379,FY2024-25: Methane monitoring
+426375,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06452,FY2024-25: Methane monitoring
+426436,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06381,FY2024-25: Methane monitoring
+426710,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06385,FY2024-25: Methane monitoring
+426803,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06386,FY2024-25: Methane monitoring
+426959,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06391,FY2024-25: Methane monitoring
+426961,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06393,FY2024-25: Methane monitoring
+426964,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06389,FY2024-25: Methane monitoring
+426966,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06392,FY2024-25: Methane monitoring
+426968,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06390,FY2024-25: Methane monitoring
+426969,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06394,FY2024-25: Methane monitoring
+426971,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06395,FY2024-25: Methane monitoring
+426974,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06388,FY2024-25: Methane monitoring
+426976,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06387,FY2024-25: Methane monitoring
+426987,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06401,FY2024-25: Methane monitoring
+426989,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06398,FY2024-25: Methane monitoring
+426991,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06400,FY2024-25: Methane monitoring
+426992,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06396,FY2024-25: Methane monitoring
+426994,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06399,FY2024-25: Methane monitoring
+427002,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06397,FY2024-25: Methane monitoring
+427127,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06406,FY2024-25: Methane monitoring
+427132,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06405,FY2024-25: Methane monitoring
+427200,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06407,FY2024-25: Methane monitoring
+427201,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06408,FY2024-25: Methane monitoring
+427216,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06409,FY2024-25: Methane monitoring
+427285,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06410,FY2024-25: Methane monitoring
+427339,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06412,FY2024-25: Methane monitoring
+427344,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06415,FY2024-25: Methane monitoring
+427345,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06413,FY2024-25: Methane monitoring
+427352,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06411,FY2024-25: Methane monitoring
+427361,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06420,FY2024-25: Methane monitoring
+427362,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06418,FY2024-25: Methane monitoring
+427365,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06419,FY2024-25: Methane monitoring
+427411,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06425,FY2024-25: Methane monitoring
+427412,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06423,FY2024-25: Methane monitoring
+427414,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06422,FY2024-25: Methane monitoring
+427474,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06426,FY2024-25: Methane monitoring
+427548,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06427,FY2024-25: Methane monitoring
+427551,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06429,FY2024-25: Methane monitoring
+427564,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06431,FY2024-25: Methane monitoring
+427566,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06433,FY2024-25: Methane monitoring
+428008,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06435,FY2024-25: Methane monitoring
+428024,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06438,FY2024-25: Methane monitoring
+428181,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06444,FY2024-25: Methane monitoring
+428185,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06443,FY2024-25: Methane monitoring
+428228,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06449,FY2024-25: Methane monitoring
+428233,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06447,FY2024-25: Methane monitoring
+428234,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06448,FY2024-25: Methane monitoring
+428236,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06445,FY2024-25: Methane monitoring
+428316,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06450,FY2023-24 and FY2024-25: Methane monitoring
+428328,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06326,FY2024-25: Methane monitoring
+428343,Phillips,Yates Bond Claim,PLUG,In Progress,In Progress,05-095-06456,FY2024-25: Methane monitoring
+439184,Phillips,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-095-06467,"FY2024-25: Plugged well, abandoned flowlines In Progress In Progress FY2024-25: Field inspections"
+311791,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12495,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+316205,Rio Blanco,Petrohunter Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+316228,Rio Blanco,Petrohunter Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment, commenced final reclamation; FY2021-22, FY2023-24 and FY2024- 25: Reclamation maintenance and monitoring"
+316612,Rio Blanco,Petrohunter Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Reclamation pre-bid meeting; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+333342,Rio Blanco,Woodard* Sandra K Bond Claim,PLUG,Completed,In Progress,05-103-07101,FY2021-22: Wellhead repair; FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis
+333342,Rio Blanco,Woodard* Sandra K Bond Claim,PLUG,Completed,In Progress,05-103-07362,FY2021-22: Wellhead repair; FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis
+336491,Rio Blanco,Petrohunter Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022-23: Field inspection and pre-bid meeting; FY2023-24: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+336550,Rio Blanco,Woodard* Sandra K Bond Claim,PLUG,Completed,In Progress,05-103-07280,FY2021-22: Wellhead repair; FY2023-24: Plugged well; FY2023-24 and FY2024-25: Sampling and analysis
+396635,Rio Blanco,Unknown Operators - Rangely Field,ESAM,Completed,Completed,,FY2022-23: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+396867,Rio Blanco,Chatham Oil Federal Wells,PLUG,Completed,In Progress,05-103-05347,"FY2024-25: Plugged two wells, sampling and analysis"
+396867,Rio Blanco,Chatham Oil Federal Wells,PLUG,Completed,In Progress,05-103-40269,"FY2024-25: Plugged two wells, sampling and analysis"
+396983,Rio Blanco,Chatham - Pan Am #3,PLUG,Completed,In Progress,05-103-05695,"FY2024-25: Plugged well, sampling and analysis"
+397158,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12401,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+397258,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-06392,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+397326,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12497,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+397326,Rio Blanco,Unknown Operators - Rangely Field,RECL,In Progress,In Progress,,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+397405,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-07199,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+397497,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12562,"FY2024-25: Plugged well, sampling and analysis"
+398629,Rio Blanco,Petrohunter Bond Claim,RECL,In Progress,In Progress,,"FY2019-20: Bradenhead test; FY2020-21: Plugged well, abandoned flowlines, decommissioned production equipment, sampling and analysis for reclamation design; FY2022-23: Commenced final reclamation; FY2024-25: Reclamation maintenance and monitoring"
+398854,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12448,FY2023-24: Plugged four wells; FY2023-24 and FY2024-25: Sampling and analysis
+398854,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12449,FY2023-24: Plugged four wells; FY2023-24 and FY2024-25: Sampling and analysis
+398854,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12450,FY2023-24: Plugged four wells; FY2023-24 and FY2024-25: Sampling and analysis
+398854,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12451,FY2023-24: Plugged four wells; FY2023-24 and FY2024-25: Sampling and analysis
+476971,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12417,FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis
+476971,Rio Blanco,Unknown Operators - Rangely Field,OTHR,Completed,In Progress,,FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis
+478106,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12457,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+478107,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12458,FY2022-23: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+478109,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12455,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+478111,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12456,FY2023-24: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+479218,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12496,FY2023-24: Plugged two wells; FY2023-24 and FY2024-25: Sampling and analysis
+479584,Rio Blanco,Unknown Operators - Rangely Field,PLUG,Completed,In Progress,05-103-12525,FY2022-23: Plugged well; FY2023-24 and FY2024- 25: Sampling and analysis
+316895,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06068,FY2024-25: Methane monitoring
+316896,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06069,FY2024-25: Methane monitoring
+316897,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06070,FY2024-25: Methane monitoring
+316899,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06072,FY2024-25: Methane monitoring
+420896,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06093,FY2024-25: Methane monitoring
+424619,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06094,FY2024-25: Methane monitoring
+426265,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06095,FY2024-25: Methane monitoring
+426322,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06096,FY2024-25: Methane monitoring
+426557,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06097,FY2024-25: Methane monitoring
+426561,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06098,FY2024-25: Methane monitoring
+427091,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06103,FY2024-25: Methane monitoring
+427400,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06104,FY2024-25: Methane monitoring
+427489,Sedgwick,Yates Bond Claim,PLUG,In Progress,In Progress,05-115-06105,FY2024-25: Methane monitoring
+305168,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-22590,"FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Abandoned flowlines, decommissioned production equipment; FY2024-25: Plugged well"
+317747,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-07696,"FY2022-23: Stratigraphy review; FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+318072,Weld,Smith Energy Corp Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Abandoned flowlines, decommissioned production equipment; FY2022- 23 and FY2023-24: Sampling and analysis, FY2023- 24: Plugged well; FY2024-25: Commenced final reclamation"
+318119,Weld,Smith Energy Corp Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Abandoned flowlines, decommissioned production equipment; FY2022- 23 and FY2023-24: Sampling and analysis, FY2023- 24: Plugged well; FY2024-25: Commenced final reclamation"
+318397,Weld,Smith Energy Corp Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Plugged well, abandoned flowlines; FY2022-23 and FY2023-24: Sampling and analysis; FY2024-25: Commenced final reclamation"
+318514,Weld,Painted Pegasus Bond Claim,PLUG;OFFL,Completed,In Progress,05-123-09237,"FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+318841,Weld,Bruce* Jackie Bond Claim,PLUG,Completed,In Progress,05-123-10078,"FY2024-25: Plugged well, abandoned flowlines, sampling and analysis"
+318957,Weld,Smith Energy Corp Bond Claim,RECL,In Progress,In Progress,,"FY2022-23: Plugged well, abandoned flowlines; FY2022-23 and FY2023-24: Sampling and analysis; FY2024-25: Commenced final reclamation"
+319114,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-10708,"FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Abandoned flowlines, decommissioned production equipment; FY2024-25: Plugged well"
+327106,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-14168,"FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Abandoned flowlines, decommissioned production equipment; FY2024-25: Plugged well"
+327562,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-14861,"FY2023-24: Plugged well, abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+327641,Weld,Smith Energy Corp Bond Claim,PLUG;OFFL,Completed,In Progress,05-123-14961,"FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Sampling and analysis"
+327731,Weld,Smith Energy Corp Bond Claim,PLUG;OFFL,In Progress,In Progress,05-123-15082,"FY2022-23: Surface owner notice; FY2023-24: Abandoned flowlines, sampling and analysis; FY2024-25: Wellhead prep for bradenhead test"
+330881,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-19817,"FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Abandoned flowlines, decommissioned production equipment; FY2024-25: Plugged well"
+331254,Weld,Smith Energy Corp Bond Claim,PLUG;DCOM,Completed,In Progress,05-123-20387,"FY2022-23 and FY2023-24: Sampling and analysis; FY2023-24: Abandoned flowlines, decommissioned production equipment; FY2024-25: Plugged well"
+332130,Weld,Smith Energy Corp Bond Claim,PLUG;OFFL,Completed,In Progress,05-123-21877,"FY2023-24: Abandoned flowlines, sampling and analysis; FY2024-25: Plugged well"
+333130,Weld,Painted Pegasus Bond Claim,PLUG;OFFL,Completed,In Progress,05-123-09026,"FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+333133,Weld,Painted Pegasus Bond Claim,PLUG;OFFL,Completed,In Progress,05-123-09195,"FY2023-24: Plugged well, abandoned flowlines; FY2023-24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+405215,Weld,O & E - State #1,RECL,Completed,Completed,,FY2024-25: Passed final reclamation field inspection
+406415,Weld,Hughes* CW - State-Cervi #1,RECL,Completed,Completed,,FY2019-20: Plugged well; FY2024-25: Passed final reclamation field inspection
+475621,Weld,Smith Energy Corp Bond Claim,DCOM,Completed,In Progress,,"FY2023-24: Abandoned flowlines, decommissioned production equipment; FY2022- 23 through FY2024-25: Sampling and analysis"
+475625,Weld,Smith Energy Corp Bond Claim,DCOM,Completed,In Progress,,FY2022-23 through FY2024-25: Sampling and analysis
+475628,Weld,Smith Energy Corp Bond Claim,DCOM,Completed,In Progress,,FY2023-24: Decommissioned production equipment; FY2022-23 through FY2024-25: Sampling and analysis
+484946,Weld,Painted Pegasus Bond Claim,DCOM,Completed,In Progress,,"FY2023-24 and FY2024-25: Decommissioned production equipment, sampling and analysis"
+302959,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-02376,"FY2024-25: Plugged well, sampling and analysis"
+336746,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09364,"FY2024-25: Plugged well, sampling and analysis"
+336813,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09452,"FY2024-25: Plugged well, sampling and analysis"
+336816,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09455,"FY2024-25: Plugged well, sampling and analysis"
+336843,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09486,"FY2024-25: Plugged well, sampling and analysis"
+336852,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09495,"FY2024-25: Plugged well, sampling and analysis"
+336856,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09499,"FY2024-25: Plugged well, sampling and analysis"
+336876,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09529,"FY2024-25: Plugged well, sampling and analysis"
+336914,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09569,"FY2024-25: Plugged well, sampling and analysis"
+336915,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09570,"FY2024-25: Plugged well, sampling and analysis"
+336958,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09613,"FY2024-25: Plugged well, sampling and analysis"
+336966,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09621,"FY2024-25: Plugged well, sampling and analysis"
+337040,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09728,"FY2024-25: Plugged well, sampling and analysis"
+337202,Yuma,Omimex Petroleum Bond Claim,ESAM,In Progress,In Progress,,FY2024-25: Sampling and analysis
+337241,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09954,"FY2024-25: Plugged well, sampling and analysis"
+337242,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09955,"FY2024-25: Plugged well, sampling and analysis"
+337244,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09957,"FY2024-25: Plugged well, sampling and analysis"
+337245,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-09958,"FY2024-25: Plugged well, sampling and analysis"
+337296,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10015,"FY2024-25: Plugged well, sampling and analysis"
+337393,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10151,"FY2024-25: Plugged well, sampling and analysis"
+337397,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10155,"FY2024-25: Plugged well, sampling and analysis"
+337601,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10387,"FY2024-25: Plugged well, sampling and analysis"
+337608,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10396,"FY2024-25: Plugged well, sampling and analysis"
+337609,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10397,"FY2024-25: Plugged well, sampling and analysis"
+337621,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10409,"FY2024-25: Plugged well, sampling and analysis"
+337622,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10410,"FY2024-25: Plugged well, sampling and analysis"
+337889,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10722,"FY2024-25: Plugged well, sampling and analysis"
+337945,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-10790,"FY2024-25: Plugged well, sampling and analysis"
+338263,Yuma,Omimex Petroleum Bond Claim,PLUG;DCOM,In Progress,In Progress,05-125-11149,"FY2024-25: Plugged well, sampling and analysis"

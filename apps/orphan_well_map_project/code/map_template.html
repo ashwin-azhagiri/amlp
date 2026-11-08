@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado Orphaned Well Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*__LEAFLET_CSS__*/</style>
+<style>/*__MC_CSS__*/</style>
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface-0:#f4f3f0; --surface-1:#fcfcfb; --surface-2:#efeeea;
+  --border:#dcdbd6; --county:#e6e5e0; --county-line:#b9b8b2; --county-hover:#d6d5cf;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#7a7974;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --neutral:#a3a29c;
+  --q1:#86b6ef; --q2:#5598e7; --q3:#2a78d6; --q4:#1c5cab; --q5:#0d366b;
+  --ring:#fcfcfb; --accent:#2a78d6;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --surface-0:#111110; --surface-1:#1a1a19; --surface-2:#232321;
+    --border:#34332f; --county:#262624; --county-line:#4a4945; --county-hover:#33322f;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8e88;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --neutral:#6f6e69;
+    --q1:#184f95; --q2:#256abf; --q3:#3987e5; --q4:#6da7ec; --q5:#b7d3f6;
+    --ring:#1a1a19; --accent:#3987e5;
+  }
+}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --surface-0:#111110; --surface-1:#1a1a19; --surface-2:#232321;
+  --border:#34332f; --county:#262624; --county-line:#4a4945; --county-hover:#33322f;
+  --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8e88;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --neutral:#6f6e69;
+  --q1:#184f95; --q2:#256abf; --q3:#3987e5; --q4:#6da7ec; --q5:#b7d3f6;
+  --ring:#1a1a19; --accent:#3987e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100%;display:flex;flex-direction:column}
+header{padding:20px 24px 8px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--text-secondary);margin:0;font-size:13px}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;padding:12px 24px 4px}
+.tile{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:150px}
+.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:12px 24px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-secondary)}
+select,input,button{font:inherit;font-size:13px;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:7px 10px}
+input{min-width:220px}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.seg{display:flex;gap:0}
+.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+main{flex:1;display:grid;grid-template-columns:1fr 340px;gap:12px;padding:0 24px 24px;min-height:560px}
+#mapwrap{position:relative;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:560px}
+#map{position:absolute;inset:0;background:var(--surface-1)}
+.leaflet-container{background:var(--surface-1);font-family:inherit}
+.leaflet-control-zoom a{background:var(--surface-1)!important;color:var(--text-primary)!important;border-color:var(--border)!important}
+.cl{display:flex;align-items:center;justify-content:center;position:relative}
+.cl svg{position:absolute;inset:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+.cl span{position:relative;font-size:11.5px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.marker-cluster-anim .leaflet-marker-icon,.marker-cluster-anim .leaflet-marker-shadow{transition:transform .3s ease-out,opacity .3s ease-in}
+.chk{flex-direction:row!important;align-items:center;gap:6px!important;font-size:13px!important;color:var(--text-primary)!important;padding-bottom:8px}
+.chk input{min-width:0;width:16px;height:16px;margin:0}
+.sbox{position:relative}
+.sbox input{min-width:280px}
+.sugg{position:absolute;z-index:1000;top:calc(100% + 4px);left:0;min-width:100%;width:380px;max-height:340px;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.sugg li{padding:7px 9px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:baseline;color:var(--text-primary)}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--surface-2)}
+.sugg .ty{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--text-muted);width:62px}
+.sugg .lb{font-size:13px}.sugg .sb{font-size:12px;color:var(--text-secondary);margin-left:auto;white-space:nowrap;padding-left:8px}
+.sugg .none{color:var(--text-muted);cursor:default}
+.oplist div{font-size:12.5px;padding:5px 6px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.oplist div:hover{background:var(--surface-2)}
+.upl{display:flex;gap:8px;align-items:end;margin-left:auto}
+.btn-primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary);font-weight:500}
+.btn-link{background:none;border:none;color:var(--accent);padding:7px 4px;text-decoration:underline;text-underline-offset:2px}
+.msg{margin:0 24px 10px;padding:9px 12px;border-radius:8px;font-size:13px;display:none;border:1px solid var(--border);background:var(--surface-1)}
+.msg.err{border-color:#e34948;color:var(--text-primary)}
+.msg.err::before{content:"⚠ ";color:#e34948;font-weight:600}
+.msg.ok::before{content:"✓ ";color:var(--s3);font-weight:600}
+.expanel{margin:0 24px 12px;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:13px}
+.expanel pre{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:12px;max-height:260px;overflow:auto;margin:8px 0}
+.expanel code{font-size:12px}
+.newtag{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--text-primary);color:var(--surface-1);margin-bottom:8px;letter-spacing:.02em}
+.sw.ringed{background:var(--surface-1)!important;box-shadow:0 0 0 2.5px var(--text-primary)}
+.legend{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;max-width:260px}
+.legend .t{font-weight:600;margin-bottom:6px}
+.legend .row{display:flex;align-items:center;gap:8px;margin:3px 0;color:var(--text-primary)}
+.legend .row .n{color:var(--text-muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.sw{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px var(--ring)}
+.tip{position:absolute;z-index:600;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;max-width:260px}
+.tip b{font-weight:600}.tip .m{color:var(--text-secondary)}
+aside{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px;overflow:auto;max-height:calc(100vh - 40px)}
+aside h2{font-size:15px;margin:0 0 2px;font-weight:600}
+aside .api{color:var(--text-secondary);font-variant-numeric:tabular-nums;font-size:12px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin-bottom:14px}
+.kv dt{color:var(--text-secondary)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sec{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.bar{display:grid;grid-template-columns:120px 1fr 32px;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.bar .track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--s1);border-radius:4px}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--text-muted);font-size:13px;line-height:1.5}
+a{color:var(--accent)}
+.note{font-size:11.5px;color:var(--text-muted);padding:0 24px 20px;line-height:1.5}
+#tableview{display:none;padding:0 24px 24px}
+#tableview table{width:100%;border-collapse:collapse;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12.5px}
+#tableview th,#tableview td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;font-variant-numeric:tabular-nums}
+#tableview th{cursor:pointer;color:var(--text-secondary);font-weight:500;background:var(--surface-2);position:sticky;top:0}
+#tableview tbody tr{cursor:pointer}#tableview tbody tr:hover{background:var(--surface-2)}
+.tablewrap{max-height:640px;overflow:auto;border-radius:12px}
+@media (max-width:900px){main{grid-template-columns:1fr}aside{max-height:none}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Colorado orphaned oil &amp; gas wells and sites</h1>
+  <p class="sub">Colorado OWP Annual Site List (Priority Rank, July 1 2025) and USGS 2026 orphaned wells, joined to ECMC inspection, well-status and MIT records · Orphan Well Project, CS 590</p>
+</header>
+<div class="tiles" id="tiles"></div>
+<div class="filters">
+  <label>Show
+    <select id="layer"><option value="sites">Ranked OWP sites (Table 4, July 2025)</option><option value="wells">USGS orphan wells (2026)</option></select>
+  </label>
+  <label>Color by
+    <select id="colorBy"></select>
+  </label>
+  <label id="workWrap">Work
+    <select id="workSel"><option value="">All sites</option><option value="planned">Planned, not started</option><option value="any">Any FY2024-25 work</option><option value="PLUG">Well plugging (PLUG)</option><option value="DCOM">Equipment decommissioning (DCOM)</option><option value="OFFL">Flowline abandonment (OFFL)</option><option value="RECL">Surface reclamation (RECL)</option><option value="EREM">Remediation / sampling (EREM, ESAM)</option></select>
+  </label>
+  <label>County
+    <select id="county"><option value="">All counties</option></select>
+  </label>
+  <label>Search by
+    <select id="searchBy"><option value="all">Any</option><option value="loc">Location ID</option><option value="op">Operator</option><option value="api">API</option></select>
+  </label>
+  <label>Find
+    <div class="sbox"><input id="search" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" placeholder="Location ID, operator, or API">
+    <ul id="sugg" class="sugg" role="listbox" hidden></ul></div>
+  </label>
+  <label class="chk"><input type="checkbox" id="cluster" checked> Group nearby points</label>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vMap" aria-pressed="true">Map</button><button id="vTable" aria-pressed="false">Table</button>
+  </div>
+  <div class="upl">
+    <button id="uplBtn" class="btn-primary">Upload new site (JSON)</button>
+    <input type="file" id="uplFile" accept=".json,application/json" hidden multiple>
+    <button id="exBtn" class="btn-link" aria-expanded="false">Format</button>
+    <button id="clrBtn" class="btn-link" style="display:none">Clear uploads</button>
+  </div>
+</div>
+<div id="uplMsg" class="msg" role="status" aria-live="polite"></div>
+<div id="opChip" class="msg" style="display:none"></div>
+<div id="exPanel" class="expanel" hidden>
+  <b>Upload format.</b> One site as a JSON object, or several sites as an array. <code>lat</code> and <code>lon</code> are required, and so is <code>location_id</code> or <code>name</code>. Any other model input you leave out defaults to 0 for counts or to the training median for continuous fields. Field names match the training table (<code>site_model_table.csv</code>). Optionally include <code>priority_rank</code> (Low/Medium/High) if staff have already ranked the site.
+  <pre id="exJson"></pre>
+  <button id="copyEx">Copy example</button> <span id="copyMsg" style="color:var(--text-muted);font-size:12px;margin-left:6px"></span>
+  <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--text-secondary)">All model input fields</summary><p id="exFields" style="font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.7;color:var(--text-secondary)"></p></details>
+</div>
+<main id="mapview">
+  <div id="mapwrap"><div id="map" role="img" aria-label="Map of Colorado orphaned wells"></div><div class="legend" id="legend"></div><div class="tip" id="tip"></div></div>
+  <aside id="detail"><div class="empty"><b>Select a site or well</b> on the map to see its status, inspection history, and an ECMC facility link.<br><br>Hover a county to see how many orphan wells it has. Zoom with your scroll wheel or the +/− buttons.</div></aside>
+</main>
+<section id="tableview"><div class="tablewrap"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<p class="note">Counts are as of the feature cutoff (__CUTOFF__). "Integrity / environmental record" means at least one Bradenhead, spill, or environmental inspection entry. That shows a record exists, not that an adverse condition was confirmed. The ECMC status shown is the status of record in the Daily Activity Dashboard export and may lag the orphan designation. __RANKNOTE__</p>
+</div>
+<script>/*__LEAFLET_JS__*/</script>
+<script>/*__MC_JS__*/</script>
+<script>const MODEL = /*__MODEL__*/null; const EXAMPLE_SITE = /*__EXAMPLE__*/{};</script>
+<script>
+const SETS = {wells:/*__WELLS__*/[], sites:/*__SITES__*/[]};
+const WORK_NAMES={PLUG:'Well plugging',DCOM:'Equipment decommissioning',OFFL:'Off-location flowline abandonment',ESAM:'Environmental sampling',EREM:'Environmental remediation',RECL:'Surface reclamation',OTHR:'Other work'};
+const wcodes=w=>new Set((w.work||[]).flatMap(t=>t.codes?t.codes.split(';'):[]));
+// Work status: Planned (no work started) / In progress with FY2024-25 tasks / In progress, no FY2024-25 task listed
+const workStatus=w=>w.isNew||!w.siteSt||w.siteSt==='—'?'_n':(w.work&&w.work.length)?(w.work.every(t=>t.task==='Completed')?'done':'active'):w.siteSt==='Planned'?'planned':'ip';
+// Primary work type, most advanced first: plugging > equipment/flowlines > reclamation/remediation
+const workType=w=>{const c=wcodes(w);return c.has('PLUG')?'plug':(c.has('DCOM')||c.has('OFFL'))?'equip':(c.has('RECL')||c.has('EREM')||c.has('ESAM'))?'recl':c.size?'other':'_n'};
+SETS.sites.forEach(w=>{w.apisTxt=(w.apis||[]).join(', ');const c=[...wcodes(w)];w.workTxt=c.join(', ')||'—';w.siteStTxt=w.siteSt});
+let WELLS = SETS.sites, LAYER = 'sites';
+const COUNTIES = /*__COUNTIES__*/{};
+const NEIGHBORS = /*__NEIGHBORS__*/{"type":"FeatureCollection","features":[]};
+const hasRank = () => WELLS.some(w => w.rank), hasPred = () => WELLS.some(w => w.pred);
+const RANKV = {Low:0, Medium:1, High:2};
+
+const css = n => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const STATUS_LABEL = {SI:'Shut in',PR:'Producing (of record)',TA:'Temporarily abandoned',PA:'Plugged & abandoned (of record)',IJ:'Injecting',AC:'Active',DA:'Dry & abandoned',WO:'Waiting on completion'};
+const CLASS_LABEL = {GW:'Gas well',OW:'Oil well',DA:'Dry & abandoned',ERIW:'Enhanced-recovery injection',DSPW:'Disposal well',CBM:'Coalbed methane',LO:'Location'};
+const flagged = w => (w.nBr + w.nSp + w.nEnv) > 0;
+
+// Color modes: categorical capped at 3 slots + neutral "Other" (all-pairs safe), sequential uses one blue ramp.
+const MODES = {
+  status: {label:'ECMC status of record', cats:[['SI','Shut in','--s1'],['PR','Producing (of record)','--s2'],['_o','Other status','--s3']],
+           key:w => (w.st==='SI'||w.st==='PR') ? w.st : '_o'},
+  cls:    {label:'Well class', cats:[['GW','Gas well','--s1'],['OW','Oil well','--s2'],['_o','Other class','--s3']],
+           key:w => (w.cls==='GW'||w.cls==='OW') ? w.cls : '_o'},
+  flag:   {label:'Integrity / environmental record', cats:[['y','Bradenhead, spill, or env. record','--s2'],['n','None on file','--neutral']],
+           key:w => flagged(w) ? 'y' : 'n'},
+  insp:   {label:'Years since last inspection', cats:[['0','Under 1 yr','--q1'],['1','1–2 yrs','--q2'],['2','2–4 yrs','--q3'],['3','4–6 yrs','--q4'],['4','6+ yrs','--q5'],['_n','Never inspected','--neutral']],
+           key:w => w.lastIns==null ? '_n' : w.lastIns<1?'0':w.lastIns<2?'1':w.lastIns<4?'2':w.lastIns<6?'3':'4'},
+};
+MODES.rank = {label:'Colorado Priority Rank', cats:[['Low','Low','--q1'],['Medium','Medium','--q3'],['High','High','--q5'],['_n','Not in ranked list','--neutral']], key:w => w.rank||'_n'};
+MODES.pred = {label:'Model-predicted rank', cats:[['Low','Low','--q1'],['Medium','Medium','--q3'],['High','High','--q5'],['_n','No prediction','--neutral']], key:w => w.pred||'_n'};
+MODES.err = {label:'Model vs. official rank', cats:[['ok','Matches official rank','--s3'],['under','Model ranks lower (review)','--s2'],['over','Model ranks higher','--s1'],['_n','Not ranked / no prediction','--neutral']],
+  key:w => (!w.rank||!w.pred) ? '_n' : w.rank===w.pred ? 'ok' : RANKV[w.pred]<RANKV[w.rank] ? 'under' : 'over'};
+MODES.wstat = {label:'OWP work status', cats:[['active','Work in FY2024-25 (in progress)','--s1'],['done','FY2024-25 tasks completed','--s3'],['ip','In progress, no FY2024-25 task','--s2'],['planned','Planned (not started)','--neutral'],['_n','Uploaded (no status)','--county-line']],
+  key:w=>{const k=workStatus(w);return k}};
+MODES.wtype = {label:'FY2024-25 work type', cats:[['plug','Well plugging','--s1'],['equip','Equipment / flowline removal','--s2'],['recl','Reclamation, remediation, sampling','--s3'],['_n','No FY2024-25 work listed','--neutral']],
+  key:w=>{const k=workType(w);return k==='other'?'_n':k}};
+const LAYER_MODES = {sites:['rank','pred','err','wstat','wtype','flag','insp'], wells:['rank','pred','status','cls','flag','insp']};
+
+const colorSel = document.getElementById('colorBy');
+function fillModes(){const prev=colorSel.value;colorSel.innerHTML='';LAYER_MODES[LAYER].forEach(k=>colorSel.add(new Option(MODES[k].label,k)));if(LAYER_MODES[LAYER].includes(prev))colorSel.value=prev;}
+fillModes();
+
+// ---------- tiles ----------
+const fmt = n => n.toLocaleString('en-US');
+function tiles(list){
+  const ins = list.filter(w=>w.nIns>0).length, fl = list.filter(flagged).length;
+  const c = new Set(list.map(w=>w.county)).size;
+  const pct = n => list.length?Math.round(100*n/list.length)+'%':'—';
+  const T = LAYER==='sites' ? [
+    [fmt(list.length),'ranked sites mapped'],[fmt(list.filter(w=>w.rank==='High').length),'staff-ranked High'],
+    [fmt(list.reduce((a,w)=>a+w.remaining,0)),'wells left to plug'],
+    [pct(list.filter(w=>w.rank&&w.pred===w.rank).length),'model matches staff rank*'],[fmt(c), c===1?'county':'counties']
+  ] : [
+    [fmt(list.length),'orphan wells'],[fmt(new Set(list.filter(w=>w.loc).map(w=>w.loc)).size),'ECMC locations (sites)'],
+    [pct(ins),'have inspection history'],[fmt(fl),'with an integrity / env. record'],[fmt(c), c===1?'county':'counties']
+  ];
+  document.getElementById('tiles').innerHTML = T.map(([v,l])=>`<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+}
+
+// ---------- map ----------
+const map = L.map('map',{zoomSnap:.25,preferCanvas:true,attributionControl:false,minZoom:6,maxZoom:16}).setView([39.0,-105.5],7);
+let countyCount = {};
+const unit = () => LAYER==='sites' ? ['ranked site','ranked sites'] : ['orphan well','orphan wells'];
+const tip = document.getElementById('tip'), wrap = document.getElementById('mapwrap');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const r=wrap.getBoundingClientRect();let x=e.originalEvent.clientX-r.left+14,y=e.originalEvent.clientY-r.top+14;if(x+270>r.width)x-=290;if(y+120>r.height)y-=130;tip.style.left=x+'px';tip.style.top=y+'px';}
+const hideTip=()=>tip.style.display='none';
+// Neighboring states, drawn faintly so the area around Colorado is not blank
+const nbLayer = L.geoJSON(NEIGHBORS,{interactive:false,style:()=>({color:css('--border'),weight:.6,fillColor:css('--surface-2'),fillOpacity:1})}).addTo(map);
+const countyLayer = L.geoJSON(COUNTIES,{style:()=>({color:css('--county-line'),weight:.8,fillColor:css('--county'),fillOpacity:1}),
+  onEachFeature:(f,l)=>{l.on('mousemove',e=>{l.setStyle({fillColor:css('--county-hover')});const n=countyCount[f.properties.name.toUpperCase()]||0;showTip(e,`<b>${f.properties.name} County</b><div class="m">${fmt(n)} ${unit()[n===1?0:1]}</div>`)});
+    l.on('mouseout',()=>{l.setStyle({fillColor:css('--county')});hideTip()});
+    l.on('click',()=>{countySel.value=f.properties.name;apply(true)})}}).addTo(map);
+map.fitBounds(countyLayer.getBounds(),{padding:[10,10]});
+map.setMaxBounds(countyLayer.getBounds().pad(.3));
+
+const countySel = document.getElementById('county');
+
+function fillLayer(){
+  countyCount={}; WELLS.forEach(w=>{const k=(w.county||'').toUpperCase();countyCount[k]=(countyCount[k]||0)+1});
+  const prev=countySel.value; countySel.innerHTML='<option value="">All counties</option>';
+  [...new Set(WELLS.map(w=>w.county))].filter(Boolean).sort().forEach(c=>countySel.add(new Option(`${c} (${countyCount[c.toUpperCase()]})`,c)));
+  countySel.value=[...countySel.options].some(o=>o.value===prev)?prev:'';
+  if(window.__searchReady) buildIndex();
+}
+fillLayer();
+
+let markers=[], selected=null, selRing=null, group=null, COL={}, MODE=null;
+const clusterChk=document.getElementById('cluster');
+// Cluster bubble = donut of the current color categories, sized by count, count in the middle.
+function clusterIcon(c){
+  const ms=c.getAllChildMarkers(), n=ms.length, cnt={};
+  ms.forEach(m=>cnt[m.options.cat]=(cnt[m.options.cat]||0)+1);
+  const size=n<10?30:n<50?38:n<200?46:56, r=size/2-3, w=n<10?5:6, C=2*Math.PI*(r-w/2);
+  let off=0, arcs='';
+  MODE.cats.forEach(([k])=>{const v=cnt[k];if(!v)return;const len=C*v/n;
+    arcs+=`<circle r="${r-w/2}" cx="${size/2}" cy="${size/2}" fill="none" stroke="${COL[k]}" stroke-width="${w}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=len;});
+  const fs=n<1000?(size<40?11.5:13):11;
+  const svg=`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle r="${r}" cx="${size/2}" cy="${size/2}" fill="${css('--surface-1')}" stroke="${css('--ring')}" stroke-width="2"/>${arcs}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Inter,system-ui,sans-serif" font-size="${fs}" font-weight="600" fill="${css('--text-primary')}">${fmt(n)}</text></svg>`;
+  return L.divIcon({html:`<div class="cl" style="width:${size}px;height:${size}px" aria-label="${n} points">${svg}</div>`,className:'',iconSize:[size,size]});
+}
+function clusterTip(e){
+  const ms=e.layer.getAllChildMarkers(), cnt={}; ms.forEach(m=>cnt[m.options.cat]=(cnt[m.options.cat]||0)+1);
+  showTip(e,`<b>${fmt(ms.length)} ${unit()[ms.length===1?0:1]}</b><div class="m">Click to zoom in</div>`+MODE.cats.filter(([k])=>cnt[k]).map(([k,l])=>`<div style="display:flex;gap:6px;align-items:center;margin-top:3px"><span class="sw" style="background:${COL[k]}"></span>${l}<span class="m" style="margin-left:auto">${fmt(cnt[k])}</span></div>`).join(''));
+}
+function radius(){const z=map.getZoom();return z<8?4:z<10?5:z<12?6.5:8}
+function draw(){
+  if(group){group.remove();group=null} markers.forEach(m=>m.remove()); markers=[];
+  const mode=MODES[colorSel.value], col={}; mode.cats.forEach(([k,,v])=>col[k]=css(v)); MODE=mode; COL=col;
+  if(clusterChk.checked){
+    group=L.markerClusterGroup({maxClusterRadius:z=>z<9?50:z<11?35:20,disableClusteringAtZoom:12,spiderfyOnMaxZoom:false,
+      showCoverageOnHover:false,iconCreateFunction:clusterIcon,chunkedLoading:true});
+    group.on('clustermouseover',clusterTip); group.on('clustermouseout',hideTip); group.on('clusterclick',hideTip);
+  }
+  const list=current();
+  // draw neutral/"none" first so highlighted categories sit on top
+  const order=k=>k.startsWith('_')||k==='n'?0:1;
+  list.slice().sort((a,b)=>order(mode.key(a))-order(mode.key(b))).forEach(w=>{
+    const k=mode.key(w);
+    const m=L.circleMarker([w.lat,w.lon],w.isNew
+      ? {radius:radius()+3,color:css('--text-primary'),weight:3,fillColor:col[k],fillOpacity:1,cat:k,isNew:true}
+      : {radius:radius(),color:css('--ring'),weight:1.5,fillColor:col[k],fillOpacity:.95,cat:k});
+    if(!group||w.isNew) m.addTo(map);
+    m.on('mousemove',e=>showTip(e,`<b>${esc(w.name)||'(unnamed)'}</b><div class="m">${w.api} · ${esc(w.county)}</div>${w.rank?`<div class="m">Staff rank ${w.rank}${w.pred?` · model ${w.pred}`:''}</div>`:''}<div>${mode.cats.find(c=>c[0]===k)[1]}</div>`));
+    m.on('mouseout',hideTip); m.on('click',()=>select(w)); markers.push(m);
+  });
+  if(group){group.addLayers(markers.filter(m=>!m.options.isNew));group.addTo(map);markers.filter(m=>m.options.isNew).forEach(m=>m.bringToFront());}
+  legend(list,mode,col); tiles(list); if(tableOn) table(list);
+}
+clusterChk.addEventListener('change',()=>draw());
+function legend(list,mode,col){
+  const cnt={}; list.forEach(w=>{const k=mode.key(w);cnt[k]=(cnt[k]||0)+1});
+  const nNew=list.filter(w=>w.isNew).length;
+  document.getElementById('legend').innerHTML=`<div class="t">${mode.label}</div>`+mode.cats.filter(([k])=>cnt[k]).map(([k,l])=>`<div class="row"><span class="sw" style="background:${col[k]}"></span>${l}<span class="n">${fmt(cnt[k]||0)}</span></div>`).join('')
+    +(nNew?`<div class="row" style="margin-top:6px"><span class="sw ringed"></span>Uploaded site (ring)<span class="n">${nNew}</span></div>`:'');
+}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let opFilter=null;
+const workSel=document.getElementById('workSel');
+function workOk(w){const v=workSel.value;if(!v||LAYER!=='sites')return true;if(v==='planned')return workStatus(w)==='planned';
+  const c=wcodes(w);if(v==='any')return c.size>0;if(v==='EREM')return c.has('EREM')||c.has('ESAM');return c.has(v)}
+function current(){const c=countySel.value;let l=c?WELLS.filter(w=>w.county===c):WELLS;if(workSel.value&&LAYER==='sites')l=l.filter(workOk);return opFilter?l.filter(w=>opFilter.has(w)):l}
+function apply(zoom){draw(); if(zoom){const l=current(); if(l.length) map.fitBounds(L.latLngBounds(l.map(w=>[w.lat,w.lon])).pad(.25),{maxZoom:11});}}
+map.on('zoomend',()=>{const r=radius();markers.forEach(m=>m.setRadius(m.options.isNew?r+3:r));if(selRing)selRing.setRadius(r+5)});
+
+function select(w){
+  selected=w; if(selRing) selRing.remove();
+  if(group&&map.getZoom()<12){const m=markers.find(m=>m.getLatLng().lat===w.lat&&m.getLatLng().lng===w.lon);if(m&&group.getVisibleParent(m)!==m)map.setView([w.lat,w.lon],12);}
+  selRing=L.circleMarker([w.lat,w.lon],{radius:radius()+5,color:css('--text-primary'),weight:2,fill:false,interactive:false}).addTo(map);
+  const isSite=LAYER==='sites';
+  const site=(!isSite&&w.loc)?WELLS.filter(x=>x.loc===w.loc):[w];
+  const probs = w.pH!=null&&w.pL!=null ? `<div class="sec">Model probabilities</div>`+[['Low',w.pL],['Medium',w.pM],['High',w.pH]].map(([l,v])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill" style="width:${100*v}%"></div></div><span class="num">${Math.round(100*v)}%</span></div>`).join('') : '';
+  const max=Math.max(1,w.nIns,w.nCA,w.nStorm);
+  const bar=(l,v)=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.max(v?4:0,100*v/max)}%"></div></div><span class="num">${v}</span></div>`;
+  document.getElementById('detail').innerHTML=`
+    ${w.isNew?'<span class="newtag">UPLOADED SITE</span>':''}
+    <h2>${esc(w.name)||'(unnamed)'}</h2><div class="api">${isSite?w.api:'API '+w.api+(w.loc?` · Location ${w.loc}`:'')}</div>
+    <dl class="kv">
+      <dt>Colorado Priority Rank</dt><dd><b>${w.rank||(w.isNew?'Not yet ranked':'Not in July 2025 list')}</b></dd>
+      <dt>Model prediction*</dt><dd><b>${w.pred||'—'}</b></dd>
+      <dt>County</dt><dd>${esc(w.county)||'—'}</dd>
+      ${isSite?`<dt>Basin</dt><dd>${esc(w.basin)}</dd><dt>Wells left to plug</dt><dd>${w.remaining}</dd><dt>Wells seen in inspections</dt><dd>${w.nWells}</dd><dt>Km to nearest city</dt><dd>${w.kmCity??'—'}</dd>`
+        :`<dt>Status of record</dt><dd>${STATUS_LABEL[w.st]||w.st||'—'}</dd><dt>Well class</dt><dd>${CLASS_LABEL[w.cls]||w.cls||'—'}</dd><dt>Years in status</dt><dd>${w.yrsSt??'—'}</dd>`}
+      <dt>Last operator</dt><dd>${esc(w.op)||'—'}</dd>
+      ${isSite&&w.apis&&w.apis.length?`<dt>Well API${w.apis.length>1?'s':''}</dt><dd>${w.apis.slice(0,6).map(esc).join('<br>')}${w.apis.length>6?`<br>+${w.apis.length-6} more`:''}</dd>`:''}
+      <dt>Within a municipality</dt><dd>${w.muni?'Yes':'No'}</dd>
+    </dl>${probs}
+    ${isSite&&!w.isNew?`<div class="sec">OWP work</div>
+      <dl class="kv" style="margin-bottom:6px"><dt>Site status (July 2025 list)</dt><dd>${esc(w.siteSt)}</dd></dl>
+      ${(w.work&&w.work.length)?w.work.map(t=>`<div style="font-size:12.5px;margin:6px 0;padding:8px 10px;background:var(--surface-2);border-radius:8px">
+        <div style="display:flex;justify-content:space-between;gap:8px"><b>${t.codes?t.codes.split(';').map(c=>WORK_NAMES[c]||c).join(', '):'Work'}</b><span style="color:var(--text-secondary);white-space:nowrap">${esc(t.task)}</span></div>
+        <div style="color:var(--text-secondary);margin-top:2px">${esc(t.proj)}</div>${t.com?`<div style="margin-top:4px">${esc(t.com)}</div>`:''}</div>`).join('')
+        :`<p style="font-size:12.5px;color:var(--text-secondary);margin:4px 0">${w.siteSt==='Planned'?'No work started yet (planned).':'No FY2024-25 task listed; work may be from earlier years.'}</p>`}
+      <p style="font-size:11px;color:var(--text-muted);margin:4px 0 0">Source: JBC FY2026-27 briefing, Table 1 (FY2024-25 work) and Table 4.</p>`:''}
+    <div class="sec">Inspection history</div>
+    ${bar('Inspections',w.nIns)}${bar('Corrective-action docs',w.nCA)}${bar('Stormwater entries',w.nStorm)}
+    <dl class="kv" style="margin-top:10px">
+      <dt>Years since last inspection</dt><dd>${w.lastIns??(w.nIns>0?'—':'Never inspected')}</dd>
+      <dt>Bradenhead entries</dt><dd>${w.nBr}</dd>
+      <dt>Spill entries</dt><dd>${w.nSp}</dd>
+      <dt>Environmental entries</dt><dd>${w.nEnv}</dd>
+      <dt>MIT tests</dt><dd>${w.nMit}</dd>
+      <dt>Mentions of leak / venting</dt><dd>${w.kwLeak} / ${w.kwVent}</dd>
+    </dl>
+    ${site.length>1?`<div class="sec">Same site (${site.length} wells)</div>`+site.map(s=>`<div style="font-size:12.5px;margin:3px 0">${s===w?'<b>':''}${s.api} ${esc(s.name)}${s===w?'</b>':''}</div>`).join(''):''}
+    ${w.url?`<p style="margin-top:14px;font-size:13px"><a href="${w.url}" target="_blank" rel="noopener">Open ECMC facility detail ↗</a></p>`:''}
+    ${w.isNew?`<div class="sec">Inputs</div><p style="font-size:12.5px;margin:0;color:var(--text-secondary)">${w.provided} of ${MODEL.spec.numeric.length} model inputs provided${w.basin?', plus basin':''}. The rest were set to 0 (counts) or the training median (continuous fields).${w.kmAuto?' Distance to nearest city was computed from lat/lon.':''}${w.unknown.length?`<br>Ignored unrecognized fields: <code>${esc(w.unknown.join(', '))}</code>`:''}</p>`:''}
+    <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px">${w.isNew?`*Scored in your browser by an ${MODEL.trees.length}-tree random forest trained on ${fmt(MODEL.trained_on)} staff-ranked sites (CV macro F1 ${MODEL.cv_macro_f1}). Decision support only, not a ranking.`:'*Out-of-fold prediction: made by a model that did not see this site in training. Decision support only.'}</p>`;
+}
+
+// ---------- search: Location ID, operator, or API ----------
+const searchIn=document.getElementById('search'), suggEl=document.getElementById('sugg'), searchBy=document.getElementById('searchBy');
+const opName=o=>String(o||'').replace(/\s*-\s*\d+\s*$/,'').trim();
+const opNum=o=>(String(o||'').match(/-\s*(\d+)\s*$/)||[])[1]||'';
+const titleCase=t=>t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+let IDX={loc:[],api:[],op:[]}, opHL=null;
+function buildIndex(){
+  IDX={loc:[],api:[],op:[]}; const ops={};
+  WELLS.forEach(w=>{
+    if(w.loc!=null) IDX.loc.push({key:String(w.loc),w});
+    const apis=LAYER==='sites'?(w.apis||[]):[w.api];
+    apis.forEach(a=>IDX.api.push({key:a.replace(/\D/g,''),api:a,w}));
+    const n=opName(w.op); if(n){const k=n.toUpperCase();(ops[k]=ops[k]||{name:titleCase(n),num:opNum(w.op),ws:[]}).ws.push(w);}
+  });
+  IDX.op=Object.values(ops);
+  searchIn.placeholder={all:'Location ID, operator, or API',loc:'Location ID, e.g. 311791',op:'Operator name or number',api:'API, e.g. 05-103-06072'}[searchBy.value];
+}
+buildIndex(); window.__searchReady=true;
+function score(key,q){return key===q?0:key.startsWith(q)?1:key.includes(q)?2:-1}
+function findMatches(raw){
+  const q=raw.trim(), ql=q.toLowerCase(), by=searchBy.value; if(!q) return [];
+  let digits=q.replace(/\D/g,''); const out=[];
+  if((by==='all'||by==='loc')&&digits.length>=3&&/^\s*(loc(ation)?\s*(id)?\s*[:#]?\s*)?\d+\s*$/i.test(q))
+    IDX.loc.forEach(e=>{const sc=score(e.key,digits);if(sc>=0)out.push({ty:'loc',sc,w:e.w,label:e.key,sub:`${e.w.name||''}${e.w.county?' · '+e.w.county:''}`})});
+  if((by==='all'||by==='api')&&digits.length>=4){
+    // accept 05-103-06072, 0510306072, 05103060720000 (14-digit), or county-sequence 103-06072
+    let d=digits.length>10&&digits.startsWith('05')?digits.slice(0,10):digits;
+    const seen=new Set();
+    IDX.api.forEach(e=>{let sc=score(e.key,d); if(sc<0&&d.length===8) sc=score(e.key,'05'+d)>=0?1:-1;
+      if(sc>=0){const id=e.api+'|'+(e.w.loc??e.w.api); if(seen.has(id))return; seen.add(id);
+        out.push({ty:'api',sc:sc+.5,w:e.w,label:e.api,sub:LAYER==='sites'?`→ Location ${e.w.loc}${e.w.county?' · '+e.w.county:''}`:`${e.w.name||''}${e.w.loc?' · Loc '+e.w.loc:''}`})}});
+  }
+  if(by==='all'||by==='op'){
+    IDX.op.forEach(o=>{let sc=score(o.name.toLowerCase(),ql); if(sc<0&&digits&&digits===o.num) sc=0;
+      if(sc<0) sc=o.name.toLowerCase().split(/\s+/).some(t=>t.startsWith(ql))&&ql.length>=2?1.5:-1;
+      if(sc>=0&&(ql.length>=2||digits)) out.push({ty:'op',sc:sc+.2,op:o,label:o.name,sub:`${o.ws.length} ${LAYER==='sites'?(o.ws.length===1?'site':'sites'):(o.ws.length===1?'well':'wells')}${o.num?' · #'+o.num:''}`})});
+  }
+  return out.sort((a,b)=>a.sc-b.sc||a.label.localeCompare(b.label)).slice(0,10);
+}
+let SUG=[], active=-1;
+function renderSugg(){
+  const q=searchIn.value.trim(); if(!q){suggEl.hidden=true;searchIn.setAttribute('aria-expanded','false');return}
+  SUG=findMatches(q); active=SUG.length?0:-1;
+  const T={loc:'Location',api:'API',op:'Operator'};
+  suggEl.innerHTML=SUG.length?SUG.map((m,i)=>`<li role="option" id="sg${i}" data-i="${i}" aria-selected="${i===active}"><span class="ty">${T[m.ty]}</span><span class="lb">${esc(m.label)}</span><span class="sb">${esc(m.sub)}</span></li>`).join('')
+    :`<li class="none">No ${searchBy.value==='all'?'location, operator, or API':({loc:'Location ID',op:'operator',api:'API'})[searchBy.value]} matches “${esc(q)}” in ${LAYER==='sites'?'ranked sites':'USGS wells'}</li>`;
+  suggEl.hidden=false; searchIn.setAttribute('aria-expanded','true');
+}
+function hl(){[...suggEl.querySelectorAll('li[data-i]')].forEach((li,i)=>{li.setAttribute('aria-selected',i===active);if(i===active)li.scrollIntoView({block:'nearest'})})}
+function closeSugg(){suggEl.hidden=true;searchIn.setAttribute('aria-expanded','false')}
+function clearOpHL(){if(opHL){opHL.remove();opHL=null} if(opFilter){opFilter=null;document.getElementById('opChip').style.display='none';draw();}}
+function goTo(w,keep){if(!keep)clearOpHL(); if(countySel.value&&countySel.value!==w.county){countySel.value='';draw();} if(tableOn)setView(false); map.setView([w.lat,w.lon],12); select(w);}
+function choose(m){
+  closeSugg(); if(!m) return;
+  if(m.ty!=='op'){searchIn.value=(m.ty==='loc'?'Location ':'API ')+m.label; goTo(m.w); return;}
+  searchIn.value=m.op.name; const ws=m.op.ws;
+  if(ws.length===1){goTo(ws[0]);return}
+  if(countySel.value){countySel.value='';draw();} if(tableOn)setView(false);
+  clearOpHL(); if(selRing){selRing.remove();selRing=null} selected=null;
+  opFilter=new Set(ws); draw();
+  const chip=document.getElementById('opChip'); chip.style.display='block';
+  chip.innerHTML=`Showing only <b>${esc(m.op.name)}</b> (${ws.length} ${LAYER==='sites'?'sites':'wells'}). <button class="btn-link" id="opClear">Show all</button>`;
+  document.getElementById('opClear').onclick=()=>{clearOpHL();searchIn.value=''};
+  map.fitBounds(L.latLngBounds(ws.map(w=>[w.lat,w.lon])).pad(.3),{maxZoom:12});
+  const rk={High:0,Medium:1,Low:2}; const sorted=ws.slice().sort((a,b)=>(rk[a.rank]??3)-(rk[b.rank]??3)||String(a.api).localeCompare(String(b.api)));
+  const cnt=r=>ws.filter(w=>w.rank===r).length;
+  document.getElementById('detail').innerHTML=`<h2>${esc(m.op.name)}</h2><div class="api">Operator${m.op.num?' #'+m.op.num:''} · ${ws.length} ${LAYER==='sites'?'sites':'wells'} (map filtered to this operator)</div>
+    <dl class="kv"><dt>Staff-ranked High</dt><dd>${cnt('High')}</dd><dt>Medium</dt><dd>${cnt('Medium')}</dd><dt>Low</dt><dd>${cnt('Low')}</dd><dt>Counties</dt><dd>${esc([...new Set(ws.map(w=>w.county))].filter(Boolean).join(', '))}</dd></dl>
+    <div class="sec">${LAYER==='sites'?'Sites':'Wells'}</div><div class="oplist">${sorted.map(w=>`<div data-i="${WELLS.indexOf(w)}"><span>${esc(w.api)}${LAYER==='wells'?' '+esc(w.name):''}</span><span style="color:var(--text-secondary)">${w.rank||'—'}${w.pred?' / model '+w.pred:''}</span></div>`).join('')}</div>`;
+  document.querySelector('.oplist').addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d)goTo(WELLS[+d.dataset.i],true)});
+}
+searchIn.addEventListener('input',renderSugg);
+searchIn.addEventListener('focus',()=>{if(searchIn.value.trim())renderSugg()});
+searchIn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){if(suggEl.hidden)renderSugg();else if(SUG.length){active=(active+1)%SUG.length;hl()}e.preventDefault()}
+  else if(e.key==='ArrowUp'){if(SUG.length){active=(active-1+SUG.length)%SUG.length;hl()}e.preventDefault()}
+  else if(e.key==='Enter'){e.preventDefault(); if(suggEl.hidden)renderSugg(); choose(SUG[active>=0?active:0])}
+  else if(e.key==='Escape'){closeSugg()}
+});
+searchIn.addEventListener('search',()=>{if(!searchIn.value){closeSugg();clearOpHL()}});
+suggEl.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(li){e.preventDefault();choose(SUG[+li.dataset.i])}});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))closeSugg()});
+searchBy.addEventListener('change',()=>{buildIndex();if(searchIn.value.trim())renderSugg();searchIn.focus()});
+map.on('zoomend',()=>{if(opHL)opHL.eachLayer(l=>l.setRadius(radius()+5))});
+colorSel.addEventListener('change',()=>draw());
+workSel.addEventListener('change',()=>{const l=current();draw();if(l.length&&workSel.value)map.fitBounds(L.latLngBounds(l.map(w=>[w.lat,w.lon])).pad(.15),{maxZoom:10})});
+const syncWork=()=>{document.getElementById('workWrap').style.display=LAYER==='sites'?'':'none'};
+document.getElementById('layer').addEventListener('change',e=>{clearOpHL();closeSugg();LAYER=e.target.value;WELLS=SETS[LAYER];selected=null;if(selRing){selRing.remove();selRing=null}
+  document.getElementById('detail').innerHTML='<div class="empty"><b>Select a point</b> on the map to see its details.</div>';fillModes();fillLayer();fillHead();syncWork();apply(!!countySel.value)});
+countySel.addEventListener('change',()=>apply(true));
+
+// ---------- table view ----------
+let tableOn=false, sortKey='county', sortDir=1;
+const COLSETS={sites:[['api','Location'],['name','Operator'],['apisTxt','Well APIs'],['county','County'],['basin','Basin'],['remaining','Wells to plug'],['siteStTxt','Site status'],['workTxt','FY25 work'],['nIns','Inspections'],['lastIns','Yrs since insp.'],['nBr','Bradenhead'],['nSp','Spill'],['rank','Staff rank'],['pred','Predicted'],['pH','P(High)']],
+  wells:[['api','API'],['name','Well name'],['county','County'],['st','Status'],['cls','Class'],['nIns','Inspections'],['lastIns','Yrs since insp.'],['nBr','Bradenhead'],['nSp','Spill'],['nEnv','Env.'],['rank','Staff rank'],['pred','Predicted']]};
+let COLS=COLSETS.sites;
+const fillHead=()=>{COLS=COLSETS[LAYER];document.getElementById('thead').innerHTML=COLS.map(([k,l])=>`<th data-k="${k}">${l}</th>`).join('')};fillHead();
+document.getElementById('thead').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;sortDir=k===sortKey?-sortDir:1;sortKey=k;table(current())});
+function table(list){
+  const s=list.slice().sort((a,b)=>{const x=a[sortKey]??-1,y=b[sortKey]??-1;return (x>y?1:x<y?-1:0)*sortDir});
+  document.getElementById('tbody').innerHTML=s.map((w,i)=>`<tr data-i="${WELLS.indexOf(w)}">`+COLS.map(([k])=>`<td>${esc(w[k]??'—')}</td>`).join('')+'</tr>').join('');
+}
+document.getElementById('tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const w=WELLS[+tr.dataset.i];setView(false);map.setView([w.lat,w.lon],12);select(w)});
+function setView(t){tableOn=t;document.getElementById('vMap').setAttribute('aria-pressed',!t);document.getElementById('vTable').setAttribute('aria-pressed',t);
+  document.getElementById('mapview').style.display=t?'none':'grid';document.getElementById('tableview').style.display=t?'block':'none';if(t)table(current());else setTimeout(()=>map.invalidateSize(),0)}
+document.getElementById('vMap').onclick=()=>setView(false);document.getElementById('vTable').onclick=()=>setView(true);
+
+// re-theme on OS scheme change
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{nbLayer.setStyle({color:css('--border'),fillColor:css('--surface-2')});countyLayer.setStyle({color:css('--county-line'),fillColor:css('--county')});draw();if(selected)select(selected)});
+// ---------- upload: score new sites in the browser ----------
+const CITIES=[[39.739,-104.990],[38.834,-104.821],[39.729,-104.832],[40.585,-105.084],[39.705,-105.081],[39.868,-104.972],[40.423,-104.709],[38.254,-104.609],[40.015,-105.270],[40.167,-105.102],[40.398,-105.075],[39.064,-108.551],[39.985,-104.821],[37.275,-107.880]];
+const ALIAS={latitude:'lat',longitude:'lon',lng:'lon',remaining_wells:'remaining_wells_to_plug',wells_to_plug:'remaining_wells_to_plug'};
+const META=new Set(['location_id','name','operator','county','basin','priority_rank','site_status','snapshot_date','apis','api']);
+function kmNearest(lat,lon){const p=Math.PI/180;return Math.min(...CITIES.map(([a,b])=>{const h=Math.sin((a-lat)*p/2)**2+Math.cos(lat*p)*Math.cos(a*p)*Math.sin((b-lon)*p/2)**2;return 12742*Math.asin(Math.sqrt(h))}))}
+function num(v){if(v===null||v===undefined||v==='')return NaN;if(typeof v==='boolean')return v?1:0;const n=Number(v);return Number.isFinite(n)?n:NaN}
+function scoreSite(raw){
+  const r={}; Object.entries(raw).forEach(([k,v])=>r[ALIAS[k]||k]=v);
+  const lat=num(r.lat), lon=num(r.lon);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)) throw new Error('needs numeric "lat" and "lon"');
+  if(lat<36.9||lat>41.1||lon<-109.1||lon>-102.0) throw new Error(`lat/lon (${lat}, ${lon}) is outside Colorado`);
+  if(r.location_id==null&&!r.name) throw new Error('needs "location_id" or "name"');
+  const sp=MODEL.spec, vals={}; let provided=0, kmAuto=false;
+  if(!Number.isFinite(num(r.km_to_nearest_city))){r.km_to_nearest_city=kmNearest(lat,lon);kmAuto=true;}
+  sp.numeric.forEach(f=>{let v=num(r[f]); if(Number.isFinite(v)&&!(f==='km_to_nearest_city'&&kmAuto)) provided++;
+    if(f in sp.medians){vals[f+'__missing']=Number.isFinite(v)?0:1; if(!Number.isFinite(v)) v=sp.medians[f];} else if(!Number.isFinite(v)) v=0;
+    vals[f]=v;});
+  sp.basins.forEach(b=>vals['basin='+b]=(r.basin===b)?1:0);
+  const x=MODEL.columns.map(c=>Math.fround(vals[c]));
+  const P=new Array(MODEL.classes.length).fill(0);
+  for(const t of MODEL.trees){let n=0;while(t.l[n]!==-1) n = x[t.f[n]]<=t.t[n]?t.l[n]:t.r[n]; t.v[n].forEach((p,i)=>P[i]+=p/MODEL.trees.length);}
+  const pr=Object.fromEntries(MODEL.classes.map((c,i)=>[c,P[i]]));
+  const pred=MODEL.classes[P.indexOf(Math.max(...P))];
+  const unknown=Object.keys(r).filter(k=>!META.has(k)&&!sp.numeric.includes(k));
+  const rank=['Low','Medium','High'].includes(r.priority_rank)?r.priority_rank:null;
+  const g=k=>Number.isFinite(num(r[k]))?num(r[k]):0;
+  return {isNew:true, api:`Uploaded · ${r.location_id!=null?'Location '+r.location_id:esc(r.name)}`, loc:r.location_id??null,
+    name:String(r.name||(r.operator?String(r.operator).replace(/\s*-\s*\d+$/,''):'')||('Location '+r.location_id)), op:String(r.operator||''),
+    lat, lon, county:r.county?String(r.county).replace(/\b\w/g,c=>c.toUpperCase()).replace(/\B\w/g,c=>c.toLowerCase()):'', basin:r.basin||'',
+    remaining:g('remaining_wells_to_plug'), siteSt:r.site_status||'—', nIns:g('n_inspections'),
+    lastIns:Number.isFinite(num(r.years_since_last_insp))?num(r.years_since_last_insp):null,
+    nCA:g('n_corrective_docs'), nEnv:g('n_environmental_docs'), nSp:g('n_spill_docs'), nBr:g('n_bradenhead_docs'),
+    nMit:g('n_mit'), nStorm:g('n_stormwater_docs'), kwLeak:g('kw_leak'), kwVent:g('kw_vent'), muni:!!g('in_municipality'),
+    kmCity:Math.round(r.km_to_nearest_city), nWells:g('n_wells_seen'), rank, pred,
+    apis:(Array.isArray(r.apis)?r.apis:r.api?[r.api]:[]).map(String), get apisTxt(){return this.apis.join(', ')},
+    pL:+pr.Low.toFixed(2), pM:+pr.Medium.toFixed(2), pH:+pr.High.toFixed(2), url:null, provided, kmAuto, unknown};
+}
+const msgEl=document.getElementById('uplMsg');
+function msg(text,kind){msgEl.className='msg '+kind;msgEl.innerHTML=text;msgEl.style.display='block'}
+async function handleFiles(files){
+  const added=[], errs=[];
+  for(const f of files){
+    let data; try{data=JSON.parse(await f.text())}catch(e){errs.push(`${esc(f.name)}: not valid JSON (${esc(e.message)})`);continue}
+    const items=Array.isArray(data)?data:Array.isArray(data?.sites)?data.sites:[data];
+    items.forEach((it,i)=>{ if(!it||typeof it!=='object'){errs.push(`${esc(f.name)} item ${i+1}: not an object`);return}
+      try{added.push(scoreSite(it))}catch(e){errs.push(`${esc(f.name)}${items.length>1?` item ${i+1}`:''}: ${esc(e.message)}`)} });
+  }
+  if(added.length){
+    SETS.sites.push(...added);
+    if(LAYER!=='sites'){document.getElementById('layer').value='sites';LAYER='sites';WELLS=SETS.sites;fillModes();fillHead();}
+    if(colorSel.value!=='err') colorSel.value='pred';
+    countySel.value=''; fillLayer(); setView(false); draw();
+    const last=added[added.length-1];
+    if(added.length===1) map.setView([last.lat,last.lon],10); else map.fitBounds(L.latLngBounds(added.map(w=>[w.lat,w.lon])).pad(.4),{maxZoom:10});
+    select(last); document.getElementById('clrBtn').style.display='';
+  }
+  const ok=added.length?`Added ${added.length} site${added.length>1?'s':''}: `+added.slice(0,4).map(w=>`<b>${esc(w.name)}</b> → predicted <b>${w.pred}</b> (${Math.round(100*Math.max(w.pL,w.pM,w.pH))}%)`).join('; ')+(added.length>4?'; …':''):'';
+  if(errs.length) msg((ok?ok+'<br>':'')+'Skipped: '+errs.slice(0,5).join('; ')+(errs.length>5?` (+${errs.length-5} more)`:''),'err');
+  else msg(ok,'ok');
+}
+const fileIn=document.getElementById('uplFile');
+document.getElementById('uplBtn').onclick=()=>fileIn.click();
+fileIn.addEventListener('change',()=>{if(fileIn.files.length)handleFiles([...fileIn.files]);fileIn.value=''});
+// drag-and-drop a JSON file onto the map
+wrap.addEventListener('dragover',e=>{e.preventDefault()});
+wrap.addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(f=>/json$/i.test(f.name)||f.type.includes('json'));if(f.length)handleFiles(f);else msg('Drop a .json file to add a site.','err')});
+document.getElementById('clrBtn').onclick=()=>{SETS.sites=SETS.sites.filter(w=>!w.isNew);if(LAYER==='sites')WELLS=SETS.sites;
+  if(selected?.isNew){selected=null;if(selRing){selRing.remove();selRing=null}document.getElementById('detail').innerHTML='<div class="empty"><b>Select a point</b> on the map to see its details.</div>'}
+  fillLayer();draw();document.getElementById('clrBtn').style.display='none';msg('Cleared uploaded sites.','ok')};
+const exPanel=document.getElementById('exPanel'), exBtn=document.getElementById('exBtn');
+document.getElementById('exJson').textContent=JSON.stringify(EXAMPLE_SITE,null,2);
+document.getElementById('exFields').textContent=['location_id','name','operator','county','basin ('+MODEL.spec.basins.join(' / ')+')','priority_rank (optional)'].concat(MODEL.spec.numeric).join(' · ');
+exBtn.onclick=()=>{exPanel.hidden=!exPanel.hidden;exBtn.setAttribute('aria-expanded',!exPanel.hidden)};
+document.getElementById('copyEx').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(EXAMPLE_SITE,null,2));document.getElementById('copyMsg').textContent='Copied. Paste it into a .json file and upload it.'}catch(e){document.getElementById('copyMsg').textContent='Copy was blocked. Select the text above instead.'}};
+draw();
+</script>
+</body>
+</html>

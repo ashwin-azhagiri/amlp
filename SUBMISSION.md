@@ -115,4 +115,9 @@ team handoff ZIP.
 The roughly 4.6 GiB `data/amlp.sqlite` warehouse stays on disk and is excluded
 from Git, along with its sidecars, `.venv`, Python caches and browser sessions.
 The personal root `HANDOFF.md` and `PLAN.md` live outside Git. The model and
-inference data remain available directly in the repository. This snapshot is local.
+inference data remain available directly in the repository.
+
+The [second teammate's priority map](apps/orphan_well_map_project/README.md)
+arrived after the original freeze and was added as a backdated Midterm follow-up. The [original ZIP](archives/incoming/orphan_well_code.zip)
+is preserved alongside the extracted files. The map ships its own browser model
+and training results, which are separate from the frozen `latest_v1` evaluation.

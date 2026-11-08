@@ -1,0 +1,22 @@
+|--- num__lon <= -103.10
+|   |--- num__remaining_wells_to_plug <= 0.50
+|   |   |--- num__n_inspections <= 3.50
+|   |   |   |--- class: Medium
+|   |   |--- num__n_inspections >  3.50
+|   |   |   |--- class: High
+|   |--- num__remaining_wells_to_plug >  0.50
+|   |   |--- num__n_stormwater_docs <= 4.50
+|   |   |   |--- class: Medium
+|   |   |--- num__n_stormwater_docs >  4.50
+|   |   |   |--- class: Medium
+|--- num__lon >  -103.10
+|   |--- num__lat <= 40.40
+|   |   |--- num__ca_final_reclamation <= 3.50
+|   |   |   |--- class: Low
+|   |   |--- num__ca_final_reclamation >  3.50
+|   |   |   |--- class: Low
+|   |--- num__lat >  40.40
+|   |   |--- num__kw_wildlife <= 0.50
+|   |   |   |--- class: Low
+|   |   |--- num__kw_wildlife >  0.50
+|   |   |   |--- class: Low

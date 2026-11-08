@@ -1,0 +1,1898 @@
+count,location_id,operator,remaining_wells_to_plug,site_status,basin,county,priority_rank,snapshot_date
+1,103718,31 OPERATING - 200502,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+2,104569,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+3,116258,HONDO OIL & GAS CO - 41600,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+4,116260,HONDO OIL & GAS CO - 41600,0,Planned,Denver-Julesburg,Logan,High,2025-07-01
+5,116262,OXOCO INC - 66555,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+6,116315,BENCHMARK ENERGY LLC - 10380,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+7,117615,CHURCHILL ENERGY INC - 16910,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+8,118264,CHURCHILL ENERGY INC - 16910,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+9,118951,ARCO OIL & GAS COOMPANY - 3900,0,Planned,Denver-Julesburg,Logan,High,2025-07-01
+10,159814,UNKNOWN - 4,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+11,159815,UNKNOWN - 4,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+12,159816,UNKNOWN - 4,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+13,159817,UNKNOWN - 4,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+14,159818,UNKNOWN - 4,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+15,159819,UNKNOWN - 4,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+16,302959,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+17,302960,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+18,302961,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+19,303165,HUTTON EDUCATIONAL FOUNDATION* JIM - 42620,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+20,303175,HUTTON EDUCATIONAL FOUNDATION* JIM - 42620,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+21,303178,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+22,303284,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+23,303398,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+24,304117,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+25,304672,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+26,304673,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+27,304674,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+28,304701,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+29,304702,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+30,304804,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+31,304805,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+32,304806,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+33,304807,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+34,304809,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+35,304841,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+36,304842,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+37,304867,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+38,304873,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+39,304889,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+40,304890,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+41,304891,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+42,304892,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+43,304893,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+44,304894,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+45,304897,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+46,304898,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+47,304899,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+48,304900,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+49,304901,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+50,304903,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+51,304935,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+52,304936,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+53,304937,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+54,304938,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+55,304943,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+56,304944,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+57,304945,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+58,304948,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+59,304950,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+60,305066,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+61,305067,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+62,305068,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+63,305069,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+64,305168,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+65,305624,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+66,305640,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+67,305820,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+68,306944,SPATTER* NICK - 81448,0,In Progress,San Juan,La Plata,High,2025-07-01
+69,306985,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+70,306986,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+71,307036,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+72,307037,"MOSHER, BROWN, & LEWIS - 60618",0,In Progress,Denver-Julesburg,Larimer,High,2025-07-01
+73,307055,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+74,307056,PROSPECT ENERGY LLC - 10312,1,Planned,Denver-Julesburg,Larimer,Medium,2025-07-01
+75,307057,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+76,307058,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+77,307059,PROSPECT ENERGY LLC - 10312,2,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+78,307060,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+79,307061,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+80,307062,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+81,307063,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+82,307064,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+83,307065,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+84,307114,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+85,307119,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+86,307120,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+87,307125,DEINES* JON E DBA DEINES MAZZA,1,Planned,Denver-Julesburg,Larimer,Medium,2025-07-01
+88,307138,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+89,307176,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+90,307184,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+91,307186,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+92,307193,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+93,307194,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+94,307195,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+95,307196,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+96,307197,PROSPECT ENERGY LLC - 10312,1,Planned,Denver-Julesburg,Larimer,Medium,2025-07-01
+97,307199,PROSPECT ENERGY LLC - 10312,1,Planned,Denver-Julesburg,Larimer,Medium,2025-07-01
+98,307200,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+99,307201,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+100,307202,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+101,307210,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+102,307251,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+103,307252,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+104,307258,SANDOVAL LAND & CATTLE CO INC - 76199,1,Planned,Raton,Las Animas,Low,2025-07-01
+105,307903,NATURAL RESOURCE GROUP INC - 10369,1,Planned,Raton,Las Animas,Low,2025-07-01
+106,307904,NATURAL RESOURCE GROUP INC - 10369,1,In Progress,Raton,Las Animas,Low,2025-07-01
+107,307905,NATURAL RESOURCE GROUP INC - 10369,1,Planned,Raton,Las Animas,Low,2025-07-01
+108,308385,PRESCO INC - 100465,0,In Progress,Raton,Las Animas,Low,2025-07-01
+109,308389,PRESCO INC - 100465,0,Planned,Raton,Las Animas,Low,2025-07-01
+110,309370,NATURAL RESOURCE GROUP INC - 10369,1,Planned,Raton,Las Animas,Medium,2025-07-01
+111,309380,KCPI LLC - 10455,0,Planned,Raton,Las Animas,Low,2025-07-01
+112,309522,NATURAL RESOURCE GROUP INC - 10369,1,Planned,Raton,Las Animas,Low,2025-07-01
+113,309530,NATURAL RESOURCE GROUP INC - 10369,0,Planned,Raton,Las Animas,Low,2025-07-01
+114,309596,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Lincoln,Low,2025-07-01
+115,309600,ABILENE PERFECT ENERGY JV LLC - 10581,1,Planned,Denver-Julesburg,Lincoln,Medium,2025-07-01
+116,309605,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Lincoln,Low,2025-07-01
+117,310112,PHOENIX RESOURCES LLC - 10691,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+118,310952,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+119,311027,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+120,311271,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+121,311272,PROSPECT ENERGY LLC - 10312,2,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+122,311749,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+123,311791,LASSO OIL & GAS LLC - 10654,3,In Progress,Piceance,Rio Blanco,High,2025-07-01
+124,311860,CUSHMAN & PILCHER - 22120,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+125,312130,RED MOUNTAIN RESOURCES LLC - 10374,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+126,312131,RED MOUNTAIN RESOURCES LLC - 10374,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+127,312132,RED MOUNTAIN RESOURCES LLC - 10374,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+128,312133,RED MOUNTAIN RESOURCES LLC - 10374,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+129,312147,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+130,312148,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+131,312149,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+132,312150,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+133,312151,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+134,312152,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+135,312154,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+136,312155,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+137,312157,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+138,312158,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+139,312159,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+140,312160,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+141,312161,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+142,312162,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+143,312163,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+144,312164,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+145,312166,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+146,312167,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+147,312168,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+148,312172,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+149,312173,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+150,312177,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+151,312179,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+152,312183,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+153,312185,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+154,312190,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+155,312194,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+156,312195,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+157,312196,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+158,312197,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+159,312198,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+160,312199,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+161,312200,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+162,312201,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+163,312203,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+164,312204,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+165,312205,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+166,312207,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+167,312208,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+168,312210,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+169,312213,ARCO OIL & GAS COOMPANY - 3900,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+170,312260,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+171,312261,RED MOUNTAIN RESOURCES LLC - 10374,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+172,312287,DONNELLY CASING PULLING CO - 24775,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+173,312294,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+174,312295,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+175,312297,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+176,312298,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+177,312303,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+178,312304,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+179,312305,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+180,312326,ENERGY INVESTMENT PARTNERS LLC - 10160,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+181,312345,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+182,312346,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+183,312438,DOLE & ASSOCIATES - 10063,1,Planned,Piceance,Mesa,Medium,2025-07-01
+184,312708,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+185,312709,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+186,312710,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+187,312716,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+188,312744,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+189,312758,STEHLE OIL COMPANY - 82440,0,In Progress,Sand Wash,Moffat,High,2025-07-01
+190,312838,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+191,312901,WOLVERINE RESOURCES LLC - 10677,1,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+192,312912,WOLVERINE RESOURCES LLC - 10677,1,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+193,312919,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+194,312929,WOLVERINE RESOURCES LLC - 10677,1,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+195,312933,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+196,312943,X FIELD GAS LLC - 10372,1,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+197,312947,X FIELD GAS LLC - 10372,1,Planned,Sand Wash,Moffat,High,2025-07-01
+198,312948,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+199,312964,WOLVERINE RESOURCES LLC - 10677,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+200,312973,WOLVERINE RESOURCES LLC - 10677,1,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+201,312978,STEHLE OIL COMPANY - 82440,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+202,312997,SANTA FE NATURAL RESOURCES INC - 10525,1,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+203,313006,WOLVERINE RESOURCES LLC - 10677,0,Planned,Sand Wash,Moffat,Medium,2025-07-01
+204,313007,WOLVERINE RESOURCES LLC - 10677,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+205,313048,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+206,313101,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,High,2025-07-01
+207,313113,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+208,313115,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+209,313116,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+210,313140,SANTA FE NATURAL RESOURCES INC - 10525,1,In Progress,Sand Wash,Moffat,High,2025-07-01
+211,313163,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+212,313164,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+213,313166,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+214,313167,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+215,313185,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+216,313194,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+217,313232,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+218,313233,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+219,313274,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+220,313278,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+221,313279,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+222,313290,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+223,313299,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+224,313325,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+225,313335,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+226,313340,TATONKA OIL AND GAS COMPANY INC - 10190,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+227,313357,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+228,313424,MONUMENT GLOBAL RESOURCES INC - 10430,0,Planned,Paradox,Montezuma,Medium,2025-07-01
+229,313425,MONUMENT GLOBAL RESOURCES INC - 10430,0,In Progress,Paradox,Montezuma,High,2025-07-01
+230,313426,MONUMENT GLOBAL RESOURCES INC - 10430,1,In Progress,Paradox,Montezuma,Medium,2025-07-01
+231,313427,MONUMENT GLOBAL RESOURCES INC - 10430,1,Planned,Paradox,Montezuma,High,2025-07-01
+232,313442,MONUMENT GLOBAL RESOURCES INC - 10430,1,Planned,Paradox,Montezuma,Medium,2025-07-01
+233,313454,MONUMENT GLOBAL RESOURCES INC - 10430,1,In Progress,Paradox,Montezuma,Medium,2025-07-01
+234,313456,HUMISTON* G EVERETT - 41810,0,In Progress,Paradox,Montezuma,Medium,2025-07-01
+235,313838,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Morgan,Medium,2025-07-01
+236,313886,SMITH ENERGY CORP - 70385,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+237,313892,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+238,313896,SMITH ENERGY CORP - 70385,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+239,313899,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+240,313909,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Morgan,High,2025-07-01
+241,313925,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Morgan,Medium,2025-07-01
+242,313929,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+243,313943,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+244,313989,UNKNOWN - 1,1,In Progress,Paradox,Ouray,High,2025-07-01
+245,313992,HACKATHORN DRILLING CO - 100997,1,In Progress,Paradox,Ouray,High,2025-07-01
+246,313997,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+247,313998,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+248,313999,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+249,314000,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+250,314001,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+251,314002,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+252,314003,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+253,314004,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+254,314005,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+255,314006,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+256,314007,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+257,314008,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+258,314009,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+259,314010,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Medium,2025-07-01
+260,314011,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+261,314012,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+262,314013,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+263,314014,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+264,314016,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+265,314017,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+266,314018,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+267,314019,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+268,314020,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+269,314021,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+270,314025,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+271,314026,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+272,314027,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+273,314028,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+274,314029,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+275,314030,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+276,314031,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+277,314032,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+278,314033,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+279,314034,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+280,314035,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+281,314036,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+282,314037,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+283,314038,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+284,314039,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+285,314041,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+286,314042,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+287,314043,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+288,314045,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+289,314046,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+290,314047,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+291,314048,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+292,314049,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+293,314050,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+294,314051,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+295,314052,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+296,314053,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+297,314054,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+298,314055,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+299,314056,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+300,314057,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+301,314058,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+302,314059,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+303,314061,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+304,314062,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+305,314063,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+306,314064,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+307,314065,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+308,314067,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+309,314068,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+310,314069,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+311,314071,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+312,314072,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+313,314073,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+314,314074,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+315,314075,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+316,314076,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+317,314077,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+318,314078,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+319,314079,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+320,314082,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+321,314083,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+322,314086,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+323,314087,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+324,314088,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+325,314089,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+326,314090,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+327,314091,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+328,314092,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+329,314093,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+330,314095,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+331,314098,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+332,314101,OMIMEX PETROLEUM INC - 66190,0,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+333,314102,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+334,314103,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+335,314114,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+336,314115,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+337,314117,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+338,314121,OMIMEX PETROLEUM INC - 66190,0,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+339,314122,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+340,314123,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+341,314124,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+342,314130,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+343,314134,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+344,314135,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+345,314136,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+346,314137,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+347,314139,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+348,314140,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+349,314141,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+350,314143,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+351,314144,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+352,314145,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+353,314146,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+354,314148,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+355,314149,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+356,314150,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+357,314151,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+358,314152,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+359,314154,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+360,314157,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+361,314158,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+362,314160,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+363,314161,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+364,314179,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+365,314182,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+366,314184,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+367,314186,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+368,314191,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+369,314192,AUSMUS & CLARK OIL - 5115,1,In Progress,Hugoton Embayment,Prowers,Medium,2025-07-01
+370,314193,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+371,314203,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+372,314211,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+373,314338,"CALIFORNIA OIL GROUP, LTD - 12950",0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+374,314364,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Rio Blanco,Medium,2025-07-01
+375,314385,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Rio Blanco,Medium,2025-07-01
+376,314736,TOLES* JOHN R - 88580,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+377,314989,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Rio Blanco,Medium,2025-07-01
+378,315218,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+379,315219,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+380,315227,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+381,315255,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+382,315474,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+383,315492,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+384,315573,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+385,315579,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+386,315632,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+387,315699,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+388,315700,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+389,315777,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+390,315995,31 OPERATING - 200502,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+391,316192,31 OPERATING - 200502,1,Planned,Piceance,Rio Blanco,Medium,2025-07-01
+392,316200,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+393,316205,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+394,316228,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+395,316240,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+396,316599,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+397,316600,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+398,316612,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+399,316738,PHOENIX RESOURCES LLC - 10691,1,Planned,Sand Wash,Routt,High,2025-07-01
+400,316742,PHOENIX RESOURCES LLC - 10691,1,Planned,Sand Wash,Routt,Medium,2025-07-01
+401,316743,YOAST* LEONARD - 98005,0,In Progress,Sand Wash,Routt,Medium,2025-07-01
+402,316753,PHOENIX RESOURCES LLC - 10691,1,Planned,Sand Wash,Routt,Medium,2025-07-01
+403,316791,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Routt,Medium,2025-07-01
+404,316792,PINE RIDGE OIL & GAS LLC - 10276,0,Planned,Sand Wash,Routt,Medium,2025-07-01
+405,316883,RICKER FARMS INC - 74546,1,Planned,Denver-Julesburg,Sedgwick,Medium,2025-07-01
+406,316895,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+407,316896,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+408,316897,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+409,316899,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+410,316997,PHOENIX RESOURCES LLC - 10691,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+411,317043,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+412,317120,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+413,317183,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+414,317201,SAND HILLS SOCIETY LLC - 76120,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+415,317235,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+416,317255,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+417,317266,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+418,317287,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+419,317288,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+420,317289,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+421,317310,P & M PETROLEUM MANAGEMENT LLC - 66565,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+422,317369,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+423,317491,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+424,317496,INDUSTRIAL GAS SERVICES INC - 42950,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+425,317497,INDUSTRIAL GAS SERVICES INC - 42950,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+426,317608,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+427,317614,TIDAL WAVE ENERGY INC - 10381,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+428,317672,CHURCHILL ENERGY INC - 16910,1,Planned,Denver-Julesburg,Weld,High,2025-07-01
+429,317747,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+430,317965,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+431,317994,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+432,318011,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+433,318012,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+434,318036,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+435,318072,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+436,318119,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+437,318167,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+438,318231,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+439,318397,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+440,318452,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+441,318514,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+442,318529,CHURCHILL ENERGY INC - 16910,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+443,318572,M E III CORPORATION - 52060,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+444,318841,BRUCE* JACKIE - 11065,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+445,318853,HOMESTEAD OIL INC - 41050,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+446,318929,TIGGES OIL LLC - 88265,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+447,318935,M E III CORPORATION - 52060,1,Planned,Denver-Julesburg,Weld,High,2025-07-01
+448,318941,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+449,318947,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+450,318957,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+451,319016,TIGGES OIL LLC - 88265,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+452,319114,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+453,319219,PETROSHARE CORPORATION - 10454,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+454,319247,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+455,319377,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+456,319387,TIGGES OIL LLC - 88265,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+457,319549,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+458,319645,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+459,319646,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+460,319648,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+461,319649,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+462,319650,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+463,319652,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+464,319653,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+465,319654,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+466,319655,RUTH* ULA PEARL - 90902,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+467,319656,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+468,319657,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+469,319659,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+470,319660,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+471,319661,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+472,319664,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+473,319667,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+474,319668,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+475,319680,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+476,319683,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+477,319685,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+478,319698,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+479,319700,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+480,319701,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+481,319708,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+482,319710,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+483,319731,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+484,319733,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+485,319735,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+486,319740,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+487,319742,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+488,319749,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+489,319752,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+490,319763,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+491,319764,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+492,319766,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+493,319771,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+494,319774,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+495,319775,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+496,319785,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+497,319787,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+498,319799,PETROSHARE CORPORATION - 10454,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+499,319831,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+500,319832,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+501,319843,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+502,319845,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+503,319856,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+504,319874,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+505,319876,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+506,319883,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+507,319885,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+508,319886,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+509,319891,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+510,319901,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+511,319903,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+512,319907,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+513,319913,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+514,319916,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+515,319918,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+516,319919,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+517,319923,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+518,319924,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+519,319927,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+520,319929,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+521,319932,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+522,319941,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+523,319942,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+524,319943,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+525,319944,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+526,319946,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+527,319950,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+528,319954,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+529,319955,FAHEY OIL & GAS - 28780,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+530,319958,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+531,319962,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+532,319963,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+533,319967,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+534,319970,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+535,319971,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+536,319972,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+537,319975,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+538,319979,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+539,319988,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+540,319989,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+541,319992,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+542,319994,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+543,319995,SCHREIDER & COMPANY INC - 76859,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+544,319997,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+545,320000,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+546,320003,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+547,320006,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+548,320007,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+549,320010,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+550,320013,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+551,320017,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+552,320024,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+553,320026,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+554,320027,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+555,320028,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+556,320029,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+557,320032,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+558,320033,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+559,320037,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+560,320038,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+561,320040,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+562,320041,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+563,320042,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+564,320044,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+565,320045,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+566,320046,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+567,320047,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+568,320048,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+569,320049,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+570,320051,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+571,320052,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+572,320055,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+573,320056,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+574,320058,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+575,320060,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+576,320061,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+577,320063,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+578,320067,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+579,320069,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+580,320073,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+581,320079,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+582,320080,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+583,320082,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+584,320083,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+585,320084,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+586,320087,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+587,320088,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+588,320090,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+589,320095,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+590,320096,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+591,320097,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+592,320098,FAHEY OIL & GAS - 28780,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+593,320099,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+594,320103,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+595,320104,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+596,320108,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+597,320110,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+598,320111,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+599,320112,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+600,320115,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+601,320119,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+602,320120,PETROSHARE CORPORATION - 10454,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+603,320123,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+604,320127,NATURAL RESOURCE GROUP INC - 10369,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+605,320129,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+606,320132,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+607,320133,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+608,320135,MCCLANE ENERGY INC - 10602,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+609,320136,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+610,320137,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+611,320139,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+612,320140,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+613,320141,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+614,320144,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+615,320145,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+616,320147,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+617,320148,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+618,320152,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+619,320155,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+620,320161,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+621,320162,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+622,320163,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+623,320165,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+624,320166,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+625,320168,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+626,320169,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+627,320175,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+628,320180,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+629,320181,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+630,320182,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+631,320187,PILAND RESOURCES - 70350,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+632,320189,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+633,320190,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+634,320194,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+635,320195,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+636,320199,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+637,320202,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+638,320203,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+639,320206,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+640,320210,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+641,320211,ARGONEX COMPANY LLC - 3990,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+642,320212,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+643,320214,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+644,320217,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+645,320220,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+646,320221,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+647,320223,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+648,320230,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+649,320233,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+650,320239,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+651,320240,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+652,320242,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+653,320243,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+654,320245,ARGONEX COMPANY LLC - 3990,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+655,320248,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+656,320249,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+657,320252,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+658,320253,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+659,320267,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+660,320268,ENERGY SEARCH CO ADBA ENERGY SEARCH CO,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+661,320289,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+662,320297,DANMAR PRODUCTION COMPANY LLC - 10675,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+663,320303,NATURAL RESOURCE GROUP INC - 10369,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+664,320304,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+665,320319,BARNES PETROLEUM CORPORATION - 6420,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+666,320320,SCHREIDER & COMPANY INC - 76859,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+667,320321,SCHREIDER & COMPANY INC - 76859,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+668,320322,SCHREIDER & COMPANY INC - 76859,0,In Progress,Denver-Julesburg,Adams,Low,2025-07-01
+669,320324,SCHREIDER & COMPANY INC - 76859,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+670,320325,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+671,320327,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+672,320329,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+673,320335,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+674,320340,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+675,320342,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+676,320343,SCHREIDER & COMPANY INC - 76859,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+677,320344,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+678,320345,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+679,320346,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+680,320348,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+681,320349,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+682,320350,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+683,320355,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+684,320358,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+685,320360,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+686,320362,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Low,2025-07-01
+687,320363,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+688,320365,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+689,320370,SCHREIDER & COMPANY INC - 76859,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+690,320374,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+691,320375,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+692,320376,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+693,320381,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+694,320382,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+695,320384,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+696,320386,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+697,320387,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+698,320388,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+699,320389,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+700,320398,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+701,320400,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+702,320401,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+703,320402,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+704,320410,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+705,320414,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,High,2025-07-01
+706,320416,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+707,320427,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+708,320432,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+709,320434,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+710,320441,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+711,320448,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+712,320449,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+713,320450,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+714,320452,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+715,320460,PETROSHARE CORPORATION - 10454,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+716,320461,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+717,320477,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+718,320482,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+719,320483,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+720,320485,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+721,320491,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+722,320498,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+723,320502,SCHREIDER & COMPANY INC - 76859,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+724,320519,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+725,320523,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+726,320525,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+727,320529,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+728,320534,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+729,320538,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+730,320541,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+731,320551,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+732,320554,PAINTED PEGASUS PETROLEUM LLC - 10711,1,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+733,320565,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+734,320566,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+735,320567,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+736,320577,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+737,320584,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+738,320585,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+739,320586,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+740,320587,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+741,320588,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+742,320589,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+743,320594,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+744,320607,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+745,320609,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+746,320613,PAINTED PEGASUS PETROLEUM LLC - 10711,1,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+747,320643,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+748,320651,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+749,320659,JFH OIL & GAS LLC - 10193,0,Planned,Denver-Julesburg,Arapahoe,Low,2025-07-01
+750,320660,BECCA OIL LLC - 10156,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+751,320666,FAHEY OIL & GAS - 28780,0,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+752,320667,BECCA OIL LLC - 10156,1,Planned,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+753,320680,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+754,320681,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+755,320684,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+756,320694,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+757,320722,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+758,320669,FAHEY OIL & GAS - 28780,0,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+759,320739,BECCA OIL LLC - 10156,1,Planned,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+760,320741,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+761,320744,FAHEY OIL & GAS - 28780,0,In Progress,Denver-Julesburg,Arapahoe,High,2025-07-01
+762,320746,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+763,320748,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+764,320749,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+765,320751,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+766,320754,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+767,320758,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+768,320840,WHEELER ENERGY COMPANY - 95964,0,In Progress,San Juan,Archuleta,Medium,2025-07-01
+769,320843,BRAMWELL* RICHARD J & DARLA L - 9735,0,In Progress,San Juan,Archuleta,Low,2025-07-01
+770,320851,ALAMOSA DRILLING INC - 900,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+771,320852,ALAMOSA DRILLING INC - 900,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+772,320854,ALAMOSA DRILLING INC - 900,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+773,320860,ALAMOSA DRILLING INC - 900,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+774,320864,ALAMOSA DRILLING INC - 900,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+775,320912,ALAMOSA DRILLING INC - 900,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+776,320915,ALAMOSA DRILLING INC - 900,0,Planned,San Juan,Archuleta,Low,2025-07-01
+777,320916,ALAMOSA DRILLING INC - 900,0,Planned,San Juan,Archuleta,Low,2025-07-01
+778,321033,P & M PETROLEUM MANAGEMENT LLC - 66565,1,In Progress,Hugoton Embayment,Baca,Medium,2025-07-01
+779,321048,P & M PETROLEUM MANAGEMENT LLC - 66565,1,Planned,Hugoton Embayment,Baca,Medium,2025-07-01
+780,321069,SCHREIDER & COMPANY INC - 76859,1,Planned,Hugoton Embayment,Baca,Low,2025-07-01
+781,321070,SCHREIDER & COMPANY INC - 76859,1,In Progress,Hugoton Embayment,Baca,Low,2025-07-01
+782,321091,SCHREIDER & COMPANY INC - 76859,1,Planned,Hugoton Embayment,Baca,Low,2025-07-01
+783,321261,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Boulder,Medium,2025-07-01
+784,321270,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Boulder,Medium,2025-07-01
+785,321344,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Boulder,Medium,2025-07-01
+786,321441,SMITH OIL PROPERTIES INC - 79905,1,Planned,Denver-Julesburg,Boulder,Medium,2025-07-01
+787,321499,NATURAL RESOURCE GROUP INC - 10369,0,In Progress,Denver-Julesburg,Broomfield,High,2025-07-01
+788,321500,NATURAL RESOURCE GROUP INC - 10369,0,In Progress,Denver-Julesburg,Broomfield,High,2025-07-01
+789,321501,NATURAL RESOURCE GROUP INC - 10369,0,In Progress,Denver-Julesburg,Broomfield,Medium,2025-07-01
+790,321562,SAMOTLOR PETROLEUM INVESTMENTS LLC -,0,Planned,Hugoton Embayment,Cheyenne,Medium,2025-07-01
+791,322010,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Delta,Medium,2025-07-01
+792,322011,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Delta,Medium,2025-07-01
+793,322012,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Delta,Medium,2025-07-01
+794,322143,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+795,322144,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+796,322145,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+797,322164,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+798,322171,GOODWIN ENERGY MANAGEMENT LLC - 10395,1,Planned,Denver-Julesburg,Elbert,Medium,2025-07-01
+799,322172,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+800,322175,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+801,322177,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+802,322182,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Elbert,Medium,2025-07-01
+803,322183,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+804,322184,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+805,322186,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+806,322187,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+807,322190,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+808,322194,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+809,322196,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+810,322198,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+811,322199,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+812,322201,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+813,322204,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+814,322222,HARWOOD FUNERAL SERVICES - 10664,1,Planned,Canon City Embayment,Fremont,Medium,2025-07-01
+815,322282,CRAISE* F A - 100227,0,Planned,Canon City Embayment,Fremont,Medium,2025-07-01
+816,322296,MACKLEY* ARNOLD & DARLEEN - 10043,0,In Progress,Piceance,Garfield,Medium,2025-07-01
+817,322300,RANCHO TRES - 73372,0,In Progress,Piceance,Garfield,High,2025-07-01
+818,322475,LASSO OIL & GAS LLC - 10654,1,Planned,Piceance,Garfield,Medium,2025-07-01
+819,322678,BARRETT RESOURCES CORP - 6495,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+820,322950,TIGGES OIL LLC - 88265,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+821,323131,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+822,323204,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+823,324169,NONSUCH NATURAL GAS INC - 10163,1,Planned,Piceance,Garfield,Medium,2025-07-01
+824,324172,NONSUCH NATURAL GAS INC - 10163,1,Planned,Piceance,Garfield,Medium,2025-07-01
+825,324176,NONSUCH NATURAL GAS INC - 10163,1,Planned,Piceance,Garfield,Medium,2025-07-01
+826,324193,NONSUCH NATURAL GAS INC - 10163,1,Planned,Piceance,Garfield,Medium,2025-07-01
+827,324502,EDWARDS ENERGY CORPORATION - 10208,0,Planned,Raton,Huerfano,Low,2025-07-01
+828,324503,EDWARDS ENERGY CORPORATION - 10208,0,Planned,Raton,Huerfano,Medium,2025-07-01
+829,324504,MANZANO LLC - 10082,0,Planned,Raton,Huerfano,Medium,2025-07-01
+830,324511,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+831,324512,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+832,324518,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+833,324520,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+834,324522,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Medium,2025-07-01
+835,324523,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+836,324526,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+837,324532,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+838,324536,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Medium,2025-07-01
+839,324539,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+840,324540,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+841,324564,EDWARDS ENERGY CORPORATION - 10208,0,Planned,Raton,Huerfano,Medium,2025-07-01
+842,324599,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+843,324600,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+844,324605,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+845,324623,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+846,324624,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+847,324626,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+848,324627,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+849,324628,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+850,324629,PARK ENERGY PETROLEUM LLC - 10126,1,Planned,North Park,Jackson,Medium,2025-07-01
+851,324630,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+852,324632,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+853,324633,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+854,324634,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+855,324635,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+856,324637,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+857,324638,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+858,324640,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,Medium,2025-07-01
+859,324641,GILS HOT OIL SERVICE - 34162,1,Planned,North Park,Jackson,Medium,2025-07-01
+860,324668,PARK ENERGY PETROLEUM LLC - 10126,1,Planned,North Park,Jackson,Low,2025-07-01
+861,324672,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+862,324673,FAHEY OIL & GAS - 28780,1,In Progress,North Park,Jackson,Medium,2025-07-01
+863,324674,GILS HOT OIL SERVICE - 34162,1,In Progress,North Park,Jackson,Medium,2025-07-01
+864,324696,PARK ENERGY PETROLEUM LLC - 10126,1,Planned,North Park,Jackson,Low,2025-07-01
+865,324701,FAHEY OIL & GAS - 28780,1,Planned,North Park,Jackson,Medium,2025-07-01
+866,324702,GILS HOT OIL SERVICE - 34162,1,Planned,North Park,Jackson,Medium,2025-07-01
+867,324703,FAHEY OIL & GAS - 28780,1,Planned,North Park,Jackson,Medium,2025-07-01
+868,324788,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+869,324793,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+870,324794,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+871,324802,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+872,324803,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+873,324805,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+874,324821,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+875,324824,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+876,324828,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+877,324833,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+878,324834,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+879,324836,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+880,324839,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+881,324841,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+882,324843,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+883,324845,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+884,324847,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+885,324848,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+886,324859,OKT RESOURCES LLC - 10143,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+887,324865,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+888,324900,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+889,324902,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+890,324934,GROSS* MELVIN R - 36097,1,Planned,Hugoton Embayment,Kit Carson,Low,2025-07-01
+891,325084,ALAN HOWARD KARCHMER LIVING TRUST - 46220,1,Planned,San Juan,La Plata,Medium,2025-07-01
+892,325093,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+893,325110,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+894,325111,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+895,325120,TAYLOR* WILLIAM M - 10353,0,In Progress,San Juan,La Plata,High,2025-07-01
+896,325121,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+897,325132,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+898,325133,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+899,325134,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+900,325208,NORTHWEST PIPELINE CORP - 64650,1,In Progress,San Juan,La Plata,High,2025-07-01
+901,325224,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+902,325230,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+903,325231,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+904,325247,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+905,325267,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+906,325281,RED MESA HOLDINGS/O&G LLC - 10254,0,Planned,San Juan,La Plata,Medium,2025-07-01
+907,325284,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+908,325286,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+909,325288,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+910,325297,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+911,325302,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+912,325304,RED MESA HOLDINGS/O&G LLC - 10254,0,Planned,San Juan,La Plata,Medium,2025-07-01
+913,325306,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+914,325308,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+915,325313,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+916,325346,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+917,325352,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+918,325354,REYNOLDS* NOEL - 74500,0,In Progress,San Juan,La Plata,High,2025-07-01
+919,325362,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+920,325376,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+921,325410,MORLEY* MAE - 60535,1,Planned,San Juan,La Plata,Low,2025-07-01
+922,325441,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+923,325450,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+924,325469,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+925,325470,MORLEY* MAE - 60535,1,Planned,San Juan,La Plata,Low,2025-07-01
+926,325506,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+927,325511,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+928,325520,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+929,325526,RED MESA HOLDINGS/O&G LLC - 10254,0,Planned,San Juan,La Plata,Medium,2025-07-01
+930,325542,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+931,325573,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+932,325612,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+933,325628,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+934,325652,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+935,325653,ATOM PETROLEUM LLC - 10434,0,In Progress,San Juan,La Plata,High,2025-07-01
+936,325667,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+937,325745,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+938,325858,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+939,326319,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+940,326684,KILO ENERGY GROUP LLC - 100129,0,In Progress,San Juan,La Plata,High,2025-07-01
+941,327008,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+942,327053,TIGGES OIL LLC - 88265,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+943,327106,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+944,327432,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+945,327562,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+946,327641,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+947,327707,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+948,327731,SMITH ENERGY CORP - 70385,1,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+949,328412,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+950,328661,HOMESTEAD OIL INC - 41050,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+951,330493,PHOENIX RESOURCES LLC - 10691,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+952,330881,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+953,331254,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+954,331352,SMITH ENERGY CORP - 70385,1,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+955,332130,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+956,332375,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+957,332855,TIGGES OIL LLC - 88265,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+958,333074,CM PRODUCTION LLC - 10352,0,In Progress,North Park,Jackson,High,2025-07-01
+959,333077,PROSPECT ENERGY LLC - 10312,2,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+960,333078,PROSPECT ENERGY LLC - 10312,2,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+961,333083,PROSPECT ENERGY LLC - 10312,3,In Progress,Denver-Julesburg,Larimer,High,2025-07-01
+962,333086,PROSPECT ENERGY LLC - 10312,2,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+963,333087,PROSPECT ENERGY LLC - 10312,4,In Progress,Denver-Julesburg,Larimer,Low,2025-07-01
+964,333089,PROSPECT ENERGY LLC - 10312,2,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+965,333130,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+966,333133,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+967,333261,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+968,333336,ENTEK GRB LLC - 10323,0,In Progress,Sand Wash,Moffat,High,2025-07-01
+969,333342,WOODARD* SANDRA K - 10342,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+970,333794,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+971,333796,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+972,333797,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+973,333799,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+974,333934,HUDSON OIL & GAS CO - 41625,0,In Progress,San Juan,La Plata,High,2025-07-01
+975,334030,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+976,334055,RED MESA HOLDINGS/O&G LLC - 10254,0,Planned,San Juan,La Plata,Medium,2025-07-01
+977,334272,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+978,334471,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+979,334472,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+980,334475,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Low,2025-07-01
+981,334480,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,High,2025-07-01
+982,334481,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+983,334483,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+984,334484,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+985,334485,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+986,335691,DOLPHIN ENERGY CORPORATION - 10118,0,In Progress,Piceance,Garfield,High,2025-07-01
+987,335737,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+988,335762,NATURAL RESOURCE GROUP INC - 10369,0,In Progress,Denver-Julesburg,Broomfield,Medium,2025-07-01
+989,336189,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+990,336395,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+991,336491,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+992,336505,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+993,336550,WOODARD* SANDRA K - 10342,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+994,336726,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+995,336727,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+996,336728,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+997,336733,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+998,336735,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+999,336736,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1000,336745,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1001,336746,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1002,336747,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1003,336806,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1004,336813,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1005,336815,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1006,336816,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1007,336832,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1008,336833,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1009,336842,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1010,336843,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1011,336850,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1012,336851,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1013,336852,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1014,336853,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1015,336854,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1016,336855,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1017,336856,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1018,336857,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1019,336863,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1020,336866,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1021,336868,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1022,336869,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1023,336870,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1024,336871,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1025,336874,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1026,336875,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1027,336876,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1028,336880,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1029,336881,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1030,336894,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1031,336896,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1032,336897,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1033,336898,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1034,336899,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1035,336901,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1036,336902,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1037,336909,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1038,336912,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1039,336913,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1040,336914,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1041,336915,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1042,336921,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1043,336953,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1044,336954,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1045,336955,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1046,336956,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1047,336957,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1048,336958,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1049,336960,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1050,336961,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1051,336962,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1052,336964,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1053,336966,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1054,336969,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1055,336974,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1056,336980,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1057,336986,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1058,336987,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1059,336988,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1060,336990,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1061,336991,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1062,336994,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1063,336995,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1064,337007,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1065,337008,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1066,337009,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1067,337010,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1068,337012,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1069,337017,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1070,337021,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1071,337033,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1072,337040,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1073,337052,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1074,337053,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1075,337063,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1076,337086,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1077,337120,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1078,337129,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1079,337131,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1080,337132,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1081,337134,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1082,337136,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1083,337148,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1084,337149,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1085,337156,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1086,337161,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1087,337162,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1088,337163,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1089,337168,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1090,337169,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1091,337202,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1092,337220,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1093,337239,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1094,337240,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1095,337241,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1096,337242,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1097,337243,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1098,337244,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1099,337245,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1100,337246,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1101,337266,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1102,337267,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1103,337268,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1104,337269,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1105,337280,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1106,337293,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1107,337294,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1108,337295,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1109,337296,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1110,337297,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1111,337303,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1112,337317,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1113,337347,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1114,337393,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1115,337394,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1116,337395,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1117,337396,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1118,337397,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1119,337399,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1120,337400,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1121,337452,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1122,337511,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1123,337514,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1124,337516,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1125,337517,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1126,337518,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1127,337543,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1128,337544,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1129,337545,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1130,337580,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1131,337582,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1132,337583,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1133,337594,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1134,337601,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1135,337608,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1136,337609,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1137,337610,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1138,337611,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1139,337612,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1140,337614,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1141,337615,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1142,337616,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1143,337618,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1144,337619,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1145,337620,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1146,337621,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1147,337622,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1148,337643,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1149,337646,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1150,337699,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1151,337704,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1152,337882,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1153,337883,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1154,337886,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1155,337887,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1156,337888,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1157,337889,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1158,337893,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1159,337894,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1160,337898,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1161,337902,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1162,337906,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1163,337907,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1164,337908,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1165,337909,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1166,337910,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1167,337914,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1168,337915,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1169,337916,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1170,337917,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1171,337919,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1172,337920,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1173,337926,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1174,337928,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1175,337929,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1176,337930,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1177,337931,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1178,337932,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1179,337935,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1180,337943,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1181,337944,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1182,337945,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1183,337946,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1184,337948,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1185,337949,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1186,337950,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1187,337954,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1188,337967,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1189,337969,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1190,337974,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1191,338254,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1192,338263,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Yuma,Low,2025-07-01
+1193,338265,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1194,375036,GRIFFIN RESOURCES CO - 36020,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+1195,375115,MONSANTO OIL CO - 59500,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1196,375271,BRUNEL- JOHN H - 11200,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1197,375371,ROUNDS CO- DON M - 75230,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1198,375579,WRIGHTS OIL & GAS - 97610,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1199,375718,SUNDANCE OIL COMPANY - 84028,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+1200,376264,STARLIGHT RESOURCES LLC - 81825,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1201,376893,STRATA PRODUCTION OPERATORS - 83154,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1202,376969,GOLDEN BEAR ENERGY INC - 36000,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1203,377479,EMAN OIL CORPORATION* THE - 100629,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1204,377694,PARKER & PARSLEY DEV L P - 67270,0,Planned,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1205,378045,CHANDLER & ASSOCIATES LLC - 15850,0,Planned,Denver-Julesburg,Arapahoe,Low,2025-07-01
+1206,378182,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Arapahoe,Low,2025-07-01
+1207,378468,SCHUTZ* HAROLD - 77000,0,In Progress,San Juan,Archuleta,Medium,2025-07-01
+1208,378515,HEFNER & CHRIST - 39166,0,In Progress,San Juan,Archuleta,High,2025-07-01
+1209,378684,MARTINEZ* JOE D - 54230,1,Planned,San Juan,Archuleta,Medium,2025-07-01
+1210,378721,ALAMOSA DRILLING INC - 900,0,Planned,San Juan,Archuleta,Low,2025-07-01
+1211,378811,HORIZON OIL & GAS CO - 41150,0,Planned,Hugoton Embayment,Baca,Medium,2025-07-01
+1212,378828,GETTY OIL COMPANY - 33888,0,Planned,Hugoton Embayment,Baca,Low,2025-07-01
+1213,378834,HORIZON OIL & GAS CO - 41150,0,Planned,Hugoton Embayment,Baca,Medium,2025-07-01
+1214,378852,TROJAN OIL & GAS COMPANY - 90250,0,In Progress,Hugoton Embayment,Baca,High,2025-07-01
+1215,378875,TROJAN OIL & GAS COMPANY - 90250,0,In Progress,Hugoton Embayment,Baca,High,2025-07-01
+1216,378878,HORIZON OIL & GAS CO - 41150,0,Planned,Hugoton Embayment,Baca,Medium,2025-07-01
+1217,378902,WAKEFIELD DRILLING CO - 93820,1,In Progress,Hugoton Embayment,Baca,High,2025-07-01
+1218,379451,SHANNON OIL CO - 100405,1,Planned,Hugoton Embayment,Bent,Low,2025-07-01
+1219,379454,ANCHOR BAY CORPORATION - 2825,0,Planned,Hugoton Embayment,Bent,Medium,2025-07-01
+1220,379461,DAVIS DRILLING INC - 22760,0,Planned,Hugoton Embayment,Bent,Low,2025-07-01
+1221,379474,HUSKY OIL CO - 42600,0,Planned,Hugoton Embayment,Bent,Low,2025-07-01
+1222,379558,CHORNEY OIL CO - 16850,0,Planned,Hugoton Embayment,Bent,Low,2025-07-01
+1223,379582,ANCHOR BAY CORPORATION - 2825,0,Planned,Hugoton Embayment,Bent,Low,2025-07-01
+1224,379631,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Denver-Julesburg,Boulder,Medium,2025-07-01
+1225,379784,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Denver-Julesburg,Boulder,High,2025-07-01
+1226,381324,CASEY* D C - 100741,0,Planned,Denver-Julesburg,Crowley,Low,2025-07-01
+1227,381369,MINERALS ENGINEERING CO - 1001003,0,In Progress,Piceance,Delta,Medium,2025-07-01
+1228,381727,CHANCELLOR EXPLORATION CO - 15601,1,In Progress,Denver-Julesburg,Elbert,High,2025-07-01
+1229,382128,"HABCO, INC - 37000",0,Planned,Denver-Julesburg,Elbert,Medium,2025-07-01
+1230,382305,STODDARD* J B 100712,1,Planned,Denver-Julesburg,El Paso,Low,2025-07-01
+1231,382392,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Canon City Embayment,Fremont,High,2025-07-01
+1232,382395,PEAK PETROLEUM COMPANY - 100735,1,Planned,Canon City Embayment,Fremont,Medium,2025-07-01
+1233,382448,GEARY OIL CO - 33180,1,Planned,Canon City Embayment,Fremont,High,2025-07-01
+1234,382714,UNKNOWN - 1,0,In Progress,Piceance,Garfield,Medium,2025-07-01
+1235,383670,PETROGLYPH OPERATING CO INC ADBA,0,Planned,Raton,Huerfano,Low,2025-07-01
+1236,383675,PRESSEY* S W - 100807,2,In Progress,Raton,Huerfano,Medium,2025-07-01
+1237,383676,PRESSEY* S W - 100807,1,In Progress,Raton,Huerfano,Medium,2025-07-01
+1238,383695,GULF OIL CORPORATION - 36600,0,Planned,North Park,Jackson,Low,2025-07-01
+1239,383718,UNKNOWN - 1,0,Planned,North Park,Jackson,Low,2025-07-01
+1240,383893,M & T INC - 52030,0,Planned,North Park,Jackson,Low,2025-07-01
+1241,384179,GERMANY INVESTMENT CO - 33850,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1242,384180,TEXAS PACIFIC OIL COMPANY 87666,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1243,384184,TEXAS PACIFIC OIL COMPANY 87666,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1244,384209,SUPERIOR OIL COMPANY - 85100,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1245,384249,CIMARRON OIL & GAS CO INC - 17070,0,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+1246,384287,EVANS & TRIGG - 100724,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1247,384344,PLANET ASSOCIATES INC - 70600,0,In Progress,Hugoton Embayment,Kiowa,Medium,2025-07-01
+1248,384363,CIMARRON OIL & GAS CO INC - 17070,0,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+1249,384421,PLANET ASSOCIATES INC - 70600,1,In Progress,Hugoton Embayment,Kiowa,High,2025-07-01
+1250,384432,MIDWEST ENTERPRISES INC - 57145,0,Planned,Hugoton Embayment,Kiowa,Medium,2025-07-01
+1251,384495,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1252,384593,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1253,384662,CHEMCO INC - 16520,1,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1254,384900,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1255,384925,FIVE FIELDS OIL COMPANY* THE - 100659,1,Planned,Hugoton Embayment,Kit Carson,Medium,2025-07-01
+1256,384927,PLAINS EX - 70500,1,Planned,Hugoton Embayment,Kit Carson,Medium,2025-07-01
+1257,385255,SUPRON ENERGY CORP - 85150,0,In Progress,San Juan,La Plata,High,2025-07-01
+1258,385262,OCEAN OIL COMPANY - 65025,0,In Progress,San Juan,La Plata,High,2025-07-01
+1259,385282,COMPASS EXPL INC - 19000,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1260,385290,GREAT WESTERN DRILLING COMPANY - 35600,0,In Progress,San Juan,La Plata,High,2025-07-01
+1261,385297,D & B VENTURES - 22111,0,In Progress,San Juan,La Plata,High,2025-07-01
+1262,385310,TAYLOR* LLOYD B - 85620,0,In Progress,San Juan,La Plata,High,2025-07-01
+1263,385314,KING OIL CO INC - 47800,0,In Progress,San Juan,La Plata,High,2025-07-01
+1264,385320,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+1265,385332,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1266,385333,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1267,385368,REYNOLDS* NOEL - 74500,0,In Progress,San Juan,La Plata,High,2025-07-01
+1268,385407,NORTHWEST PROD CORP - 64675,0,In Progress,San Juan,La Plata,High,2025-07-01
+1269,385414,ANDERSON* MAC T. - 2989,1,Planned,San Juan,La Plata,High,2025-07-01
+1270,385428,UNKNOWN - 1,1,In Progress,San Juan,La Plata,Medium,2025-07-01
+1271,385467,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+1272,385511,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1273,385528,STAVER* JOHN - 82275,1,In Progress,San Juan,La Plata,High,2025-07-01
+1274,385598,"HATHAWAY OPERATORS, INC - 38550",0,In Progress,San Juan,La Plata,High,2025-07-01
+1275,385662,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1276,385931,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1277,385953,RED MESA HOLDINGS/O&G LLC - 10254,0,Planned,San Juan,La Plata,Medium,2025-07-01
+1278,386020,54 OIL COMPANY - 100979,0,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+1279,386045,MCBRIDE INC* W C - 55050,0,Planned,Denver-Julesburg,Larimer,Low,2025-07-01
+1280,386058,UNKNOWN - 1,0,Planned,Denver-Julesburg,Larimer,Medium,2025-07-01
+1281,386083,ALPHA-OMEGA EXPLORATION CO - 1372,0,In Progress,Denver-Julesburg,Larimer,High,2025-07-01
+1282,386316,COLORADO FUEL AND IRON CORPORATION* THE,1,Planned,Raton,Las Animas,Medium,2025-07-01
+1283,386334,SULLIVAN* BRUCE - 83685,1,Planned,Raton,Las Animas,Medium,2025-07-01
+1284,386336,LEWIS DRILLING COMPANY - 100925,1,Planned,Raton,Las Animas,Medium,2025-07-01
+1285,386420,CITY OF TRINIDAD - 100917,0,In Progress,Raton,Las Animas,High,2025-07-01
+1286,386421,TOPAZ SOUTHWEST INC - 88940,0,In Progress,Raton,Las Animas,High,2025-07-01
+1287,386427,TOPAZ SOUTHWEST INC - 88940,0,In Progress,Raton,Las Animas,Medium,2025-07-01
+1288,386860,UNKNOWN - 1,0,Planned,Denver-Julesburg,Lincoln,High,2025-07-01
+1289,387263,TRIGOOD OIL CO - 89990,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1290,387266,TRIGOOD OIL CO - 89990,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1291,387277,"MIAMI PETROLEUM COMPANY, INC. - 56905",0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1292,387436,TRIGOOD OIL CO - 89990,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1293,387444,TRIGOOD OIL CO - 89990,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1294,387462,TRIGOOD OIL CO - 89990,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1295,387466,AMAX PETROLEUM CORP - 1600,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1296,387740,JOHNSON* F KIRK - 44910,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1297,387767,CARTER OIL CO - 14460,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1298,387848,BALDERSON-DENVER DRILLING CO - 5910,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1299,387853,SKAER ENTERPRISES - 79395,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1300,387875,DEEP ROCK OIL CORPORATION - 100410,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1301,387891,PLAINS EX - 70500,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1302,387902,SOHIO PETR CO AKA STANDARD OIL - 80650,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1303,387908,PLAINS EX - 70500,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1304,387912,FALCON SEABOARD DRLG CO - 28810,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1305,387944,HOUY* CARL A - 41300,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1306,387957,RYAN OIL CO - 75500,1,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1307,388009,FALCON SEABOARD DRLG CO - 28810,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1308,388027,JOHNSON* S D - 44950,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1309,388274,MCDERMOTT CO INC* J RAY - 55200,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1310,388282,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+1311,388374,DONNELLY CASING PULLING CO - 24775,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1312,388480,PEASE OIL & GAS COMPANY - 68050,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1313,388482,SKELLY OIL COMPANY - 79460,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1314,388496,BRITISH AMERICAN OIL PROD CO - 10558,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1315,388635,TOLTEK DRILLING CO - 88850,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1316,388731,MILINDA OIL COMPANY - 57450,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1317,388790,CRESLENN OIL CO - 21200,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1318,388839,BRITISH AMERICAN OIL PROD CO - 10558,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1319,388874,SOHIO PETR CO AKA STANDARD OIL - 80654,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1320,388891,BRITISH AMERICAN OIL PROD CO - 10558,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1321,388894,CABEEN EXPL - 12780,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1322,388933,BEAVER MESA EXPLORATION CO - 6988,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1323,389028,CHAIN OIL - 13000,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1324,389042,CHAIN OIL - 13000,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1325,389133,SINCLAIR OIL & GAS COMPANY - 100835,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1326,389137,SINCLAIR OIL & GAS COMPANY - 100835,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1327,389140,ANDERSON-PRICHARD OIL CORP - 100303,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1328,389243,J & L OIL CORP - 44100,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1329,389245,J & L OIL CORP - 44100,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1330,389355,TRIANGLE J OIL CO - 89750,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1331,389360,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1332,389425,ZEXCO LTD - 98385,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1333,389514,HOLLY OIL COMPANY - 55555,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1334,389519,SOUTH TEXAS DEVELOPMENT CO - 81208,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+1335,389618,PLATTE VALLEY PETRO ENERGY INC - 70725,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1336,389686,STREAM INC - 83450,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1337,389781,"SILVER ASSOCIATES, INC - 78980",0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1338,389988,KEBA OIL & GAS CO - 46350,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1339,390076,BURLINGTON NORTHERN INC - 11750,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1340,390294,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+1341,390382,SKAER ENTERPRISES - 79395,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1342,390446,SOUTHWEST SITES INC - 81417,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1343,390462,TEXAS CRUDE EXPLORATION INC - 87135,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1344,390509,ENERGY MINERALS CORP - 27550,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1345,390756,NEW DRILLING COMPANY - 62500,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+1346,390765,FULLER* W. M. & A. P. - 100359,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1347,390771,CHANCELLOR EXPLORATION CO - 15601,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1348,390903,SQUIRRELL* D.W. - 81488,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+1349,390918,GREAT NORTHERN GAS COMPANY - 69792,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+1350,390933,PETRO-LEWIS CORP - 68900,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+1351,391175,UNKNOWN - 1,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+1352,391537,THINK OIL INC - 87815,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+1353,391545,SEABOARD OIL COMPANY - 77036,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+1354,391561,GULF OIL CORPORATION - 36600,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+1355,391597,AMBASSADOR OIL CORP - 1640,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+1356,392068,SNYDER OIL CORP - 80530,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+1357,392233,THINK OIL INC - 87815,0,In Progress,Sand Wash,Moffat,High,2025-07-01
+1358,392479,VITRUVIAN EXPLORATION LLC - 10026,0,In Progress,Sand Wash,Moffat,Low,2025-07-01
+1359,392480,VITRUVIAN EXPLORATION LLC - 10026,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+1360,392678,VAUGHEY & VAUGHEY - 92950,1,Planned,Paradox,Montezuma,Medium,2025-07-01
+1361,392785,ANDERSON* MAC T. - 2989,1,Planned,Paradox,Montezuma,Medium,2025-07-01
+1362,392920,DICKINSON EXPLORATION - 24300,1,Planned,Paradox,Montezuma,Medium,2025-07-01
+1363,393006,WOOSLEY OIL CO - 97500,0,In Progress,Paradox,Montezuma,High,2025-07-01
+1364,393011,MESA VERDE DRILLING - 56860,1,Planned,Paradox,Montezuma,High,2025-07-01
+1365,393042,POINT LOOKOUT DRILLING - 70935,0,In Progress,Paradox,Montezuma,Medium,2025-07-01
+1366,393053,POINT LOOKOUT DRILLING - 70935,0,In Progress,Paradox,Montezuma,High,2025-07-01
+1367,393222,"MCCORMICK OIL & GAS, INC - 55093",0,In Progress,Paradox,Montezuma,High,2025-07-01
+1368,393250,POINT LOOKOUT DRILLING - 70935,0,In Progress,Paradox,Montezuma,Medium,2025-07-01
+1369,393439,BANEY WELL SERVICE INC - 6160,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1370,393625,NORTHWESTERN MINING & PETRO CO - 64708,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1371,393713,DENVER BASIN OIL CO - 23995,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1372,393754,ADKINS OIL CO - 650,0,In Progress,Denver-Julesburg,Morgan,Medium,2025-07-01
+1373,393756,BRITISH AMERICAN OIL PROD CO - 10558,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1374,393798,GUIDA* ARTHUR M - 36400,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1375,393804,CUTLASS OIL CORP - 22130,1,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1376,393863,HUNT*H.L. - 42320,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1377,393867,OKMAR OIL COMPANY - 65852,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1378,393868,HUNT*H.L. - 42320,0,In Progress,Denver-Julesburg,Morgan,Medium,2025-07-01
+1379,393871,MONSANTO OIL CO - 59500,0,Planned,Denver-Julesburg,Morgan,High,2025-07-01
+1380,393879,HUNT*H.L. - 42320,0,In Progress,Denver-Julesburg,Morgan,Medium,2025-07-01
+1381,393880,HUNT*H.L. - 42320,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1382,393893,HUNT*H.L. - 42320,0,In Progress,Denver-Julesburg,Morgan,Medium,2025-07-01
+1383,393896,HUNT*H.L. - 42320,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1384,393909,OKMAR OIL CO - 65850,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1385,393944,PLAINS EX - 70500,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1386,393968,SKAER ENTERPRISES - 79395,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1387,394161,GOLD COIN MINING & LEASING COMPANY -,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1388,394202,HOLT* R. W. - 100285,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1389,394231,SHERROD & APPERSON - 78410,0,In Progress,Denver-Julesburg,Morgan,High,2025-07-01
+1390,394318,SOUTHERN STATES PETR CORP - 81200,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1391,394331,SHERROD & APPERSON - 78410,1,In Progress,Denver-Julesburg,Morgan,High,2025-07-01
+1392,394416,GULF OIL CORPORATION - 36600,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1393,394420,DIVERSIFIED IND OP - 24460,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1394,394430,GULF OIL CORPORATION - 36600,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1395,394438,DIVERSIFIED IND OP - 24460,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1396,394512,DELMAR INC - 23450,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1397,394553,MCDANIEL INC.* E. A. - 100366,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1398,394561,"GRIFFEX, VESSELS, BASS & BROWN - 35996",1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1399,394622,PRAIRIE OIL & GAS CO - 100859,1,Planned,Denver-Julesburg,Morgan,High,2025-07-01
+1400,394650,STOUT OIL COMPANY - 100350,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1401,394651,DELTA DRILLING - 23460,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1402,394656,GEORGE & WRATHER OIL COMPANY - 33788,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1403,394744,DYER* J G - 25900,0,In Progress,Denver-Julesburg,Morgan,High,2025-07-01
+1404,394748,DYER* J G - 25900,0,In Progress,Denver-Julesburg,Morgan,High,2025-07-01
+1405,394866,UNITED STATES SMELTING REFINING & MINING,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1406,394868,UNITED STATES SMELTING REFINING & MINING,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1407,394871,UNITED STATES SMELTING REFINING & MINING,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1408,394972,TOLTEK DRILLING CO - 88850,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1409,394990,SUNSET PLUGGING & EQUIPMENT INC - 84935,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1410,395007,SKAER ENTERPRISES - 79395,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1411,395183,BEAVER MESA EXPLORATION CO - 6988,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1412,395239,BURNS* THOMAS B - 11950,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1413,395310,PAN AMERICAN PETROLEUM CORP - 66802,1,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1414,395366,REGAL PETROLEUM LTD - 73980,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1415,395458,REGAL PETROLEUM LTD - 73980,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1416,395552,REGAL PETROLEUM LTD - 73980,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1417,395905,SHERROD & APPERSON - 78410,1,Planned,Denver-Julesburg,Morgan,High,2025-07-01
+1418,395906,MILLIRON OIL CORPORATION - 100290,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1419,395925,SOUTH TEXAS DEVELOPMENT CO - 81208,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1420,395927,CHITTIM & ALLARDYCE - 100383,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1421,395944,SOUTH TEXAS DEVELOPMENT CO - 81208,0,Planned,Denver-Julesburg,Morgan,Medium,2025-07-01
+1422,395961,IMPERIAL PRODUCTION CORPORATION - 100756,0,Planned,Denver-Julesburg,Otero,Low,2025-07-01
+1423,395967,FULTON*R.H. - 31408,0,Planned,Denver-Julesburg,Otero,High,2025-07-01
+1424,396305,KISSINGER PETROLEUM CORP - 48688,0,Planned,Hugoton Embayment,Prowers,High,2025-07-01
+1425,396419,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+1426,396428,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+1427,396515,BERRY* WALTER V DBA BERRY ENERGY INC -,0,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+1428,396547,TROJAN OIL & GAS COMPANY - 90250,0,Planned,Hugoton Embayment,Prowers,High,2025-07-01
+1429,396640,D & D RESOURCES INC - 22315,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1430,397258,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1431,397326,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1432,397327,LUBAUER PETROLEUM COMPANT - 51408,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1433,397405,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Low,2025-07-01
+1434,397708,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1435,398014,D & D RESOURCES INC - 22315,1,Planned,Piceance,Rio Blanco,Medium,2025-07-01
+1436,398070,AMERICAN RESOURCES MGMT CORP - 2250,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+1437,398078,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1438,398102,D & D RESOURCES INC - 22315,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1439,398103,D & D RESOURCES INC - 22315,1,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1440,398126,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1441,398147,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1442,398232,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1443,398298,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1444,398306,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1445,398307,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1446,398310,D & D RESOURCES INC - 22315,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1447,398629,PETROHUNTER OPERATING COMPANY - 10200,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+1448,398854,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Low,2025-07-01
+1449,398906,RAVEN OIL & REFINING CO - 73475,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1450,398997,WOOSLEY OIL CO - 97500,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+1451,399198,ALLEN OIL & GAS LLC - 1257,0,In Progress,Sand Wash,Routt,High,2025-07-01
+1452,399201,ALLEN OIL & GAS LLC - 1257,0,In Progress,Sand Wash,Routt,High,2025-07-01
+1453,399203,ALLEN OIL & GAS LLC - 1257,0,In Progress,Sand Wash,Routt,High,2025-07-01
+1454,399205,ALLEN OIL & GAS LLC - 1257,0,In Progress,Sand Wash,Routt,High,2025-07-01
+1455,399206,ALLEN OIL & GAS LLC - 1257,0,In Progress,Sand Wash,Routt,High,2025-07-01
+1456,399703,MILE HI DRILLING CORPORATION - 57435,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1457,399930,ALLISON ESTATE* B F - 1300,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1458,399934,ALLISON ESTATE* B F - 1300,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1459,399961,INLAND DRILLING CO - 43126,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1460,399974,VESSELS* TOM - 93206,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1461,400117,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1462,400133,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1463,400207,"WENIG, ET AL - 100619",0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+1464,400355,CONTINENTAL - 19695,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1465,400516,BLACK THUNDER MARKETING INC - 8775,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+1466,400603,PLAINS EX - 70500,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1467,400679,SKAER ENTERPRISES - 79395,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1468,400833,TRIANGLE J OIL CO - 89750,1,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1469,400864,SNOWDEN OIL CO - 80405,1,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1470,400873,PETROLEUM INC - 69451,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1471,400874,COLTEX PETROLEUM INC - 18712,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1472,400897,MONSANTO CHEMICAL COMPANY - 59555,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+1473,400927,CARTER OIL CO - 14460,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1474,401073,STUARCO OIL CO INC - 83540,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1475,401432,DIABLO DRLG INC - 24100,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1476,401459,ALLISON ESTATE* B F - 1300,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1477,401462,ZEPHYR DRILLING CORP - 98381,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1478,401553,SULLIVAN & TAYLOR - 85630,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+1479,401730,KOCH* DELBERT - 10603,1,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1480,402620,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1481,402738,ATLANTIC RICHFIELD CO - 5050,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1482,402762,MARLIN OIL CO* THE - 53800,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1483,402779,SUMMIT OIL CO - 83700,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+1484,402853,EXETER DRILLING CO - 28300,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1485,402918,MARLIN OIL CO* THE - 53800,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1486,403263,RAINBOW DRILLING COMPANY - 73111,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1487,403467,EXAL INC - 100015,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+1488,403598,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1489,403660,SAND HILLS SOCIETY LLC - 76120,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1490,403799,KINCAID* RAY W - 47745,0,In Progress,Denver-Julesburg,Washington,High,2025-07-01
+1491,403850,FRONTIER O & G CO OF TEXAS INC - 31290,0,Planned,Denver-Julesburg,Washington,High,2025-07-01
+1492,404326,PEASE OIL & GAS COMPANY - 68050,0,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1493,404810,TRUE & BROWN OIL PRODUCERS - 90488,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1494,404836,TITAN OIL CO INC - 88560,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1495,404838,GUIDA* ARTHUR M - 36400,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1496,404883,UNKNOWN - 1,0,In Progress,Denver-Julesburg,Weld,Low,2025-07-01
+1497,404915,JOHNSON* S D - 44950,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1498,404964,DEVAUGHN OIL & GAS - 100330,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1499,404980,"PRAIRIE PETROLEUM, INC. - 71748",0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1500,404984,LONGHORN SUPPLY CO - 51140,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1501,405136,VAUGHEY & VAUGHEY - 92950,0,Planned,Denver-Julesburg,Weld,High,2025-07-01
+1502,405219,"MCCORMICK OIL & GAS, INC - 55093",0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1503,405220,MECHALKE* JOE - 56400,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1504,405223,PHOENIX RESOURCES LLC - 10691,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1505,405258,CAREY DRILLING CO INC* THE E. K. - 100442,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1506,405302,SLOSS* JAMES P - 70383,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1507,405311,BIC PETROLEUM INC - 8245,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+1508,405313,CONSOLIDATED OIL & GAS INC - 19650,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1509,405319,FREMONT PETROLEUM COMPANY* THE - 31075,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1510,405350,"MCCORMICK OIL & GAS, INC - 55093",0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1511,405380,NEW DRILLING COMPANY - 62500,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1512,405411,"ATCHISON, ET AL* C S - 4830",0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1513,405587,Z & S CONSTRUCTION CO INC - 98280,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1514,405651,NATIONAL COOP REFINERY ASSOC - 62300,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1515,405892,PAN AMERICAN PETROLEUM CORP - 66802,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1516,406039,RAYCO PRODUCTION - 73590,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1517,406180,P & M PETROLEUM MANAGEMENT LLC - 66565,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1518,406206,J & L OIL CORP - 44100,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1519,406212,MGF OIL CORPORATION - 51933,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1520,406243,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1521,406253,AMOCO PRODUCTION COMPANY - 2500,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1522,406419,ENERGY MINERALS CORP - 27550,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1523,406792,CRYSTAL EXPLORATION & PRODUCTION,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1524,406909,ENERGY MINERALS CORP - 27550,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1525,406960,ENERGY MINERALS CORP - 27550,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1526,407077,ENERGY MINERALS CORP - 27550,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1527,407141,HS RESOURCES INC - 41385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1528,407180,ENERGY MINERALS CORP - 27550,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1529,407203,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1530,407304,LECLAIR-WESTWOOD INC - 50560,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1531,407437,GREAT WESTERN OIL & GAS - 35605,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1532,407438,BARRETT RESOURCES CORP - 6495,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+1533,407613,ORM EXPLORATION CO - 66360,0,In Progress,Denver-Julesburg,Weld,High,2025-07-01
+1534,407749,SUN EXPLORATION AND PRODUCTION COMPANY,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1535,407843,BARRETT RESOURCES CORP - 6495,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1536,407844,BARRETT RESOURCES CORP - 6495,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1537,407937,ENERGEX INC - 27510,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1538,408258,PETROLEUM ENERGY CORP - 69200,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1539,408373,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1540,408474,HS RESOURCES INC - 41385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1541,408540,HS RESOURCES INC - 41385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1542,409436,NORTH AMERICAN RESOURCES COMPANY -,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1543,410333,PLAINS EX - 70500,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1544,410390,GARFIELD AND PASTERNAK - 100295,1,In Progress,Denver-Julesburg,Yuma,Medium,2025-07-01
+1545,410586,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1546,411752,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1547,412183,WME YATES LLC - 10751,0,Planned,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1548,412851,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1549,412856,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1550,412925,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+1551,413093,OMIMEX PETROLEUM INC - 66190,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1552,413180,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1553,413876,ALAMOSA DRILLING INC - 900,0,Planned,San Juan,Archuleta,Low,2025-07-01
+1554,414031,INSPIRE OIL & GAS INC - 10619,1,Planned,North Park,Jackson,Medium,2025-07-01
+1555,414589,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Lincoln,Low,2025-07-01
+1556,414679,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Low,2025-07-01
+1557,414680,FRAM OPERATING LLC - 10310,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+1558,415177,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1559,415191,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1560,415204,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1561,415253,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1562,415358,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1563,415457,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1564,416083,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1565,416342,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1566,416935,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1567,416983,PROSPECT ENERGY LLC - 10312,1,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+1568,417180,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1569,417190,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+1570,417199,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1571,417220,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1572,417233,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1573,417290,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1574,417688,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1575,417723,ALANCO ENERGY SERVICES INC - 10493,0,In Progress,Piceance,Mesa,Medium,2025-07-01
+1576,417988,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1577,418084,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1578,418120,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1579,418246,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1580,418347,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1581,418466,OMIMEX PETROLEUM INC - 66190,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1582,418468,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1583,418919,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1584,419166,MANZANO LLC - 10082,0,Planned,Raton,Huerfano,Medium,2025-07-01
+1585,419639,RANCHERS EXPLORATION PARTNERS LLC -,0,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+1586,420020,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1587,420105,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1588,420406,DAKOTA EXPLORATION LLC - 10354,1,In Progress,North Park,Jackson,Medium,2025-07-01
+1589,420479,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1590,420481,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1591,420677,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1592,420717,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1593,420799,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1594,420857,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1595,420894,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1596,420896,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1597,421342,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1598,421358,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1599,421361,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1600,421365,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1601,421366,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1602,421380,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1603,421437,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1604,421511,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1605,421725,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1606,421730,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1607,421993,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1608,422005,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1609,422009,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1610,422013,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1611,422029,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1612,423140,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1613,423162,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1614,423326,PHOENIX RESOURCES LLC - 10691,1,Planned,Hugoton Embayment,Baca,Low,2025-07-01
+1615,423392,OKT RESOURCES LLC - 10143,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1616,423417,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1617,423419,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1618,423431,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1619,423517,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1620,423623,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1621,423727,DAKOTA EXPLORATION LLC - 10354,1,In Progress,North Park,Jackson,High,2025-07-01
+1622,423760,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1623,424059,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1624,424085,SANTA FE NATURAL RESOURCES INC - 10525,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+1625,424135,PHOENIX RESOURCES LLC - 10691,1,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1626,424280,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1627,424283,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1628,424293,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1629,424296,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1630,424348,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1631,424448,TOMPKINS & SONS - 100920,2,In Progress,Raton,Huerfano,Medium,2025-07-01
+1632,424520,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1633,424582,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1634,424598,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1635,424619,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1636,424631,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1637,424667,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1638,424683,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1639,424686,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1640,424778,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1641,424872,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1642,424880,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1643,424881,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1644,424890,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1645,424908,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1646,424925,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1647,424927,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1648,424931,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1649,424937,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1650,424963,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1651,425047,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1652,425125,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1653,425139,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1654,425156,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1655,425158,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1656,425160,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1657,425207,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1658,425238,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1659,425242,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1660,425272,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1661,425291,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1662,425398,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1663,425405,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1664,425412,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1665,425425,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1666,425436,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1667,425447,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1668,425589,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1669,425648,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1670,425683,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Denver-Julesburg,Larimer,High,2025-07-01
+1671,426063,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1672,426210,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1673,426219,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1674,426223,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1675,426265,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1676,426281,ENERGY & CARBON MANAGEMENT COMMISSION,1,In Progress,Canon City Embayment,Fremont,High,2025-07-01
+1677,426287,ENERGY & CARBON MANAGEMENT COMMISSION,1,Planned,Canon City Embayment,Fremont,High,2025-07-01
+1678,426288,OLD OPERATORS - STATUS UNKNOWN - 99999,1,In Progress,Canon City Embayment,Fremont,High,2025-07-01
+1679,426289,OLD OPERATORS - STATUS UNKNOWN - 99999,1,In Progress,Canon City Embayment,Fremont,High,2025-07-01
+1680,426290,JAVERNICK* LARRY - 44394,0,In Progress,Canon City Embayment,Fremont,High,2025-07-01
+1681,426322,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1682,426329,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1683,426333,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1684,426335,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1685,426375,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1686,426436,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1687,426557,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1688,426561,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1689,426608,BEHRENS RESOURCES INC - 10695,1,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1690,426710,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1691,426803,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1692,426874,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1693,426923,PETRON DEVELOPMENT COMPANY - 69760,0,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1694,426959,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1695,426961,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1696,426964,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1697,426966,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1698,426968,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1699,426969,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1700,426971,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1701,426974,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1702,426976,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1703,426987,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1704,426989,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1705,426991,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1706,426992,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1707,426994,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1708,427002,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1709,427091,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1710,427127,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1711,427132,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1712,427200,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1713,427201,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1714,427216,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1715,427282,WME YATES LLC - 10751,0,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1716,427285,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1717,427339,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1718,427344,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1719,427345,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1720,427352,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1721,427361,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1722,427362,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1723,427365,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1724,427400,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1725,427411,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1726,427412,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1727,427414,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1728,427474,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1729,427489,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Sedgwick,Low,2025-07-01
+1730,427548,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1731,427551,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1732,427564,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1733,427566,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1734,428008,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1735,428024,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1736,428181,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1737,428185,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1738,428228,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1739,428233,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1740,428234,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1741,428236,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1742,428316,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1743,428328,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1744,428334,CHEMCO INC - 16520,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1745,428343,WME YATES LLC - 10751,1,In Progress,Denver-Julesburg,Phillips,Low,2025-07-01
+1746,428424,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1747,428434,NATURAL RESOURCE GROUP INC - 10369,0,Planned,Raton,Las Animas,Low,2025-07-01
+1748,428667,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Piceance,Mesa,High,2025-07-01
+1749,428668,UNKNOWN - 1,0,In Progress,Piceance,Mesa,High,2025-07-01
+1750,428669,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Piceance,Mesa,High,2025-07-01
+1751,428670,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Piceance,Mesa,High,2025-07-01
+1752,429618,ALTA MESA SERVICES LP - 10630,0,Planned,Raton,Huerfano,Medium,2025-07-01
+1753,429664,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1754,429918,PHOENIX RESOURCES LLC - 10691,1,Planned,Hugoton Embayment,Baca,Low,2025-07-01
+1755,430051,SANTA FE NATURAL RESOURCES INC - 10525,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+1756,430158,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1757,430234,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Hugoton Embayment,Bent,Low,2025-07-01
+1758,430319,HIGH PLAINS ENERGY LLC - 10460,0,Planned,Denver-Julesburg,Logan,Low,2025-07-01
+1759,430380,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Hugoton Embayment,Cheyenne,Medium,2025-07-01
+1760,430382,HIGH PLAINS ENERGY LLC - 10460,0,In Progress,Hugoton Embayment,Cheyenne,Medium,2025-07-01
+1761,430456,AMBASSADOR OIL CORP - 1640,0,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1762,430585,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1763,430683,PINE RIDGE OIL & GAS LLC - 10276,0,In Progress,Denver-Julesburg,Lincoln,Low,2025-07-01
+1764,430830,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1765,431098,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Denver-Julesburg,Washington,Medium,2025-07-01
+1766,433053,PINE RIDGE OIL & GAS LLC - 10276,0,In Progress,Denver-Julesburg,Lincoln,Low,2025-07-01
+1767,433129,ABILENE PERFECT ENERGY JV LLC - 10581,1,Planned,Denver-Julesburg,Lincoln,Medium,2025-07-01
+1768,433758,PHOENIX RESOURCES LLC - 10691,1,Planned,Hugoton Embayment,Baca,Medium,2025-07-01
+1769,436349,HIGH PLAINS ENERGY LLC - 10460,1,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1770,438788,OMIMEX PETROLEUM INC - 66190,0,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1771,439002,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1772,439065,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1773,439163,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Yuma,Low,2025-07-01
+1774,439184,OMIMEX PETROLEUM INC - 66190,0,In Progress,Denver-Julesburg,Phillips,Medium,2025-07-01
+1775,439306,OLD OPERATORS - STATUS UNKNOWN - 99999,0,Planned,Paradox,Montezuma,Medium,2025-07-01
+1776,439933,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1777,440198,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1778,440199,OMIMEX PETROLEUM INC - 66190,1,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1779,440386,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,San Juan,Archuleta,High,2025-07-01
+1780,440389,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,San Juan,Archuleta,Medium,2025-07-01
+1781,440400,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,San Juan,Archuleta,Medium,2025-07-01
+1782,440411,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,San Juan,Archuleta,High,2025-07-01
+1783,440889,BAYHORSE PETROLEUM LLC - 10234,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1784,441045,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1785,441404,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1786,444864,ENERGY INVESTMENT PARTNERS LLC - 10160,1,Planned,Hugoton Embayment,Prowers,Low,2025-07-01
+1787,446219,"CHEROKEE AIR DRILLING, INC. - 16610",0,In Progress,San Juan,La Plata,Low,2025-07-01
+1788,446268,"CHEROKEE AIR DRILLING, INC. - 16610",1,In Progress,San Juan,La Plata,Medium,2025-07-01
+1789,446714,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Low,2025-07-01
+1790,447957,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1791,448027,H & R WELL SERVICES INC - 36980,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1792,450370,MONUMENT GLOBAL RESOURCES INC - 10430,0,Planned,Paradox,Montezuma,High,2025-07-01
+1793,450396,RED MOUNTAIN RESOURCES LLC - 10374,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1794,450399,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+1795,450416,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1796,450424,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1797,450426,BENCHMARK ENERGY LLC - 10380,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1798,450508,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1799,450509,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1800,450510,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1801,450511,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1802,450512,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1803,450513,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1804,450514,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1805,450516,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Washington,Low,2025-07-01
+1806,450648,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1807,450649,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1808,450650,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Mesa,High,2025-07-01
+1809,450837,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Arapahoe,Low,2025-07-01
+1810,452634,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Garfield,Medium,2025-07-01
+1811,453364,CANFIELD DRILLING COMPANY - 100382,0,In Progress,Piceance,Mesa,High,2025-07-01
+1812,453726,NONSUCH NATURAL GAS INC - 10163,0,Planned,Piceance,Garfield,Medium,2025-07-01
+1813,453924,HONOLULU EXP & DRLG CORP - 41608,0,Planned,San Juan,La Plata,Medium,2025-07-01
+1814,454456,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1815,455328,CM PRODUCTION LLC - 10352,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1816,455330,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Washington,Medium,2025-07-01
+1817,455407,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Adams,High,2025-07-01
+1818,456609,TEXACO EXPLORATION AND PRODUCTION INC -,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+1819,457738,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1820,457744,TUDEX PETROLEUM INC - 90615,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1821,458840,TEXAS TEA OF COLORADO LLC DBA TEXAS TEA,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1822,461667,DONNELLY CASING PULLING CO - 24775,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1823,463312,ENERGY & CARBON MANAGEMENT COMMISSION,0,In Progress,Denver-Julesburg,Logan,High,2025-07-01
+1824,463771,PHOENIX RESOURCES LLC - 10691,0,Planned,Hugoton Embayment,Baca,Low,2025-07-01
+1825,464922,CM PRODUCTION LLC - 10352,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1826,469308,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+1827,470835,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Low,2025-07-01
+1828,470846,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1829,470931,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1830,474382,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1831,474545,PROSPECT ENERGY LLC - 10312,0,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+1832,475126,MONSANTO OIL CO - 59500,0,Planned,North Park,Jackson,High,2025-07-01
+1833,475467,HOLGATE - 40548,1,In Progress,San Juan,La Plata,Medium,2025-07-01
+1834,475494,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Low,2025-07-01
+1835,475501,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1836,475504,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1837,475512,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Elbert,Low,2025-07-01
+1838,475515,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1839,475516,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1840,475581,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+1841,475600,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Low,2025-07-01
+1842,475614,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1843,475621,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Low,2025-07-01
+1844,475625,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1845,475628,SMITH ENERGY CORP - 70385,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1846,476678,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,High,2025-07-01
+1847,476687,RED MESA HOLDINGS/O&G LLC - 10254,0,In Progress,San Juan,La Plata,Medium,2025-07-01
+1848,476715,PHOENIX RESOURCES LLC - 10691,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1849,476971,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,High,2025-07-01
+1850,476981,OLD OPERATORS - STATUS UNKNOWN - 99999,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1851,476982,OLD OPERATORS - STATUS UNKNOWN - 99999,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1852,477278,BENCHMARK ENERGY LLC - 10380,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1853,477324,ATOM PETROLEUM LLC - 10434,0,In Progress,Paradox,Montezuma,Medium,2025-07-01
+1854,477374,SMITH OIL PROPERTIES INC - 79905,0,Planned,Denver-Julesburg,Weld,Medium,2025-07-01
+1855,477399,RUTH* ULA PEARL - 90902,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1856,477568,X FIELD GAS LLC - 10372,0,Planned,Sand Wash,Moffat,Low,2025-07-01
+1857,477719,BENCHMARK ENERGY LLC - 10380,0,Planned,Denver-Julesburg,Logan,Medium,2025-07-01
+1858,477958,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1859,478106,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1860,478107,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1861,478108,OLD OPERATORS - STATUS UNKNOWN - 99999,1,Planned,Piceance,Rio Blanco,Medium,2025-07-01
+1862,478109,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1863,478111,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1864,478967,OLD OPERATORS - STATUS UNKNOWN - 99999,0,Planned,Piceance,Rio Blanco,Low,2025-07-01
+1865,479190,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1866,479218,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1867,479584,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Rio Blanco,Medium,2025-07-01
+1868,480316,SMITH OIL PROPERTIES INC - 79905,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1869,480319,SMITH OIL PROPERTIES INC - 79905,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1870,480327,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+1871,481477,UNITED STATES SMELTING REFINING & MINING,0,Planned,Denver-Julesburg,Morgan,Low,2025-07-01
+1872,481500,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1873,481724,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1874,481857,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1875,481867,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1876,481970,SMITH ENERGY CORP - 70385,0,Planned,Denver-Julesburg,Weld,Low,2025-07-01
+1877,482452,CHEMCO INC - 16520,0,Planned,Hugoton Embayment,Kiowa,Low,2025-07-01
+1878,482538,PROSPECT ENERGY LLC - 10312,0,In Progress,Denver-Julesburg,Larimer,Medium,2025-07-01
+1879,482605,PETROSHARE CORPORATION - 10454,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1880,482944,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Piceance,Mesa,High,2025-07-01
+1881,483025,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1882,483028,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Adams,Medium,2025-07-01
+1883,483029,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Elbert,Medium,2025-07-01
+1884,483030,PETROSHARE CORPORATION - 10454,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+1885,484284,OMIMEX PETROLEUM INC - 66190,0,Planned,Denver-Julesburg,Yuma,Medium,2025-07-01
+1886,484946,PAINTED PEGASUS PETROLEUM LLC - 10711,0,In Progress,Denver-Julesburg,Weld,Medium,2025-07-01
+1887,486300,FAHEY OIL & GAS - 28780,0,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1888,486301,BECCA OIL LLC - 10156,0,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1889,486302,SPRINGDALE PARTNERS LLC - 10487,0,In Progress,Denver-Julesburg,Logan,Medium,2025-07-01
+1890,486611,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1891,486618,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1892,486621,GOODWIN ENERGY MANAGEMENT LLC - 10395,0,Planned,Denver-Julesburg,Adams,Low,2025-07-01
+1893,487134,WOLVERINE RESOURCES LLC - 10677,0,In Progress,Sand Wash,Moffat,Medium,2025-07-01
+1894,488016,PAINTED PEGASUS PETROLEUM LLC - 10711,0,Planned,Denver-Julesburg,Adams,Medium,2025-07-01
+1895,488122,BEHRENS RESOURCES INC - 10695,0,In Progress,Denver-Julesburg,Arapahoe,Medium,2025-07-01
+1896,489424,OMIMEX PETROLEUM INC - 66190,0,Planned,Denver-Julesburg,Phillips,Low,2025-07-01
+1897,489821,OLD OPERATORS - STATUS UNKNOWN - 99999,0,In Progress,Denver-Julesburg,Boulder,High,2025-07-01
