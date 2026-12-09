@@ -40,7 +40,8 @@ Run from the repository root on a fresh checkout.
 ```bash
 uv run --locked python -B scripts/build_research_db.py --phase all
 uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
-uv run --locked python scripts/predict.py 159818
+uv run --locked python -B scripts/inference.py --prepare
+uv run --locked python scripts/inference.py 159818
 ```
 
 These commands create `data/amlp.sqlite` with raw, harmonized, and frozen
@@ -54,10 +55,52 @@ Sam serves the UI through the API. Janvi uses her local database when running
 the backend for development and integration. The deployed app uses one full
 database on the backend host.
 
+The `--prepare` step adds the derived inputs that the saved models need.
+Run it once after building the database. It is safe to run again.
+
 The test prediction should return `Medium` for `159818`. Site `312749` is known
 to the model and has no official category. The two examples are useful for
 checking integration. The shared Python environment is pinned by `.python-version`,
 `pyproject.toml`, and `uv.lock`.
+
+## Run inference
+
+The current model is the 22-input classifier `latest_v3`. Its file is
+`artifacts/latest_v3/model.pkl`, tracked in Git. Nobody needs to retrain it.
+It adds distance to the nearest town and surface ownership to the 19 inputs of
+`latest_v2`. In development cross-validation it scores 73.26% against 72.04%.
+It has not been scored on the held-out sites. The 19-input model's
+[held-out results](docs/CLASSIFIER_V2_RESULTS.md) are the latest tested figures.
+
+`scripts/inference.py` is the one module the server needs. It reads the model
+inputs from the database and returns predictions.
+
+```python
+from inference import load_model, predict
+
+model = load_model()                                    # once, at startup
+rows = predict("data/amlp.sqlite", model=model)         # every open site
+rows = predict("data/amlp.sqlite", ["159818"], model)   # chosen sites
+```
+
+The model folder decides which inputs are used. `load_model("artifacts/latest_v2")`
+runs the earlier 19-input model through the same `predict`, and a later release
+works the same way with no code change.
+
+Each result has `location_id`, `model_version`, `predicted_category`,
+`class_probabilities_uncalibrated`, and `missing_features`. An unknown Location
+ID raises `KeyError`. A database without the derived inputs raises `ValueError`
+naming the `--prepare` command. Prediction only reads the database.
+
+From the command line:
+
+```bash
+uv run --locked python scripts/inference.py 159818 312749   # chosen sites
+uv run --locked python scripts/inference.py                 # all 2,263 open sites
+```
+
+`scripts/predict.py` still runs the Midterm eight-input forest and stays
+available as the baseline.
 
 ## Development rules
 

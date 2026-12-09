@@ -1,0 +1,462 @@
+{
+  "scope": "Development cross-validation only. No held-out or December label was read.",
+  "development_sites": 1800,
+  "recipe": {
+    "estimator": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "parameters": {
+      "max_iter": 150,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "splits": {
+    "stored_folds": 3,
+    "repeated": "10 repeats of stratified 3-fold, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  "keep_rule": {
+    "measure": "mean paired difference from latest_v2_19_inputs over the repeated splits",
+    "keep_when": {
+      "accuracy_gain_at_least": 0.005,
+      "macro_f1_not_lower": true,
+      "high_recall_drop_at_most": 0.01
+    }
+  },
+  "feature_definitions": {
+    "town_population_potential_h5km": "Sum over 2020 Census places of population * 2**(-distance_km/5). Weighted persons.",
+    "town_population_potential_h20km": "Sum over 2020 Census places of population * 2**(-distance_km/20). Weighted persons.",
+    "distance_to_nearest_place_km": "Great-circle km to the nearest 2020 Census place with any residents.",
+    "distance_to_nearest_city_km": "Great-circle km to the nearest 2020 Census place with at least 10,000 residents.",
+    "county_population_2025": "Census Vintage 2025 estimate for the county containing the site (population_v1).",
+    "surface_ownership": "Surface owner in the program site file. NULL when a site has conflicting values.",
+    "tank_battery": "Tank battery entry in the program site file: on_site, non_contiguous, off_site or none. NULL when blank; mixed when rows disagree.",
+    "has_tank_berm_inspection": "1 when any inspection up to the cutoff has a tank or berm record, else 0. NULL without inspection history.",
+    "has_pit_inspection": "1 when any inspection up to the cutoff has a pit record, else 0. NULL without inspection history.",
+    "has_idle_well_inspection": "1 when any inspection up to the cutoff has an idle-well record, else 0. NULL without inspection history.",
+    "has_bradenhead_inspection": "1 when any inspection up to the cutoff has a bradenhead record, else 0. NULL without inspection history.",
+    "days_since_last_corrective_action": "Days from the latest nonblank corrective action to the cutoff. NULL when none is recorded."
+  },
+  "configurations": {
+    "latest_v2_19_inputs": {
+      "blocks": [],
+      "inputs": 19,
+      "stored_folds": {
+        "accuracy": 0.7166666666666667,
+        "macro_f1": 0.7187225164660812,
+        "high_recall": 0.7083333333333334,
+        "high_to_low": 2.3333333333333335
+      },
+      "repeated": {
+        "accuracy": 0.7204444444444443,
+        "macro_f1": 0.7238016361432185,
+        "high_recall": 0.716421568627451,
+        "high_to_low": 2.433333333333333
+      }
+    },
+    "F1_town_population": {
+      "blocks": [
+        "F1_town_population"
+      ],
+      "inputs": 21,
+      "stored_folds": {
+        "accuracy": 0.726111111111111,
+        "macro_f1": 0.728990899888147,
+        "high_recall": 0.7254901960784315,
+        "high_to_low": 2.0,
+        "accuracy_difference": 0.009444444444444441,
+        "accuracy_difference_std": 0.014174834246858965,
+        "macro_f1_difference": 0.010268383422065855,
+        "macro_f1_difference_std": 0.011472446174513436,
+        "high_recall_difference": 0.01715686274509805,
+        "high_recall_difference_std": 0.03627119751703123,
+        "high_to_low_difference": -0.3333333333333333,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7237777777777776,
+        "macro_f1": 0.7276608982480997,
+        "high_recall": 0.7306372549019609,
+        "high_to_low": 2.433333333333333,
+        "accuracy_difference": 0.0033333333333333253,
+        "accuracy_difference_std": 0.008709883407113863,
+        "macro_f1_difference": 0.0038592621048810743,
+        "macro_f1_difference_std": 0.007855686620593596,
+        "high_recall_difference": 0.014215686274509802,
+        "high_recall_difference_std": 0.020520510652405042,
+        "high_to_low_difference": 0.0,
+        "high_to_low_difference_std": 0.9468641529479986,
+        "splits_better_on_accuracy": 20
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": false
+    },
+    "F2_town_distance": {
+      "blocks": [
+        "F2_town_distance"
+      ],
+      "inputs": 21,
+      "stored_folds": {
+        "accuracy": 0.73,
+        "macro_f1": 0.7330002911580443,
+        "high_recall": 0.7254901960784315,
+        "high_to_low": 2.6666666666666665,
+        "accuracy_difference": 0.013333333333333345,
+        "accuracy_difference_std": 0.01641476300299355,
+        "macro_f1_difference": 0.014277774691963119,
+        "macro_f1_difference_std": 0.01523853471608534,
+        "high_recall_difference": 0.01715686274509805,
+        "high_recall_difference_std": 0.02122611283785388,
+        "high_to_low_difference": 0.3333333333333333,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7302222222222222,
+        "macro_f1": 0.7333713424310493,
+        "high_recall": 0.7254901960784313,
+        "high_to_low": 2.066666666666667,
+        "accuracy_difference": 0.009777777777777778,
+        "accuracy_difference_std": 0.0151665929853795,
+        "macro_f1_difference": 0.00956970628783083,
+        "macro_f1_difference_std": 0.01475586388165223,
+        "high_recall_difference": 0.009068627450980409,
+        "high_recall_difference_std": 0.024704685005919366,
+        "high_to_low_difference": -0.36666666666666664,
+        "high_to_low_difference_std": 1.1591713250937241,
+        "splits_better_on_accuracy": 20
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": true
+    },
+    "F3_county_population": {
+      "blocks": [
+        "F3_county_population"
+      ],
+      "inputs": 20,
+      "stored_folds": {
+        "accuracy": 0.71,
+        "macro_f1": 0.713070353044876,
+        "high_recall": 0.7083333333333334,
+        "high_to_low": 1.6666666666666667,
+        "accuracy_difference": -0.00666666666666671,
+        "accuracy_difference_std": 0.007264831572567766,
+        "macro_f1_difference": -0.005652163421205188,
+        "macro_f1_difference_std": 0.007545533164406553,
+        "high_recall_difference": 0.0,
+        "high_recall_difference_std": 0.014705882352941124,
+        "high_to_low_difference": -0.6666666666666666,
+        "high_to_low_difference_std": 1.1547005383792517,
+        "splits_better_on_accuracy": 0
+      },
+      "repeated": {
+        "accuracy": 0.7233333333333333,
+        "macro_f1": 0.727602306154971,
+        "high_recall": 0.7262254901960785,
+        "high_to_low": 2.033333333333333,
+        "accuracy_difference": 0.0028888888888888927,
+        "accuracy_difference_std": 0.010075703233905147,
+        "macro_f1_difference": 0.003800670011752405,
+        "macro_f1_difference_std": 0.010029622798490302,
+        "high_recall_difference": 0.009803921568627449,
+        "high_recall_difference_std": 0.025422492914835303,
+        "high_to_low_difference": -0.4,
+        "high_to_low_difference_std": 1.1017227888394958,
+        "splits_better_on_accuracy": 17
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": false
+    },
+    "F4_surface_ownership": {
+      "blocks": [
+        "F4_surface_ownership"
+      ],
+      "inputs": 20,
+      "stored_folds": {
+        "accuracy": 0.7255555555555556,
+        "macro_f1": 0.7274615981813614,
+        "high_recall": 0.7132352941176471,
+        "high_to_low": 2.3333333333333335,
+        "accuracy_difference": 0.008888888888888872,
+        "accuracy_difference_std": 0.006309898162000259,
+        "macro_f1_difference": 0.008739081715280187,
+        "macro_f1_difference_std": 0.006912552613534708,
+        "high_recall_difference": 0.004901960784313708,
+        "high_recall_difference_std": 0.015306367643133275,
+        "high_to_low_difference": 0.0,
+        "high_to_low_difference_std": 0.0,
+        "splits_better_on_accuracy": 3
+      },
+      "repeated": {
+        "accuracy": 0.7253333333333334,
+        "macro_f1": 0.7283027927568632,
+        "high_recall": 0.7176470588235296,
+        "high_to_low": 1.7666666666666666,
+        "accuracy_difference": 0.004888888888888887,
+        "accuracy_difference_std": 0.006779693215933224,
+        "macro_f1_difference": 0.004501156613644475,
+        "macro_f1_difference_std": 0.006907940045184868,
+        "high_recall_difference": 0.001225490196078438,
+        "high_recall_difference_std": 0.018927842832710883,
+        "high_to_low_difference": -0.6666666666666666,
+        "high_to_low_difference_std": 1.268540658512312,
+        "splits_better_on_accuracy": 24
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": false
+    },
+    "F7_equipment": {
+      "blocks": [
+        "F7_equipment"
+      ],
+      "inputs": 23,
+      "stored_folds": {
+        "accuracy": 0.7244444444444444,
+        "macro_f1": 0.7274584788047651,
+        "high_recall": 0.7254901960784313,
+        "high_to_low": 2.6666666666666665,
+        "accuracy_difference": 0.00777777777777781,
+        "accuracy_difference_std": 0.010715167512214388,
+        "macro_f1_difference": 0.008735962338683937,
+        "macro_f1_difference_std": 0.01281471322910339,
+        "high_recall_difference": 0.017156862745098016,
+        "high_recall_difference_std": 0.03061273528626661,
+        "high_to_low_difference": 0.3333333333333333,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7201666666666667,
+        "macro_f1": 0.7239245485671069,
+        "high_recall": 0.7205882352941176,
+        "high_to_low": 2.3333333333333335,
+        "accuracy_difference": -0.0002777777777777805,
+        "accuracy_difference_std": 0.011777660304481751,
+        "macro_f1_difference": 0.00012291242388825138,
+        "macro_f1_difference_std": 0.011901790597137368,
+        "high_recall_difference": 0.004166666666666667,
+        "high_recall_difference_std": 0.026099161464866107,
+        "high_to_low_difference": -0.1,
+        "high_to_low_difference_std": 0.8847364696279086,
+        "splits_better_on_accuracy": 14
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": false
+    },
+    "F10_action_recency": {
+      "blocks": [
+        "F10_action_recency"
+      ],
+      "inputs": 20,
+      "stored_folds": {
+        "accuracy": 0.7188888888888889,
+        "macro_f1": 0.7212395036742056,
+        "high_recall": 0.7156862745098039,
+        "high_to_low": 2.6666666666666665,
+        "accuracy_difference": 0.0022222222222221997,
+        "accuracy_difference_std": 0.006309898162000283,
+        "macro_f1_difference": 0.002516987208124507,
+        "macro_f1_difference_std": 0.008578891224556741,
+        "high_recall_difference": 0.007352941176470562,
+        "high_recall_difference_std": 0.04093944384433836,
+        "high_to_low_difference": 0.3333333333333333,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7173333333333333,
+        "macro_f1": 0.7203870357035888,
+        "high_recall": 0.710049019607843,
+        "high_to_low": 2.433333333333333,
+        "accuracy_difference": -0.0031111111111111088,
+        "accuracy_difference_std": 0.010834291145397738,
+        "macro_f1_difference": -0.0034146004396296077,
+        "macro_f1_difference_std": 0.011302243997588368,
+        "high_recall_difference": -0.006372549019607835,
+        "high_recall_difference_std": 0.024174515318165807,
+        "high_to_low_difference": 0.0,
+        "high_to_low_difference_std": 0.6948083337796512,
+        "splits_better_on_accuracy": 12
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": false
+    },
+    "tank_battery_diagnostic": {
+      "blocks": [
+        "tank_battery_diagnostic"
+      ],
+      "inputs": 20,
+      "stored_folds": {
+        "accuracy": 0.7227777777777776,
+        "macro_f1": 0.7255864552978138,
+        "high_recall": 0.7107843137254902,
+        "high_to_low": 2.0,
+        "accuracy_difference": 0.0061111111111111045,
+        "accuracy_difference_std": 0.011097213530798967,
+        "macro_f1_difference": 0.006863938831732567,
+        "macro_f1_difference_std": 0.013352859978441595,
+        "high_recall_difference": 0.002450980392156854,
+        "high_recall_difference_std": 0.0551878933784201,
+        "high_to_low_difference": -0.3333333333333333,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7265555555555553,
+        "macro_f1": 0.7305245831233265,
+        "high_recall": 0.7318627450980394,
+        "high_to_low": 2.533333333333333,
+        "accuracy_difference": 0.006111111111111111,
+        "accuracy_difference_std": 0.010050955743934954,
+        "macro_f1_difference": 0.00672294698010798,
+        "macro_f1_difference_std": 0.009286257738516919,
+        "high_recall_difference": 0.015441176470588243,
+        "high_recall_difference_std": 0.01698272000901696,
+        "high_to_low_difference": 0.1,
+        "high_to_low_difference_std": 0.6074253182419872,
+        "splits_better_on_accuracy": 21
+      },
+      "diagnostic_only": true,
+      "meets_keep_rule": false
+    },
+    "no_new_data_blocks": {
+      "blocks": [
+        "F3_county_population",
+        "F4_surface_ownership",
+        "F7_equipment",
+        "F10_action_recency"
+      ],
+      "inputs": 26,
+      "stored_folds": {
+        "accuracy": 0.721111111111111,
+        "macro_f1": 0.7240221891054307,
+        "high_recall": 0.7156862745098039,
+        "high_to_low": 2.3333333333333335,
+        "accuracy_difference": 0.004444444444444436,
+        "accuracy_difference_std": 0.015030832509409663,
+        "macro_f1_difference": 0.005299672639349533,
+        "macro_f1_difference_std": 0.017129044418497233,
+        "high_recall_difference": 0.007352941176470599,
+        "high_recall_difference_std": 0.029411764705882304,
+        "high_to_low_difference": 0.0,
+        "high_to_low_difference_std": 0.0,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7268888888888889,
+        "macro_f1": 0.7308562200949693,
+        "high_recall": 0.7259803921568628,
+        "high_to_low": 1.3,
+        "accuracy_difference": 0.006444444444444445,
+        "accuracy_difference_std": 0.013143281526984565,
+        "macro_f1_difference": 0.007054583951750778,
+        "macro_f1_difference_std": 0.013130925169159795,
+        "high_recall_difference": 0.009558823529411776,
+        "high_recall_difference_std": 0.022029222871065297,
+        "high_to_low_difference": -1.1333333333333333,
+        "high_to_low_difference_std": 1.5477087254553341,
+        "splits_better_on_accuracy": 20
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": true
+    },
+    "town_blocks": {
+      "blocks": [
+        "F1_town_population",
+        "F2_town_distance"
+      ],
+      "inputs": 23,
+      "stored_folds": {
+        "accuracy": 0.7266666666666667,
+        "macro_f1": 0.7303559022863301,
+        "high_recall": 0.7303921568627452,
+        "high_to_low": 2.3333333333333335,
+        "accuracy_difference": 0.010000000000000009,
+        "accuracy_difference_std": 0.015275252316519492,
+        "macro_f1_difference": 0.011633385820248976,
+        "macro_f1_difference_std": 0.013115489652600716,
+        "high_recall_difference": 0.02205882352941176,
+        "high_recall_difference_std": 0.026511406437235183,
+        "high_to_low_difference": 0.0,
+        "high_to_low_difference_std": 0.0,
+        "splits_better_on_accuracy": 2
+      },
+      "repeated": {
+        "accuracy": 0.7261666666666666,
+        "macro_f1": 0.7302612357797665,
+        "high_recall": 0.7303921568627452,
+        "high_to_low": 1.8,
+        "accuracy_difference": 0.005722222222222228,
+        "accuracy_difference_std": 0.012818235135133292,
+        "macro_f1_difference": 0.006459599636547982,
+        "macro_f1_difference_std": 0.01244744385572407,
+        "high_recall_difference": 0.013970588235294127,
+        "high_recall_difference_std": 0.024375477074132863,
+        "high_to_low_difference": -0.6333333333333333,
+        "high_to_low_difference_std": 1.217213701616236,
+        "splits_better_on_accuracy": 20
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": true
+    },
+    "all_blocks": {
+      "blocks": [
+        "F3_county_population",
+        "F4_surface_ownership",
+        "F7_equipment",
+        "F10_action_recency",
+        "F1_town_population",
+        "F2_town_distance"
+      ],
+      "inputs": 30,
+      "stored_folds": {
+        "accuracy": 0.7377777777777778,
+        "macro_f1": 0.7404262963527067,
+        "high_recall": 0.7352941176470589,
+        "high_to_low": 1.6666666666666667,
+        "accuracy_difference": 0.02111111111111108,
+        "accuracy_difference_std": 0.0067357531405456295,
+        "macro_f1_difference": 0.021703779886625568,
+        "macro_f1_difference_std": 0.003917587074555821,
+        "high_recall_difference": 0.026960784313725505,
+        "high_recall_difference_std": 0.040496842259456586,
+        "high_to_low_difference": -0.6666666666666666,
+        "high_to_low_difference_std": 1.1547005383792517,
+        "splits_better_on_accuracy": 3
+      },
+      "repeated": {
+        "accuracy": 0.7336111111111111,
+        "macro_f1": 0.7369824053224092,
+        "high_recall": 0.7289215686274509,
+        "high_to_low": 1.3666666666666667,
+        "accuracy_difference": 0.013166666666666653,
+        "accuracy_difference_std": 0.012838146582074645,
+        "macro_f1_difference": 0.013180769179190666,
+        "macro_f1_difference_std": 0.012862458214183,
+        "high_recall_difference": 0.012500000000000018,
+        "high_recall_difference_std": 0.02511383818045657,
+        "high_to_low_difference": -1.0666666666666667,
+        "high_to_low_difference_std": 1.6801751413906607,
+        "splits_better_on_accuracy": 24
+      },
+      "diagnostic_only": false,
+      "meets_keep_rule": true
+    }
+  },
+  "coverage": {
+    "town_population_potential_h5km": 1800,
+    "town_population_potential_h20km": 1800,
+    "distance_to_nearest_place_km": 1800,
+    "distance_to_nearest_city_km": 1800,
+    "county_population_2025": 1800,
+    "has_tank_berm_inspection": 1576,
+    "has_pit_inspection": 1576,
+    "has_idle_well_inspection": 1576,
+    "has_bradenhead_inspection": 1576,
+    "days_since_last_corrective_action": 1084,
+    "surface_ownership": 1799,
+    "tank_battery": 1015
+  }
+}

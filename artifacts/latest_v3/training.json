@@ -1,0 +1,101 @@
+{
+  "contract_version": "latest_v3",
+  "scope": "Development sites only. No held-out or December label was read.",
+  "development_sites": 1800,
+  "features": [
+    "remaining_wells",
+    "linked_well_count",
+    "oldest_well_age",
+    "median_measured_depth",
+    "median_vertical_depth",
+    "inspection_recency_days",
+    "recent_inspection_count",
+    "source_total_wells",
+    "max_measured_depth",
+    "median_well_age",
+    "median_ground_elevation",
+    "corrective_action_documents_3y",
+    "spill_documents_all_history",
+    "fraction_status_PA",
+    "fraction_status_SI",
+    "fraction_status_PR",
+    "median_status_age_days",
+    "distance_to_nearest_place_km",
+    "distance_to_nearest_city_km",
+    "predominant_well_class",
+    "basin",
+    "surface_ownership"
+  ],
+  "added_to_latest_v2": [
+    "distance_to_nearest_place_km",
+    "distance_to_nearest_city_km",
+    "surface_ownership"
+  ],
+  "recipe": {
+    "estimator": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "parameters": {
+      "max_iter": 150,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "preprocessing": "median imputation with missing indicators; one-hot categories; fit on training rows only",
+    "fit_on": "all 1,800 development sites"
+  },
+  "splits": {
+    "stored_folds": 3,
+    "repeated": "10 repeats of stratified 3-fold, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  "cross_validation": {
+    "stored_folds": {
+      "inputs_19": {
+        "accuracy": 0.7166666666666667,
+        "macro_f1": 0.7187225164660812,
+        "high_recall": 0.7083333333333334,
+        "high_to_low": 2.3333333333333335
+      },
+      "inputs_22": {
+        "accuracy": 0.73,
+        "macro_f1": 0.7324459658631772,
+        "high_recall": 0.7230392156862745,
+        "high_to_low": 2.6666666666666665,
+        "accuracy_difference": 0.013333333333333308,
+        "accuracy_difference_std": 0.0028867513459481953,
+        "macro_f1_difference": 0.013723449397096058,
+        "macro_f1_difference_std": 0.0026099204126621817,
+        "high_recall_difference": 0.01470588235294116,
+        "high_recall_difference_std": 0.01273566770271232,
+        "high_to_low_difference": 0.3333333333333333,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 3
+      }
+    },
+    "repeated": {
+      "inputs_19": {
+        "accuracy": 0.7204444444444443,
+        "macro_f1": 0.7238016361432185,
+        "high_recall": 0.716421568627451,
+        "high_to_low": 2.433333333333333
+      },
+      "inputs_22": {
+        "accuracy": 0.7326111111111112,
+        "macro_f1": 0.7356060627783368,
+        "high_recall": 0.7272058823529411,
+        "high_to_low": 1.7,
+        "accuracy_difference": 0.012166666666666662,
+        "accuracy_difference_std": 0.013848869547348017,
+        "macro_f1_difference": 0.011804426635118397,
+        "macro_f1_difference_std": 0.013225896572059503,
+        "high_recall_difference": 0.010784313725490203,
+        "high_recall_difference_std": 0.0232306505917086,
+        "high_to_low_difference": -0.7333333333333333,
+        "high_to_low_difference_std": 1.659524928558094,
+        "splits_better_on_accuracy": 24
+      }
+    }
+  },
+  "training_fit_accuracy": 0.9355555555555556,
+  "artifact_sha256": "19022a2cf62fb7a9861bd741bb6299adc8a1e001dbd330a13ea419a7dbf4b315"
+}
