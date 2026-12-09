@@ -13,10 +13,8 @@ the prediction route. It is a frontend fixture, not a serving release. The live
 API (?api=live) replaces it once the backend is running.
 
 Sources in the warehouse, as listed under "Application database" in API.md:
-- Open catalog and official priority: research_current_open_sites for
-  snapshot gis_2026_11_08.
-- Remaining wells: the validated count in ml_features, matching the read API
-  (invalid source counts stay null).
+- Open catalog, official priority and remaining wells:
+  research_current_open_sites for snapshot gis_2026_11_08.
 - Coordinates: raw_ecmc_owp rows with _raw_source_id 'owp_2026', trimmed
   TypeID 'Location ID' and trimmed SiteID = location_id. A site gets a point
   only when those rows have exactly one distinct valid pair; otherwise null.
@@ -125,18 +123,16 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
         category = str(predictions.get(location_id))
         category = category if category in CATEGORIES else None
         point = points.get(location_id)
-        row = features.get(location_id)
         sites.append({
             "location_id": location_id,
-            # Validated count from ml_features, as the read API serves it: an
-            # invalid source count (e.g. 384593, 1 remaining of 0 total) is null.
-            "remaining_wells": as_int(row["remaining_wells"]) if row else None,
+            "remaining_wells": as_int(site["remaining_wells"]),
             "coordinates": {"latitude": point[0], "longitude": point[1]} if point else None,
             "official_category": official,
             "predicted_category": category,
             "change_status": "no_comparison",
             "review_reasons": [] if official else ["no_official_priority"],
         })
+        row = features.get(location_id)
         recency = row["inspection_recency_days"] if row else None
         evidence[location_id] = {
             "last_inspection_date": None if recency is None else (CUTOFF - dt.timedelta(days=int(recency))).isoformat(),
