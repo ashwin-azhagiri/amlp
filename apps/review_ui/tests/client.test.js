@@ -1,0 +1,251 @@
+// Browser tests for the API client against the mock. Open tests/index.html
+// through a local server (see apps/review_ui/README.md).
+
+import { ApiError, createApiClient } from "../src/api/client.js";
+import { createMockFetch } from "../src/api/mock.js";
+import fixtures from "../src/api/fixtures.js";
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+// JSON with object keys sorted, so key order does not affect equality.
+function canonical(value) {
+  return JSON.stringify(value, (key, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]]))
+      : v,
+  );
+}
+function equal(actual, expected, message = "") {
+  const a = canonical(actual);
+  const e = canonical(expected);
+  if (a !== e) throw new Error(`${message} expected ${e}, got ${a}`);
+}
+async function rejects(promise, code, status) {
+  try {
+    await promise;
+  } catch (error) {
+    assert(error instanceof ApiError, `expected ApiError, got ${error}`);
+    equal(error.code, code, "error code");
+    if (status !== undefined) equal(error.status, status, "status");
+    assert(error.message.length > 0, "error message is empty");
+    return error;
+  }
+  throw new Error(`expected ${code}, but the call succeeded`);
+}
+
+const mockClient = (options = {}, token = null) =>
+  createApiClient({ fetch: createMockFetch(options), getToken: () => token });
+
+// Contract examples ---------------------------------------------------------
+
+test("ranked site matches the OpenAPI example", async () => {
+  const prediction = await mockClient().getPrediction("159818");
+  equal(prediction, fixtures.predictions.ranked);
+  equal(prediction.official_category, "Medium");
+  equal(prediction.predicted_category, "Medium");
+});
+
+test("unranked site keeps a null official category and still has a prediction", async () => {
+  const prediction = await mockClient().getPrediction("312749");
+  equal(prediction, fixtures.predictions.unranked);
+  equal(prediction.official_category, null);
+  equal(prediction.predicted_category, "Medium");
+  equal(prediction.site.review_reasons, ["no_official_priority"]);
+});
+
+test("refreshed scenario returns the ranked_changed example with before/after", async () => {
+  const prediction = await mockClient({ scenario: "refreshed" }).getPrediction("159818");
+  equal(prediction, fixtures.predictions.ranked_changed);
+  equal(prediction.changes[0], { field: "inspection_records", before: "2020-03-10", after: "2026-11-30" });
+});
+
+test("valid but unknown ID is site_not_found (404)", async () => {
+  const error = await rejects(mockClient().getPrediction("9999999999"), "site_not_found", 404);
+  equal(error.message, "Location ID 9999999999 is outside this snapshot.");
+});
+
+test("search by prefix returns the catalog example", async () => {
+  const page = await mockClient().listSites({ q: "159818" });
+  equal(page, fixtures.sitePage);
+});
+
+test("empty search is 200 with no items", async () => {
+  const page = await mockClient().listSites({ q: "123" });
+  equal(page.items, []);
+  equal(page.next_offset, null);
+});
+
+// Data-shape edge cases -------------------------------------------------------
+
+test("Location IDs stay strings and zero wells differs from unknown", async () => {
+  const { items } = await mockClient().exportSites();
+  for (const site of items) equal(typeof site.location_id, "string", "location_id type");
+  const ranked = items.find((site) => site.location_id === "159818");
+  const noPin = items.find((site) => site.location_id === "900001");
+  equal(ranked.remaining_wells, 0);
+  equal(noPin.remaining_wells, null);
+});
+
+test("site without a map pin is searchable and has a null-evidence prediction", async () => {
+  const page = await mockClient().listSites({ q: "900001" });
+  equal(page.items.length, 1);
+  equal(page.items[0].coordinates, null);
+  const prediction = await mockClient().getPrediction("900001");
+  equal(prediction.evidence, { last_inspection_date: null, inspection_count_3y: null, source_url: null });
+});
+
+test("export carries snapshot metadata from the contract", async () => {
+  const data = await mockClient().exportSites();
+  for (const key of ["snapshot_id", "previous_snapshot_id", "model_version", "gis_as_of", "inspections_as_of"]) {
+    equal(data[key], fixtures.export[key], key);
+  }
+});
+
+// Review queue ----------------------------------------------------------------
+
+test("needs_review queue only has sites with review reasons, sorted High→Low→none then ID", async () => {
+  const { items } = await mockClient({ scenario: "refreshed" }).listAllSites({ review: "needs_review" });
+  assert(items.length > 0, "queue is empty");
+  for (const site of items) assert(site.review_reasons.length > 0, `${site.location_id} has no reason`);
+  const order = { High: 0, Medium: 1, Low: 2 };
+  for (let i = 1; i < items.length; i += 1) {
+    const a = items[i - 1];
+    const b = items[i];
+    const ra = order[a.predicted_category] ?? 3;
+    const rb = order[b.predicted_category] ?? 3;
+    assert(ra < rb || (ra === rb && a.location_id < b.location_id), `bad order at ${b.location_id}`);
+  }
+  equal(items.map((site) => site.location_id), ["159818", "312749", "900002"]);
+});
+
+test("paging follows next_offset to the end", async () => {
+  const client = mockClient();
+  const first = await client.listSites({ limit: 1 });
+  equal(first.items.length, 1);
+  equal(first.next_offset, 1);
+  const all = await client.listAllSites();
+  equal(all.items.map((site) => site.location_id), ["159818", "312749", "900001"]);
+});
+
+// Validation and errors -------------------------------------------------------
+
+test("client rejects bad input before sending a request", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetch: async () => { calls += 1; } });
+  await rejects(client.getPrediction("12a"), "invalid_request", 400);
+  await rejects(client.getPrediction(159818), "invalid_request", 400);
+  await rejects(client.getPrediction("1234567890123"), "invalid_request", 400);
+  await rejects(client.listSites({ limit: 101 }), "invalid_request", 400);
+  await rejects(client.listSites({ offset: -1 }), "invalid_request", 400);
+  await rejects(client.listSites({ review: "all" }), "invalid_request", 400);
+  equal(calls, 0, "requests sent");
+});
+
+test("service unavailable surfaces as 503 service_unavailable", async () => {
+  const client = mockClient({ scenario: "unavailable" });
+  await rejects(client.checkHealth(), "service_unavailable", 503);
+  await rejects(client.exportSites(), "service_unavailable", 503);
+});
+
+test("network failure becomes network_error", async () => {
+  const client = createApiClient({ fetch: async () => { throw new TypeError("Failed to fetch"); } });
+  await rejects(client.exportSites(), "network_error", 0);
+});
+
+test("non-JSON error body becomes internal_error", async () => {
+  const client = createApiClient({ fetch: async () => new Response("<html>bad gateway</html>", { status: 502 }) });
+  await rejects(client.exportSites(), "internal_error", 502);
+});
+
+test("live mode uses relative /api/v1 URLs and a configured base", async () => {
+  const seen = [];
+  const capture = async (url) => {
+    seen.push(url);
+    return new Response(JSON.stringify(fixtures.sitePage), { status: 200 });
+  };
+  await createApiClient({ fetch: capture }).listSites({ q: "159818" });
+  await createApiClient({ fetch: capture, baseUrl: "http://localhost:8000/" }).listSites({ review: "needs_review" });
+  equal(seen, [
+    "/api/v1/sites?q=159818&limit=25&offset=0",
+    "http://localhost:8000/api/v1/sites?review=needs_review&limit=25&offset=0",
+  ]);
+});
+
+// Operator jobs ---------------------------------------------------------------
+
+test("admin routes need an operator token", async () => {
+  await rejects(mockClient().startRefresh(), "authentication_required", 401);
+  await rejects(mockClient({}, "wrong").startRefresh(), "operator_required", 403);
+});
+
+test("refresh runs queued → running stages → succeeded and publishes a new snapshot", async () => {
+  const client = mockClient({}, "mock-operator");
+  const accepted = await client.startRefresh();
+  equal(accepted.status, "queued");
+  equal(accepted.statusUrl, `/api/v1/admin/jobs/${accepted.job_id}`);
+  await rejects(client.startRefresh(), "import_in_progress", 409);
+
+  const updates = [];
+  const job = await client.pollJob(accepted.job_id, { intervalMs: 0, onUpdate: (j) => updates.push(j.status + ":" + j.stage) });
+  equal(job.status, "succeeded");
+  equal(job.counts, fixtures.jobs.published.counts);
+  equal(updates[0], "queued:null");
+  assert(updates.includes("running:building_features"), "missing building_features stage");
+
+  const after = await client.exportSites();
+  equal(after.snapshot_id, fixtures.predictions.ranked_changed.snapshot_id);
+});
+
+test("job examples from the contract are served by fixed IDs", async () => {
+  const client = mockClient({}, "mock-operator");
+  equal(await client.getJob("import-example-running"), fixtures.jobs.running);
+  equal(await client.getJob("import-example"), fixtures.jobs.published);
+  equal(await client.getJob("import-example-failed"), fixtures.jobs.failed);
+  await rejects(client.getJob("nope"), "job_not_found", 404);
+});
+
+test("upload validates field combinations before sending", async () => {
+  const client = mockClient({}, "mock-operator");
+  const zip = new Blob(["PK"], { type: "application/zip" });
+  await rejects(client.uploadSources({}), "invalid_request");
+  await rejects(client.uploadSources({ owpZip: zip, gisAsOf: "2026-12-01" }), "invalid_request");
+  await rejects(client.uploadSources({ inspectionsZip: zip, inspectionsAsOf: "12/01/2026" }), "invalid_request");
+});
+
+test("failed upload reports the error and keeps the active snapshot", async () => {
+  const client = mockClient({}, "mock-operator");
+  const before = await client.exportSites();
+  const accepted = await client.uploadSources({ inspectionsZip: new Blob([]), inspectionsAsOf: "2026-12-01" });
+  const job = await client.pollJob(accepted.job_id, { intervalMs: 0 });
+  equal(job.status, "failed");
+  equal(job.error, fixtures.jobs.failed.error);
+  equal((await client.exportSites()).snapshot_id, before.snapshot_id);
+  // A finished job no longer blocks the next import.
+  const next = await client.startRefresh();
+  equal(next.status, "queued");
+});
+
+// Runner ----------------------------------------------------------------------
+
+export async function run(output) {
+  const results = [];
+  for (const { name, fn } of tests) {
+    try {
+      await fn();
+      results.push({ name, ok: true });
+    } catch (error) {
+      results.push({ name, ok: false, error: error.message });
+    }
+  }
+  const failed = results.filter((r) => !r.ok).length;
+  output.innerHTML = results
+    .map((r) => `<li class="${r.ok ? "pass" : "fail"}">${r.ok ? "✓" : "✗"} ${r.name}${r.ok ? "" : ` — ${r.error}`}</li>`)
+    .join("");
+  document.title = failed ? `FAIL ${failed}/${results.length}` : `PASS ${results.length}/${results.length}`;
+  window.testResults = { passed: results.length - failed, failed, results };
+  return window.testResults;
+}
