@@ -1,0 +1,423 @@
+{
+  "scope": "One comparison on the 450 held-out sites. They were already used to report the Midterm forest, so this is a reused holdout.",
+  "sites": 450,
+  "classes": {
+    "Low": 152,
+    "Medium": 197,
+    "High": 101
+  },
+  "models": {
+    "latest_v2": {
+      "artifact_sha256": "1c2d3868ba3f4364bb124dc2822a7915df020188267f65df852f62753693fe89",
+      "inputs": 19,
+      "estimator": "sklearn.ensemble.HistGradientBoostingClassifier"
+    },
+    "forest_8": {
+      "artifact_sha256": "15b51c9fff03a26681d6e112c6d215fd9dbb8133a3abc7f7874ea3ae4123b245",
+      "inputs": 8,
+      "estimator": "sklearn.ensemble.RandomForestClassifier"
+    }
+  },
+  "label_order": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "latest_v2": {
+    "macro_f1": 0.731722984957233,
+    "accuracy": 0.7266666666666667,
+    "high_recall": 0.7425742574257426,
+    "high_to_low": 2,
+    "confusion_matrix": [
+      [
+        113,
+        39,
+        0
+      ],
+      [
+        32,
+        139,
+        26
+      ],
+      [
+        2,
+        24,
+        75
+      ]
+    ],
+    "classification_report": {
+      "Low": {
+        "precision": 0.7687074829931972,
+        "recall": 0.743421052631579,
+        "f1-score": 0.7558528428093646,
+        "support": 152.0
+      },
+      "Medium": {
+        "precision": 0.6881188118811881,
+        "recall": 0.7055837563451777,
+        "f1-score": 0.6967418546365914,
+        "support": 197.0
+      },
+      "High": {
+        "precision": 0.7425742574257426,
+        "recall": 0.7425742574257426,
+        "f1-score": 0.7425742574257426,
+        "support": 101.0
+      },
+      "accuracy": 0.7266666666666667,
+      "macro avg": {
+        "precision": 0.7331335174333761,
+        "recall": 0.7305263554674998,
+        "f1-score": 0.731722984957233,
+        "support": 450.0
+      },
+      "weighted avg": {
+        "precision": 0.7275620963456889,
+        "recall": 0.7266666666666667,
+        "f1-score": 0.7269950610454043,
+        "support": 450.0
+      }
+    }
+  },
+  "forest_8": {
+    "macro_f1": 0.6447811447811448,
+    "accuracy": 0.6488888888888888,
+    "high_recall": 0.6039603960396039,
+    "high_to_low": 6,
+    "confusion_matrix": [
+      [
+        95,
+        49,
+        8
+      ],
+      [
+        33,
+        136,
+        28
+      ],
+      [
+        6,
+        34,
+        61
+      ]
+    ],
+    "classification_report": {
+      "Low": {
+        "precision": 0.7089552238805971,
+        "recall": 0.625,
+        "f1-score": 0.6643356643356644,
+        "support": 152.0
+      },
+      "Medium": {
+        "precision": 0.6210045662100456,
+        "recall": 0.6903553299492385,
+        "f1-score": 0.6538461538461539,
+        "support": 197.0
+      },
+      "High": {
+        "precision": 0.6288659793814433,
+        "recall": 0.6039603960396039,
+        "f1-score": 0.6161616161616161,
+        "support": 101.0
+      },
+      "accuracy": 0.6488888888888888,
+      "macro avg": {
+        "precision": 0.652941923157362,
+        "recall": 0.6397719086629475,
+        "f1-score": 0.6447811447811448,
+        "support": 450.0
+      },
+      "weighted avg": {
+        "precision": 0.6524767944239012,
+        "recall": 0.6488888888888888,
+        "f1-score": 0.6489311922645257,
+        "support": 450.0
+      }
+    }
+  },
+  "forest_8_reproduces_midterm_predictions": true,
+  "difference": {
+    "accuracy": 0.07777777777777783,
+    "macro_f1": 0.08694184017608819,
+    "high_recall": 0.13861386138613863,
+    "high_to_low": -4
+  },
+  "paired": {
+    "both_right": 267,
+    "only_latest_v2_right": 60,
+    "only_forest_right": 25,
+    "both_wrong": 98,
+    "sign_test_p_value": 0.00018679938527835335
+  },
+  "subgroups": {
+    "wells_remaining": {
+      "n": 197,
+      "classes": {
+        "Low": 85,
+        "Medium": 100,
+        "High": 12
+      },
+      "latest_v2": {
+        "macro_f1": 0.7596912869532085,
+        "accuracy": 0.7868020304568528,
+        "high_recall": 0.8333333333333334,
+        "high_to_low": 0,
+        "confusion_matrix": [
+          [
+            74,
+            11,
+            0
+          ],
+          [
+            22,
+            71,
+            7
+          ],
+          [
+            0,
+            2,
+            10
+          ]
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.7708333333333334,
+            "recall": 0.8705882352941177,
+            "f1-score": 0.8176795580110497,
+            "support": 85.0
+          },
+          "Medium": {
+            "precision": 0.8452380952380952,
+            "recall": 0.71,
+            "f1-score": 0.7717391304347826,
+            "support": 100.0
+          },
+          "High": {
+            "precision": 0.5882352941176471,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.6896551724137931,
+            "support": 12.0
+          },
+          "accuracy": 0.7868020304568528,
+          "macro avg": {
+            "precision": 0.7347689075630252,
+            "recall": 0.804640522875817,
+            "f1-score": 0.7596912869532085,
+            "support": 197.0
+          },
+          "weighted avg": {
+            "precision": 0.7974795248048459,
+            "recall": 0.7868020304568528,
+            "f1-score": 0.786561104281132,
+            "support": 197.0
+          }
+        }
+      },
+      "forest_8": {
+        "macro_f1": 0.7243987896161809,
+        "accuracy": 0.7563451776649747,
+        "high_recall": 0.75,
+        "high_to_low": 0,
+        "confusion_matrix": [
+          [
+            72,
+            13,
+            0
+          ],
+          [
+            25,
+            68,
+            7
+          ],
+          [
+            0,
+            3,
+            9
+          ]
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.7422680412371134,
+            "recall": 0.8470588235294118,
+            "f1-score": 0.7912087912087912,
+            "support": 85.0
+          },
+          "Medium": {
+            "precision": 0.8095238095238095,
+            "recall": 0.68,
+            "f1-score": 0.7391304347826086,
+            "support": 100.0
+          },
+          "High": {
+            "precision": 0.5625,
+            "recall": 0.75,
+            "f1-score": 0.6428571428571429,
+            "support": 12.0
+          },
+          "accuracy": 0.7563451776649747,
+          "macro avg": {
+            "precision": 0.7047639502536409,
+            "recall": 0.7590196078431374,
+            "f1-score": 0.7243987896161809,
+            "support": 197.0
+          },
+          "weighted avg": {
+            "precision": 0.7654576876017034,
+            "recall": 0.7563451776649747,
+            "f1-score": 0.7557364286563139,
+            "support": 197.0
+          }
+        }
+      }
+    },
+    "zero_remaining": {
+      "n": 253,
+      "classes": {
+        "Low": 67,
+        "Medium": 97,
+        "High": 89
+      },
+      "latest_v2": {
+        "macro_f1": 0.6816733917975428,
+        "accuracy": 0.6798418972332015,
+        "high_recall": 0.7303370786516854,
+        "high_to_low": 2,
+        "confusion_matrix": [
+          [
+            39,
+            28,
+            0
+          ],
+          [
+            10,
+            68,
+            19
+          ],
+          [
+            2,
+            22,
+            65
+          ]
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.7647058823529411,
+            "recall": 0.582089552238806,
+            "f1-score": 0.6610169491525424,
+            "support": 67.0
+          },
+          "Medium": {
+            "precision": 0.576271186440678,
+            "recall": 0.7010309278350515,
+            "f1-score": 0.6325581395348837,
+            "support": 97.0
+          },
+          "High": {
+            "precision": 0.7738095238095238,
+            "recall": 0.7303370786516854,
+            "f1-score": 0.7514450867052023,
+            "support": 89.0
+          },
+          "accuracy": 0.6798418972332015,
+          "macro avg": {
+            "precision": 0.7049288642010477,
+            "recall": 0.671152519575181,
+            "f1-score": 0.6816733917975428,
+            "support": 253.0
+          },
+          "weighted avg": {
+            "precision": 0.6956626356578673,
+            "recall": 0.6798418972332015,
+            "f1-score": 0.6819165527465102,
+            "support": 253.0
+          }
+        }
+      },
+      "forest_8": {
+        "macro_f1": 0.5467597649139231,
+        "accuracy": 0.5652173913043478,
+        "high_recall": 0.5842696629213483,
+        "high_to_low": 6,
+        "confusion_matrix": [
+          [
+            23,
+            36,
+            8
+          ],
+          [
+            8,
+            68,
+            21
+          ],
+          [
+            6,
+            31,
+            52
+          ]
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.6216216216216216,
+            "recall": 0.34328358208955223,
+            "f1-score": 0.4423076923076923,
+            "support": 67.0
+          },
+          "Medium": {
+            "precision": 0.5037037037037037,
+            "recall": 0.7010309278350515,
+            "f1-score": 0.5862068965517241,
+            "support": 97.0
+          },
+          "High": {
+            "precision": 0.6419753086419753,
+            "recall": 0.5842696629213483,
+            "f1-score": 0.611764705882353,
+            "support": 89.0
+          },
+          "accuracy": 0.5652173913043478,
+          "macro avg": {
+            "precision": 0.5891002113224335,
+            "recall": 0.5428613909486507,
+            "f1-score": 0.5467597649139231,
+            "support": 253.0
+          },
+          "weighted avg": {
+            "precision": 0.5835719777748763,
+            "recall": 0.5652173913043478,
+            "f1-score": 0.5570898939670436,
+            "support": 253.0
+          }
+        }
+      }
+    }
+  },
+  "development_cross_validation_accuracy": {
+    "boosted_19": 0.7166666666666667,
+    "forest_8": 0.6544444444444445
+  },
+  "goal_75_percent_accuracy_met": false,
+  "decision_rule": {
+    "switch_requires": [
+      "feature checks passed",
+      "development result reproduced",
+      "held-out accuracy above the baseline",
+      "held-out macro F1 above the baseline",
+      "no material deterioration in High-priority errors"
+    ],
+    "material_deterioration": {
+      "high_sites_correct_drop_more_than": 2,
+      "high_to_low_increase_more_than": 2
+    },
+    "otherwise": "record the tradeoff and keep the saved eight-input forest as the demo default"
+  },
+  "decision": {
+    "conditions": {
+      "feature checks passed": true,
+      "development result reproduced": true,
+      "held-out accuracy above the baseline": true,
+      "held-out macro F1 above the baseline": true,
+      "no material deterioration in High-priority errors": true
+    },
+    "use_latest_v2_for_demo": true
+  }
+}
