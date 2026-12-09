@@ -1,0 +1,449 @@
+{
+  "checked_on": "2026-12-09",
+  "purpose": "Full warehouse rebuild for prepopulating the serving release without the compact inference extract",
+  "commands": [
+    "uv run --locked python -B scripts/build_research_db.py --database $PWD/data/amlp.sqlite --phase all",
+    "uv run --locked python -B scripts/build_ml_dataset.py --database data/amlp.sqlite --output-dir artifacts/rebuild",
+    "uv run --locked python -B scripts/train_ml.py --database data/amlp.sqlite --output-dir artifacts/rebuild",
+    "uv run --locked python scripts/build_serving_release.py --warehouse data/amlp.sqlite"
+  ],
+  "warehouse": {
+    "path": "data/amlp.sqlite",
+    "bytes": 4866240512,
+    "pipeline_state": {
+      "raw": "complete",
+      "harmonized": "complete",
+      "ml": "complete"
+    }
+  },
+  "ml_tables_identical_to_frozen_latest_v1": true,
+  "retrained_test_classifier": {
+    "macro_f1": 0.6447811447811448,
+    "accuracy": 0.6488888888888888,
+    "high_recall": 0.6039603960396039,
+    "high_to_low": 6
+  },
+  "frozen_test_classifier": {
+    "macro_f1": 0.6447811447811448,
+    "accuracy": 0.6488888888888888,
+    "high_recall": 0.6039603960396039,
+    "high_to_low": 6
+  },
+  "retrained_predictions": "All 450 test categories identical to latest_v1; predicted_score differs by at most 1.42e-14 in 38 rows. The served model remains the saved latest_v1 bundle.",
+  "builder_report": {
+    "database": "data/amlp.sqlite",
+    "phase": "all",
+    "raw_components": [
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "usgs_2026",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_usgs_wells",
+        "source_id": "usgs_2026",
+        "component": "US_orphaned_wells_2026.csv",
+        "rows": 130121
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "inspections_supplied",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_inspection_basicinfo",
+        "source_id": "inspections_supplied",
+        "component": "BasicInfo.csv",
+        "rows": 266557
+      },
+      {
+        "table": "raw_inspection_bradenheads",
+        "source_id": "inspections_supplied",
+        "component": "Bradenheads.csv",
+        "rows": 26285
+      },
+      {
+        "table": "raw_inspection_cements",
+        "source_id": "inspections_supplied",
+        "component": "Cements.csv",
+        "rows": 3043
+      },
+      {
+        "table": "raw_inspection_complaints",
+        "source_id": "inspections_supplied",
+        "component": "Complaints.csv",
+        "rows": 2643
+      },
+      {
+        "table": "raw_inspection_correctiveactions",
+        "source_id": "inspections_supplied",
+        "component": "CorrectiveActions.csv",
+        "rows": 647011
+      },
+      {
+        "table": "raw_inspection_environmental",
+        "source_id": "inspections_supplied",
+        "component": "Environmental.csv",
+        "rows": 4636
+      },
+      {
+        "table": "raw_inspection_locations",
+        "source_id": "inspections_supplied",
+        "component": "Locations.csv",
+        "rows": 1205566
+      },
+      {
+        "table": "raw_inspection_pits",
+        "source_id": "inspections_supplied",
+        "component": "Pits.csv",
+        "rows": 14528
+      },
+      {
+        "table": "raw_inspection_productioncomments",
+        "source_id": "inspections_supplied",
+        "component": "ProductionComments.csv",
+        "rows": 96782
+      },
+      {
+        "table": "raw_inspection_reclamations",
+        "source_id": "inspections_supplied",
+        "component": "Reclamations.csv",
+        "rows": 209511
+      },
+      {
+        "table": "raw_inspection_spills",
+        "source_id": "inspections_supplied",
+        "component": "Spills.csv",
+        "rows": 6570
+      },
+      {
+        "table": "raw_inspection_stimulations",
+        "source_id": "inspections_supplied",
+        "component": "Stimulations.csv",
+        "rows": 990
+      },
+      {
+        "table": "raw_inspection_stormwaters",
+        "source_id": "inspections_supplied",
+        "component": "StormWaters.csv",
+        "rows": 320708
+      },
+      {
+        "table": "raw_inspection_tankberms",
+        "source_id": "inspections_supplied",
+        "component": "TankBerms.csv",
+        "rows": 144532
+      },
+      {
+        "table": "raw_inspection_uics",
+        "source_id": "inspections_supplied",
+        "component": "UICs.csv",
+        "rows": 14735
+      },
+      {
+        "table": "raw_inspection_wastemanagement",
+        "source_id": "inspections_supplied",
+        "component": "WasteManagement.csv",
+        "rows": 1617
+      },
+      {
+        "table": "raw_inspection_welldrills",
+        "source_id": "inspections_supplied",
+        "component": "WellDrills.csv",
+        "rows": 2230
+      },
+      {
+        "table": "raw_inspection_wellidles",
+        "source_id": "inspections_supplied",
+        "component": "WellIdles.csv",
+        "rows": 40688
+      },
+      {
+        "table": "raw_inspection_wellinfo",
+        "source_id": "inspections_supplied",
+        "component": "WellInfo.csv",
+        "rows": 699984
+      },
+      {
+        "table": "raw_inspection_wellnamestatuses",
+        "source_id": "inspections_supplied",
+        "component": "WellNameStatuses.csv",
+        "rows": 878693
+      },
+      {
+        "table": "raw_inspection_workovercomments",
+        "source_id": "inspections_supplied",
+        "component": "WorkoverComments.csv",
+        "rows": 3727
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "mit_supplied",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_mit",
+        "source_id": "mit_supplied",
+        "component": "MIT",
+        "rows": 15424
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "dad_supplied",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_dad_pending_permits",
+        "source_id": "dad_supplied",
+        "component": "Pending_Permits",
+        "rows": 23
+      },
+      {
+        "table": "raw_dad_spud_data",
+        "source_id": "dad_supplied",
+        "component": "Spud_Data",
+        "rows": 64
+      },
+      {
+        "table": "raw_dad_well_status",
+        "source_id": "dad_supplied",
+        "component": "Well_Status",
+        "rows": 124436
+      },
+      {
+        "table": "raw_dad_production_boe",
+        "source_id": "dad_supplied",
+        "component": "Production_BOE",
+        "rows": 4564
+      },
+      {
+        "table": "raw_dad_inspection_data",
+        "source_id": "dad_supplied",
+        "component": "inspection_Data",
+        "rows": 125491
+      },
+      {
+        "table": "raw_dad_inspection_required_hr",
+        "source_id": "dad_supplied",
+        "component": "inspection_Required_HR",
+        "rows": 30
+      },
+      {
+        "table": "raw_dad_inspection_completed_hr",
+        "source_id": "dad_supplied",
+        "component": "Inspection_Completed_HR",
+        "rows": 34
+      },
+      {
+        "table": "raw_dad_noav",
+        "source_id": "dad_supplied",
+        "component": "NOAV",
+        "rows": 1107
+      },
+      {
+        "table": "raw_dad_spills",
+        "source_id": "dad_supplied",
+        "component": "Spills",
+        "rows": 6963
+      },
+      {
+        "table": "raw_dad_notifications",
+        "source_id": "dad_supplied",
+        "component": "Notifications",
+        "rows": 175
+      },
+      {
+        "table": "raw_dad_plugged_wells",
+        "source_id": "dad_supplied",
+        "component": "Plugged_Wells",
+        "rows": 7640
+      },
+      {
+        "table": "raw_dad_operator_change",
+        "source_id": "dad_supplied",
+        "component": "Operator_Change",
+        "rows": 22524
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "owp_2026",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_ecmc_owp",
+        "source_id": "owp_2026",
+        "component": "OWP_Shapefile.dbf",
+        "rows": 5350
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "owp_2025",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_ecmc_owp",
+        "source_id": "owp_2025",
+        "component": "OWP_Shapefile.dbf",
+        "rows": 4700
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "owp_2019",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_ecmc_owp_2019",
+        "source_id": "owp_2019",
+        "component": "COGCC_Orphaned_Well_Sites_List_20190701.dbf",
+        "rows": 422
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "well_gis_2026",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_ecmc_wells",
+        "source_id": "well_gis_2026",
+        "component": "Wells.dbf",
+        "rows": 124471
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "production_2020",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_production_reports",
+        "source_id": "production_2020",
+        "component": "2020_prod_reports.csv",
+        "rows": 706095
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "production_2024",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_production_reports",
+        "source_id": "production_2024",
+        "component": "2024_prod_reports.csv",
+        "rows": 657012
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "pdf_fy2026_27",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "annual_table_fy2026_27",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_annual_priority_tables",
+        "source_id": "annual_table_fy2026_27",
+        "component": "fy2026_27_priority_targets.csv",
+        "rows": 1897
+      },
+      {
+        "table": "raw_document_pages",
+        "source_id": "pdf_fy2026_27",
+        "component": "saved_pdf_layout_pages",
+        "rows": 110
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "pdf_fy2022_23",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "annual_table_fy2022_23",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_annual_priority_tables",
+        "source_id": "annual_table_fy2022_23",
+        "component": "fy2022_23_priority_targets.csv",
+        "rows": 547
+      },
+      {
+        "table": "raw_document_pages",
+        "source_id": "pdf_fy2022_23",
+        "component": "saved_pdf_layout_pages",
+        "rows": 10
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "teammate_wells",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_teammate_wells",
+        "source_id": "teammate_wells",
+        "component": "wells.csv",
+        "rows": 1302
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "teammate_rank_template",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_teammate_rank_template",
+        "source_id": "teammate_rank_template",
+        "component": "ranks_template.csv",
+        "rows": 0
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "teammate_sites",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_teammate_sites",
+        "source_id": "teammate_sites",
+        "component": "sites.json",
+        "rows": 1281
+      },
+      {
+        "table": "raw_source_artifacts",
+        "source_id": "county_boundaries",
+        "component": "original_source_file",
+        "rows": 1
+      },
+      {
+        "table": "raw_county_boundaries",
+        "source_id": "county_boundaries",
+        "component": "co_counties.geojson",
+        "rows": 64
+      }
+    ],
+    "total_raw_rows": 6532911,
+    "integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "pipeline_state": {
+      "raw": "complete",
+      "harmonized": "complete",
+      "ml": "not_built"
+    }
+  }
+}

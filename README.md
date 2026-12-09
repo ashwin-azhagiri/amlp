@@ -46,8 +46,16 @@ uv run --locked python scripts/check_api.py http://127.0.0.1:8080
 one-origin demo, `--static` serves the built UI, `--fallback-release` names the
 previous release to serve if the active one fails its startup checks, and
 `--viewer-credentials` requires sign-in (create the file with `--add-viewer`
-and keep it outside Git). `scripts/build_serving_release.py` rebuilds the
-release from the tracked inputs.
+and keep it outside Git).
+
+The server needs only the release folder and the saved model. The release is
+prepopulated from the full research warehouse, not from the compact inference
+extract. After [rebuilding the warehouse](docs/DATA_LAYERS.md#query-and-rebuild)
+into `data/amlp.sqlite`, write a new release with:
+
+```bash
+uv run --locked python scripts/build_serving_release.py --warehouse data/amlp.sqlite --output artifacts/serving/<new-release>
+```
 
 ## Find project materials
 

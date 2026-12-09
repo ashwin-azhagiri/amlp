@@ -1,7 +1,9 @@
 """Load a serving release and answer the read API (API.md) without any HTTP code.
 
-A release (see build_serving_release.py) is a folder with release.json and
-serving.sqlite. Loading verifies every file checksum, the model bundle against its
+A release (see build_serving_release.py, prepopulated from the full research
+warehouse) is a folder with release.json and serving.sqlite; serving.sqlite holds
+both the site catalog and the feature rows, so no other database is needed at
+runtime. Loading verifies every file checksum, the model bundle against its
 results.json, the ordered feature contract, the dataset version and one-to-one
 coverage of catalog and feature rows, then repeats the release's reference
 predictions (recorded from scripts/predict.py when the release was built) as a
@@ -22,6 +24,7 @@ import pickle
 import re
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -74,10 +77,11 @@ class Release:
             self.gis_as_of = meta["gis_as_of"]
             self.inspections_as_of = meta["inspections_as_of"]
             dataset = meta["dataset_version"]
+            if meta.get("release_schema") != "2":
+                raise ValueError(f"unsupported release_schema {meta.get('release_schema')!r}")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise ReleaseError(f"unreadable release.json: {exc!r}")
         serving_db = _checked(root, files["serving_database"], "serving database")
-        feature_db = _checked(root, files["feature_database"], "feature database")
         bundle_path = _checked(root, files["model_bundle"], "model bundle")
         results = json.loads(_checked(root, files["model_results"], "model results").read_text())
         if results.get("artifact_sha256") != files["model_bundle"]["sha256"]:
@@ -91,13 +95,14 @@ class Release:
         if bundle.get("dataset_version") != dataset:
             raise ReleaseError("model dataset version does not match the release")
 
-        with sqlite3.connect(f"file:{serving_db}?mode=ro", uri=True) as db:
-            db.row_factory = sqlite3.Row
-            sites = [dict(r) for r in db.execute("SELECT * FROM serving_sites")]
-        with sqlite3.connect(f"file:{feature_db}?mode=ro", uri=True) as db:
-            db.row_factory = sqlite3.Row
-            features = db.execute("SELECT * FROM ml_features WHERE dataset_version=? ORDER BY location_id",
-                                  (dataset,)).fetchall()
+        try:
+            with closing(sqlite3.connect(f"file:{serving_db}?mode=ro", uri=True)) as db:
+                db.row_factory = sqlite3.Row
+                sites = [dict(r) for r in db.execute("SELECT * FROM serving_sites")]
+                features = db.execute("SELECT * FROM ml_features WHERE dataset_version=? ORDER BY location_id",
+                                      (dataset,)).fetchall()
+        except sqlite3.Error as exc:
+            raise ReleaseError(f"serving database unreadable: {exc}")
         ids = [s["location_id"] for s in sites]
         if len(ids) != len(set(ids)) or not all(LOCATION_ID.match(i or "") for i in ids):
             raise ReleaseError("catalog Location IDs are missing, invalid or duplicated")

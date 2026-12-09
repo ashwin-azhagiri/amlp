@@ -19,7 +19,10 @@ import serve_api  # noqa: E402
 from predict import predict  # noqa: E402
 
 RELEASE = ROOT / "artifacts/serving/gis_2026_11_08"
-DATABASE = ROOT / "artifacts/submission_2026-11-08/data/inference.sqlite"
+# The full research warehouse (docs/DATA_LAYERS.md). It is generated, not tracked;
+# checks that need it are skipped until it has been rebuilt.
+WAREHOUSE = ROOT / "data/amlp.sqlite"
+NEEDS_WAREHOUSE = unittest.skipUnless(WAREHOUSE.is_file(), "full warehouse data/amlp.sqlite not built")
 OPENAPI = json.loads((ROOT / "docs/openapi.json").read_text())
 ORIGIN = "http://localhost:5173"
 
@@ -78,12 +81,14 @@ class ReadApiTest(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertEqual(body, example("/api/v1/sites/{location_id}/prediction", name))
 
+    @NEEDS_WAREHOUSE
     def test_predictions_match_the_saved_cli(self):
-        ids = [r[0] for r in sqlite3.connect(DATABASE).execute(
-            "SELECT location_id FROM ml_features WHERE dataset_version='latest_v1'")]
+        with sqlite3.connect(RELEASE / "serving.sqlite") as db:
+            ids = [r[0] for r in db.execute("SELECT location_id FROM serving_sites")]
+        db.close()
         sample = ["159818", "312749"] + random.Random(7).sample(ids, 20)
         for location_id in sample:
-            cli = predict(DATABASE, ROOT / "artifacts/latest_v1", location_id)
+            cli = predict(WAREHOUSE, ROOT / "artifacts/latest_v1", location_id)
             _, body, _ = self.api.get(f"/api/v1/sites/{location_id}/prediction")
             self.assertEqual(body["predicted_category"], cli["predicted_category"], location_id)
             official = (cli["official_observed"] or {}).get("priority_rank")
@@ -220,6 +225,11 @@ class ReleaseFailureTest(unittest.TestCase):
         self.write()
         self.assertUnavailable()
 
+    def test_old_release_schema_is_refused(self):
+        self.meta["release_schema"] = "1"
+        self.write()
+        self.assertUnavailable()
+
     def test_missing_file_and_bad_json_are_refused(self):
         (self.release / "serving.sqlite").unlink()
         self.assertUnavailable()
@@ -339,15 +349,22 @@ class CheckApiTest(unittest.TestCase):
 
 
 class ReleaseBuildTest(unittest.TestCase):
+    @NEEDS_WAREHOUSE
     def test_rebuild_reproduces_the_committed_catalog(self):
         tmp = Path(tempfile.mkdtemp())
         try:
             meta = build_serving_release.build(output=tmp / "release")
             self.assertEqual((meta["catalog_sites"], meta["sites_with_coordinates"]), (2263, 2066))
-            query = "SELECT * FROM serving_sites ORDER BY location_id"
-            with sqlite3.connect(tmp / "release" / "serving.sqlite") as new, \
-                    sqlite3.connect(RELEASE / "serving.sqlite") as old:
-                self.assertEqual(new.execute(query).fetchall(), old.execute(query).fetchall())
+            new_db = sqlite3.connect(tmp / "release" / "serving.sqlite")
+            old_db = sqlite3.connect(RELEASE / "serving.sqlite")
+            for query in ("SELECT * FROM serving_sites ORDER BY location_id",
+                          "SELECT * FROM ml_features ORDER BY location_id"):
+                self.assertEqual(new_db.execute(query).fetchall(), old_db.execute(query).fetchall())
+            new_db.close()
+            old_db.close()
+            committed = json.loads((RELEASE / "release.json").read_text())
+            self.assertEqual(meta["warehouse"]["ml_tables"], committed["warehouse"]["ml_tables"])
+            self.assertEqual(meta["reference_predictions"], committed["reference_predictions"])
             with self.assertRaises(SystemExit):
                 build_serving_release.build(output=tmp / "release")  # never overwritten
         finally:

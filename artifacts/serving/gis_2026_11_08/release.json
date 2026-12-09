@@ -1,5 +1,5 @@
 {
-  "release_schema": "1",
+  "release_schema": "2",
   "snapshot_id": "gis_2026_11_08",
   "previous_snapshot_id": null,
   "model_version": "latest_v1-random-forest",
@@ -9,11 +9,7 @@
   "files": {
     "serving_database": {
       "path": "artifacts/serving/gis_2026_11_08/serving.sqlite",
-      "sha256": "7b3a3b5296c87f2794615a3cf4fe5bbc3c3d94f48c8387d759904812500a6e44"
-    },
-    "feature_database": {
-      "path": "artifacts/submission_2026-11-08/data/inference.sqlite",
-      "sha256": "b8e49133dfe32ce40d4567f15cec62229a075f02a74dbc8dc1c9bc0463dddaf1"
+      "sha256": "0d5779da00459c2b45ab248eb604ff261b885fd48b5c8e36d4c896d2d801e453"
     },
     "model_bundle": {
       "path": "artifacts/latest_v1/bundle.pkl",
@@ -24,9 +20,25 @@
       "sha256": "cb13df2f95bc62917ad2f1c7fc777acfcbf77c3be5b9ed2cc8558c2ffab3212e"
     }
   },
-  "sources": {
-    "owp_gis": {
-      "path": "data/raw/colorado_ecmc/2026-11-08/OWP_SHP.ZIP",
+  "warehouse": {
+    "path": "data/amlp.sqlite",
+    "dataset_version": "latest_v1",
+    "ml_tables": {
+      "ml_features": {
+        "rows": 2263,
+        "content_sha256": "111de02472f4cae3be233e058b5e27532e448878220a2ccdf87f539f7f817c36"
+      },
+      "ml_targets": {
+        "rows": 2250,
+        "content_sha256": "84797d81ff07b4b9c3adbab862db55ff8acc90d1ecc4ab88bc8a254beb2b7c22"
+      },
+      "ml_splits": {
+        "rows": 2250,
+        "content_sha256": "f7f1009795ff3529f111a5d35f474b2b29cfb6d357d4412d4eba2127c5c160f0"
+      }
+    },
+    "owp_source": {
+      "source_id": "owp_2026",
       "sha256": "f20c48df611eede1fb613e9ed77337575bb38bc5897a1f667e456d684124af18"
     }
   },
@@ -89,5 +101,5 @@
   ],
   "catalog_sites": 2263,
   "sites_with_coordinates": 2066,
-  "created_at": "2026-12-09T17:43:58+00:00"
+  "created_at": "2026-12-09T18:05:56+00:00"
 }
