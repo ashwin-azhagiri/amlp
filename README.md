@@ -50,7 +50,7 @@ is excluded from Git.
 | `apps/` | Sam's [explorer](apps/orphan_well_explorer/) and Janvi's [priority map](apps/orphan_well_map_project/), the two existing prototypes |
 | `scripts/`, `sql/`, `tests/` | Data and model commands, research queries, and automated checks |
 | `data/` | Official downloads in `raw/`, extracted pages in `interim/`, and derived data in `processed/` |
-| `artifacts/` | Saved models, evaluation outputs, and the Midterm freeze manifest |
+| `artifacts/` | Saved models and evaluation outputs |
 | `docs/` | Data, model, deployment, research, and course references |
 | `archives/` | [Original handoff and earlier proposal](archives/README.md), including supplied raw inputs used in the SQLite rebuild |
 
