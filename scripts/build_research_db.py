@@ -20,6 +20,8 @@ from pathlib import Path
 from raw_formats import RawRecord, RawTable, columns_for, csv_table, dbf_table, xlsx_tables
 
 ROOT = Path(__file__).resolve().parents[1]
+LEGACY_HANDOFF = "orphan_well_project_handoff/"
+ARCHIVED_HANDOFF = "archives/" + LEGACY_HANDOFF
 
 
 def quote(value):
@@ -158,7 +160,7 @@ def load_table(conn, name, source_id, table):
 
 
 def raw_layer(conn):
-    original = "orphan_well_project_handoff/original_inputs/"
+    original = ARCHIVED_HANDOFF + "original_inputs/"
     sid = add_source(conn, "usgs_2026", original + "US_orphaned_wells_2026.csv", "primary_csv", "usgs_2026")
     load_table(conn, "raw_usgs_wells", sid, csv_table(ROOT / (original + "US_orphaned_wells_2026.csv")))
     sid = add_source(conn, "inspections_supplied", original + "Inspections_csv.zip", "primary_csv_archive", "inspections_supplied")
@@ -265,6 +267,8 @@ def main():
         if args.phase == "artifacts":
             for source_id, filename, expected in list(conn.execute("SELECT source_id,relative_path,sha256 FROM meta_sources")):
                 path = ROOT / filename
+                if not path.is_file() and filename.startswith(LEGACY_HANDOFF):
+                    path = ROOT / ARCHIVED_HANDOFF / filename.removeprefix(LEGACY_HANDOFF)
                 if checksum(path) != expected:
                     raise ValueError(f"Source artifact changed: {source_id}")
                 store_artifact(conn, source_id, path)

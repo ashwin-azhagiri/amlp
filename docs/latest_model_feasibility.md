@@ -103,4 +103,4 @@ Never use the official score as an input for predicting its category.
 Inspection-export completeness, earlier event coverage, overlap among additional
 downloads, repeated open sites across all briefings, rank/attribute trajectories,
 historic field versions and broader policy-weight changes remain in
-[RESEARCH_PLAN.md](../RESEARCH_PLAN.md). No extended historical model is being built.
+[RESEARCH_PLAN.md](research/RESEARCH_PLAN.md). No extended historical model is being built.

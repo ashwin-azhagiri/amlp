@@ -119,7 +119,7 @@ The worker can be exercised without starting HTTP or loading a model.
 | --- | --- |
 | `manifest.json` | `schema_version`, `snapshot_id`, `base_snapshot_id`, `feature_schema_id`, `as_of`, and `sources`. Each source record has an identifier, SHA-256, retrieval date, and source cutoff where known. `base_snapshot_id` names the active release used for the comparison. |
 | `candidate.sqlite` → `serving_sites` | One row per open `location_id`. Include official category, remaining wells, coordinates, last recorded inspection date, recent inspection count, and source URL where available. Use `NULL` for unavailable values. |
-| `candidate.sqlite` → `ml_features` | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](FEATURES.md#trained-submission-models-latest_v1). The worker calls the shared feature builder maintained with the model. |
+| `candidate.sqlite` → `ml_features` | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](docs/FEATURES.md#trained-submission-models-latest_v1). The worker calls the shared feature builder maintained with the model. |
 | `candidate.sqlite` → `site_changes` | Rows keyed by `location_id` and changed field, using the before/after values in the API. Include added and removed IDs so serving can construct the job summary and review views. Compare actual source facts with the base release. |
 
 For initial development, use the existing inference SQLite file as the feature
@@ -142,7 +142,7 @@ on a stale active snapshot must be compared again before publication.
   trusted model packaged with the release. Keep raw records, training splits,
   internal exceptions, file paths, and pickles outside the HTTP responses.
 - Serve the previous compatible code, model, and database together if a release
-  or smoke check fails. Deployment checks are in [DEPLOYMENT.md](DEPLOYMENT.md).
+  or smoke check fails. Deployment checks are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - Check that a ranked site enters review after an eligible data change, an
   unranked site remains flagged after a prediction, and a repeated refresh
   leaves the snapshot and existing flags intact. Check that a failed upload

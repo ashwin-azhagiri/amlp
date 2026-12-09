@@ -13,7 +13,7 @@ models, evaluation results, and a working prediction CLI. The snapshot contains
 2,263 open sites, including 13 without a published category. The saved forest
 provides the first serving baseline. The HTTP service, connected UI, and import
 workflow are planned. See [baseline results](docs/MVP_RESULTS.md) and
-[data layers](DATA_LAYERS.md).
+[data layers](docs/DATA_LAYERS.md).
 
 ## Training freeze and refresh data
 
@@ -66,7 +66,7 @@ current snapshot until a validated replacement is published.
 The [API contract](API.md) defines request and response behavior. The
 [OpenAPI examples](docs/openapi.json) can serve as frontend fixtures. The
 [import handoff](API.md#internal-import-handoff) defines the staged artifact
-passed from ingestion to scoring. [README.md](README.md#python-environment)
+passed from ingestion to scoring. [Onboarding](ONBOARDING.md#python-setup)
 records the shared Python 3.12 and `uv` setup.
 
 ## Workstreams and deliverables
@@ -124,7 +124,7 @@ Host the UI and API at one HTTPS URL. Rehearse with viewer and updater access,
 a small sample upload, a changing review queue, and a reset to the baseline.
 Use a persistent Dev Tunnel for a scheduled live demo or a small VM for a longer
 test window. Verify access, concurrent reads, restart recovery, and rollback.
-Follow the [deployment plan](DEPLOYMENT.md#classroom-demo-tunnel-and-access)
+Follow the [deployment plan](docs/DEPLOYMENT.md#classroom-demo-tunnel-and-access)
 and the [course deliverables](docs/course_requirements.md).
 
 ## Future work
@@ -134,6 +134,6 @@ and the [course deliverables](docs/course_requirements.md).
 - Reserve a fresh evaluation cohort and expand historical coverage where the
   features can be reconstructed at the time of the official labels.
 - Evaluate population and proximity features and other candidates in the
-  [feature register](FEATURES.md).
+  [feature register](docs/FEATURES.md).
 - Adopt a shared database service if the application needs several hosts or
   concurrent writes.

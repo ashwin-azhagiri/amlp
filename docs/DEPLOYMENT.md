@@ -4,15 +4,15 @@ The class demo needs a shareable URL that shows the model in action. Deploy
 the UI, Python service, trained model, and matching read-only SQLite file together
 at one public HTTPS origin. The existing baseline inference file is **1.5 MiB**.
 The 4.6 GiB research warehouse can stay local and be rebuilt from the tracked inputs.
-See [the course requirements](docs/course_requirements.md) and
-[the baseline inference snapshot](SUBMISSION.md#demo--technical-handoff).
+See [the course requirements](course_requirements.md) and
+[the baseline inference snapshot](../SUBMISSION.md#demo--technical-handoff).
 
 The static baseline can ship from the repository. Refresh and upload add a
 worker and require durable storage for the active and previous release plus
 job status. On a host with temporary local files, persist those artifacts
 outside the web instance or run the import worker on a persistent machine.
 Verify recovery after a restart before enabling operator uploads. See the
-[refresh and upload contract](API.md#refresh-and-upload-contract).
+[refresh and upload contract](../API.md#refresh-and-upload-contract).
 
 ## Choose a host
 
@@ -76,7 +76,7 @@ before the app login. [Tunnel security](https://learn.microsoft.com/azure/develo
 ## Prepare and verify the demo
 
 - The current prediction entry point is a CLI. Serve its classifier through
-  the [v1 API](API.md), using the locked Python environment and the matching
+  the [v1 API](../API.md), using the locked Python environment and the matching
   model bundle, site catalog, and SQLite snapshot. If using the explorer,
   verify coverage by ECMC Location ID before displaying predictions. A static
   fallback can serve exported predictions if the course accepts that demo format.

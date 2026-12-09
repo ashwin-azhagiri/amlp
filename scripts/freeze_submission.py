@@ -34,7 +34,7 @@ def main():
         assert dst.execute('pragma integrity_check').fetchall()==[('ok',)]
         assert not dst.execute('pragma foreign_key_check').fetchall()
         dst.execute('vacuum')
-    files=[Path(x) for x in ['README.md','SUBMISSION.md','FEATURES.md','PLAN.md','HANDOFF.md','RESEARCH_PLAN.md','DATA_LAYERS.md','pyproject.toml','uv.lock','.python-version']]
+    files=[Path(x) for x in ['README.md','SUBMISSION.md','docs/FEATURES.md','PLAN.md','HANDOFF.md','docs/research/RESEARCH_PLAN.md','docs/DATA_LAYERS.md','pyproject.toml','uv.lock','.python-version']]
     files+=sorted(Path('scripts').glob('*.py'))+sorted(Path('tests').glob('*.py'))
     files+=[Path('docs')/x for x in ['MVP_RESULTS.md','FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md','POPULATION_FEATURE_PLAN.md','course_modeling_setup.md','course_requirements.md']]
     files+=sorted(Path('artifacts/latest_v1').glob('*'))

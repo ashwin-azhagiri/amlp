@@ -41,7 +41,7 @@ as fresh independent evaluation.
 - population_v1: county-population feature for all2,250ranked sites, separately
   stored and not fitted into the saved models. Two county-code disagreements flagged.
 - Proposed exponential town population potential at half-weight distances5/20km;
-  explicitly **not implemented**. Other candidate/excluded ideas: [FEATURES.md](FEATURES.md).
+  explicitly **not implemented**. Other candidate/excluded ideas: [FEATURES.md](docs/FEATURES.md).
 
 ## Demo / technical handoff
 
@@ -110,14 +110,15 @@ later. This commit also includes these December 2 snapshot-administration notes.
 
 Tracked material includes source code, tests, locked Python dependencies,
 research and presentation documents, evaluated model artifacts, the compact
-inference database, public raw downloads, original supplied inputs and original
-team handoff ZIP.
+inference database, public raw downloads, original supplied inputs and the
+original team handoff ZIP. See the [archive index](archives/README.md) for the
+current locations and ZIP recovery.
 The roughly 4.6 GiB `data/amlp.sqlite` warehouse stays on disk and is excluded
 from Git, along with its sidecars, `.venv`, Python caches and browser sessions.
 The personal root `HANDOFF.md` and `PLAN.md` live outside Git. The model and
 inference data remain available directly in the repository.
 
 The [second teammate's priority map](apps/orphan_well_map_project/README.md)
-arrived after the original freeze and was added as a backdated Midterm follow-up. The [original ZIP](archives/incoming/orphan_well_code.zip)
-is preserved alongside the extracted files. The map ships its own browser model
-and training results, which are separate from the frozen `latest_v1` evaluation.
+arrived after the original freeze and was added as a backdated Midterm follow-up.
+The verified extracted files remain in `apps/`. The map ships its own browser
+model and training results, which are separate from the frozen `latest_v1` evaluation.

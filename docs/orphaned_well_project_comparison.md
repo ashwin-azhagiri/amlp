@@ -75,12 +75,12 @@ The useful question is whether the model improves inspection planning beyond exi
 
 ## Evidence and sources
 
-- [Imported handoff](../orphan_well_project_handoff/HANDOFF.md) and [inspection input archive](../orphan_well_project_handoff/original_inputs/Inspections_csv.zip).
-- [Earlier Colorado audit](orphaned_well_access_checks.json), [national outcome audit](orphaned_well_national_followup.md), and [groundwater coverage audit](groundwater_recent_coverage_checks.json).
+- [Imported handoff](../archives/orphan_well_project_handoff/HANDOFF.md) and [inspection input archive](../archives/orphan_well_project_handoff/original_inputs/Inspections_csv.zip).
+- [Earlier Colorado audit](orphaned_well_access_checks.json), [national outcome audit](orphaned_well_national_followup.md), and [groundwater coverage audit](research/early-exploration/groundwater_recent_coverage_checks.json).
 - Colorado [OWP GIS](https://ecmc.state.co.us/documents/data/downloads/gis/OWP_SHP.ZIP) and [well-spot GIS](https://ecmc.state.co.us/documents/data/downloads/gis/WELLS_SHP.ZIP): prior actual archive parses; no new GIS snapshot downloaded for this comparison.
 - Colorado methane [dataset](https://datadryad.org/dataset/doi:10.5061/dryad.sf7m0cgc7) and [paper, section 3.3](https://energy.colostate.edu/wp-content/uploads/sites/28/2024/03/Methane-emissions-from-abandoned-oil-and-gas-wells-in-Colorado_STE.pdf): publisher documentation rechecked for this comparison; public CSV crosswalk remains unresolved.
 - Louisiana [data](https://doi.org/10.5281/zenodo.13646591) and [metadata](https://doi.org/10.5281/zenodo.14827015): prior actual XLSX parse.
 - DOI [Maps & Data](https://www.doi.gov/orphanedwells/maps-data) and [May 2026 reporting template](https://www.doi.gov/sites/default/files/data/owpo-data-reporting-template00120260504.xlsx): reporting definitions audited previously; source page rechecked for this comparison.
-- Building Data Genome 2 [publisher repository](https://github.com/buds-lab/building-data-genome-project-2) and SciFact [publisher repository](https://github.com/allenai/scifact): rechecked for this comparison. Prior access evidence is in [dataset_access_checks.json](dataset_access_checks.json).
+- Building Data Genome 2 [publisher repository](https://github.com/buds-lab/building-data-genome-project-2) and SciFact [publisher repository](https://github.com/allenai/scifact): rechecked for this comparison. Prior access evidence is in [dataset_access_checks.json](research/early-exploration/dataset_access_checks.json).
 
 No dependencies installed, archive files modified, model scripts executed, external messages sent, or deployments performed. New evidence consists of read-only dataset checks and this comparison document.

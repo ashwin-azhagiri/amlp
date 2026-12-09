@@ -174,7 +174,7 @@ come from the GIS or underlying well forms, not from interpreting dashboard coun
 as individual attributes. MIT `PlugDepth` describes a bridge/cement plug; it is not
 total well depth.
 
-The supplied [MIT metadata](../orphan_well_project_handoff/references/MITMetaData.pdf)
+The supplied [MIT metadata](../archives/orphan_well_project_handoff/references/MITMetaData.pdf)
 corrects a particularly important field interpretation: `WellTestStatus` is the
 well's operational status during the test (observed values include SI/TA/IJ/PA),
 not pass/fail. `FormStatus` carries approval-status information; current values

@@ -5,11 +5,11 @@
 
 # SQLite data layers
 
-Working database: [`data/amlp.sqlite`](data/amlp.sqlite). Python's built-in
+Working database: [`data/amlp.sqlite`](../data/amlp.sqlite). Python's built-in
 `sqlite3` is sufficient; no database server or new dependency is required.
 Original files remain preserved. Raw and harmonized layers are complete and
 verified. The ML layer is populated as frozen `latest_v1`; both models are evaluated. The database is about
-4.5 GiB; [integration evidence](docs/intake/2026-11-08_sqlite_integration_checks.json)
+4.5 GiB; [integration evidence](intake/2026-11-08_sqlite_integration_checks.json)
 records integrity, lineage, counts and query timings. All 33 focused tests pass (including ML dataset/model checks).
 
 ## Raw: `raw_*`
@@ -71,7 +71,7 @@ well status during an MIT is separate from test approval status.
 definitions. It contains frozen `latest_v1`. `ml_features` has 2,263 rows, `ml_targets`
 and `ml_splits` each have 2,250; 1,800 development sites use three stored folds
 and 450 are final test. Thirteen unranked sites are prediction-only.
-See [MVP results](docs/MVP_RESULTS.md) for evaluation and usage.
+See [MVP results](MVP_RESULTS.md) for evaluation and usage.
 Research availability CSVs are not automatically approved training datasets.
 
 The first model should remain small: roughly 2,250 latest ranked open sites and
@@ -79,7 +79,7 @@ about 8–12 vetted site features. Start with physical well/site attributes and
 readable inspection condition/history fields; production is optional and excluded
 from the initial proposal because coverage is sparse. Do not expose the official
 score as an input when predicting its category.
-The [midterm snapshot](SUBMISSION.md) uses two independent models with shared
+The [midterm snapshot](../SUBMISSION.md) uses two independent models with shared
 features and splits: scaled-sigmoid score regression and random-forest category
 classification.
 
@@ -94,9 +94,12 @@ print(db.execute("SELECT * FROM meta_pipeline_state").fetchall())
 print(db.execute("SELECT priority_rank, count(*) FROM research_current_open_ranked_sites GROUP BY priority_rank").fetchall())
 ```
 
-More queries: [`sql/research_queries.sql`](sql/research_queries.sql).
-The snapshot includes the preserved inputs under `data/raw/`, the original
-handoff inputs, the extracted budget tables and the explorer reference data.
+More queries: [`sql/research_queries.sql`](../sql/research_queries.sql).
+The snapshot includes the preserved inputs under `data/raw/`, the
+[original handoff inputs](../archives/orphan_well_project_handoff/original_inputs/),
+the extracted budget tables, and the explorer reference data. Existing
+warehouses may still record the original root-level handoff paths. The builder
+resolves those paths in the archive when verifying stored source artifacts.
 Rebuild in a fresh checkout from its root directory. The builder writes its
 validation report into `docs/intake/`.
 
@@ -109,9 +112,9 @@ uv run --locked python -B -m unittest discover -s tests -v
 
 This rebuilds the raw and harmonized baseline and the evaluated `latest_v1`
 dataset. The optional Census features and development experiments are separate
-steps. See [add_population_features.py](scripts/add_population_features.py) and
-[explore_ml_improvements.py](scripts/explore_ml_improvements.py). For inference
-with the saved model, use the compact database in the [midterm snapshot](SUBMISSION.md).
+steps. See [add_population_features.py](../scripts/add_population_features.py) and
+[explore_ml_improvements.py](../scripts/explore_ml_improvements.py). For inference
+with the saved model, use the compact database in the [midterm snapshot](../SUBMISSION.md).
 Allow extra disk space above the roughly 4.6 GiB warehouse
 size for SQLite's temporary files during the full rebuild.
 
