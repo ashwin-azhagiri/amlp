@@ -5,15 +5,22 @@
 import { h } from "../ui/dom.js";
 import { CATEGORIES, REVIEW_REASON_LABELS } from "../ui/format.js";
 import { loadInto } from "../ui/states.js";
+import { sitesLink, wellBucket } from "../ui/filters.js";
+
+export { wellBucket };
 
 export const title = "Charts";
 
 const CATEGORY_KEYS = [...CATEGORIES, null];
 const label = (category) => category ?? "None";
+const key = (category) => category ?? "none";
 
 export function render({ getExport, container }) {
   const body = h("div", { class: "results" });
-  container.append(h("header", { class: "page-header" }, h("h1", {}, title)), body);
+  container.append(
+    h("header", { class: "page-header" }, h("h1", {}, title), h("p", { class: "muted" }, "Click any bar or count to see the sites behind it.")),
+    body,
+  );
   loadInto(body, async () => charts(await getExport()), { message: "Loading sites…" });
 }
 
@@ -46,14 +53,6 @@ export function summarize(items) {
   };
 }
 
-export function wellBucket(count) {
-  if (count === null || count === undefined) return "Unknown";
-  if (count === 0) return "0";
-  if (count === 1) return "1";
-  if (count <= 5) return "2–5";
-  return "6+";
-}
-
 function charts(data) {
   const s = summarize(data.items);
   return [
@@ -68,10 +67,10 @@ function charts(data) {
     h(
       "div",
       { class: "chart-grid" },
-      barChart("Model suggestion", CATEGORY_KEYS.map((c) => [label(c), s.byModel.get(c) ?? 0, label(c)]), s.total),
-      barChart("Official priority", CATEGORY_KEYS.map((c) => [label(c), s.byOfficial.get(c) ?? 0, label(c)]), s.total),
-      barChart("Review reasons", [...s.reasons].map(([reason, n]) => [REVIEW_REASON_LABELS[reason], n, null]), s.total),
-      barChart("Remaining wells", ["0", "1", "2–5", "6+", "Unknown"].map((b) => [b, s.wells.get(b) ?? 0, null]), s.total),
+      barChart("Model suggestion", CATEGORY_KEYS.map((c) => [label(c), s.byModel.get(c) ?? 0, label(c), { model: key(c) }]), s.total),
+      barChart("Official priority", CATEGORY_KEYS.map((c) => [label(c), s.byOfficial.get(c) ?? 0, label(c), { official: key(c) }]), s.total),
+      barChart("Review reasons", [...s.reasons].map(([reason, n]) => [REVIEW_REASON_LABELS[reason], n, null, { reason }]), s.total),
+      barChart("Remaining wells", ["0", "1", "2–5", "6+", "Unknown"].map((b) => [b, s.wells.get(b) ?? 0, null, { wells: b }]), s.total),
     ),
     agreementTable(s),
   ];
@@ -86,10 +85,14 @@ function barChart(heading, rows, total) {
     h(
       "div",
       { class: "bars" },
-      rows.map(([name, n, category]) =>
+      rows.map(([name, n, category, filters]) =>
         h(
-          "div",
-          { class: "bar-row" },
+          n > 0 ? "a" : "div",
+          {
+            class: "bar-row",
+            href: n > 0 ? sitesLink(filters) : null,
+            title: n > 0 ? `Show the ${n} site${n === 1 ? "" : "s"}: ${heading} = ${name}` : null,
+          },
           h("span", { class: "bar-label" }, name),
           h(
             "span",
@@ -108,6 +111,7 @@ function agreementTable(s) {
     "figure",
     { class: "chart wide" },
     h("figcaption", {}, "Official priority vs. model suggestion (site counts)"),
+    h("p", { class: "muted hint-line" }, "Click a count to list those sites."),
     h(
       "div",
       { class: "table-wrap" },
@@ -126,7 +130,10 @@ function agreementTable(s) {
               CATEGORY_KEYS.map((model) => {
                 const n = s.agreement.get(`${official}|${model}`);
                 const match = official !== null && official === model;
-                return h("td", { class: `num${match ? " match" : ""}` }, `${n}`);
+                const text = n > 0
+                  ? h("a", { href: sitesLink({ official: key(official), model: key(model) }), title: `Show the ${n} site${n === 1 ? "" : "s"}: official ${label(official)}, model ${label(model)}` }, `${n}`)
+                  : `${n}`;
+                return h("td", { class: `num${match ? " match" : ""}` }, text);
               }),
             ),
           ),

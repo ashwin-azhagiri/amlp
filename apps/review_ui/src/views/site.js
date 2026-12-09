@@ -13,6 +13,7 @@ import {
   siteLink,
 } from "../ui/format.js";
 import { empty, loadInto } from "../ui/states.js";
+import { browseContext } from "../ui/browse.js";
 
 export const title = "Site lookup";
 
@@ -22,6 +23,8 @@ export function render({ client, params, query, container }) {
   container.append(searchForm(query.get("q") ?? locationId ?? ""), results);
 
   if (locationId) {
+    const nav = browseNav(locationId);
+    if (nav) container.insertBefore(nav, results);
     loadInto(results, async () => detail(await client.getPrediction(locationId)), { message: `Loading site ${locationId}…` });
     return;
   }
@@ -126,7 +129,10 @@ function detail(prediction) {
       fact(
         "Map location",
         site.coordinates
-          ? `${site.coordinates.latitude.toFixed(5)}, ${site.coordinates.longitude.toFixed(5)}`
+          ? [
+              `${site.coordinates.latitude.toFixed(5)}, ${site.coordinates.longitude.toFixed(5)} `,
+              h("a", { href: `#/map?site=${encodeURIComponent(site.location_id)}`, class: "inline-action" }, "Show on map"),
+            ]
           : h("span", { class: "unknown" }, "No single map point (not shown on the map)"),
       ),
       fact("Change since last snapshot", CHANGE_STATUS_LABELS[site.change_status] ?? site.change_status),
@@ -181,4 +187,35 @@ function changesTable(prediction) {
       ),
     ),
   ];
+}
+
+// Previous / Next through the list the reviewer opened this site from.
+// Arrow keys do the same when focus is not in a text field.
+function browseNav(locationId) {
+  const context = browseContext(locationId);
+  if (!context) return null;
+  const go = (id) => {
+    if (id) location.hash = `#/sites/${encodeURIComponent(id)}`;
+  };
+  const onKey = (event) => {
+    if (!nav.isConnected) {
+      removeEventListener("keydown", onKey);
+      return;
+    }
+    if (event.target.closest?.("input, select, textarea") || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "ArrowLeft") go(context.previous);
+    if (event.key === "ArrowRight") go(context.next);
+  };
+  addEventListener("keydown", onKey);
+  const nav = h(
+    "nav",
+    { class: "browse-nav", "aria-label": "Browse sites" },
+    h("a", { href: context.href, class: "back-link" }, `← Back to ${context.label}`),
+    h("span", { class: "muted" }, `Site ${context.position} of ${context.total}`),
+    h("span", { class: "browse-buttons" },
+      h("button", { type: "button", class: "secondary", disabled: !context.previous, title: "Previous site (←)", onClick: () => go(context.previous) }, "‹ Previous"),
+      h("button", { type: "button", class: "secondary", disabled: !context.next, title: "Next site (→)", onClick: () => go(context.next) }, "Next ›"),
+    ),
+  );
+  return nav;
 }

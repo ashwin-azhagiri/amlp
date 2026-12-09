@@ -64,6 +64,19 @@ function shell() {
 
 const { main, navLinks } = shell();
 
+// "/" jumps to site lookup from anywhere, unless the reviewer is typing.
+addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.closest?.("input, select, textarea")) return;
+  event.preventDefault();
+  const focusSearch = () => main.querySelector('form.search input[type="search"]')?.focus();
+  if (location.hash.startsWith("#/sites")) focusSearch();
+  else {
+    addEventListener("hashchange", () => requestAnimationFrame(focusSearch), { once: true });
+    location.hash = "#/sites";
+  }
+});
+
 startRouter(ROUTES, ({ route, params, query }) => {
   for (const link of navLinks) {
     const active = route?.nav === link.dataset.nav;
