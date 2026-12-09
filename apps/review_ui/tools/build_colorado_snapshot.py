@@ -20,9 +20,8 @@ Sources in the warehouse, as listed under "Application database" in API.md:
   only when those rows have exactly one distinct valid pair; otherwise null.
 - Model inputs and inspection evidence: ml_features for dataset_version
   'latest_v1'.
-- Site name: raw_ecmc_owp SiteName for the same rows (null if missing or conflicting).
-- Well APIs: harm_site_well_links current_gis_location links for gis_2026_11_08,
-  shown as 05-CCC-SSSSS. site_name and well_apis are not in the v1 OpenAPI yet.
+- Site name, county, state, well APIs (site summary) and wells (prediction
+  response): the same rules as sam/site-details scripts/serving.py. Display only.
 - Predicted category: the saved classifier, checksum-verified as in
   scripts/predict.py.
 """
@@ -87,16 +86,21 @@ def site_points(db, catalog_ids):
     return {site: next(iter(found)) if len(found) == 1 else None for site, found in points.items()}
 
 
-def site_names(db, catalog_ids):
-    """Location ID -> source site name, or None when missing or conflicting (API.md)."""
-    names = {}
-    for row in db.execute(
-        """SELECT TRIM(SiteID) AS location_id, TRIM(SiteName) AS name FROM raw_ecmc_owp
-           WHERE _raw_source_id = 'owp_2026' AND TRIM(TypeID) = 'Location ID'"""
-    ):
-        if row["location_id"] in catalog_ids and row["name"]:
-            names.setdefault(row["location_id"], set()).add(row["name"])
-    return {site: next(iter(found)) if len(found) == 1 else None for site, found in names.items()}
+# Site and well details follow sam/site-details (scripts/serving.py): display only.
+STATE = "Colorado"
+MISSING_TEXT = {"", "UNKNOWN", "#N/A", "N/A"}
+
+
+def clean_text(value):
+    """Source text with whitespace collapsed, or None for blanks and placeholders such as UNKNOWN."""
+    text = " ".join(str(value or "").split())
+    return None if text.upper() in MISSING_TEXT else text
+
+
+def only_value(values):
+    """The single distinct known value, or None when none is known or the sources conflict."""
+    found = {v for v in values if v is not None}
+    return next(iter(found)) if len(found) == 1 else None
 
 
 def format_api10(api10):
@@ -104,17 +108,49 @@ def format_api10(api10):
     return f"{api10[:2]}-{api10[2:5]}-{api10[5:]}" if api10 and len(api10) == 10 else api10
 
 
-def well_apis(db, catalog_ids):
-    """Location ID -> sorted well APIs linked in the November GIS snapshot."""
-    apis = {}
-    for row in db.execute(
-        """SELECT location_id, api10 FROM harm_site_well_links
-           WHERE snapshot_id = ? AND evidence_kind = 'current_gis_location' AND api10 IS NOT NULL""",
-        (SNAPSHOT_ID,),
+def site_names(db):
+    """Location ID -> SiteName from its November OWP rows, None when missing or conflicting."""
+    names = {}
+    for sid, name in db.execute(
+        "SELECT TRIM(SiteID), SiteName FROM raw_ecmc_owp WHERE _raw_source_id='owp_2026' AND TRIM(TypeID)='Location ID'"
     ):
-        if row["location_id"] in catalog_ids:
-            apis.setdefault(row["location_id"], set()).add(format_api10(row["api10"]))
-    return {site: sorted(found) for site, found in apis.items()}
+        names.setdefault(sid, set()).add(clean_text(name))
+    return {sid: only_value(found) for sid, found in names.items()}
+
+
+def county_names(db):
+    """Three-digit county code (the API county code) -> Colorado county name."""
+    counties = {}
+    for (record,) in db.execute("SELECT record_json FROM raw_county_boundaries"):
+        props = (json.loads(record) or {}).get("properties") or {}
+        fips, name = str(props.get("fips") or ""), clean_text(props.get("name"))
+        if len(fips) == 5 and fips.startswith("08") and name:
+            counties[fips[2:]] = name
+    return counties
+
+
+def site_wells(db):
+    """Location ID -> {api10: {well_name, operator, status, county_code}}; disagreeing fields are None."""
+    rows = db.execute(
+        "SELECT l.location_id, l.api10, o.well_status, o.county_code, w.Well_Name, w.Well_Num, w.Operator "
+        "FROM harm_site_well_links l "
+        "LEFT JOIN harm_well_observations o ON o.api10=l.api10 AND o.snapshot_id=l.snapshot_id "
+        "     AND o.raw_table='raw_ecmc_wells' "
+        "LEFT JOIN raw_ecmc_wells w ON w._raw_source_id=o.source_id AND w._raw_row_number=o.raw_row_number "
+        "WHERE l.snapshot_id=? AND l.evidence_kind='current_gis_location' AND l.api10 IS NOT NULL",
+        (SNAPSHOT_ID,),
+    )
+    seen = {}
+    for sid, api10, status, county_code, name, number, operator in rows:
+        well = seen.setdefault(sid, {}).setdefault(api10, {"status": set(), "county_code": set(), "well_name": set(), "operator": set()})
+        well["status"].add(clean_text(status))
+        well["county_code"].add(clean_text(county_code))
+        well["well_name"].add(clean_text(" ".join(filter(None, (clean_text(name), clean_text(number))))))
+        well["operator"].add(clean_text(operator))
+    return {
+        sid: {api10: {field: only_value(values) for field, values in fields.items()} for api10, fields in wells.items()}
+        for sid, wells in seen.items()
+    }
 
 
 def as_int(value):
@@ -145,19 +181,23 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             for row in db.execute("SELECT * FROM ml_features WHERE dataset_version=?", (version,))
         }
         points = site_points(db, set(ids))
-        names = site_names(db, set(ids))
-        apis = well_apis(db, set(ids))
+        names, wells_by_site, counties = site_names(db), site_wells(db), county_names(db)
 
     scored = [features[i] for i in ids if i in features]
     predictions = dict(zip((row["location_id"] for row in scored), bundle["classifier"].predict(matrix(scored)))) if scored else {}
 
-    sites, evidence = [], {}
+    sites, evidence, wells_out = [], {}, {}
     for site in catalog:
         location_id = site["location_id"]
         official = site["priority_rank"] if site["priority_rank"] in CATEGORIES else None
         category = str(predictions.get(location_id))
         category = category if category in CATEGORIES else None
         point = points.get(location_id)
+        linked = wells_by_site.get(location_id, {})
+        site_wells_list = [
+            {"api": format_api10(api10), "well_name": w["well_name"], "operator": w["operator"], "status": w["status"]}
+            for api10, w in sorted(linked.items())
+        ]
         sites.append({
             "location_id": location_id,
             "remaining_wells": as_int(site["remaining_wells"]),
@@ -166,11 +206,13 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             "predicted_category": category,
             "change_status": "no_comparison",
             "review_reasons": [] if official else ["no_official_priority"],
-            # Not in the v1 OpenAPI yet (proposed to the backend); the UI shows
-            # them when present and ignores their absence.
+            # Display-only details, as served by sam/site-details.
             "site_name": names.get(location_id),
-            "well_apis": apis.get(location_id, []),
+            "county": counties.get(only_value(w["county_code"] for w in linked.values())),
+            "state": STATE,
+            "well_apis": [well["api"] for well in site_wells_list],
         })
+        wells_out[location_id] = site_wells_list
         row = features.get(location_id)
         recency = row["inspection_recency_days"] if row else None
         evidence[location_id] = {
@@ -189,6 +231,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             "items": sites,
         },
         "evidence": evidence,
+        "wells": wells_out,
     }
 
 

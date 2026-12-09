@@ -32,6 +32,10 @@ export const SYNTHETIC_SITES = {
     predicted_category: "High",
     change_status: "no_comparison",
     review_reasons: [],
+    site_name: null,
+    county: null,
+    state: "Colorado",
+    well_apis: [],
   },
   // Site that appears only after a refresh, with no official priority yet.
   newSite: {
@@ -42,6 +46,10 @@ export const SYNTHETIC_SITES = {
     predicted_category: "Low",
     change_status: "new",
     review_reasons: ["no_official_priority", "new_site"],
+    site_name: null,
+    county: null,
+    state: "Colorado",
+    well_apis: [],
   },
 };
 
@@ -85,12 +93,12 @@ const SCENARIOS = {
  */
 function coloradoSnapshot(dataset) {
   const { items, ...meta } = dataset.export;
-  return buildSnapshot(meta, items, {}, dataset.evidence);
+  return buildSnapshot(meta, items, {}, dataset.evidence, dataset.wells);
 }
 
-function buildSnapshot(meta, items, predictions, evidence = {}) {
+function buildSnapshot(meta, items, predictions, evidence = {}, wells = null) {
   const byId = new Map(items.map((site) => [site.location_id, site]));
-  return { meta, items, byId, predictions, evidence };
+  return { meta, items, byId, predictions, evidence, wells };
 }
 
 const UNKNOWN_EVIDENCE = { last_inspection_date: null, inspection_count_3y: null, source_url: null };
@@ -105,6 +113,7 @@ function predictionFor(snapshot, site) {
     predicted_category: site.predicted_category,
     official_category: site.official_category,
     evidence: snapshot.evidence[site.location_id] ?? UNKNOWN_EVIDENCE,
+    wells: snapshot.wells?.[site.location_id] ?? [],
     changes: [],
     previous_snapshot_id: snapshot.meta.previous_snapshot_id,
   };

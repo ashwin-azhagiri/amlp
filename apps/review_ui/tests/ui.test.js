@@ -227,6 +227,12 @@ test("site lookup: filter bar works alone and with a search term", async () => {
 test("site detail and queue show the site name and well APIs", async () => {
   const c = page(site, "/sites/159818", ["159818"]);
   await until(() => c.querySelector(".site-detail"), "site detail");
+  const wells = [...c.querySelectorAll("h3")].find((h3) => h3.textContent.startsWith("Wells (1)"));
+  assert(wells, "wells table heading");
+  const detailText = c.textContent;
+  for (const part of ["Rio Blanco, Colorado", "WRS A 1 (OWP)", "Plugged and abandoned (PA)", "Not recorded"]) {
+    assert(detailText.includes(part), `detail missing "${part}"`);
+  }
   assert(c.querySelector("h2").textContent.includes("WRS A 1"), c.querySelector("h2").textContent);
   assert(c.querySelector(".api-list").textContent.includes("05-103-40674"), "well API chip");
   const q = page(queue, "/queue");
@@ -252,7 +258,7 @@ test("charts: every non-zero bar and table count links to its sites", async () =
 test("map: category checkboxes hide and show points and update the count", async () => {
   const c = page(map, "/map");
   await until(() => c.querySelector(".leaflet-container"), "map", 30000);
-  const status = () => c.querySelector(".summary").textContent;
+  const status = () => c.querySelector(".summary").textContent.replace(/,/g, "");
   assert(status().startsWith("2066 of 2066"), status());
   const high = [...c.querySelectorAll(".legend-item")].find((l) => l.textContent.startsWith("High"));
   const box = high.querySelector("input");
@@ -270,13 +276,43 @@ test("map: Find opens a site's popup; unknown and no-pin IDs explain why", async
   const form = c.querySelector(".map-find");
   const find = (value) => { form.elements.site.value = value; form.requestSubmit(); };
   find("159818");
-  await until(() => c.querySelector(".leaflet-popup"), "popup");
-  assert(c.querySelector(".leaflet-popup").textContent.includes("Open details"), "popup link");
+  const card = await until(() => c.querySelector(".site-card"), "site card");
+  await until(() => card.textContent.includes("Plugged and abandoned (PA)"), "well status loads");
+  const text = card.textContent;
+  for (const part of ["WRS A 1", "API 05-103-40674", "Location ID 159818", "40.082694, -108.827778", "Rio Blanco, Colorado", "Not recorded", "Plugged and abandoned (PA)", "Open details", "Directions"]) {
+    assert(text.includes(part), `card missing "${part}"`);
+  }
+  equal(card.querySelector("a.button.primary").getAttribute("href"), "#/sites/159818");
+  assert(card.querySelector('a[href^="https://www.google.com/maps/dir/"]').href.includes("40.082694,-108.827778"), "directions link");
+  card.querySelector(".icon-button").click();
+  assert(!c.querySelector(".site-card"), "card closes");
   find("9999999999");
   assert(form.textContent.includes("No open site 9999999999"), form.textContent);
   const { items } = await getExport();
   find(items.find((s) => !s.coordinates).location_id);
   assert(form.textContent.includes("has no single map point"), form.textContent);
+});
+
+test("map: county filter, model-vs-official colors, grouping and tiles", async () => {
+  const { items } = await getExport();
+  const weld = items.filter((s) => s.county === "Weld" && s.coordinates).length;
+  const c = page(map, "/map?county=Weld&color=agree&cluster=1");
+  await until(() => c.querySelector(".leaflet-container"), "map", 30000);
+  await until(() => c.querySelector(".summary").textContent.includes("Weld County"), "county filter", 30000);
+  const status = c.querySelector(".summary").textContent.replace(/,/g, "");
+  assert(status.startsWith(`${weld} of ${weld} sites on the map in Weld County`), status);
+  equal(c.querySelector('select[name="county"]').value, "Weld");
+  equal(c.querySelector('select[name="color"]').value, "agree");
+  const labels = [...c.querySelectorAll(".legend-item")].map((l) => l.textContent.replace(/ \([\d,]+\)$/, ""));
+  equal(labels, ["Matches official", "Model lower (review)", "Model higher", "Not ranked / no prediction"]);
+  assert(c.querySelector('input[name="cluster"]').checked, "grouping on");
+  await until(() => c.querySelector(".cluster-donut"), "cluster donuts", 30000);
+  const tiles = [...c.querySelectorAll(".map-tiles .tile")].map((t) => t.textContent);
+  assert(tiles[0].replace(/,/g, "").startsWith(`${weld}sites shown`), tiles[0]);
+  const select = c.querySelector('select[name="county"]');
+  select.value = "";
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  assert(c.querySelector(".summary").textContent.replace(/,/g, "").startsWith("2066 of 2066"), "all counties again");
 });
 
 // Runner ----------------------------------------------------------------------

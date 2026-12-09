@@ -23,18 +23,22 @@ everything else works offline.
 | Review queue | `#/queue` (`?filter=needs_review`, `changed`, `all`) | Sites needing review, sorted by the API |
 | Site lookup | `#/sites`, `#/sites?q=1598` | Search by Location ID or prefix |
 | Site detail | `#/sites/159818` | Official vs. model category, site record, evidence, changes, snapshot |
-| Map | `#/map` (`?color=official`) | Sites with a single GIS point; the rest listed under the map |
+| Map | `#/map` (`?color=official\|agree`, `&county=Weld`, `&base=satellite\|topo\|none`, `&cluster=1`, `&site=159818`) | Sites with a single GIS point (the rest listed under the map). Merged from the published Colorado Orphaned Well Map: color by model, official or model vs. official; county filter and clickable county outlines; Streets, Satellite, Topographic or counties-only basemap; grouped points; summary tiles; Find with suggestions; a details card per site. Not carried over: the USGS wells layer, FY2024-25 work filters (not in the API) and site upload (outside the first release). |
 | Charts | `#/charts` | Counts by category, review reason and remaining wells, and an official-vs-model table |
 
 ### Site names and well APIs
 
-The Colorado data includes `site_name` (from `raw_ecmc_owp` SiteName) and
-`well_apis` (November GIS well links, shown as `05-103-40674`) for each site.
-Site lookup and the map's Find box accept a Location ID, part of a site name,
-or a well API with or without dashes; the queue shows a Site name column; site
-detail lists the name and well APIs. These two fields are **not in the v1
-OpenAPI yet**, so with `?api=live` the pages fall back to Location IDs until
-the backend adds them.
+Field names follow Sam's `sam/site-details` branch. Each site summary has
+`site_name`, `county`, `state` and `well_apis` (`05-CCC-SSSSS`); the prediction
+response adds `wells`: `{api, well_name, operator, status}` (`operator` is
+`null` when the ECMC file says UNKNOWN). The local Colorado data is built with
+the same rules and matches that server for all 2,263 sites. Site lookup and the
+map's Find box accept a Location ID, part of a site name or a well API; the
+queue shows a Site name column; clicking a map point opens a details card
+(name, API, lat/long, county; operator and well status load from the site's
+prediction) with Open details, Directions, Copy lat/long and Share link; site
+detail adds a Wells table. Until `sam/site-details` is merged, `?api=live`
+against `main`'s server falls back to Location IDs.
 
 ## Layout
 

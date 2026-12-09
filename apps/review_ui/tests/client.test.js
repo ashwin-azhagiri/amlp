@@ -247,22 +247,18 @@ test("Colorado snapshot has the full November cohort", async () => {
   equal(queue.items.length, 13);
 });
 
-// site_name and well_apis are extra local fields, not in the v1 contract yet.
-function contractOnly(prediction) {
-  const { site_name, well_apis, ...site } = prediction.site;
-  return { ...prediction, site };
-}
-
 test("Colorado snapshot reproduces the OpenAPI ranked and unranked examples", async () => {
   const client = mockClient({ scenario: "colorado", loadColorado });
-  equal(contractOnly(await client.getPrediction("159818")), fixtures.predictions.ranked);
-  equal(contractOnly(await client.getPrediction("312749")), fixtures.predictions.unranked);
+  equal(await client.getPrediction("159818"), fixtures.predictions.ranked);
+  equal(await client.getPrediction("312749"), fixtures.predictions.unranked);
   await rejects(client.getPrediction("9999999999"), "site_not_found", 404);
 });
 
 test("Colorado snapshot carries site names and well APIs", async () => {
-  const site = (await mockClient({ scenario: "colorado", loadColorado }).getPrediction("159818")).site;
-  equal([site.site_name, site.well_apis], ["WRS A 1", ["05-103-40674"]]);
+  const prediction = await mockClient({ scenario: "colorado", loadColorado }).getPrediction("159818");
+  const { site } = prediction;
+  equal([site.site_name, site.county, site.state, site.well_apis], ["WRS A 1", "Rio Blanco", "Colorado", ["05-103-40674"]]);
+  equal(prediction.wells, [{ api: "05-103-40674", well_name: "WRS A 1 (OWP)", operator: null, status: "PA" }]);
 });
 
 test("Colorado data that fails to load becomes service_unavailable", async () => {

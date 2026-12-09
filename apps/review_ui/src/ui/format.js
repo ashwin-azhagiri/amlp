@@ -71,3 +71,26 @@ export function reasonTags(reasons) {
 export function siteLink(locationId) {
   return h("a", { href: `#/sites/${encodeURIComponent(locationId)}`, class: "site-link" }, locationId);
 }
+
+// ECMC facility status codes seen on open-site wells. Unknown codes show as-is.
+export const WELL_STATUS_LABELS = {
+  PA: "Plugged and abandoned",
+  SI: "Shut in",
+  PR: "Producing",
+  TA: "Temporarily abandoned",
+  AL: "Abandoned location",
+  IJ: "Injecting",
+  AC: "Active",
+  DG: "Drilling",
+  WO: "Waiting on completion",
+};
+
+export function formatWellStatus(code, date) {
+  if (!code) return h("span", { class: "unknown" }, "Not recorded");
+  const label = WELL_STATUS_LABELS[code] ? `${WELL_STATUS_LABELS[code]} (${code})` : code;
+  return date ? `${label} · ${formatDate(date)}` : label;
+}
+
+export function formatLatLong(latitude, longitude) {
+  return `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+}

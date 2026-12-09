@@ -8,6 +8,7 @@ import {
   formatCount,
   formatDate,
   formatWells,
+  formatWellStatus,
   reasonTags,
   REVIEW_REASON_LABELS,
   siteLink,
@@ -211,6 +212,7 @@ function detail(prediction) {
       { class: "facts" },
       site.site_name !== undefined ? fact("Site name", site.site_name ?? h("span", { class: "unknown" }, "Not recorded")) : null,
       Array.isArray(site.well_apis) ? fact("Well APIs", wellApiList(site.well_apis)) : null,
+      site.county !== undefined ? fact("County", site.county ? `${site.county}, ${site.state ?? "Colorado"}` : h("span", { class: "unknown" }, "Not recorded")) : null,
       fact("Remaining wells", formatWells(site.remaining_wells)),
       fact(
         "Map location",
@@ -233,6 +235,8 @@ function detail(prediction) {
       fact("Inspections in last 3 years", formatCount(evidence.inspection_count_3y)),
       fact("Source record", sourceLink(evidence.source_url)),
     ),
+
+    Array.isArray(prediction.wells) && prediction.wells.length ? wellsTable(prediction.wells) : null,
 
     prediction.changes.length ? changesTable(prediction) : null,
 
@@ -335,4 +339,36 @@ function wellApiList(apis) {
     chips(apis.slice(0, 6)),
     h("details", { class: "more-apis" }, h("summary", {}, `${apis.length - 6} more`), chips(apis.slice(6))),
   );
+}
+
+// Wells linked to the site in the November GIS data, from the ECMC well records.
+function wellsTable(wells) {
+  const unknown = (text) => h("span", { class: "unknown" }, text);
+  return [
+    h("h3", {}, `Wells (${wells.length})`),
+    h(
+      "div",
+      { class: "table-wrap" },
+      h(
+        "table",
+        { class: "data-table" },
+        h("thead", {}, h("tr", {}, ["API", "Well name", "Operator", "Status"].map((label) => h("th", { scope: "col" }, label)))),
+        h(
+          "tbody",
+          {},
+          wells.map((well) =>
+            h(
+              "tr",
+              {},
+              h("td", {}, h("code", {}, well.api)),
+              h("td", {}, well.well_name ?? unknown("Not recorded")),
+              h("td", {}, well.operator ?? unknown("Not recorded")),
+              h("td", {}, formatWellStatus(well.status)),
+            ),
+          ),
+        ),
+      ),
+    ),
+    h("p", { class: "muted" }, "Operator is the operator of record in the ECMC well file, usually the former operator for orphaned wells. Not recorded means the file says UNKNOWN or has none."),
+  ];
 }

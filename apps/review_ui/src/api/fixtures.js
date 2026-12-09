@@ -67,11 +67,17 @@ export default {
           "latitude": 40.082694,
           "longitude": -108.827778
         },
+        "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
         "predicted_category": "Medium",
         "remaining_wells": 0,
-        "review_reasons": []
+        "review_reasons": [],
+        "site_name": "WRS A 1",
+        "state": "Colorado",
+        "well_apis": [
+          "05-103-40674"
+        ]
       },
       {
         "change_status": "no_comparison",
@@ -79,12 +85,18 @@ export default {
           "latitude": 40.29629898,
           "longitude": -107.7004395
         },
+        "county": "Moffat",
         "location_id": "312749",
         "official_category": null,
         "predicted_category": "Medium",
         "remaining_wells": 1,
         "review_reasons": [
           "no_official_priority"
+        ],
+        "site_name": "ILES DOME UNIT 25",
+        "state": "Colorado",
+        "well_apis": [
+          "05-081-05086"
         ]
       }
     ],
@@ -151,13 +163,27 @@ export default {
           "latitude": 40.082694,
           "longitude": -108.827778
         },
+        "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
         "predicted_category": "Medium",
         "remaining_wells": 0,
-        "review_reasons": []
+        "review_reasons": [],
+        "site_name": "WRS A 1",
+        "state": "Colorado",
+        "well_apis": [
+          "05-103-40674"
+        ]
       },
-      "snapshot_id": "gis_2026_11_08"
+      "snapshot_id": "gis_2026_11_08",
+      "wells": [
+        {
+          "api": "05-103-40674",
+          "operator": null,
+          "status": "PA",
+          "well_name": "WRS A 1 (OWP)"
+        }
+      ]
     },
     "ranked_changed": {
       "changes": [
@@ -182,15 +208,29 @@ export default {
           "latitude": 40.082694,
           "longitude": -108.827778
         },
+        "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
         "predicted_category": "Medium",
         "remaining_wells": 0,
         "review_reasons": [
           "data_changed"
+        ],
+        "site_name": "WRS A 1",
+        "state": "Colorado",
+        "well_apis": [
+          "05-103-40674"
         ]
       },
-      "snapshot_id": "illustrative_next_snapshot"
+      "snapshot_id": "illustrative_next_snapshot",
+      "wells": [
+        {
+          "api": "05-103-40674",
+          "operator": null,
+          "status": "PA",
+          "well_name": "WRS A 1 (OWP)"
+        }
+      ]
     },
     "unranked": {
       "changes": [],
@@ -209,15 +249,29 @@ export default {
           "latitude": 40.29629898,
           "longitude": -107.7004395
         },
+        "county": "Moffat",
         "location_id": "312749",
         "official_category": null,
         "predicted_category": "Medium",
         "remaining_wells": 1,
         "review_reasons": [
           "no_official_priority"
+        ],
+        "site_name": "ILES DOME UNIT 25",
+        "state": "Colorado",
+        "well_apis": [
+          "05-081-05086"
         ]
       },
-      "snapshot_id": "gis_2026_11_08"
+      "snapshot_id": "gis_2026_11_08",
+      "wells": [
+        {
+          "api": "05-081-05086",
+          "operator": "POC-I LLC",
+          "status": "SI",
+          "well_name": "ILES DOME UNIT 25"
+        }
+      ]
     }
   },
   "sitePage": {
@@ -228,11 +282,17 @@ export default {
           "latitude": 40.082694,
           "longitude": -108.827778
         },
+        "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
         "predicted_category": "Medium",
         "remaining_wells": 0,
-        "review_reasons": []
+        "review_reasons": [],
+        "site_name": "WRS A 1",
+        "state": "Colorado",
+        "well_apis": [
+          "05-103-40674"
+        ]
       }
     ],
     "next_offset": null,
