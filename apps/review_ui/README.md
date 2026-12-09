@@ -107,7 +107,8 @@ uv run --locked python apps/review_ui/tools/build_colorado_snapshot.py
 
 | Field | Source (per "Application database" in [API.md](../../API.md)) |
 | --- | --- |
-| Open catalog, official category, remaining wells | `research_current_open_sites`, snapshot `gis_2026_11_08` (13 sites have no official category) |
+| Open catalog, official category | `research_current_open_sites`, snapshot `gis_2026_11_08` (13 sites have no official category) |
+| Remaining wells | Validated count in `ml_features`, as the read API serves it; invalid source counts are `null` (e.g. `384593`, 1 remaining of 0 total) |
 | Coordinates | `raw_ecmc_owp`, source `owp_2026`, `TypeID = 'Location ID'`; set only when a site has one distinct valid pair (2,066 of 2,263) |
 | Last inspection date, inspections in 3 years | `ml_features` (`latest_v1`): cutoff 2026-11-08 minus `inspection_recency_days`, and `recent_inspection_count` |
 | Model suggestion | Saved `artifacts/latest_v1` classifier on `ml_features`, checksum-verified as in `scripts/predict.py` |
