@@ -51,6 +51,24 @@ the server uses `--fallback-database` (and `--fallback-model-dir`) when given.
 serves a built UI and `--viewer-credentials` requires sign-in (create the file
 with `--add-viewer` and keep it outside Git).
 
+### Operator imports
+
+An operator can sign in, upload a newer ECMC GIS pair (`OWP_SHP.ZIP`,
+`WELLS_SHP.ZIP`) and publish it. The server rebuilds the model inputs, scores
+every site with the same saved model and updates the review queue. Nothing
+retrains. Create an operator account (keep the file outside Git), then start the
+server with it:
+
+```bash
+uv run --locked python scripts/serve_api.py --add-operator ~/amlp-operators.json --user admin1
+uv run --locked python scripts/serve_api.py --operator-credentials ~/amlp-operators.json \
+    --allow-origin http://localhost:5173
+```
+
+Published snapshots, uploads and job records are kept in `data/serving/`. See
+[What this release implements](API.md#what-this-release-implements) for the
+routes, checks and limits.
+
 ## Find project materials
 
 | Topic | Start here |

@@ -292,15 +292,19 @@ def reference_ids(summaries):
 
 
 class Release:
-    """The validated November catalog and saved model, served from the full database."""
+    """A validated catalog and the saved model: the November baseline from the full database,
+    or a snapshot published by an import (scripts/publication.py)."""
 
-    def __init__(self, database, model_dir):
+    def __init__(self, database, model_dir, snapshot=None):
         self.database, self.model_dir = Path(database).resolve(), Path(model_dir).resolve()
         self.snapshot_id, self.previous_snapshot_id = SNAPSHOT, None
         self.model_version, self.gis_as_of, self.inspections_as_of = MODEL_VERSION, GIS_AS_OF, None
         if set(DISPLAY_ONLY_FIELDS) & set(FEATURES):
             raise ReleaseError("display-only site details must not be model features")
         bundle = load_model(self.model_dir)
+        if snapshot is not None:
+            self._load_published(snapshot, bundle)
+            return
         try:
             with closing(connect(self.database)) as db:
                 check_database(db)
@@ -328,43 +332,94 @@ class Release:
         if any(official.get(i) != rank for i, rank in targets.items()):
             raise ReleaseError("catalog official priorities differ from the training targets")
 
-        predicted = bundle["classifier"].predict(matrix(features))
-        prediction = {r["location_id"]: str(p) for r, p in zip(features, predicted)}
-        if any(p not in CATEGORIES for p in prediction.values()):
-            raise ReleaseError("classifier returned an unknown category")
-        self._provenance = {r["location_id"]: r["provenance_json"] for r in features}
         valid_wells = {r["location_id"]: r["remaining_wells"] for r in features}
-
-        self._summaries, self._wells = {}, {}
+        rows = {}
         for r in catalog:
             sid, pts = r["location_id"], points.get(r["location_id"], set())
-            point = next(iter(pts)) if len(pts) == 1 else None
-            wells = valid_wells[sid]
             linked = wells_by_site.get(sid, {})
-            self._wells[sid] = [{"api": format_api(api10), "well_name": w["well_name"],
-                                 "operator": w["operator"], "status": w["status"]}
-                                for api10, w in sorted(linked.items())]
-            county_code = only_value(w["county_code"] for w in linked.values())
-            self._summaries[sid] = {
-                "location_id": sid,
+            wells = valid_wells[sid]
+            rows[sid] = {
                 "site_name": names.get(sid),
-                "county": counties.get(county_code),
-                "state": STATE,
-                "well_apis": [well["api"] for well in self._wells[sid]],
+                "county": counties.get(only_value(w["county_code"] for w in linked.values())),
+                "wells": [{"api": format_api(api10), "well_name": w["well_name"],
+                           "operator": w["operator"], "status": w["status"]}
+                          for api10, w in sorted(linked.items())],
                 "remaining_wells": None if wells is None else int(wells),
-                "coordinates": {"latitude": point[0], "longitude": point[1]} if point else None,
+                "coordinates": next(iter(pts)) if len(pts) == 1 else None,
                 "official_category": official[sid],
                 "official_score": scores.get(sid),
-                "predicted_category": prediction.get(sid),
                 # The November baseline has no earlier published inventory to compare with.
                 "change_status": "no_comparison",
-                "review_reasons": [] if official[sid] else ["no_official_priority"],
+                "changes": [],
             }
+        self._finish(rows, features, {r["location_id"]: r["provenance_json"] for r in features}, bundle)
         self._smoke_check()
+
+    def _load_published(self, snapshot, bundle):
+        """Serve a snapshot written by scripts/publication.py; inspection records stay in the database."""
+        try:
+            if snapshot.get("model_version") != MODEL_VERSION or snapshot.get("feature_schema") != FEATURES:
+                raise ReleaseError("published snapshot was built for a different model or feature schema")
+            sites = snapshot["sites"]
+            self.snapshot_id = snapshot["snapshot_id"]
+            self.previous_snapshot_id = snapshot.get("previous_snapshot_id")
+            self.gis_as_of, self.inspections_as_of = snapshot["gis_as_of"], snapshot.get("inspections_as_of")
+            ids = list(sites)
+            if not ids or len(ids) != len(set(ids)) or not all(LOCATION_ID.match(i or "") for i in ids):
+                raise ReleaseError("published Location IDs are missing, invalid or duplicated")
+            if any(s["official_category"] not in (None, *CATEGORIES) for s in sites.values()):
+                raise ReleaseError("unknown official category in published snapshot")
+            if any(s["change_status"] not in ("new", "changed", "unchanged") for s in sites.values()):
+                raise ReleaseError("unknown change status in published snapshot")
+            with closing(connect(self.database)) as db:
+                check_database(db)  # inspection records are still read from it
+            rows = {sid: {**{k: s[k] for k in ("site_name", "county", "wells", "remaining_wells",
+                                                "official_category", "official_score", "change_status",
+                                                "changes")},
+                          "coordinates": tuple(s["coordinates"]) if s["coordinates"] else None}
+                    for sid, s in sites.items()}
+            features = [{"location_id": sid, **sites[sid]["features"]} for sid in sorted(sites)]
+            provenance = {sid: json.dumps(s["provenance"]) for sid, s in sites.items()}
+        except (KeyError, TypeError, AttributeError, sqlite3.Error) as exc:
+            raise ReleaseError(f"published snapshot unreadable: {exc!r}")
+        self._finish(rows, features, provenance, bundle)
+        self.reference_ids = []  # parity with the saved CLI is checked for the baseline at publication
+
+    def _finish(self, rows, features, provenance, bundle):
+        """Score every site with the saved classifier and build the served summaries and queues."""
+        predicted = bundle["classifier"].predict(matrix(features))
+        prediction = {r["location_id"]: str(p) for r, p in zip(features, predicted)}
+        if set(prediction) != set(rows) or any(p not in CATEGORIES for p in prediction.values()):
+            raise ReleaseError("classifier output does not cover the catalog with known categories")
+        self._provenance = provenance
+        self._summaries, self._wells, self._changes = {}, {}, {}
+        for sid, row in rows.items():
+            point = row["coordinates"]
+            self._wells[sid] = row["wells"]
+            self._changes[sid] = row["changes"]
+            reasons = [] if row["official_category"] else ["no_official_priority"]
+            if row["change_status"] == "new":
+                reasons.append("new_site")
+            elif row["change_status"] == "changed":
+                reasons.append("data_changed")
+            self._summaries[sid] = {
+                "location_id": sid,
+                "site_name": row["site_name"],
+                "county": row["county"],
+                "state": STATE,
+                "well_apis": [well["api"] for well in row["wells"]],
+                "remaining_wells": row["remaining_wells"],
+                "coordinates": {"latitude": point[0], "longitude": point[1]} if point else None,
+                "official_category": row["official_category"],
+                "official_score": row["official_score"],
+                "predicted_category": prediction[sid],
+                "change_status": row["change_status"],
+                "review_reasons": reasons,
+            }
         self._by_id = sorted(self._summaries)  # Location ID string order
         self._queue = sorted((i for i in self._by_id if self._summaries[i]["review_reasons"]),
                              key=lambda i: (QUEUE_ORDER.get(self._summaries[i]["predicted_category"], 3), i))
-        self._changed = [i for i in self._by_id if self._summaries[i]["change_status"] == "changed"]
+        self._changed = [i for i in self._by_id if self._summaries[i]["change_status"] in ("changed", "new")]
 
     def _smoke_check(self):
         from predict import predict  # the saved CLI, on the same database and model
@@ -379,6 +434,10 @@ class Release:
             cli_official = (cli["official_observed"] or {}).get("priority_rank")
             if (site["predicted_category"], site["official_category"]) != (cli["predicted_category"], cli_official):
                 raise ReleaseError(f"smoke check failed for {sid}: served values differ from scripts/predict.py")
+
+    @property
+    def needs_review_count(self):
+        return len(self._queue)
 
     # ------------------------------------------------------------ readiness
     def ready(self):
@@ -428,7 +487,7 @@ class Release:
         return {"site": site, "snapshot_id": self.snapshot_id, "model_version": self.model_version,
                 "predicted_category": site["predicted_category"], "official_category": site["official_category"],
                 "evidence": evidence, "inspection_summary": history, "wells": self._wells[location_id],
-                "changes": [], "previous_snapshot_id": self.previous_snapshot_id}
+                "changes": self._changes[location_id], "previous_snapshot_id": self.previous_snapshot_id}
 
     def inspections(self, location_id, params):
         """One page of the site's inspections, newest first, each with its findings."""
