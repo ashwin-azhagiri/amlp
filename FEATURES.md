@@ -50,6 +50,35 @@ These comparisons do not isolate individual feature contributions. Do not claim
 we discarded particular columns on the basis of an individual ablation. No new
 model artifact was promoted to the prediction CLI from this research.
 
+## Candidate ideas from Janvi's model
+
+Janvi's July 2025 pipeline uses 57 feature columns out of 64 total table columns.
+The features are four inspection history summaries, 20 child-document and
+corrective-action counts, ten comment keyword counts, 15 well summaries and
+counts, five geography fields, and three mechanical integrity test summaries.
+Her model excludes 265 sites without pre-cutoff inspection records from training
+and evaluation. [Feature builder](apps/orphan_well_map_project/code/build_site_dataset.py)
+· [Results](apps/orphan_well_map_project/RESULTS.md)
+
+- **Try first:** distance to the nearest city. It led her permutation importance
+  ranking, and it can be recomputed for our snapshot. Compare it with the
+  population context features and check whether the lift survives operator-grouped
+  validation.
+- **Try as a small block:** tank/berm and idle-well inspection document counts,
+  and count of plugged and abandoned wells. Use the same dated source and
+  attribution rules as the current model. Compare against our existing inspection
+  recency, corrective-action and spill counts and well-status fractions.
+- **Review before adoption:** keyword counts mix positive findings with negations
+  such as `no leak`. Document counts can reflect inspection activity. Review the
+  dates behind dashboard-derived coordinates and well attributes, and distinguish
+  missing inspection history from a known zero count.
+
+Evaluate additions on the same current cohort, model family, and development
+folds as the 19-feature candidate. Janvi's 1,632 labeled training sites overlap
+1,619 of our labeled sites, including 329 test sites. Official categories differ
+on 336 shared sites across the two snapshots. Her fitted browser model cannot
+serve as an independent comparison on our existing holdout.
+
 ## Implemented, not trained
 
 `county_population_2025` in ml_population_features population_v1 covers all2,263

@@ -5,13 +5,18 @@ Colorado's official Low / Medium / High orphan-site priorities from well and
 regulatory information. The intended core is an explainable classifier and its
 data/backend service; a geographic explorer is an optional supporting feature.
 
-Current stage: midterm progress-video submission prepared, as of 2026-11-08.
+The midterm snapshot is complete. The next release adds a site review queue
+with predicted Low/Medium/High categories and official categories where available.
+Operators can refresh or upload source data to update the queue. Use the
+[roadmap](ROADMAP.md) and [API contract](API.md) to coordinate model, backend,
+and UI work.
+
 [Updated presentation](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx)
 adds slides7–9 after the original proposal slide6;
 [modeling script](docs/presentations/MIDTERM_SCRIPT.md) targets about2–2.5minutes.
-Start with [SUBMISSION.md](SUBMISSION.md) for the exact frozen state, portable
-bundle and remaining course-delivery work; [FEATURES.md](FEATURES.md) records all
-feature decisions and planned exponential population additions.
+See [SUBMISSION.md](SUBMISSION.md) for the frozen midterm and how to run it.
+[FEATURES.md](FEATURES.md) records feature decisions and planned exponential
+population additions.
 The agreed models are scaled-sigmoid score regression and random-forest
 Low/Medium/High classification, trained on the same clean site dataset.
 Both models are trained; a local prediction CLI is available. GUI/hosted API integration is pending.
@@ -30,12 +35,15 @@ Follow-up: [feature audit and development-only improvement experiments](docs/FEA
 Start here:
 
 - [RESEARCH_PLAN.md](RESEARCH_PLAN.md): every user request, progress and open leads.
-- [DATA_LAYERS.md](DATA_LAYERS.md): SQLite raw, harmonized and planned ML layers.
+- [DATA_LAYERS.md](DATA_LAYERS.md): SQLite raw, harmonized and ML layers.
 - [Latest snapshot findings](docs/latest_model_feasibility.md): score bands,
   current cohort, distribution and deliberately small first-model scope.
 - [Latest feasibility report](docs/site_priority_feasibility_2026-11-08.md):
   target grain, feature coverage and historical-data findings.
 - [Course requirements](docs/course_requirements.md): deliverables and source caveats.
+- [ROADMAP.md](ROADMAP.md): target architecture, parallel workstreams and final delivery.
+- [API.md](API.md): UI/backend contract with machine-readable examples.
+- [DEPLOYMENT.md](DEPLOYMENT.md): demo hosting, student credits and verification.
 
 ## Workspace map
 
@@ -51,7 +59,8 @@ Start here:
 | `data/processed/feasibility_2026-11-08/` | Official targets, crosswalks and feature availability audits |
 | `scripts/` | Source ingestion/audits, ML dataset build, training and prediction CLI |
 | `apps/orphan_well_explorer/` | Preserved candidate explorer, not the training dataset |
-| `archives/incoming/` | Original teammate app ZIP |
+| `apps/orphan_well_map_project/` | Second teammate's priority map and browser-model experiment |
+| `archives/incoming/` | Original teammate app ZIPs |
 | `orphan_well_project_handoff/` | Preserved historical handoff, original data, code and earlier documents |
 
 The root `proposal.txt` and original handoff ZIP remain in place as historical

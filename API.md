@@ -1,0 +1,148 @@
+# Demo API contract
+
+This is the v1 contract for the UI and backend workstreams. The current runnable
+implementation is the [local CLI](scripts/predict.py). Teammates can build against
+the examples in the [OpenAPI 3.1 contract](docs/openapi.json) before the HTTP
+service is ready. The production UI should use relative `/api/v1` URLs when it
+shares an origin with the service. A separate development UI can use a configured
+base URL and an allowlisted origin. See [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html).
+
+| Method and path | Behavior |
+| --- | --- |
+| `GET /api/v1/sites` | Browse and search the active catalog. Optional `q` matches a Location ID prefix. Optional `review=needs_review` or `review=changed` filters the queue. Page with `limit` (default 25, maximum 100) and `offset` (default 0). Follow `next_offset` until it is `null`. The review queue sorts High, Medium, Low, and no prediction, then by Location ID string. Other results sort by Location ID string. |
+| `GET /api/v1/sites/{location_id}/prediction` | Return the selected site's official category, predicted category, review reasons, evidence and changes for the active snapshot. A known site without an official category can still receive a prediction. |
+| `GET /api/v1/sites/export` | Return the active snapshot and the complete compact list of the same public site summaries for maps, charts, and filters. Janvi can group, filter, and chart these rows locally. |
+| `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. Returns `202` and a job ID. |
+| `POST /api/v1/admin/uploads` | Accept a multipart upload of supported source exports and start the same import. Returns `202` and a job ID. |
+| `GET /api/v1/admin/jobs/{job_id}` | Return a job's status, current processing step, and the resulting snapshot ID or a safe validation error. |
+| `GET /healthz` | Return `200` after the service can use the matching model and SQLite release, or `503` while unavailable. |
+
+Location IDs are strings of 1–12 ASCII digits. Keep them as strings in the UI.
+Validate IDs and paging parameters before querying. Responses are JSON.
+The upload request is multipart. Empty searches return `200` with `items: []`.
+Errors use `{"error":{"code":"...","message":"..."}}`. Use `400` with
+`invalid_request` for malformed input, `404` with `site_not_found` for an ID
+outside the serving snapshot, and `503` with `service_unavailable` for an
+unavailable release. Unexpected failures return `500` with `internal_error`.
+Display messages to people and branch on the code in client logic.
+
+## What the UI can rely on
+
+- The category strings are `Low`, `Medium`, and `High`. An absent official
+  category is `null`. Keep official and predicted labels visually distinct.
+  The interface exposes the category as the model result. The numeric regression
+  score and uncalibrated probabilities stay in the research workflow.
+- `remaining_wells` is an integer or `null`. Preserve the distinction between
+  zero and unknown. `coordinates` is a `{latitude, longitude}` object in decimal
+  degrees or `null`. Use only a single valid distinct GIS point from the same
+  snapshot; leave it `null` when no point can be picked unambiguously. The lookup
+  and prediction work either way. The current source has one point for 2,066
+  sites and multiple distinct points for 197.
+- `snapshot_id` identifies the deployed catalog and feature snapshot. Refreshing
+  site, well, or inspection inputs creates a new snapshot even when the model
+  stays the same. The release records each source and cutoff separately from
+  the date an official priority was assigned. `model_version` identifies the
+  fitted classifier and its preprocessing. Both IDs are opaque strings. Clients
+  should ignore extra fields and avoid assuming a fixed catalog or feature count.
+- Every site summary contains `official_category`, `predicted_category`,
+  `change_status` and `review_reasons`. `change_status` is `new`, `changed`,
+  `unchanged` or `no_comparison` for the initial snapshot. The first three compare
+  with the preceding published inventory. `review_reasons` can contain
+  `no_official_priority`, `new_site` and `data_changed`. A nonempty array puts
+  an open site in **Needs review**. A model prediction can exist even with
+  `no_official_priority`. A ranked site enters the queue when it is newly in
+  the open cohort or its material data changes. In this release the reasons are
+  recalculated on publication, with no staff acknowledgment state.
+- A material change is a new or revised source fact, such as an eligible
+  inspection, different well membership or remaining count, or a different
+  published category. Elapsed time alone and swapping the model version do
+  not create data-change flags. Removed sites leave the active queue and count
+  in the import summary. For a changed site, the detail shows available
+  before/after evidence and the prior and current source snapshots. Keep
+  unknown counts and dates as `null`.
+- The export sends a documented, bounded set of public fields, including
+  coordinates, categories, remaining wells, and review reasons. This gives
+  the frontend freedom to build charts without backend changes per chart.
+  Run parameterized SQL inside the service. Keep database access, raw records
+  and private training metadata behind the server boundary.
+
+The catalog example shows `GET /api/v1/sites?q=159818`. Prediction examples
+include `159818` (official and predicted Medium with the baseline),
+`312749` (baseline predicts Medium and official category is `null`), and a valid
+but unknown ID. Treat fixture predictions as baseline samples. Model updates can
+change predictions without changing the response shape. The current baseline
+has no prior serving snapshot, so those examples use `no_comparison`.
+
+## Refresh and upload contract
+
+Both write routes and the job status route require an authenticated operator.
+Keep the read routes public. Resolve refresh sources on the server from a
+configured allowlist of ECMC URLs. Refresh the site and well GIS exports as a
+pair. Keep the last verified inspection extract until a newer source can be
+fetched or uploaded, with both source dates visible. A refresh cannot pull from
+an arbitrary URL supplied by the browser.
+
+For upload, accept `owp_zip` and `wells_zip` together with `gis_as_of`,
+`inspections_zip` with `inspections_as_of`, or both. The fields are archives in
+the approved source formats and dates in `YYYY-MM-DD`. For an inspection-only
+upload, reuse the active GIS pair. Preserve source hashes, dates, and lineage.
+Validate size, allowed archive contents, input schema, event dates, and keys
+before processing. Deduplicate inspections by their source document and verified
+site attribution. Preserve the distinction between absent records and zero counts.
+
+Both routes return `202` with `{ "job_id": "…", "status": "queued" }` and a
+`Location` header pointing to the status URL. Job state progresses through
+`queued`, `running`, and `succeeded` or `failed`. The status response includes
+`stage`, `snapshot_id` on success, and counts for added, removed, changed and
+needing review. `error` is populated on failure. Enforce one active import at a
+time with `409 import_in_progress`. Use `400 invalid_request` for invalid input,
+`413 upload_too_large` for the upload limit, `401` / `403` for operator access,
+and `404 job_not_found` for an unknown job.
+
+The import validates and stages the sources, rebuilds features, scores with the
+selected saved model, and compares source facts against the active snapshot.
+Publish the candidate snapshot atomically after checks pass. The read API
+keeps serving the current snapshot until publication. On failure, retain it
+and return a safe job error. A duplicate effective import succeeds with the
+existing snapshot ID and zero new changes. Keep the active release and previous
+release durable across restarts. This can be file or object storage with one
+worker for the demo. A managed database can follow if we need shared writes.
+
+## Internal import handoff
+
+Sam's worker prepares a candidate in a staging directory. The model and serving
+code validates and scores it, derives the final review reasons, and publishes it.
+The worker can be exercised without starting HTTP or loading a model.
+
+| Candidate input | Required contents |
+| --- | --- |
+| `manifest.json` | `schema_version`, `snapshot_id`, `base_snapshot_id`, `feature_schema_id`, `as_of`, and `sources`. Each source record has an identifier, SHA-256, retrieval date, and source cutoff where known. `base_snapshot_id` names the active release used for the comparison. |
+| `candidate.sqlite` → `serving_sites` | One row per open `location_id`. Include official category, remaining wells, coordinates, last recorded inspection date, recent inspection count, and source URL where available. Use `NULL` for unavailable values. |
+| `candidate.sqlite` → `ml_features` | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](FEATURES.md#trained-submission-models-latest_v1). Sam calls the shared feature builder maintained with the model. |
+| `candidate.sqlite` → `site_changes` | Rows keyed by `location_id` and changed field, using the before/after values in the API. Include added and removed IDs so serving can construct the job summary and review views. Compare actual source facts with the base release. |
+
+For initial development, use the existing inference SQLite file as the feature
+fixture. Keep the training dataset version in model metadata. A new serving
+snapshot can reuse the same model when its ordered feature schema matches.
+Serving checks unique ID coverage, compatible schema, source hashes, and the
+base snapshot before scoring and switching the active release. An import based
+on a stale active snapshot must be compared again before publication.
+
+## Backend acceptance checks
+
+- Compare API predictions against the saved CLI on the two known sample IDs.
+  Check that the catalog, feature rows, and labels share the same snapshot and
+  that the catalog still includes known but unranked sites.
+- Verify stable paging, prefix matches, an empty result, invalid parameters,
+  a missing official category, and a missing map pin. Verify `400`, `404`, and
+  unavailable-release responses with the matching error shape.
+- Validate the model checksum, ordered feature schema, and dataset version at
+  startup. Open SQLite read-only, bind query parameters, and load only the
+  trusted model packaged with the release. Keep raw records, training splits,
+  internal exceptions, file paths, and pickles outside the HTTP responses.
+- Serve the previous compatible code, model, and database together if a release
+  or smoke check fails. Deployment checks are in [DEPLOYMENT.md](DEPLOYMENT.md).
+- Check that a ranked site enters review after an eligible data change, an
+  unranked site remains flagged after a prediction, and a repeated refresh
+  leaves the snapshot and existing flags intact. Check that a failed upload
+  preserves the active snapshot and that public visitors cannot start jobs.
