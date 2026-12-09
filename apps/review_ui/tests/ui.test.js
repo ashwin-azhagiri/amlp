@@ -40,10 +40,6 @@ function page(view, hash, params = []) {
 }
 const rows = (c) => [...c.querySelectorAll("tbody tr")];
 const summaryText = (c) => c.querySelector(".summary")?.textContent ?? "";
-function choose(select, value) {
-  select.value = value;
-  select.dispatchEvent(new Event("change", { bubbles: true }));
-}
 
 // Filters ---------------------------------------------------------------------
 
@@ -80,28 +76,28 @@ test("queue: 50 rows at first, Show more and Show all add the rest", async () =>
   equal(rows(c).length, 2263);
 });
 
-test("queue: model and official filters narrow the list and update the URL", async () => {
+test("queue: no filter bar", async () => {
   const c = page(queue, "/queue?filter=all");
   await until(() => rows(c).length, "queue rows");
-  choose(c.querySelector('select[name="model"]'), "High");
-  choose(c.querySelector('select[name="official"]'), "Low");
+  assert(!c.querySelector(".toolbar, select"), "filter bar is still shown");
+});
+
+test("queue: model and official filters from a link narrow the list", async () => {
+  const c = page(queue, "/queue?filter=all&model=High&official=Low");
+  await until(() => rows(c).length, "queue rows");
   assert(summaryText(c).startsWith("38 of 2263"), summaryText(c));
-  assert(location.hash.includes("model=High") && location.hash.includes("official=Low"), location.hash);
   for (const row of rows(c)) assert(row.textContent.includes("Model High") && row.textContent.includes("Low"), row.textContent);
 });
 
-test("queue: ID prefix search and empty result with Clear filters", async () => {
-  const c = page(queue, "/queue?filter=all");
+test("queue: ID prefix from a link, empty result, and Clear filters", async () => {
+  const c = page(queue, "/queue?filter=all&id=3127");
   await until(() => rows(c).length, "queue rows");
-  const input = c.querySelector(".toolbar input[type=search]");
-  input.value = "3127";
-  input.dispatchEvent(new Event("input", { bubbles: true }));
   assert(summaryText(c).startsWith("18 of"), summaryText(c));
-  input.value = "000000";
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  assert(c.textContent.includes("No sites match these filters."), "empty message");
-  [...c.querySelectorAll("button")].find((b) => b.textContent === "Clear filters").click();
-  assert(summaryText(c).startsWith("2263 of"), summaryText(c));
+  const d = page(queue, "/queue?filter=all&id=000000");
+  await until(() => d.textContent.includes("No sites match these filters."), "empty message");
+  [...d.querySelectorAll("button")].find((b) => b.textContent === "Clear filters").click();
+  assert(summaryText(d).startsWith("2263 of"), summaryText(d));
+  assert(!location.hash.includes("id="), location.hash);
 });
 
 test("queue: clicking a column header sorts, clicking again reverses", async () => {
@@ -127,7 +123,6 @@ test("queue: filters in the URL apply on load (chart links land here)", async ()
   const c = page(queue, "/queue?filter=all&official=none");
   await until(() => rows(c).length, "queue rows");
   assert(summaryText(c).startsWith("13 of 2263"), summaryText(c));
-  equal(c.querySelector('select[name="official"]').value, "none");
 });
 
 test("queue: clicking a row opens that site", async () => {

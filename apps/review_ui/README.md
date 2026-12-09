@@ -65,7 +65,7 @@ With the server above running, open these pages. Each tab title shows `PASS n/n`
 | Page | Covers |
 | --- | --- |
 | <http://localhost:8765/tests/index.html> | API client, mock, Colorado snapshot and display rules |
-| <http://localhost:8765/tests/ui.html> | Clicking through the real pages: queue filters, sorting and paging, site Previous/Next, chart links, map checkboxes and Find |
+| <http://localhost:8765/tests/ui.html> | Clicking through the real pages: queue filters from chart links, sorting and paging, site Previous/Next, chart links, map checkboxes and Find |
 
 Python's server lets the browser cache files, so after editing code press
 Cmd+Shift+R (Ctrl+Shift+R on Windows) before rerunning, or the old code runs.

@@ -4,8 +4,8 @@
 // kept in the URL, so a filtered view can be shared or reached from a chart.
 
 import { h, mount } from "../ui/dom.js";
-import { categoryBadge, CHANGE_STATUS_LABELS, formatWells, reasonTags, REVIEW_REASON_LABELS, siteLink } from "../ui/format.js";
-import { activeFilterCount, applyFilters, CATEGORY_VALUES, readFilters, WELL_BUCKETS } from "../ui/filters.js";
+import { categoryBadge, CHANGE_STATUS_LABELS, formatWells, reasonTags, siteLink } from "../ui/format.js";
+import { activeFilterCount, applyFilters, readFilters } from "../ui/filters.js";
 import { loadInto, empty } from "../ui/states.js";
 import { replaceQuery } from "../router.js";
 import { setBrowseList } from "../ui/browse.js";
@@ -28,7 +28,6 @@ const COLUMNS = [
   { key: "status", label: "Status", value: (s) => s.change_status },
 ];
 
-const CATEGORY_LABEL = (value) => (value === "none" ? "None" : value);
 
 export const title = "Review queue";
 
@@ -122,55 +121,8 @@ function interactiveList({ items, snapshot_id, filter, query }) {
       : null;
   }
 
-  const filters = readFilters(query);
-  const toolbar = h(
-    "form",
-    { class: "toolbar", role: "search", "aria-label": "Filter sites", onSubmit: (event) => event.preventDefault() },
-    field("Location ID starts with", h("input", {
-      type: "search",
-      inputmode: "numeric",
-      value: filters.id ?? "",
-      placeholder: "e.g. 3127",
-      onInput: (event) => {
-        const value = event.target.value.trim();
-        if (value === "" || /^[0-9]{1,12}$/.test(value)) update({ id: value || null });
-      },
-    })),
-    selectField("Model suggestion", "model", CATEGORY_VALUES.map((v) => [v, CATEGORY_LABEL(v)]), filters.model, update),
-    selectField("Official", "official", CATEGORY_VALUES.map((v) => [v, v === "none" ? "Not published" : v]), filters.official, update),
-    selectField("Remaining wells", "wells", WELL_BUCKETS.map((v) => [v, v]), filters.wells, update),
-    selectField("Review reason", "reason", Object.entries(REVIEW_REASON_LABELS), filters.reason, update),
-    selectField("Map point", "pin", [["yes", "On the map"], ["no", "Not on the map"]], filters.pin, update),
-    h("button", {
-      type: "button",
-      class: "secondary",
-      onClick: () => {
-        query.delete("sort");
-        query.delete("dir");
-        update({ model: null, official: null, wells: null, reason: null, pin: null, id: null });
-        for (const control of toolbar.querySelectorAll("input, select")) control.value = "";
-      },
-    }, "Reset"),
-  );
-
   draw();
-  return [toolbar, summary, tableArea];
-}
-
-function field(label, control) {
-  return h("label", { class: "field" }, h("span", {}, label), control);
-}
-
-function selectField(label, name, options, current, update) {
-  return field(
-    label,
-    h(
-      "select",
-      { name, onChange: (event) => update({ [name]: event.target.value || null }) },
-      h("option", { value: "" }, "Any"),
-      options.map(([value, text]) => h("option", { value, selected: value === current }, text)),
-    ),
-  );
+  return [summary, tableArea];
 }
 
 function queueTable(items, query, onSort) {
