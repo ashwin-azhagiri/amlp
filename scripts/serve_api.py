@@ -4,9 +4,13 @@ Local development:
     uv run --locked python scripts/serve_api.py
     uv run --locked python scripts/serve_api.py --allow-origin http://localhost:5173
 
-One-origin demo (UI and API together, previous release as fallback, viewer sign-in):
+The backend reads the full application database data/amlp.sqlite (build it with
+the ONBOARDING.md commands) read-only, with the saved model in artifacts/latest_v1.
+
+One-origin demo (UI and API together, previous database/model as fallback, viewer sign-in):
     uv run --locked python scripts/serve_api.py --host 0.0.0.0 --static path/to/ui/dist \\
-        --fallback-release artifacts/serving/<previous> --viewer-credentials ~/amlp-viewers.json
+        --fallback-database <previous amlp.sqlite> --fallback-model-dir <previous model> \\
+        --viewer-credentials ~/amlp-viewers.json
 
 Create a viewer credentials file (keep it outside Git; delete it after the class window):
     uv run --locked python scripts/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
@@ -48,7 +52,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from serving import Release, ReleaseError, RequestError  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RELEASE = ROOT / "artifacts/serving/gis_2026_11_08"
+DEFAULT_DATABASE = ROOT / "data/amlp.sqlite"
+DEFAULT_MODEL_DIR = ROOT / "artifacts/latest_v1"
 PREDICTION = re.compile(r"^/api/v1/sites/([^/]+)/prediction$")
 PBKDF2_ITERATIONS = 310_000
 REQUEST_TIMEOUT_SECONDS = 20
@@ -63,24 +68,24 @@ INTERNAL = RequestError(500, "internal_error", "The request could not be complet
 
 
 # ------------------------------------------------------------------ releases
-def load_release(release_dir, root=ROOT):
-    """Return a Release, or None (logged) when the release cannot be served."""
+def load_release(database, model_dir):
+    """Return a Release, or None (logged) when the database and model cannot be served."""
     try:
-        return Release(release_dir, root)
+        return Release(database, model_dir)
     except ReleaseError as exc:
-        log.error("release %s unavailable: %s", release_dir, exc)
+        log.error("database %s with model %s unavailable: %s", database, model_dir, exc)
     except Exception:  # noqa: BLE001 - any load failure means "not ready", never a crash
-        log.error("release %s failed to load:\n%s", release_dir, traceback.format_exc())
+        log.error("database %s with model %s failed to load:\n%s", database, model_dir, traceback.format_exc())
     return None
 
 
-def choose_release(release_dir, fallback_dir=None, root=ROOT):
-    """Load the active release; if it fails its checks, serve the previous one instead."""
-    release = load_release(release_dir, root)
-    if release is None and fallback_dir:
-        release = load_release(fallback_dir, root)
+def choose_release(database, model_dir, fallback_database=None, fallback_model_dir=None):
+    """Load the active database and model; if they fail their checks, serve the previous pair."""
+    release = load_release(database, model_dir)
+    if release is None and fallback_database:
+        release = load_release(fallback_database, fallback_model_dir or model_dir)
         if release is not None:
-            log.warning("serving fallback release %s (%s)", fallback_dir, release.snapshot_id)
+            log.warning("serving fallback database %s (%s)", fallback_database, release.snapshot_id)
     return release
 
 
@@ -200,7 +205,7 @@ def make_handler(release, allowed_origins=(), static_dir=None, viewers=None):
             try:
                 url = urlsplit(self.path)
                 if url.path == "/healthz":
-                    return self._send(200, {"status": "ok"}) if release else self._error(UNAVAILABLE)
+                    return self._send(200, {"status": "ok"}) if release and release.ready() else self._error(UNAVAILABLE)
                 if viewers is not None and not viewers.check(self.headers.get("Authorization")):
                     return self._error(SIGN_IN)
                 if url.path.startswith("/api/v1/admin/"):
@@ -254,12 +259,13 @@ def make_handler(release, allowed_origins=(), static_dir=None, viewers=None):
     return Handler
 
 
-def make_server(release_dir=DEFAULT_RELEASE, host="127.0.0.1", port=8080, allowed_origins=(), root=ROOT,
-                fallback_dir=None, static_dir=None, viewer_credentials=None):
+def make_server(database=DEFAULT_DATABASE, model_dir=DEFAULT_MODEL_DIR, host="127.0.0.1", port=8080,
+                allowed_origins=(), fallback_database=None, fallback_model_dir=None, static_dir=None,
+                viewer_credentials=None):
     if static_dir and not (Path(static_dir) / "index.html").is_file():
         raise SystemExit(f"--static {static_dir} has no index.html")
     viewers = Viewers(viewer_credentials) if viewer_credentials else None
-    release = choose_release(release_dir, fallback_dir, root)
+    release = choose_release(database, model_dir, fallback_database, fallback_model_dir)
     server = ThreadingHTTPServer((host, port), make_handler(release, allowed_origins, static_dir, viewers))
     server.daemon_threads = True
     return server, release
@@ -267,8 +273,11 @@ def make_server(release_dir=DEFAULT_RELEASE, host="127.0.0.1", port=8080, allowe
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Serve the read API.")
-    parser.add_argument("--release", type=Path, default=DEFAULT_RELEASE)
-    parser.add_argument("--fallback-release", type=Path, help="previous release served if --release fails its checks")
+    parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE, help="full application database")
+    parser.add_argument("--model-dir", type=Path, default=DEFAULT_MODEL_DIR, help="saved model folder")
+    parser.add_argument("--fallback-database", type=Path,
+                        help="previous database served if --database or --model-dir fails its checks")
+    parser.add_argument("--fallback-model-dir", type=Path, help="model for the fallback database (default --model-dir)")
     parser.add_argument("--static", type=Path, help="built UI folder to serve at / (one-origin deployment)")
     parser.add_argument("--viewer-credentials", type=Path, help="JSON file of viewer password hashes; enables sign-in")
     parser.add_argument("--host", default="127.0.0.1")
@@ -288,17 +297,18 @@ def main(argv=None):
         print(f"Saved viewer {args.user} in {args.add_viewer}")
         return
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    server, release = make_server(args.release, args.host, args.port, args.allow_origin,
-                                  fallback_dir=args.fallback_release, static_dir=args.static,
+    server, release = make_server(args.database, args.model_dir, args.host, args.port, args.allow_origin,
+                                  fallback_database=args.fallback_database,
+                                  fallback_model_dir=args.fallback_model_dir, static_dir=args.static,
                                   viewer_credentials=args.viewer_credentials)
     address = f"http://{args.host}:{server.server_address[1]}"
     if release:
-        log.info("serving %s with %s (%d sites, %d reference predictions checked) on %s%s%s",
+        log.info("serving %s with %s (%d sites, %d sites checked against scripts/predict.py) on %s%s%s",
                  release.snapshot_id, release.model_version, len(release.export()["items"]),
-                 release.reference_count, address, " with viewer sign-in" if args.viewer_credentials else "",
+                 len(release.reference_ids), address, " with viewer sign-in" if args.viewer_credentials else "",
                  f", UI from {args.static}" if args.static else "")
     else:
-        log.warning("no servable release; /healthz answers 503 on %s", address)
+        log.warning("database or model unavailable; /healthz answers 503 on %s", address)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

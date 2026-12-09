@@ -1,11 +1,10 @@
 {
   "checked_on": "2026-12-09",
-  "purpose": "Full warehouse rebuild for prepopulating the serving release without the compact inference extract",
+  "purpose": "Full warehouse rebuild for the application database (data/amlp.sqlite) the read API serves",
   "commands": [
     "uv run --locked python -B scripts/build_research_db.py --database $PWD/data/amlp.sqlite --phase all",
     "uv run --locked python -B scripts/build_ml_dataset.py --database data/amlp.sqlite --output-dir artifacts/rebuild",
-    "uv run --locked python -B scripts/train_ml.py --database data/amlp.sqlite --output-dir artifacts/rebuild",
-    "uv run --locked python scripts/build_serving_release.py --warehouse data/amlp.sqlite"
+    "uv run --locked python -B scripts/train_ml.py --database data/amlp.sqlite --output-dir artifacts/rebuild"
   ],
   "warehouse": {
     "path": "data/amlp.sqlite",

@@ -33,29 +33,23 @@ is excluded from Git.
 
 ## Run the read API
 
-The [v1 read API](API.md) serves the frozen November release in
-`artifacts/serving/gis_2026_11_08/` with the saved forest. It uses only the
-standard library and listens on `127.0.0.1:8080` (or `$PORT`).
+The [v1 read API](API.md) serves the November snapshot from the full
+`data/amlp.sqlite` (read-only) with the saved forest in `artifacts/latest_v1`.
+Build the database first (see above). The server uses only the standard library
+and listens on `127.0.0.1:8080` (or `$PORT`).
 
 ```bash
 uv run --locked python scripts/serve_api.py --allow-origin http://localhost:5173
 uv run --locked python scripts/check_api.py http://127.0.0.1:8080
 ```
 
-`--allow-origin` lets a development UI on another port call the API. For a
-one-origin demo, `--static` serves the built UI, `--fallback-release` names the
-previous release to serve if the active one fails its startup checks, and
-`--viewer-credentials` requires sign-in (create the file with `--add-viewer`
-and keep it outside Git).
-
-The server needs only the release folder and the saved model. The release is
-prepopulated from the full research warehouse, not from the compact inference
-extract. After [rebuilding the warehouse](docs/DATA_LAYERS.md#query-and-rebuild)
-into `data/amlp.sqlite`, write a new release with:
-
-```bash
-uv run --locked python scripts/build_serving_release.py --warehouse data/amlp.sqlite --output artifacts/serving/<new-release>
-```
+At startup it checks the database pipeline state, the frozen `latest_v1`
+dataset, the model checksum and feature contract, and compares sample sites with
+`scripts/predict.py`. If a check fails, `/healthz` and the API answer `503`, or
+the server uses `--fallback-database` (and `--fallback-model-dir`) when given.
+`--allow-origin` lets a development UI on another port call the API. `--static`
+serves a built UI and `--viewer-credentials` requires sign-in (create the file
+with `--add-viewer` and keep it outside Git).
 
 ## Find project materials
 
