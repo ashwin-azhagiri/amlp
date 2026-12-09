@@ -5,6 +5,7 @@ import { h } from "../ui/dom.js";
 import { categoryBadge, CATEGORIES, formatWells, siteLink } from "../ui/format.js";
 import { empty, loadInto } from "../ui/states.js";
 import { replaceQuery } from "../router.js";
+import { searchSites } from "../ui/search.js";
 
 export const title = "Map";
 
@@ -135,9 +136,16 @@ function mapView(data, query) {
         role: "search",
         onSubmit(event) {
           event.preventDefault();
-          const value = event.target.elements.site.value.trim();
-          if (!/^[0-9]{1,12}$/.test(value)) {
-            findHint.textContent = "Enter a Location ID of 1 to 12 digits.";
+          const text = event.target.elements.site.value.trim();
+          if (!text) {
+            findHint.textContent = "Type a Location ID, site name or well API.";
+            return;
+          }
+          // Exact IDs go straight to the site; names and APIs use the best match.
+          const best = /^[0-9]{1,12}$/.test(text) ? null : searchSites(data.items, text)[0];
+          const value = best ? best.site.location_id : text;
+          if (!best && !/^[0-9]{1,12}$/.test(text)) {
+            findHint.textContent = `No open site matches “${text}”.`;
             return;
           }
           query.set("site", value);
@@ -145,8 +153,8 @@ function mapView(data, query) {
           focusSite(value);
         },
       },
-      h("label", {}, h("span", { class: "visually-hidden" }, "Find a site on the map"),
-        h("input", { name: "site", type: "search", inputmode: "numeric", placeholder: "Find Location ID", value: query.get("site") ?? "" })),
+      h("label", {}, h("span", { class: "visually-hidden" }, "Find a site on the map by Location ID, site name or well API"),
+        h("input", { name: "site", type: "search", placeholder: "Find ID, site name or well API", value: query.get("site") ?? "" })),
       h("button", { type: "submit" }, "Find"),
       findHint,
     ),
@@ -172,7 +180,7 @@ function mapView(data, query) {
         fillColor: COLORS[key],
         fillOpacity: 0.9,
       })
-        .bindTooltip(`Site ${site.location_id}`, { direction: "top", offset: [0, -4] })
+        .bindTooltip(`Site ${site.location_id}${site.site_name ? ` · ${site.site_name}` : ""}`, { direction: "top", offset: [0, -4] })
         .bindPopup(() => popup(site))
         .addTo(layers.get(key));
       markers.set(site.location_id, marker);
@@ -203,6 +211,8 @@ function popup(site) {
     "div",
     { class: "popup" },
     h("strong", {}, "Site ", siteLink(site.location_id)),
+    site.site_name ? h("div", { class: "site-name" }, site.site_name) : null,
+    site.well_apis?.length ? h("div", { class: "muted" }, `Well API${site.well_apis.length > 1 ? "s" : ""}: ${site.well_apis.slice(0, 3).join(", ")}${site.well_apis.length > 3 ? ` +${site.well_apis.length - 3}` : ""}`) : null,
     h("div", {}, categoryBadge(site.official_category, "official")),
     h("div", {}, categoryBadge(site.predicted_category, "model")),
     h("div", { class: "muted" }, "Remaining wells: ", formatWells(site.remaining_wells)),

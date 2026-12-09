@@ -20,6 +20,9 @@ Sources in the warehouse, as listed under "Application database" in API.md:
   only when those rows have exactly one distinct valid pair; otherwise null.
 - Model inputs and inspection evidence: ml_features for dataset_version
   'latest_v1'.
+- Site name: raw_ecmc_owp SiteName for the same rows (null if missing or conflicting).
+- Well APIs: harm_site_well_links current_gis_location links for gis_2026_11_08,
+  shown as 05-CCC-SSSSS. site_name and well_apis are not in the v1 OpenAPI yet.
 - Predicted category: the saved classifier, checksum-verified as in
   scripts/predict.py.
 """
@@ -84,6 +87,36 @@ def site_points(db, catalog_ids):
     return {site: next(iter(found)) if len(found) == 1 else None for site, found in points.items()}
 
 
+def site_names(db, catalog_ids):
+    """Location ID -> source site name, or None when missing or conflicting (API.md)."""
+    names = {}
+    for row in db.execute(
+        """SELECT TRIM(SiteID) AS location_id, TRIM(SiteName) AS name FROM raw_ecmc_owp
+           WHERE _raw_source_id = 'owp_2026' AND TRIM(TypeID) = 'Location ID'"""
+    ):
+        if row["location_id"] in catalog_ids and row["name"]:
+            names.setdefault(row["location_id"], set()).add(row["name"])
+    return {site: next(iter(found)) if len(found) == 1 else None for site, found in names.items()}
+
+
+def format_api10(api10):
+    """0510340674 -> 05-103-40674, the usual Colorado API display form."""
+    return f"{api10[:2]}-{api10[2:5]}-{api10[5:]}" if api10 and len(api10) == 10 else api10
+
+
+def well_apis(db, catalog_ids):
+    """Location ID -> sorted well APIs linked in the November GIS snapshot."""
+    apis = {}
+    for row in db.execute(
+        """SELECT location_id, api10 FROM harm_site_well_links
+           WHERE snapshot_id = ? AND evidence_kind = 'current_gis_location' AND api10 IS NOT NULL""",
+        (SNAPSHOT_ID,),
+    ):
+        if row["location_id"] in catalog_ids:
+            apis.setdefault(row["location_id"], set()).add(format_api10(row["api10"]))
+    return {site: sorted(found) for site, found in apis.items()}
+
+
 def as_int(value):
     return None if value is None else int(value)
 
@@ -112,6 +145,8 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             for row in db.execute("SELECT * FROM ml_features WHERE dataset_version=?", (version,))
         }
         points = site_points(db, set(ids))
+        names = site_names(db, set(ids))
+        apis = well_apis(db, set(ids))
 
     scored = [features[i] for i in ids if i in features]
     predictions = dict(zip((row["location_id"] for row in scored), bundle["classifier"].predict(matrix(scored)))) if scored else {}
@@ -131,6 +166,10 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             "predicted_category": category,
             "change_status": "no_comparison",
             "review_reasons": [] if official else ["no_official_priority"],
+            # Not in the v1 OpenAPI yet (proposed to the backend); the UI shows
+            # them when present and ignores their absence.
+            "site_name": names.get(location_id),
+            "well_apis": apis.get(location_id, []),
         })
         row = features.get(location_id)
         recency = row["inspection_recency_days"] if row else None

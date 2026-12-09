@@ -1,6 +1,5 @@
 // Site search (#/sites) and site detail (#/sites/{location_id}).
 
-import { isValidLocationId } from "../api/index.js";
 import { h } from "../ui/dom.js";
 import {
   categoryBadge,
@@ -10,82 +9,167 @@ import {
   formatDate,
   formatWells,
   reasonTags,
+  REVIEW_REASON_LABELS,
   siteLink,
 } from "../ui/format.js";
+import { applyFilters, CATEGORY_VALUES, readFilters, WELL_BUCKETS } from "../ui/filters.js";
 import { empty, loadInto } from "../ui/states.js";
-import { browseContext } from "../ui/browse.js";
+import { browseContext, setBrowseList } from "../ui/browse.js";
+import { hasNames, searchSites } from "../ui/search.js";
 
 export const title = "Site lookup";
 
-export function render({ client, params, query, container }) {
+const FILTER_KEYS = ["model", "official", "wells", "reason", "pin"];
+const PAGE_SIZE = 100;
+
+export function render({ client, getExport, params, query, container }) {
   const locationId = params[0];
   const results = h("div", { class: "results" });
-  container.append(searchForm(query.get("q") ?? locationId ?? ""), results);
 
   if (locationId) {
+    container.append(searchForm(query.get("q") ?? locationId, null), results);
     const nav = browseNav(locationId);
     if (nav) container.insertBefore(nav, results);
     loadInto(results, async () => detail(await client.getPrediction(locationId)), { message: `Loading site ${locationId}…` });
     return;
   }
 
-  const q = query.get("q");
-  if (!q) {
-    results.append(empty("Enter an ECMC Location ID, or the first digits of one, to look up a site."));
+  const q = query.get("q") ?? "";
+  const filters = readFilters(query);
+  const filtering = FILTER_KEYS.some((key) => filters[key]);
+  container.append(searchForm(q, filters), results);
+
+  if (!q && !filtering) {
+    results.append(empty("Search by Location ID, site name or well API, or choose filters to list matching sites."));
     return;
   }
   loadInto(results, async () => {
-    const page = await client.listSites({ q, limit: 100 });
-    if (page.items.length === 1 && page.items[0].location_id === q) {
-      location.hash = `#/sites/${encodeURIComponent(q)}`;
+    const { items } = await getExport();
+    const found = q ? searchSites(items, q) : items.map((site) => ({ site }));
+    const kept = new Set(applyFilters(found.map((m) => m.site), filters));
+    const matches = found.filter((m) => kept.has(m.site));
+
+    // A single text match (or an exact ID) opens the site, unless filters are set.
+    if (q && !filtering && (matches.length === 1 || matches[0]?.matched === "exact_id")) {
+      location.hash = `#/sites/${encodeURIComponent(matches[0].site.location_id)}`;
       return [];
     }
-    if (page.items.length === 0) return empty(`No open site has a Location ID starting with ${q}.`);
-    return [
-      h("p", { class: "summary" }, `${page.items.length}${page.next_offset ? "+" : ""} matching site${page.items.length === 1 && !page.next_offset ? "" : "s"}`),
-      h(
-        "ul",
-        { class: "match-list" },
-        page.items.map((site) =>
-          h("li", {}, siteLink(site.location_id), " ", categoryBadge(site.predicted_category, "model"), " ", categoryBadge(site.official_category, "official")),
-        ),
-      ),
-      page.next_offset ? h("p", { class: "muted" }, "Showing the first 100. Type more digits to narrow the search.") : null,
-    ];
+    setBrowseList(matches.map((m) => m.site.location_id), "Site lookup results", location.hash);
+    const namesNote = hasNames(items)
+      ? null
+      : h("p", { class: "note" }, "This data source does not include site names or well APIs yet, so only Location IDs can be searched.");
+    if (matches.length === 0) {
+      return [empty(q ? `No open site matches “${q}”${filtering ? " with these filters" : ""}.` : "No sites match these filters."), namesNote];
+    }
+
+    const list = h("ul", { class: "match-list" });
+    const summary = h("p", { class: "summary", "aria-live": "polite" });
+    const more = h("div", { class: "more-row" });
+    let shown = 0;
+    const showMore = (count) => {
+      const next = matches.slice(shown, shown + count);
+      list.append(...next.map(matchItem));
+      shown += next.length;
+      summary.textContent = `${matches.length} matching site${matches.length === 1 ? "" : "s"}${shown < matches.length ? ` · showing ${shown}` : ""}`;
+      more.replaceChildren(
+        ...(shown < matches.length
+          ? [
+              h("button", { type: "button", class: "secondary", onClick: () => showMore(PAGE_SIZE) }, `Show ${Math.min(PAGE_SIZE, matches.length - shown)} more`),
+              h("button", { type: "button", class: "secondary", onClick: () => showMore(matches.length) }, "Show all"),
+            ]
+          : []),
+      );
+    };
+    showMore(PAGE_SIZE);
+    return [namesNote, summary, list, more];
   });
 }
 
-function searchForm(initial) {
+function matchItem({ site, matched, api }) {
+  return h(
+    "li",
+    {},
+    siteLink(site.location_id),
+    site.site_name ? h("span", { class: "site-name" }, ` ${site.site_name}`) : null,
+    matched === "api" ? h("span", { class: "tag" }, `Well API ${api}`) : null,
+    " ",
+    categoryBadge(site.predicted_category, "model"),
+    " ",
+    categoryBadge(site.official_category, "official"),
+    h("span", { class: "muted" }, " · wells "),
+    formatWells(site.remaining_wells),
+  );
+}
+
+// Search box, plus filters on the lookup page (filters is null on site detail).
+function searchForm(initial, filters) {
   const input = h("input", {
     type: "search",
     name: "q",
     value: initial,
-    inputmode: "numeric",
     autocomplete: "off",
-    placeholder: "e.g. 159818",
-    "aria-label": "ECMC Location ID",
+    maxlength: 80,
+    placeholder: "e.g. 159818, WRS A 1 or 05-103-40674",
     "aria-describedby": "search-hint",
   });
-  const hint = h("p", { id: "search-hint", class: "hint" }, "1 to 12 digits. Partial IDs list matching sites.");
+  const hint = h("p", { id: "search-hint", class: "hint" }, "Location ID (or its first digits), part of a site name, or a well API with or without dashes.");
+
+  const go = (form) => {
+    const params = new URLSearchParams();
+    const text = input.value.trim();
+    if (text) params.set("q", text);
+    if (filters) for (const key of FILTER_KEYS) if (form.elements[key]?.value) params.set(key, form.elements[key].value);
+    if (!filters && !text) {
+      hint.textContent = "Type a Location ID, site name or well API.";
+      hint.classList.add("invalid");
+      input.focus();
+      return;
+    }
+    const target = `#/sites${params.size ? `?${params}` : ""}`;
+    if (location.hash === target) dispatchEvent(new HashChangeEvent("hashchange"));
+    else location.hash = target;
+  };
+
+  const select = (label, name, options) =>
+    h(
+      "label",
+      { class: "field" },
+      h("span", {}, label),
+      h(
+        "select",
+        { name, onChange: (event) => go(event.target.form) },
+        h("option", { value: "" }, "Any"),
+        options.map(([value, text]) => h("option", { value, selected: filters?.[name] === value }, text)),
+      ),
+    );
+
   return h(
     "form",
     {
-      class: "search",
+      class: filters ? "search toolbar lookup-toolbar" : "search",
       role: "search",
       onSubmit(event) {
         event.preventDefault();
-        const value = input.value.trim();
-        if (!isValidLocationId(value)) {
-          hint.textContent = "Location IDs are 1 to 12 digits, with no letters or spaces.";
-          hint.classList.add("invalid");
-          input.focus();
-          return;
-        }
-        location.hash = `#/sites?q=${encodeURIComponent(value)}`;
+        go(event.target);
       },
     },
     h("header", { class: "page-header" }, h("h1", {}, "Site lookup")),
-    h("div", { class: "search-row" }, input, h("button", { type: "submit" }, "Look up")),
+    h(
+      "div",
+      { class: "toolbar-fields" },
+      h("label", { class: "field search-field" }, h("span", {}, "Location ID, site name or well API"),
+        h("span", { class: "search-row" }, input, h("button", { type: "submit" }, "Look up"))),
+      filters
+        ? [
+            select("Model suggestion", "model", CATEGORY_VALUES.map((v) => [v, v === "none" ? "None" : v])),
+            select("Official", "official", CATEGORY_VALUES.map((v) => [v, v === "none" ? "Not published" : v])),
+            select("Remaining wells", "wells", WELL_BUCKETS.map((v) => [v, v])),
+            select("Review reason", "reason", Object.entries(REVIEW_REASON_LABELS)),
+            select("Map point", "pin", [["yes", "On the map"], ["no", "Not on the map"]]),
+            h("button", { type: "button", class: "secondary reset", onClick: () => { location.hash = "#/sites"; } }, "Reset"),
+          ]
+        : null,
+    ),
     hint,
   );
 }
@@ -98,7 +182,7 @@ function detail(prediction) {
   return h(
     "article",
     { class: "site-detail" },
-    h("h2", {}, `Site ${site.location_id}`),
+    h("h2", {}, `Site ${site.location_id}`, site.site_name ? h("span", { class: "site-name" }, ` · ${site.site_name}`) : null),
     site.review_reasons.length ? h("p", { class: "review-banner" }, "Needs review: ", reasonTags(site.review_reasons)) : null,
 
     h(
@@ -125,6 +209,8 @@ function detail(prediction) {
     h(
       "dl",
       { class: "facts" },
+      site.site_name !== undefined ? fact("Site name", site.site_name ?? h("span", { class: "unknown" }, "Not recorded")) : null,
+      Array.isArray(site.well_apis) ? fact("Well APIs", wellApiList(site.well_apis)) : null,
       fact("Remaining wells", formatWells(site.remaining_wells)),
       fact(
         "Map location",
@@ -136,6 +222,7 @@ function detail(prediction) {
           : h("span", { class: "unknown" }, "No single map point (not shown on the map)"),
       ),
       fact("Change since last snapshot", CHANGE_STATUS_LABELS[site.change_status] ?? site.change_status),
+      attributeFacts(prediction.attributes ?? site.attributes),
     ),
 
     h("h3", {}, "Evidence"),
@@ -218,4 +305,34 @@ function browseNav(locationId) {
     ),
   );
   return nav;
+}
+
+// Extra descriptive fields the API may send as a generic list (proposed with
+// Sam): [{ key, label, value, source? }]. Unknown values show as "Unknown";
+// anything that is not text or a number is skipped rather than guessed at.
+export function attributeFacts(attributes) {
+  if (!Array.isArray(attributes)) return [];
+  return attributes
+    .filter((a) => a && typeof a.key === "string" && (a.value === null || ["string", "number"].includes(typeof a.value)))
+    .map((a) => {
+      const value =
+        a.value === null || a.value === ""
+          ? h("span", { class: "unknown" }, "Unknown")
+          : typeof a.value === "number"
+            ? a.value.toLocaleString()
+            : a.value;
+      return fact(a.label || a.key, a.source ? [value, h("span", { class: "muted source-note" }, ` · ${a.source}`)] : value);
+    });
+}
+
+function wellApiList(apis) {
+  if (apis.length === 0) return h("span", { class: "unknown" }, "None linked in the November GIS data");
+  const chips = (list) => list.map((api) => h("code", { class: "api-chip" }, api));
+  if (apis.length <= 6) return h("span", { class: "api-list" }, chips(apis));
+  return h(
+    "span",
+    { class: "api-list" },
+    chips(apis.slice(0, 6)),
+    h("details", { class: "more-apis" }, h("summary", {}, `${apis.length - 6} more`), chips(apis.slice(6))),
+  );
 }

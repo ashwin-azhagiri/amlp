@@ -5,6 +5,7 @@ import { createApiClient } from "../src/api/client.js";
 import { createMockFetch } from "../src/api/mock.js";
 import { applyFilters, readFilters, sitesLink } from "../src/ui/filters.js";
 import { browseContext } from "../src/ui/browse.js";
+import { hasNames, searchSites } from "../src/ui/search.js";
 import * as queue from "../src/views/queue.js";
 import * as charts from "../src/views/charts.js";
 import * as map from "../src/views/map.js";
@@ -160,6 +161,77 @@ test("site: Show on map links to the site on the map; no-pin sites say so", asyn
   const d = page(site, `/sites/${noPin}`, [noPin]);
   await until(() => d.querySelector(".site-detail"), "site detail");
   assert(!d.querySelector(".inline-action") && d.textContent.includes("No single map point"), "no-pin text");
+});
+
+test("site: a generic attributes list renders as extra Site record rows", async () => {
+  const { attributeFacts } = site;
+  const rendered = attributeFacts([
+    { key: "basin", label: "Basin", value: "Piceance", source: "owp_2026" },
+    { key: "total_wells", label: "Total wells", value: 1200 },
+    { key: "site_status", label: "Site status", value: null },
+    { key: "nested", label: "Nested", value: { a: 1 } },
+    { label: "No key", value: "x" },
+  ]).flat();
+  const dl = document.createElement("dl");
+  dl.append(...rendered);
+  equal([...dl.querySelectorAll("dt")].map((dt) => dt.textContent), ["Basin", "Total wells", "Site status"]);
+  const values = [...dl.querySelectorAll("dd")].map((dd) => dd.textContent);
+  equal(values, ["Piceance · owp_2026", (1200).toLocaleString(), "Unknown"]);
+  equal(attributeFacts(undefined), []);
+});
+
+// Search by ID, site name or well API -----------------------------------------
+
+test("search: Location ID, site name and well API (with or without dashes)", async () => {
+  const { items } = await getExport();
+  assert(hasNames(items), "Colorado data has names");
+  const ids = (text) => searchSites(items, text).map((m) => m.site.location_id);
+  equal(searchSites(items, "159818")[0].matched, "exact_id");
+  equal(ids("wrs a 1")[0], "159818");
+  equal(ids("05-103-40674"), ["159818"]);
+  equal(ids("0510340674"), ["159818"]);
+  equal(ids("103-40674"), ["159818"]);
+  equal(searchSites(items, "05-081-05086")[0].api, "05-081-05086");
+  assert(ids("ILES DOME").includes("312749"), "name contains");
+  equal(searchSites(items, "  "), []);
+  equal(hasNames([{ location_id: "1" }]), false);
+});
+
+test("site lookup: a unique name match opens the site; several list names", async () => {
+  const c = page(site, "/sites?q=FRAZEE%20B-10");
+  await until(() => location.hash === "#/sites/384593" || c.querySelector(".match-list"), "search result");
+  if (location.hash !== "#/sites/384593") {
+    const first = c.querySelector(".match-list li");
+    assert(first.textContent.includes("384593") && first.textContent.includes("FRAZEE B-10"), first.textContent);
+  }
+  const d = page(site, "/sites?q=ILES%20DOME");
+  await until(() => d.querySelector(".match-list"), "name matches");
+  assert(d.querySelector(".match-list").textContent.includes("ILES DOME UNIT 25"), "names shown in results");
+});
+
+test("site lookup: filter bar works alone and with a search term", async () => {
+  const c = page(site, "/sites?model=High&official=Low");
+  await until(() => c.querySelector(".match-list"), "filtered results");
+  assert(c.querySelector(".summary").textContent.startsWith("38 matching"), c.querySelector(".summary").textContent);
+  equal(c.querySelector('select[name="model"]').value, "High");
+  for (const name of ["model", "official", "wells", "reason", "pin"]) assert(c.querySelector(`select[name="${name}"]`), `${name} select`);
+  const d = page(site, "/sites?q=ILES&model=High");
+  await until(() => d.querySelector(".match-list"), "search + filter");
+  const items = [...d.querySelectorAll(".match-list li")];
+  assert(items.length > 0 && items.every((li) => li.textContent.includes("Model High")), "only model High");
+  const e = page(site, "/sites?pin=no&wells=Unknown");
+  await until(() => e.querySelector(".state.empty, .match-list"), "empty filter result");
+  assert(e.textContent.includes("No sites match these filters."), e.textContent.slice(0, 200));
+});
+
+test("site detail and queue show the site name and well APIs", async () => {
+  const c = page(site, "/sites/159818", ["159818"]);
+  await until(() => c.querySelector(".site-detail"), "site detail");
+  assert(c.querySelector("h2").textContent.includes("WRS A 1"), c.querySelector("h2").textContent);
+  assert(c.querySelector(".api-list").textContent.includes("05-103-40674"), "well API chip");
+  const q = page(queue, "/queue");
+  await until(() => rows(q).length, "queue rows");
+  assert([...q.querySelectorAll("th")].some((th) => th.textContent.startsWith("Site name")), "site name column");
 });
 
 // Charts ----------------------------------------------------------------------

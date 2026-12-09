@@ -210,3 +210,32 @@ a.bar-row:hover .bar-label { color: var(--accent); text-decoration: underline; }
 }
 .browse-buttons { display: flex; gap: 8px; }
 .inline-action { margin-left: 8px; font-size: 0.9rem; }
+
+/* Site names and well APIs */
+.site-name { font-weight: 500; color: var(--text); }
+h2 .site-name { font-weight: 400; color: var(--muted); }
+.match-list .site-name { margin-right: 6px; }
+.site-name-cell { max-width: 22em; }
+.api-list { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.api-chip { padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); white-space: nowrap; }
+.more-apis summary { cursor: pointer; color: var(--accent); display: inline; }
+.more-apis[open] { display: contents; }
+
+/* Site lookup filter bar */
+.lookup-toolbar { display: block; }
+.lookup-toolbar .page-header { margin-bottom: 8px; }
+.toolbar-fields { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+.search-field { flex: 1 1 22em; }
+.search-field .search-row { max-width: none; }
+.search-field input { flex: 1; min-width: 0; }
+.lookup-toolbar .hint { margin: 8px 0 0; }
+.lookup-toolbar {
+  padding: 12px; margin-bottom: 12px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.field { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; color: var(--muted); }
+.field select, .field input {
+  font: inherit; font-size: 0.95rem; padding: 5px 8px; min-width: 9em; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.search-field .search-row { display: flex; gap: 8px; }

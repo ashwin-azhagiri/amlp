@@ -26,6 +26,16 @@ everything else works offline.
 | Map | `#/map` (`?color=official`) | Sites with a single GIS point; the rest listed under the map |
 | Charts | `#/charts` | Counts by category, review reason and remaining wells, and an official-vs-model table |
 
+### Site names and well APIs
+
+The Colorado data includes `site_name` (from `raw_ecmc_owp` SiteName) and
+`well_apis` (November GIS well links, shown as `05-103-40674`) for each site.
+Site lookup and the map's Find box accept a Location ID, part of a site name,
+or a well API with or without dashes; the queue shows a Site name column; site
+detail lists the name and well APIs. These two fields are **not in the v1
+OpenAPI yet**, so with `?api=live` the pages fall back to Location IDs until
+the backend adds them.
+
 ## Layout
 
 | Path | Purpose |

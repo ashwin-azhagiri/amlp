@@ -9,6 +9,7 @@ import { activeFilterCount, applyFilters, readFilters } from "../ui/filters.js";
 import { loadInto, empty } from "../ui/states.js";
 import { replaceQuery } from "../router.js";
 import { setBrowseList } from "../ui/browse.js";
+import { hasNames } from "../ui/search.js";
 
 const FILTERS = [
   { id: "needs_review", label: "Needs review", review: "needs_review", blurb: "Sites with no official priority, new to the inventory, or with changed source data." },
@@ -21,6 +22,7 @@ const CATEGORY_RANK = { High: 0, Medium: 1, Low: 2 };
 
 const COLUMNS = [
   { key: "location_id", label: "Location ID", value: (s) => s.location_id },
+  { key: "name", label: "Site name", value: (s) => (s.site_name ?? "\uffff").toLowerCase(), needsNames: true },
   { key: "model", label: "Model suggestion", value: (s) => CATEGORY_RANK[s.predicted_category] ?? 3 },
   { key: "official", label: "Official", value: (s) => CATEGORY_RANK[s.official_category] ?? 3 },
   { key: "reason", label: "Review reason", value: (s) => s.review_reasons.join(",") },
@@ -126,6 +128,9 @@ function interactiveList({ items, snapshot_id, filter, query }) {
 }
 
 function queueTable(items, query, onSort) {
+  // The site name column appears only when the data includes names.
+  const withNames = hasNames(items);
+  const columns = COLUMNS.filter((column) => withNames || !column.needsNames);
   const sortKey = query.get("sort");
   const direction = query.get("dir") === "desc" ? "descending" : "ascending";
   return h(
@@ -140,7 +145,7 @@ function queueTable(items, query, onSort) {
         h(
           "tr",
           {},
-          COLUMNS.map((column) =>
+          columns.map((column) =>
             h(
               "th",
               { scope: "col", class: column.numeric ? "num" : null, "aria-sort": sortKey === column.key ? direction : "none" },
@@ -168,6 +173,7 @@ function queueTable(items, query, onSort) {
               },
             },
             h("td", {}, siteLink(site.location_id)),
+            withNames ? h("td", { class: "site-name-cell" }, site.site_name ?? h("span", { class: "unknown" }, "Not recorded")) : null,
             h("td", {}, categoryBadge(site.predicted_category, "model")),
             h("td", {}, categoryBadge(site.official_category, "official")),
             h("td", {}, reasonTags(site.review_reasons)),
