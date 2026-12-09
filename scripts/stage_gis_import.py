@@ -46,7 +46,7 @@ INTAKE = Path("docs/intake")
 FIXTURE = Path("artifacts/submission_2026-11-08/data/inference.sqlite")
 FIXTURE_DATASET = "latest_v1"
 FIXTURE_CUTOFF = dt.date(2026, 11, 8)
-INSPECTIONS = Path("orphan_well_project_handoff/original_inputs/Inspections_csv.zip")
+INSPECTIONS = Path("archives/orphan_well_project_handoff/original_inputs/Inspections_csv.zip")
 
 SCHEMA = """
 CREATE TABLE serving_sites(
