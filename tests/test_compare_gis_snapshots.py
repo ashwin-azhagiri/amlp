@@ -8,7 +8,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 import compare_gis_snapshots as cgs
 import stage_gis_import as sgi
 
@@ -154,10 +155,10 @@ class StageTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.raw, self.staging = self.tmp / "raw", self.tmp / "staging"
-        self.fixture = self.tmp / "fixture.sqlite"
+        self.database = self.tmp / "amlp.sqlite"
         self.inspections = self.tmp / "Inspections_csv.zip"
         self.inspections.write_bytes(b"extract")
-        with sqlite3.connect(self.fixture) as db:
+        with sqlite3.connect(self.database) as db:
             db.execute("CREATE TABLE ml_features(dataset_version, location_id, inspection_recency_days, "
                        "recent_inspection_count)")
             db.executemany("INSERT INTO ml_features VALUES ('latest_v1',?,?,?)",
@@ -166,7 +167,7 @@ class StageTest(unittest.TestCase):
         write_pair(self.raw / "2026-11-08", [site_row("100001"), site_row("100002", rank="", score="")])
 
     def stage(self, fresh, **kwargs):
-        return sgi.stage("2026-11-08", fresh, self.raw, self.staging, self.fixture, self.inspections,
+        return sgi.stage("2026-11-08", fresh, self.raw, self.staging, self.database, self.inspections,
                          intake=self.tmp, **kwargs)
 
     def test_stages_manifest_and_candidate(self):
@@ -249,11 +250,31 @@ class StageTest(unittest.TestCase):
         with self.assertRaisesRegex(cgs.ImportRejected, "in the future"):
             self.stage("2999-01-01")
         write_pair(self.raw / "2026-12-09", [site_row("100001")])
-        with sqlite3.connect(self.fixture) as db:
+        with sqlite3.connect(self.database) as db:
             db.execute("INSERT INTO ml_features VALUES ('latest_v1','555555',1,1)")
         db.close()
         with self.assertRaisesRegex(cgs.ImportRejected, "does not reproduce the active catalog"):
             self.stage("2026-12-09")
+
+    def test_missing_or_foreign_database_is_rejected(self):
+        write_pair(self.raw / "2026-12-09", [site_row("100001", rank="High", score="70")])
+        self.database.unlink()
+        with self.assertRaisesRegex(cgs.ImportRejected, "not found"):
+            self.stage("2026-12-09")
+        sqlite3.connect(self.database).execute("CREATE TABLE notes(x)").connection.close()
+        with self.assertRaisesRegex(cgs.ImportRejected, "no readable model features"):
+            self.stage("2026-12-09")
+        self.assertFalse(self.staging.exists())
+
+
+@unittest.skipUnless((ROOT / "data/amlp.sqlite").is_file() and (ROOT / "data/raw/colorado_ecmc/2026-11-08").is_dir(),
+                     "full database or November GIS pair not available")
+class FullDatabaseTest(unittest.TestCase):
+    def test_november_pair_reproduces_the_full_database_catalog(self):
+        evidence = sgi.base_evidence(ROOT / "data/amlp.sqlite")
+        base, _, _ = cgs.load_pair(ROOT / "data/raw/colorado_ecmc/2026-11-08")
+        self.assertEqual({k for k, s in base.items() if s["in_open_catalog"]}, set(evidence))
+        self.assertEqual(len(evidence), 2263)
 
 
 if __name__ == "__main__":

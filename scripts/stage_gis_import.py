@@ -16,8 +16,9 @@ feature builder maintained with the model; until it is connected, manifest.json 
 it under "pending" and serving cannot publish the candidate.
 
 Inspection evidence comes from the last verified inspection extract, carried forward
-unchanged. For sites in the base feature fixture the evidence equals the fixture's
-(same extract, same 2026-11-08 cutoff); new sites get NULL and a quality flag.
+unchanged. For sites in the base snapshot it is read from the latest_v1 model features
+in the full application database data/amlp.sqlite (docs/DATA_LAYERS.md; same extract,
+same 2026-11-08 cutoff); new sites get NULL and a quality flag.
 
 Exit codes: 0 staged, 0 duplicate (nothing new; the base snapshot stays active),
 2 rejected (nothing written; the active snapshot stays in place).
@@ -34,6 +35,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -43,9 +45,9 @@ SCHEMA_VERSION = "1"
 FEATURE_SCHEMA_ID = "latest_v1"
 STAGING_ROOT = Path("data/staging")
 INTAKE = Path("docs/intake")
-FIXTURE = Path("artifacts/submission_2026-11-08/data/inference.sqlite")
-FIXTURE_DATASET = "latest_v1"
-FIXTURE_CUTOFF = dt.date(2026, 11, 8)
+DATABASE = Path("data/amlp.sqlite")
+FEATURE_DATASET = "latest_v1"
+FEATURE_CUTOFF = dt.date(2026, 11, 8)
 INSPECTIONS = Path("archives/orphan_well_project_handoff/original_inputs/Inspections_csv.zip")
 
 SCHEMA = """
@@ -132,14 +134,20 @@ def source_records(label, info, records, inspections_path):
     return sources
 
 
-def fixture_evidence(fixture):
+def base_evidence(database):
     """location_id -> (last_inspection_date, recent_inspection_count) from the base features."""
-    with sqlite3.connect(f"file:{fixture}?mode=ro", uri=True) as db:
-        rows = db.execute("SELECT location_id, inspection_recency_days, recent_inspection_count "
-                          "FROM ml_features WHERE dataset_version=?", (FIXTURE_DATASET,)).fetchall()
+    if not Path(database).is_file():
+        raise cgs.ImportRejected(f"application database {database} not found; build it with the "
+                                 "onboarding commands")
+    try:
+        with closing(sqlite3.connect(f"file:{Path(database).resolve()}?mode=ro", uri=True)) as db:
+            rows = db.execute("SELECT location_id, inspection_recency_days, recent_inspection_count "
+                              "FROM ml_features WHERE dataset_version=?", (FEATURE_DATASET,)).fetchall()
+    except sqlite3.Error as exc:
+        raise cgs.ImportRejected(f"application database {database} has no readable model features: {exc}")
     evidence = {}
     for sid, days, count in rows:
-        last = None if days is None else (FIXTURE_CUTOFF - dt.timedelta(days=int(days))).isoformat()
+        last = None if days is None else (FEATURE_CUTOFF - dt.timedelta(days=int(days))).isoformat()
         evidence[sid] = (last, None if count is None else int(count))
     return evidence
 
@@ -183,7 +191,7 @@ def write_candidate(directory, manifest, serving, comparison):
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-def stage(base_label, fresh_label, raw_root=cgs.RAW_ROOT, staging_root=STAGING_ROOT, fixture=FIXTURE,
+def stage(base_label, fresh_label, raw_root=cgs.RAW_ROOT, staging_root=STAGING_ROOT, database=DATABASE,
           inspections=INSPECTIONS, intake=INTAKE, base_snapshot_id=None, snapshot_id=None):
     """Validate, compare and stage. Returns a result dict; raises ImportRejected."""
     base_snapshot_id = base_snapshot_id or snapshot_id_for(base_label)
@@ -207,10 +215,10 @@ def stage(base_label, fresh_label, raw_root=cgs.RAW_ROOT, staging_root=STAGING_R
         shown = "; ".join(f"{p['location_id']}: {p['issue']}" for p in blocking[:5])
         raise cgs.ImportRejected(f"{len(blocking)} blocking data problems ({shown})")
     comparison = cgs.compare_catalogs(base, fresh)
-    evidence = fixture_evidence(fixture)
+    evidence = base_evidence(database)
     base_open = {k for k, s in base.items() if s["in_open_catalog"]}
     if base_open != set(evidence):
-        raise cgs.ImportRejected("base pair does not reproduce the active catalog in the feature fixture")
+        raise cgs.ImportRejected("base pair does not reproduce the active catalog in the application database")
     summary = cgs.summarize(comparison)
     serving = serving_rows(fresh, evidence)
     if not comparison["changes"] and serving == serving_rows(base, evidence):
@@ -271,10 +279,11 @@ def main(argv=None):
     parser.add_argument("--snapshot-id", help="defaults to gis_<fresh with underscores>")
     parser.add_argument("--raw-root", type=Path, default=cgs.RAW_ROOT)
     parser.add_argument("--staging-root", type=Path, default=STAGING_ROOT)
-    parser.add_argument("--fixture", type=Path, default=FIXTURE)
+    parser.add_argument("--database", type=Path, default=DATABASE,
+                        help="full application database with the base snapshot's model features")
     args = parser.parse_args(argv)
     try:
-        result = stage(args.base, args.fresh, args.raw_root, args.staging_root, args.fixture,
+        result = stage(args.base, args.fresh, args.raw_root, args.staging_root, args.database,
                        base_snapshot_id=args.base_snapshot_id, snapshot_id=args.snapshot_id)
     except cgs.ImportRejected as exc:
         print(json.dumps({"status": "rejected", "error": {"code": "invalid_request", "message": str(exc)}},
