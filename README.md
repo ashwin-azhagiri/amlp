@@ -40,7 +40,7 @@ is excluded from Git.
 | Data and reproducibility | [SQLite layers and rebuild](docs/DATA_LAYERS.md) and [site feasibility](docs/site_priority_feasibility_2026-11-08.md) |
 | Training and evaluation | [Baseline results](docs/MVP_RESULTS.md), [feature register](docs/FEATURES.md), and [candidate experiments](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md) |
 | Research history | [Research ledger](docs/research/RESEARCH_PLAN.md), [early project ideas](docs/research/early-exploration/), and [source and verification records](docs/intake/) |
-| Course deliverables | [Course requirements](docs/course_requirements.md), [v5 proposal](docs/proposals/Orphan_Well_Project_v5.docx), [midterm snapshot](SUBMISSION.md), [deck](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx), and [script](docs/presentations/MIDTERM_SCRIPT.md) |
+| Course deliverables | [Course requirements](docs/course_requirements.md), [v5 proposal](docs/proposals/Orphan_Well_Project_v5.docx), [midterm results](docs/MVP_RESULTS.md), [deck](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx), and [script](docs/presentations/MIDTERM_SCRIPT.md) |
 | Hosting | [Deployment options](docs/DEPLOYMENT.md) |
 
 ## Repository layout
@@ -50,7 +50,7 @@ is excluded from Git.
 | `apps/` | Sam's [explorer](apps/orphan_well_explorer/) and Janvi's [priority map](apps/orphan_well_map_project/), the two existing prototypes |
 | `scripts/`, `sql/`, `tests/` | Data and model commands, research queries, and automated checks |
 | `data/` | Official downloads in `raw/`, extracted pages in `interim/`, and derived data in `processed/` |
-| `artifacts/` | Saved models, evaluation outputs, and the frozen inference extract |
+| `artifacts/` | Saved models, evaluation outputs, and the Midterm freeze manifest |
 | `docs/` | Data, model, deployment, research, and course references |
 | `archives/` | [Original handoff and earlier proposal](archives/README.md), including supplied raw inputs used in the SQLite rebuild |
 

@@ -4,10 +4,9 @@ The class demo needs a shareable URL that shows the model in action. Deploy
 the UI, Python service, trained model, and full application SQLite database
 at one public HTTPS origin. Budget for the roughly 4.6 GiB database and working
 space on the backend host. Rebuild it from the tracked inputs using
-[onboarding](../ONBOARDING.md#build-the-application-database). The historical
-1.5 MiB inference extract supports the standalone prediction example.
+[onboarding](../ONBOARDING.md#build-the-application-database).
 See [the course requirements](course_requirements.md) and
-[the baseline inference snapshot](../SUBMISSION.md#demo--technical-handoff).
+[the baseline results](MVP_RESULTS.md).
 
 The baseline database can be rebuilt on the host from the repository. Refresh and upload add a
 worker and require durable storage for the active and previous release plus

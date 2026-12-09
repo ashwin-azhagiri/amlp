@@ -79,7 +79,7 @@ about 8–12 vetted site features. Start with physical well/site attributes and
 readable inspection condition/history fields; production is optional and excluded
 from the initial proposal because coverage is sparse. Do not expose the official
 score as an input when predicting its category.
-The [midterm snapshot](../SUBMISSION.md) uses two independent models with shared
+The [midterm snapshot](MVP_RESULTS.md) uses two independent models with shared
 features and splits: scaled-sigmoid score regression and random-forest category
 classification.
 
@@ -115,8 +115,7 @@ dataset. The optional Census features and development experiments are separate
 steps. See [add_population_features.py](../scripts/add_population_features.py) and
 [explore_ml_improvements.py](../scripts/explore_ml_improvements.py). For inference
 with the saved model and the application API, use the full rebuilt database.
-The historical [midterm extract](../SUBMISSION.md) provides the prediction-only
-example. [Onboarding](../ONBOARDING.md#build-the-application-database) gives the
+[Onboarding](../ONBOARDING.md#build-the-application-database) gives the
 standard application setup at `data/amlp.sqlite`.
 Allow extra disk space above the roughly 4.6 GiB warehouse
 size for SQLite's temporary files during the full rebuild.

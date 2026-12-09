@@ -30,9 +30,8 @@ Display messages to people and branch on the code in client logic.
 
 Use the full `data/amlp.sqlite` built with the [onboarding commands](ONBOARDING.md#build-the-application-database).
 All application queries and model lookups use this database on the backend host.
-The existing compact Midterm extract contains the prediction inputs and targets.
-The full database also provides the site, coordinate, well, and inspection records
-needed for the application.
+It provides the prediction inputs and targets along with the site, coordinate,
+well, and inspection records needed for the application.
 
 | App data | Database source |
 | --- | --- |
