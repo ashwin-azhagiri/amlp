@@ -11,6 +11,7 @@ base URL and an allowlisted origin. See [OpenAPI 3.1.1](https://spec.openapis.or
 | --- | --- |
 | `GET /api/v1/sites` | Browse and search the active catalog. Optional `q` matches a Location ID prefix. Optional `review=needs_review` or `review=changed` filters the queue. Page with `limit` (default 25, maximum 100) and `offset` (default 0). Follow `next_offset` until it is `null`. The review queue sorts High, Medium, Low, and no prediction, then by Location ID string. Other results sort by Location ID string. |
 | `GET /api/v1/sites/{location_id}/prediction` | Return the selected site's official category, predicted category, review reasons, evidence and changes for the active snapshot. A known site without an official category can still receive a prediction. |
+| `GET /api/v1/sites/{location_id}/inspections` | Return the site's inspection history, newest first, with each inspection's findings and well statuses. Page with `limit` (default 10, maximum 20) and `offset` (default 0); `total` counts all of the site's inspections. Follow `next_offset` until it is `null`. Display only. |
 | `GET /api/v1/sites/export` | Return the active snapshot and the complete compact list of the same public site summaries for maps, charts, and filters. Janvi can group, filter, and chart these rows locally. |
 | `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. Returns `202` and a job ID. |
 | `POST /api/v1/admin/uploads` | Accept a multipart upload of supported source exports and start the same import. Returns `202` and a job ID. |
@@ -42,6 +43,8 @@ well, and inspection records needed for the application.
 | Well operator and full well name | The `raw_ecmc_wells` row each November `harm_well_observations` row came from (`source_id`, `raw_row_number`): `Operator`, `Well_Name` and `Well_Num` |
 | County names | `raw_county_boundaries`, Colorado FIPS `08` plus the well API county code |
 | Inspection history | `harm_inspections`, joined by `location_id`; use the feature cutoff and provenance for evidence accompanying a prediction |
+| Inspection findings | `harm_inspection_children` rows of the site's inspections that carry a result code, comment, corrective action, due date or amount; `wellnamestatuses` rows become per-inspection well statuses |
+| Official numeric score | `raw_ecmc_owp` `PrioritySc`, same rows as the site name |
 | Model inputs and targets | `ml_features` and `ml_targets`, restricted to `dataset_version = 'latest_v1'` |
 
 For map pins, parse finite numeric latitude and longitude in valid geographic
@@ -81,6 +84,35 @@ Source links can be `null` when a verified per-record link is unavailable.
   `UNKNOWN` or has none. A field whose duplicate source rows disagree is `null`.
   Currently 2,163 of the 2,263 sites have linked wells (2,373 wells, 2,351 with
   an operator).
+- `official_score` is ECMC's published numeric priority score behind
+  `official_category`, an integer or `null` (2,250 sites have one; the 13
+  unranked sites do not). The Low, Medium and High score bands do not overlap.
+  It is display only: the score is where the training target comes from, so it
+  is never a model input. ECMC does not publish the per-criterion breakdown of
+  the score, so the API cannot show which criteria produced it.
+- Inspection details are **display only**. The prediction response adds
+  `inspection_summary`: `inspection_count`, `first_inspection_date`,
+  `last_inspection_date`, `finding_counts` (by kind) and `result_counts` (by
+  result code). The summary and the inspections route cover the site's whole
+  inspection extract with **no feature cutoff**, so they can include inspections
+  after the model's cutoff. `evidence` keeps the cutoff, and the two can differ.
+  Each inspection has `document_number` (ECMC DocNum), `inspection_date`,
+  `well_statuses` (`{well_api, status}`, the well's status code at that
+  inspection, not a result) and `findings`. A finding is
+  `{kind, item, result_code, comment, corrective_action, due_date, amount, well_api}`,
+  with text as ECMC published it and `null` for blanks. `kind` names the ECMC
+  inspection table (`locations`, `correctiveactions`, `spills`, `wellidles`,
+  `bradenheads`, `stormwaters`, `tankberms`, `pits`, …). Checklist rows that
+  only name an item are left out. Corrective actions have no completion status
+  in the extract, so a past due date does not mean the action is still open.
+- **Result codes are served as published and are not yet confirmed** against
+  ECMC's inspection data guide. Until they are, the UI should show the code and
+  label any meaning as unconfirmed. Observed in the data: `S`, `U` and `V` (and
+  rarely `SC`) mark inspected items such as WELLHEAD or TANK LABELS/PLACARDS and
+  most likely mean satisfactory, unsatisfactory and violation. `Y` and `N` sit on
+  rows with no item, whose comments describe leaks ("Active gas release found…"
+  for `Y`, "No leaks detected…" for `N`), so they most likely answer a
+  leak-or-release question. `wastemanagement` uses `Adequate` and `Inadequate`.
 - `snapshot_id` identifies the deployed catalog and feature snapshot. Refreshing
   site, well, or inspection inputs creates a new snapshot even when the model
   stays the same. The release records each source and cutoff separately from
