@@ -13,11 +13,11 @@ snapshot through the API for the first integration.
 | Owner | Responsibility | First deliverable |
 | --- | --- | --- |
 | **Janvi — frontend** | Build the queue, site details, maps, and charts. Use one API client with the same response shapes for mocks and the live server. | Render ranked and unranked sites from the OpenAPI examples and build charts from the site export. |
-| **Sam — backend** | Build the Python HTTP server, implement the read API, and query the compact SQLite database in read-only mode. | Serve site search, predictions, the site export, and readiness with the saved November forest and inference database. |
+| **Sam — backend** | Build the Python HTTP server and read API using the full SQLite database for site records, map coordinates, wells, inspections, and model features. | Serve site search, predictions, maps/charts export, and readiness from the November database and saved forest. |
 | **Ashwin — model** | Own feature engineering, training, evaluation, and the versioned model bundle and scoring interface. | Compare the 19-feature classifier with the saved forest on the frozen November data. Provide the selected model, feature schema, and reference predictions for backend integration. |
 
 Branch from the shared `main`. Janvi can start with mocks while Sam connects
-the saved forest and compact database to the API. Coordinate any new response
+the saved forest and full database to the API. Coordinate any new response
 fields or model inputs with the teammate who consumes them.
 
 ## Python setup
@@ -30,8 +30,29 @@ uv python install 3.12
 uv sync --locked
 uv run --locked python --version
 uv run --locked python -B -m unittest discover -s tests -q
-uv run --locked python scripts/predict.py 159818 --database artifacts/submission_2026-11-08/data/inference.sqlite
 ```
+
+## Build the application database
+
+Sam and Janvi should each build the full November database for local development.
+Run from the repository root on a fresh checkout.
+
+```bash
+uv run --locked python -B scripts/build_research_db.py --phase all
+uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
+uv run --locked python scripts/predict.py 159818
+```
+
+These commands create `data/amlp.sqlite` with raw, harmonized, and frozen
+`latest_v1` ML tables. They use the tracked November inputs and saved model.
+Allow roughly 4.6 GiB plus working space. The recorded baseline rebuild took
+about seven minutes on this machine. Existing database files and dataset
+versions are protected against overwrite. If already built, check the tables
+before running either build again. See [database rebuild details](docs/DATA_LAYERS.md#query-and-rebuild).
+
+Sam serves the UI through the API. Janvi uses her local database when running
+the backend for development and integration. The deployed app uses one full
+database on the backend host.
 
 The test prediction should return `Medium` for `159818`. Site `312749` is known
 to the model and has no official category. The two examples are useful for
@@ -53,8 +74,8 @@ checking integration. The shared Python environment is pinned by `.python-versio
   evaluation reproducible.
 - Keep live credentials, private working notes, local environments, caches,
   the generated research warehouse, and unpublished upload files outside Git.
-  The serving host needs only the approved model, compact serving release,
-  and application code.
+  The serving host needs the full application database, approved model, and
+  application code.
 - Check behavior before handing off. For UI, cover missing official labels,
   missing map pins, and loading and error states. For serving, compare with the CLI and
   check readiness on invalid releases. Keep training and evaluation results in

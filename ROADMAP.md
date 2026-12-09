@@ -53,14 +53,16 @@ flowchart LR
     E[ECMC refresh or operator upload] --> F[Validate and stage sources]
     F --> G[Build features and score sites]
     D --> G
-    G --> H[Publish compact serving snapshot]
+    G --> H[Publish active data snapshot in full SQLite database]
     H --> I[Python read API]
     I --> J[Queue, maps, charts, and site detail]
 ```
 
 The model release and serving snapshot are versioned independently. The Python
-service reads the active compact SQLite release, and the UI uses a stable JSON
-contract. Imports run outside the request path. Readers continue to use the
+service reads the full `data/amlp.sqlite` database, including the raw, harmonized,
+and ML layers. The UI uses a stable JSON contract. Each teammate builds the
+database locally from tracked inputs. The deployed backend hosts one shared
+database. Imports run outside the request path. Readers continue to use the
 current snapshot until a validated replacement is published.
 
 The [API contract](API.md) defines request and response behavior. The
@@ -74,7 +76,7 @@ records the shared Python 3.12 and `uv` setup.
 | Owner | Workstream | First deliverable | Integration check |
 | --- | --- | --- | --- |
 | **Janvi** | Frontend | Build the review queue and site detail against OpenAPI examples. Use the site export for maps and charts. | The same client can use mocks and the live API. Ranked, unranked, and missing-data cases display correctly. |
-| **Sam** | Backend | Build the Python server and read API. Use the saved forest and compact November SQLite database in read-only mode for site search, predictions, export, and readiness. | API predictions match the saved CLI, and all views use the same snapshot. |
+| **Sam** | Backend | Build the Python server and read API using the full November database and saved forest. Query site records, coordinates, wells, inspections, and model features for search, predictions, export, and readiness. | API predictions match the saved CLI, maps use the November coordinates, and all views use the same snapshot. |
 | **Ashwin** | Model | Develop features, train and evaluate on the frozen November data, and package the selected classifier with its feature schema and reference predictions. | The model bundle reloads and reproduces the reference predictions on the matching SQLite data. |
 
 See [onboarding](ONBOARDING.md) for setup and development checks.

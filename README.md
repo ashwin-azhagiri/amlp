@@ -10,20 +10,26 @@ experiment, and a local prediction command. The team is building the read API
 and UI while evaluating the next classifier. See the [roadmap](ROADMAP.md) for
 current milestones, including the later data refresh.
 
-## Run the baseline
+## Set up local development
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
 these commands from the repository root. The lockfile uses Python 3.12.
 
 ```bash
 uv sync --locked
-uv run --locked python scripts/predict.py 159818 --database artifacts/submission_2026-11-08/data/inference.sqlite
 uv run --locked python -B -m unittest discover -s tests -q
+uv run --locked python -B scripts/build_research_db.py --phase all
+uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
+uv run --locked python scripts/predict.py 159818
 ```
 
-The sample site returns **Medium**. The tracked inference database contains what
-the sample needs. For training or research, [rebuild the full SQLite warehouse](docs/DATA_LAYERS.md#query-and-rebuild)
-from the preserved inputs. The generated warehouse stays local.
+The sample site returns **Medium**. Build the full `data/amlp.sqlite` database for
+backend and UI development so the API can read site records, coordinates, wells,
+inspections, and model features together. Run these build commands on a fresh
+checkout. Existing database files and dataset versions are protected against
+overwrite. See [onboarding](ONBOARDING.md#build-the-application-database) and
+[rebuild details](docs/DATA_LAYERS.md#query-and-rebuild). The generated database
+is excluded from Git.
 
 ## Find project materials
 
