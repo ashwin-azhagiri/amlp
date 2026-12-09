@@ -78,21 +78,33 @@ const SCENARIOS = {
   },
 };
 
-function buildSnapshot(meta, items, predictions) {
-  const byId = new Map(items.map((site) => [site.location_id, site]));
-  return { meta, items, byId, predictions };
+/**
+ * Real Colorado November snapshot (2,263 sites) from
+ * data/colorado_gis_2026_11_08.json, built by tools/build_colorado_snapshot.py.
+ * @param {{export: object, evidence: Record<string, object>}} dataset
+ */
+function coloradoSnapshot(dataset) {
+  const { items, ...meta } = dataset.export;
+  return buildSnapshot(meta, items, {}, dataset.evidence);
 }
+
+function buildSnapshot(meta, items, predictions, evidence = {}) {
+  const byId = new Map(items.map((site) => [site.location_id, site]));
+  return { meta, items, byId, predictions, evidence };
+}
+
+const UNKNOWN_EVIDENCE = { last_inspection_date: null, inspection_count_3y: null, source_url: null };
 
 function predictionFor(snapshot, site) {
   if (snapshot.predictions[site.location_id]) return snapshot.predictions[site.location_id];
-  // Synthetic sites: derive a prediction with every evidence field unknown.
+  // Built from the site summary; synthetic sites have every evidence field unknown.
   return {
     site,
     snapshot_id: snapshot.meta.snapshot_id,
     model_version: snapshot.meta.model_version,
     predicted_category: site.predicted_category,
     official_category: site.official_category,
-    evidence: { last_inspection_date: null, inspection_count_3y: null, source_url: null },
+    evidence: snapshot.evidence[site.location_id] ?? UNKNOWN_EVIDENCE,
     changes: [],
     previous_snapshot_id: snapshot.meta.previous_snapshot_id,
   };
@@ -128,14 +140,28 @@ function parseInteger(raw, fallback, min, max) {
 
 /**
  * @param {object} [options]
- * @param {"baseline"|"refreshed"|"unavailable"} [options.scenario]
+ * @param {"baseline"|"refreshed"|"unavailable"|"colorado"} [options.scenario]
+ *   "colorado" serves the full November snapshot from options.loadColorado.
+ * @param {() => Promise<object>} [options.loadColorado] Loads the Colorado snapshot JSON.
  * @param {string} [options.operatorToken] Bearer token the mock accepts for admin routes.
  * @param {number} [options.latencyMs] Artificial delay, to exercise loading states.
  */
-export function createMockFetch({ scenario = "baseline", operatorToken = "mock-operator", latencyMs = 0 } = {}) {
+export function createMockFetch({ scenario = "baseline", operatorToken = "mock-operator", latencyMs = 0, loadColorado } = {}) {
   const unavailable = scenario === "unavailable";
-  let snapshot = SCENARIOS[unavailable ? "baseline" : scenario]?.();
-  if (!snapshot) throw new Error(`Unknown mock scenario: ${scenario}`);
+  let snapshot = null;
+  let ready;
+  if (scenario === "colorado") {
+    if (!loadColorado) throw new Error("The colorado scenario needs loadColorado");
+    ready = Promise.resolve()
+      .then(loadColorado)
+      .then((dataset) => {
+        snapshot = coloradoSnapshot(dataset);
+      });
+  } else {
+    snapshot = SCENARIOS[unavailable ? "baseline" : scenario]?.();
+    if (!snapshot) throw new Error(`Unknown mock scenario: ${scenario}`);
+    ready = Promise.resolve();
+  }
 
   const jobs = new Map();
   let jobCounter = 0;
@@ -274,7 +300,8 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
         if (view.status === "succeeded" || view.status === "failed") {
           // Publishing switches readers to the refreshed snapshot; a failed
           // import leaves the active snapshot in place.
-          if (!job.done && view.status === "succeeded") snapshot = SCENARIOS.refreshed();
+          // The Colorado data has no refreshed version yet, so it stays as is.
+          if (!job.done && view.status === "succeeded" && scenario !== "colorado") snapshot = SCENARIOS.refreshed();
           job.done = true;
         }
         return json(200, view);
@@ -289,6 +316,11 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
     const method = (init.method ?? "GET").toUpperCase();
     if (latencyMs > 0) await new Promise((resolve) => setTimeout(resolve, latencyMs));
     if (init.signal?.aborted) throw new DOMException("The operation was aborted.", "AbortError");
+    try {
+      await ready;
+    } catch {
+      return error(503, "service_unavailable", "The Colorado demo data could not be loaded.");
+    }
     return route(method, url, init);
   };
 }

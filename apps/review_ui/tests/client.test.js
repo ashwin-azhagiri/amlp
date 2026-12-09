@@ -4,6 +4,9 @@
 import { ApiError, createApiClient } from "../src/api/client.js";
 import { createMockFetch } from "../src/api/mock.js";
 import fixtures from "../src/api/fixtures.js";
+import { h } from "../src/ui/dom.js";
+import { categoryBadge, formatWells } from "../src/ui/format.js";
+import { summarize, wellBucket } from "../src/views/charts.js";
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
@@ -227,6 +230,68 @@ test("failed upload reports the error and keeps the active snapshot", async () =
   // A finished job no longer blocks the next import.
   const next = await client.startRefresh();
   equal(next.status, "queued");
+});
+
+// Colorado snapshot -----------------------------------------------------------
+
+const loadColorado = () => fetch("../data/colorado_gis_2026_11_08.json").then((r) => r.json());
+
+test("Colorado snapshot has the full November cohort", async () => {
+  const client = mockClient({ scenario: "colorado", loadColorado });
+  const data = await client.exportSites();
+  equal(data.snapshot_id, "gis_2026_11_08");
+  equal(data.items.length, 2263);
+  equal(data.items.filter((site) => site.coordinates).length, 2066);
+  equal(data.items.filter((site) => site.official_category === null).length, 13);
+  const queue = await client.listAllSites({ review: "needs_review" });
+  equal(queue.items.length, 13);
+});
+
+test("Colorado snapshot reproduces the OpenAPI ranked and unranked examples", async () => {
+  const client = mockClient({ scenario: "colorado", loadColorado });
+  equal(await client.getPrediction("159818"), fixtures.predictions.ranked);
+  equal(await client.getPrediction("312749"), fixtures.predictions.unranked);
+  await rejects(client.getPrediction("9999999999"), "site_not_found", 404);
+});
+
+test("Colorado data that fails to load becomes service_unavailable", async () => {
+  const client = mockClient({ scenario: "colorado", loadColorado: () => Promise.reject(new Error("404")) });
+  await rejects(client.exportSites(), "service_unavailable", 503);
+});
+
+// Display rules ---------------------------------------------------------------
+
+test("zero wells shows 0; unknown wells shows Unknown", () => {
+  equal(formatWells(0), "0");
+  const unknown = formatWells(null);
+  equal(unknown.textContent, "Unknown");
+  equal(unknown.className, "unknown");
+});
+
+test("official and model badges are visually distinct, including when empty", () => {
+  const official = categoryBadge("High", "official");
+  const model = categoryBadge("High", "model");
+  assert(official.className.includes("official") && model.className.includes("model"), "missing kind class");
+  assert(model.textContent.startsWith("Model"), "model badge is not labeled");
+  equal(categoryBadge(null, "official").textContent, "Not published");
+  equal(categoryBadge(null, "model").textContent, "No prediction");
+});
+
+test("API text is rendered as text, never as HTML", () => {
+  const node = h("p", {}, "<img src=x onerror=alert(1)>");
+  equal(node.children.length, 0, "element children");
+  equal(node.textContent, "<img src=x onerror=alert(1)>");
+});
+
+test("chart summary counts nulls separately from categories", async () => {
+  const { items } = await mockClient().exportSites();
+  const s = summarize(items);
+  equal(s.total, 3);
+  equal(s.pinned, 2);
+  equal(s.byOfficial.get(null), 1);
+  equal(s.agreement.get("null|Medium"), 1);
+  equal(s.reasons.get("no_official_priority"), 1);
+  equal([0, 1, 3, 6, null].map(wellBucket), ["0", "1", "2–5", "6+", "Unknown"]);
 });
 
 // Runner ----------------------------------------------------------------------

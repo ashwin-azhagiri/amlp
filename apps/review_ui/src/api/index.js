@@ -1,7 +1,9 @@
 // Picks mock or live data from the page URL, so one build runs both ways.
 //
-//   ?api=mock                 (default) in-browser mock built from docs/openapi.json
-//   ?api=mock&scenario=refreshed|unavailable
+//   (none)                    Colorado November snapshot, 2,263 sites (data/colorado_gis_2026_11_08.json)
+//   ?scenario=baseline        only the OpenAPI example sites, plus one synthetic no-pin site
+//   ?scenario=refreshed       illustrative refresh from the OpenAPI examples
+//   ?scenario=unavailable     every call returns 503
 //   ?api=live                 same-origin service at /api/v1
 //   ?api=live&apiBase=http://localhost:8000   separate development server
 //
@@ -12,10 +14,18 @@ import { createMockFetch } from "./mock.js";
 
 export { ApiError, isValidLocationId } from "./client.js";
 
+const COLORADO_DATA_URL = new URL("../../data/colorado_gis_2026_11_08.json", import.meta.url);
+
 let operatorToken = null;
 
 export function setOperatorToken(token) {
   operatorToken = token || null;
+}
+
+async function loadColorado() {
+  const response = await fetch(COLORADO_DATA_URL);
+  if (!response.ok) throw new Error(`Colorado data: HTTP ${response.status}`);
+  return response.json();
 }
 
 export function createClientFromUrl(href = globalThis.location?.href ?? "http://localhost/") {
@@ -26,11 +36,11 @@ export function createClientFromUrl(href = globalThis.location?.href ?? "http://
     return { mode: "live", client: createApiClient({ baseUrl: params.get("apiBase") ?? "", getToken }) };
   }
 
-  const scenario = params.get("scenario") ?? "baseline";
-  const latencyMs = Number(params.get("latency") ?? 300);
+  const scenario = params.get("scenario") ?? "colorado";
+  const latencyMs = Number(params.get("latency") ?? 0);
   return {
     mode: "mock",
     scenario,
-    client: createApiClient({ fetch: createMockFetch({ scenario, latencyMs }), getToken }),
+    client: createApiClient({ fetch: createMockFetch({ scenario, latencyMs, loadColorado }), getToken }),
   };
 }
