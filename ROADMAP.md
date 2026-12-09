@@ -37,8 +37,8 @@ data changes the inventory and review queue while the model stays fixed.
 | **Review queue** | Flag open sites with no official priority, new entries in the inventory, or material source changes. Show the review reason, predicted category, and remaining wells where known. Sort High, Medium, Low, then unknown prediction, using Location ID as the tie breaker. |
 | **Site search and detail** | Look up sites by ECMC Location ID. Separate the official category from the model suggestion. Show the data snapshot, wells remaining, inspection history summaries, and the source record where available. Show missing evidence explicitly. |
 | **Maps and charts** | Use the public site-summary export to build filters, counts, and maps from the same snapshot as the queue. Sites with ambiguous coordinates remain available through the list and search. |
-| **Refresh and upload** | Let an authenticated updater fetch configured ECMC sources or upload approved exports. Show job progress, validate the data, and update the queue when a new snapshot is published. |
-| **Classroom access** | Provide viewer and updater accounts. A labeled demo tab lets an updater try a sample import and restore the baseline within the demo environment. |
+| **Refresh and upload (later milestone)** | Let an authenticated updater fetch configured ECMC sources or upload approved exports. Show job progress, validate the data, and update the queue when a new snapshot is published. |
+| **Classroom access** | Provide viewer access. Once refresh is integrated, provide updater access and a labeled demo tab to try a sample import and restore the baseline. |
 
 The model supports human review of sites in the ECMC inventory. Scoring arbitrary
 new feature inputs and editing official records are outside the first release.
@@ -73,9 +73,11 @@ records the shared Python 3.12 and `uv` setup.
 
 | Owner | Workstream | First deliverable | Integration check |
 | --- | --- | --- | --- |
-| **Janvi** | Frontend | Build the review queue and site detail against OpenAPI examples. Use the site export for maps and charts and the job examples for refresh progress. | The same client can use mocks and the live API. Ranked, unranked, changed, and missing-data cases display correctly. |
-| **Sam** (proposed) | Data ingestion and refresh | Compare the November inventory with a newer ECMC GIS pair and produce the staged inputs and change report. Implement the authenticated refresh and upload job flow using the import handoff. | Valid imports identify new, removed, and changed sites. Duplicate or invalid imports leave the existing release available. |
-| **Ashwin** | Model and serving API | Serve site search, predictions, export, and readiness from the saved forest and compact November SQLite data. Maintain the shared feature builder, model evaluation, and release loading. | API predictions match the saved CLI. The API accepts a compatible new snapshot and retains the last valid release when validation fails. |
+| **Janvi** | Frontend | Build the review queue and site detail against OpenAPI examples. Use the site export for maps and charts. | The same client can use mocks and the live API. Ranked, unranked, and missing-data cases display correctly. |
+| **Sam** | Backend | Build the Python server and read API. Use the saved forest and compact November SQLite database in read-only mode for site search, predictions, export, and readiness. | API predictions match the saved CLI, and all views use the same snapshot. |
+| **Ashwin** | Model | Develop features, train and evaluate on the frozen November data, and package the selected classifier with its feature schema and reference predictions. | The model bundle reloads and reproduces the reference predictions on the matching SQLite data. |
+
+See [onboarding](ONBOARDING.md) for setup and development checks.
 
 The frontend can reuse views from [Sam's explorer](apps/orphan_well_explorer/README.md)
 and [Janvi's priority map](apps/orphan_well_map_project/README.md). Both packages
@@ -89,9 +91,24 @@ ECMC Location ID and use the API catalog to determine which sites are in scope.
 Serve the November snapshot with the saved forest. Janvi can develop the initial
 UI against mocks while the read service is built. Connect the API and verify a
 ranked site, an unranked site, an unknown ID, and a site without a usable map pin.
-This milestone can ship before the import worker is ready.
+Model evaluation can proceed in parallel. The November snapshot is sufficient
+to complete the first API and UI integration.
 
-### 2. Data refresh and snapshot publication
+### 2. Model evaluation and selection
+
+Reproduce development cross-validation for the 19-feature boosted candidate.
+Compare it with the saved forest on the same previously inspected 450-site
+holdout. Report accuracy, macro F1, High recall, severe errors, and results by
+remaining-well status. Promote the candidate if the comparison supports it and
+its versioned serving release passes the same API checks. See
+[development results](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md).
+
+### 3. Data refresh and snapshot publication
+
+Coordinate this milestone as a team once the read API, UI, and model are ready
+to integrate. Assign ownership for ingestion, snapshot publication, and the
+operator UI at that point. The [refresh and upload contract](API.md#refresh-and-upload-contract)
+describes the job flow for this milestone.
 
 Use Sam's December source for the first import pilot after verifying its format
 and cutoff. A separate December 6 GIS comparison identified nine entrants and 19
@@ -100,15 +117,6 @@ inspection extract until an updated source has been validated. Check that one
 successful import publishes a new serving snapshot and updates the review queue
 with the same model version. Verify that viewers can browse while the job runs
 and that failed or duplicate imports preserve the active data.
-
-### 3. Model evaluation and selection
-
-Reproduce development cross-validation for the 19-feature boosted candidate.
-Compare it with the saved forest on the same previously inspected 450-site
-holdout. Report accuracy, macro F1, High recall, severe errors, and results by
-remaining-well status. Promote the candidate if the comparison supports it and
-its versioned serving release passes the same API checks. See
-[development results](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md).
 
 ### 4. Classroom deployment and final delivery
 

@@ -1,0 +1,61 @@
+# AMLP team onboarding
+
+See the [roadmap](ROADMAP.md) for milestones and the [API contract](API.md)
+and [OpenAPI examples](docs/openapi.json) for integration details.
+
+## Product and ownership
+
+We are building a read-only review queue for open Colorado orphan sites. The app
+shows the official priority when available, the model's suggested priority, and
+the source data behind each site. The queue and charts use the same November
+snapshot through the API for the first integration.
+
+| Owner | Responsibility | First deliverable |
+| --- | --- | --- |
+| **Janvi — frontend** | Build the queue, site details, maps, and charts. Use one API client with the same response shapes for mocks and the live server. | Render ranked and unranked sites from the OpenAPI examples and build charts from the site export. |
+| **Sam — backend** | Build the Python HTTP server, implement the read API, and query the compact SQLite database in read-only mode. | Serve site search, predictions, the site export, and readiness with the saved November forest and inference database. |
+| **Ashwin — model** | Own feature engineering, training, evaluation, and the versioned model bundle and scoring interface. | Compare the 19-feature classifier with the saved forest on the frozen November data. Provide the selected model, feature schema, and reference predictions for backend integration. |
+
+Branch from the shared `main`. Janvi can start with mocks while Sam connects
+the saved forest and compact database to the API. Coordinate any new response
+fields or model inputs with the teammate who consumes them.
+
+## Python setup
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for your
+platform. Run these commands from the repository root.
+
+```bash
+uv python install 3.12
+uv sync --locked
+uv run --locked python --version
+uv run --locked python -B -m unittest discover -s tests -q
+uv run --locked python scripts/predict.py 159818 --database artifacts/submission_2026-11-08/data/inference.sqlite
+```
+
+The test prediction should return `Medium` for `159818`. Site `312749` is known
+to the model and has no official category. The two examples are useful for
+checking integration. The shared Python environment is pinned by `.python-version`,
+`pyproject.toml`, and `uv.lock`.
+
+## Development rules
+
+- Use `uv run --locked` for Python commands. For intentional dependency changes,
+  agree on the need, use `uv add` or `uv remove`, and commit `pyproject.toml` and
+  `uv.lock` together. Avoid installing into system Python or using the archived
+  teammate apps' setup instructions to modify the shared environment.
+- Build on separate work branches based on the same shared commit. Review changes
+  through pull requests and coordinate API or feature-schema changes with the
+  affected teammate. Merge after the relevant tests and integration checks pass.
+- Keep one row per ECMC Location ID and one source cutoff for each source.
+  Preserve unknowns as NULL. Keep labels and scores out of the model inputs.
+  Use versioned artifacts for new model and data releases and keep the frozen
+  evaluation reproducible.
+- Keep live credentials, private working notes, local environments, caches,
+  the generated research warehouse, and unpublished upload files outside Git.
+  The serving host needs only the approved model, compact serving release,
+  and application code.
+- Check behavior before handing off. For UI, cover missing official labels,
+  missing map pins, and loading and error states. For serving, compare with the CLI and
+  check readiness on invalid releases. Keep training and evaluation results in
+  the project docs.
