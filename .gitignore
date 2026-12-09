@@ -16,3 +16,5 @@ __pycache__/
 *.py[cod]
 .venv/
 .ipynb_checkpoints/
+# Import candidates are rebuilt by scripts/stage_gis_import.py; serving publishes them.
+/data/staging/
