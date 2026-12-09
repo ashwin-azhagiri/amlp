@@ -213,6 +213,56 @@ class ReadApiTest(unittest.TestCase):
             with self.assertRaisesRegex(serving.ReleaseError, "display-only"):
                 serving.Release(WAREHOUSE, MODEL_DIR)
 
+    def test_official_score_is_served_and_matches_the_category(self):
+        _, body, _ = self.api.get("/api/v1/sites/export")
+        scored = [i for i in body["items"] if i["official_score"] is not None]
+        self.assertEqual(len(scored), 2250)
+        self.assertTrue(all(i["official_category"] for i in scored))
+        ranges = {c: [i["official_score"] for i in scored if i["official_category"] == c] for c in serving.CATEGORIES}
+        self.assertLess(max(ranges["Low"]), min(ranges["Medium"]))  # published score bands do not overlap
+        self.assertLess(max(ranges["Medium"]), min(ranges["High"]))
+        self.assertIn("official_score", serving.DISPLAY_ONLY_FIELDS)
+
+    def test_inspections_example_matches_openapi_exactly(self):
+        status, body, _ = self.api.get("/api/v1/sites/312749/inspections?limit=2")
+        self.assertEqual((status, body), (200, example("/api/v1/sites/{location_id}/inspections")))
+
+    def test_inspection_pages_cover_the_history_once_newest_first(self):
+        for location_id in ("312749", "324634", "159818"):
+            summary = self.api.get(f"/api/v1/sites/{location_id}/prediction")[1]["inspection_summary"]
+            seen, kinds, results, offset = [], {}, {}, 0
+            while offset is not None:
+                status, body, _ = self.api.get(f"/api/v1/sites/{location_id}/inspections?limit=20&offset={offset}")
+                self.assertEqual(status, 200)
+                self.assertLessEqual(len(body["items"]), 20)
+                self.assertEqual(body["total"], summary["inspection_count"])
+                for item in body["items"]:
+                    seen.append((item["inspection_date"], item["document_number"]))
+                    for f in item["findings"]:
+                        kinds[f["kind"]] = kinds.get(f["kind"], 0) + 1
+                        if f["result_code"]:
+                            results[f["result_code"]] = results.get(f["result_code"], 0) + 1
+                        self.assertNotEqual(f["kind"], "wellnamestatuses")
+                offset = body["next_offset"]
+            self.assertEqual(len(seen), summary["inspection_count"], location_id)
+            self.assertEqual(len(set(seen)), len(seen))
+            dates = [d for d, _ in seen if d]
+            self.assertEqual(dates, sorted(dates, reverse=True))
+            self.assertEqual((kinds, results), (summary["finding_counts"], summary["result_counts"]), location_id)
+            if seen:
+                self.assertEqual((dates[-1], dates[0]),
+                                 (summary["first_inspection_date"], summary["last_inspection_date"]))
+
+    def test_inspection_route_errors(self):
+        self.assertError("/api/v1/sites/9999999999/inspections", 404, "site_not_found")
+        for path in ("/api/v1/sites/abc/inspections", "/api/v1/sites/312749/inspections?limit=0",
+                     "/api/v1/sites/312749/inspections?limit=21", "/api/v1/sites/312749/inspections?offset=x"):
+            self.assertError(path, 400, "invalid_request")
+        site = next(i for i in self.api.get("/api/v1/sites/export")[1]["items"]
+                    if self.api.release.prediction(i["location_id"])["inspection_summary"]["inspection_count"] == 0)
+        body = self.api.get(f"/api/v1/sites/{site['location_id']}/inspections")[1]
+        self.assertEqual((body["total"], body["items"], body["next_offset"]), (0, [], None))
+
     def test_invalid_remaining_well_count_is_served_as_null(self):
         site = self.api.get("/api/v1/sites/384593/prediction")[1]["site"]  # source: 1 remaining of 0 wells
         self.assertIsNone(site["remaining_wells"])

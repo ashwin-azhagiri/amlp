@@ -19,6 +19,8 @@ Routes (GET/HEAD):
     /healthz                                   200 {"status":"ok"} or 503 (never needs sign-in)
     /api/v1/sites?q=&review=&limit=&offset=    catalog and review queue, paged
     /api/v1/sites/{location_id}/prediction     one site with evidence
+    /api/v1/sites/{location_id}/inspections?limit=&offset=
+                                               the site's inspections and findings, newest first, paged
     /api/v1/sites/export                       every site summary for maps and charts
     anything else                              files from --static (index.html for app routes)
 Refresh, upload and job routes belong to a later milestone and answer 503.
@@ -55,6 +57,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATABASE = ROOT / "data/amlp.sqlite"
 DEFAULT_MODEL_DIR = ROOT / "artifacts/latest_v1"
 PREDICTION = re.compile(r"^/api/v1/sites/([^/]+)/prediction$")
+INSPECTIONS = re.compile(r"^/api/v1/sites/([^/]+)/inspections$")
 PBKDF2_ITERATIONS = 310_000
 REQUEST_TIMEOUT_SECONDS = 20
 log = logging.getLogger("amlp.api")
@@ -224,6 +227,9 @@ def make_handler(release, allowed_origins=(), static_dir=None, viewers=None):
                 match = PREDICTION.match(url.path)
                 if match:
                     return self._send(200, release.prediction(match.group(1)))
+                match = INSPECTIONS.match(url.path)
+                if match:
+                    return self._send(200, release.inspections(match.group(1), params))
                 return self._error(UNKNOWN_ROUTE)
             except RequestError as err:
                 return self._error(err)

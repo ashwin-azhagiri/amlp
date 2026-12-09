@@ -16,9 +16,16 @@ commands) read-only, following API.md "Application database":
                                                    raw_ecmc_wells row; county name from the well
                                                    API county code via raw_county_boundaries
                                                    (display only: never model inputs)
-    inspection evidence                          harm_inspections rows named in the site's
+    official score                                 raw_ecmc_owp PrioritySc, same rows; null when
+                                                   missing or conflicting (display only: the
+                                                   score is the source of the target)
+    inspection evidence                            harm_inspections rows named in the site's
                                                    latest_v1 feature provenance, with the
                                                    feature cutoff and 3-year window
+    inspection history and findings                every harm_inspections row of the site and its
+                                                   harm_inspection_children rows that carry a
+                                                   result, comment, action, due date or amount
+                                                   (display only, no feature cutoff)
     model inputs                                   ml_features, dataset_version latest_v1
 
 Loading checks the pipeline state, the frozen dataset and its snapshot, the saved
@@ -63,8 +70,17 @@ REFERENCES_PER_CATEGORY = 2
 STATE = "Colorado"
 STATE_FIPS = "08"
 DISPLAY_ONLY_FIELDS = ("site_name", "county", "state", "well_apis", "wells", "api", "well_name", "operator",
-                       "status")
+                       "status", "official_score", "inspection_summary", "inspections", "findings",
+                       "result_code", "corrective_action", "well_statuses")
 MISSING_TEXT = {"", "UNKNOWN", "#N/A", "N/A"}
+# Inspection history pages (GET /api/v1/sites/{id}/inspections), newest first.
+DEFAULT_INSPECTION_LIMIT, MAX_INSPECTION_LIMIT = 10, 20
+# A finding row is shown only when it says something: a result code, comment, corrective
+# action, due date or amount. Checklist rows that only name an item are left out.
+FINDING_HAS_CONTENT = ("COALESCE(NULLIF(TRIM(c.status_raw), ''), NULLIF(TRIM(c.corrective_action_raw), ''), "
+                       "NULLIF(TRIM(c.comments_raw), ''), NULLIF(TRIM(c.amount_raw), ''), c.due_date) IS NOT NULL")
+# wellnamestatuses rows carry the well's status at the inspection, not an inspection result.
+WELL_STATUS_KIND = "wellnamestatuses"
 
 
 class ReleaseError(Exception):
@@ -224,6 +240,49 @@ def inspection_evidence(db, provenance_json):
             "source_url": None}
 
 
+def site_scores(db):
+    """Location ID -> official numeric priority score from its November OWP rows, None when
+    missing, non-numeric or conflicting."""
+    scores = collections.defaultdict(set)
+    query = ("SELECT TRIM(SiteID), TRIM(PrioritySc) FROM raw_ecmc_owp "
+             "WHERE _raw_source_id=? AND TRIM(TypeID)='Location ID'")
+    for sid, value in db.execute(query, (OWP_SOURCE,)):
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(number) and number == int(number):
+            scores[sid].add(int(number))
+    return {sid: only_value(found) for sid, found in scores.items()}
+
+
+def inspection_summary(db, location_id):
+    """Counts over the site's whole inspection history (no feature cutoff), for display."""
+    count, first, last = db.execute(
+        "SELECT COUNT(*), MIN(inspection_date), MAX(inspection_date) FROM harm_inspections WHERE location_id=?",
+        (location_id,)).fetchone()
+    findings, results = {}, {}
+    rows = db.execute(
+        f"SELECT c.record_kind, TRIM(c.status_raw) FROM harm_inspection_children c "
+        f"JOIN harm_inspections i ON i.inspection_id=c.inspection_id AND i.location_id=c.location_id "
+        f"WHERE c.location_id=? AND {FINDING_HAS_CONTENT}", (location_id,))
+    for kind, code in rows:
+        if kind == WELL_STATUS_KIND:
+            continue  # the well's status at the inspection, not a finding
+        findings[kind] = findings.get(kind, 0) + 1
+        if code:
+            results[code] = results.get(code, 0) + 1
+    return {"inspection_count": count, "first_inspection_date": first, "last_inspection_date": last,
+            "finding_counts": dict(sorted(findings.items())), "result_counts": dict(sorted(results.items()))}
+
+
+def finding(row):
+    return {"kind": row["record_kind"], "item": clean_text(row["description_raw"]),
+            "result_code": clean_text(row["status_raw"]), "comment": clean_text(row["comments_raw"]),
+            "corrective_action": clean_text(row["corrective_action_raw"]), "due_date": row["due_date"],
+            "amount": clean_text(row["amount_raw"]), "well_api": format_api(row["api10"])}
+
+
 def reference_ids(summaries):
     ids = [i for i in REFERENCE_SITES if i in summaries]
     for category in ("High", "Medium", "Low"):
@@ -254,6 +313,7 @@ class Release:
                                           "WHERE dataset_version=?", (DATASET_VERSION,)).fetchall())
                 points = site_points(db)
                 names, wells_by_site, counties = site_names(db), site_wells(db), county_names(db)
+                scores = site_scores(db)
         except (sqlite3.Error, ValueError) as exc:
             raise ReleaseError(f"database unreadable: {exc}")
 
@@ -294,6 +354,7 @@ class Release:
                 "remaining_wells": None if wells is None else int(wells),
                 "coordinates": {"latitude": point[0], "longitude": point[1]} if point else None,
                 "official_category": official[sid],
+                "official_score": scores.get(sid),
                 "predicted_category": prediction.get(sid),
                 # The November baseline has no earlier published inventory to compare with.
                 "change_status": "no_comparison",
@@ -348,21 +409,61 @@ class Release:
         return {"snapshot_id": self.snapshot_id, "items": [self._summaries[i] for i in page],
                 "next_offset": offset + limit if more else None}
 
-    def prediction(self, location_id):
+    def _site(self, location_id):
         if not LOCATION_ID.match(location_id or ""):
             raise _invalid()
         site = self._summaries.get(location_id)
         if site is None:
             raise RequestError(404, "site_not_found", f"Location ID {location_id} is outside this snapshot.")
+        return site
+
+    def prediction(self, location_id):
+        site = self._site(location_id)
         try:
             with closing(connect(self.database)) as db:
                 evidence = inspection_evidence(db, self._provenance[location_id])
+                history = inspection_summary(db, location_id)
         except sqlite3.Error:
             raise RequestError(503, "service_unavailable", "The prediction service is temporarily unavailable.")
         return {"site": site, "snapshot_id": self.snapshot_id, "model_version": self.model_version,
                 "predicted_category": site["predicted_category"], "official_category": site["official_category"],
-                "evidence": evidence, "wells": self._wells[location_id], "changes": [],
-                "previous_snapshot_id": self.previous_snapshot_id}
+                "evidence": evidence, "inspection_summary": history, "wells": self._wells[location_id],
+                "changes": [], "previous_snapshot_id": self.previous_snapshot_id}
+
+    def inspections(self, location_id, params):
+        """One page of the site's inspections, newest first, each with its findings."""
+        self._site(location_id)
+        limit = _bounded_int(params.get("limit"), DEFAULT_INSPECTION_LIMIT, 1, MAX_INSPECTION_LIMIT)
+        offset = _bounded_int(params.get("offset"), 0, 0, MAX_OFFSET)
+        try:
+            with closing(connect(self.database)) as db:
+                total = db.execute("SELECT COUNT(*) FROM harm_inspections WHERE location_id=?",
+                                   (location_id,)).fetchone()[0]
+                page = db.execute("SELECT inspection_id, doc_num, inspection_date FROM harm_inspections "
+                                  "WHERE location_id=? ORDER BY inspection_date IS NULL, inspection_date DESC, "
+                                  "doc_num DESC LIMIT ? OFFSET ?", (location_id, limit, offset)).fetchall()
+                found, statuses = collections.defaultdict(list), collections.defaultdict(dict)
+                ids = [r["inspection_id"] for r in page]
+                if ids:
+                    rows = db.execute(
+                        f"SELECT c.* FROM harm_inspection_children c WHERE c.location_id=? "
+                        f"AND c.inspection_id IN ({','.join('?' * len(ids))}) AND {FINDING_HAS_CONTENT} "
+                        f"ORDER BY c.record_kind, c.raw_table, c.raw_row_number", (location_id, *ids))
+                    for row in rows:
+                        if row["record_kind"] == WELL_STATUS_KIND:
+                            api, code = format_api(row["api10"]), clean_text(row["status_raw"])
+                            if api and code:
+                                statuses[row["inspection_id"]].setdefault(api, set()).add(code)
+                        else:
+                            found[row["inspection_id"]].append(finding(row))
+        except sqlite3.Error:
+            raise RequestError(503, "service_unavailable", "The prediction service is temporarily unavailable.")
+        items = [{"document_number": clean_text(r["doc_num"]), "inspection_date": r["inspection_date"],
+                  "well_statuses": [{"well_api": api, "status": only_value(codes)}
+                                    for api, codes in sorted(statuses[r["inspection_id"]].items())],
+                  "findings": found[r["inspection_id"]]} for r in page]
+        return {"location_id": location_id, "snapshot_id": self.snapshot_id, "total": total, "items": items,
+                "next_offset": offset + limit if offset + limit < total else None}
 
     def export(self):
         return {"snapshot_id": self.snapshot_id, "previous_snapshot_id": self.previous_snapshot_id,
