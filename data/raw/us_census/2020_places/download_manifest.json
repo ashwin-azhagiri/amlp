@@ -1,0 +1,121 @@
+{
+  "source": "U.S. Census Bureau TIGERweb, 2020 Census layers",
+  "population_field": "POP100, 2020 Census count",
+  "point_field": "INTPTLAT/INTPTLON, internal point",
+  "census_date": "2020-04-01",
+  "retrieved_at": "2026-12-09T20:37:47.910888+00:00",
+  "files": {
+    "az_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2704%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "d150dade74490cf4522d21cd8d273af348b204bd38a00f0adc0c7a210cfa6641",
+      "bytes": 15838,
+      "places": 91,
+      "population": 5728859
+    },
+    "az_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2704%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "94ecc7017da5a9c44b29d426c6e3f2a35087950961ef60143b86f79114ae2a0d",
+      "bytes": 62690,
+      "places": 376,
+      "population": 961918
+    },
+    "co_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2708%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "4fadaab39bc8877ff418f3b6b6d170a9fea94b1ecfefdaad2d4e585aeb3b85fe",
+      "bytes": 45414,
+      "places": 272,
+      "population": 4299942
+    },
+    "co_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2708%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "a3f6cc184eec2b8bf9a3fc2886265076ea2895800a8ee04663f6d069c1fe68e1",
+      "bytes": 35253,
+      "places": 210,
+      "population": 714417
+    },
+    "ks_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2720%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "4a3814763456c11010efe2e65f52abace6ea690a17f79f483c331547a5cf3a19",
+      "bytes": 102819,
+      "places": 626,
+      "population": 2444432
+    },
+    "ks_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2720%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "878962be5bae474df048e71db3cb7d8ee52c4069da6ccea5e391970da3372806",
+      "bytes": 19199,
+      "places": 114,
+      "population": 26153
+    },
+    "ne_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2731%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "6acd844940ba8655e720276c237c4c21eacca0a2bf5fd097fb94fce14acc04b4",
+      "bytes": 87874,
+      "places": 529,
+      "population": 1533672
+    },
+    "ne_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2731%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "809a1b8405cb83113b6b6f1660a839d1b9cb24f5a1efda33082893854b597d9d",
+      "bytes": 10626,
+      "places": 61,
+      "population": 24617
+    },
+    "nm_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2735%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "b3a7d42b87c36455a552bb5365aa5e3fa684e9b790ec48991ac61584e8729e79",
+      "bytes": 18157,
+      "places": 105,
+      "population": 1427552
+    },
+    "nm_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2735%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "689f82db39653478466269789d292290b09947ed65555cac1004e3416a7c3474",
+      "bytes": 69890,
+      "places": 422,
+      "population": 389414
+    },
+    "ok_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2740%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "dcbce47d29e4ad48aaabe26255dbae1c7d81943d1ba5c510c5413c47c78ae65e",
+      "bytes": 97598,
+      "places": 595,
+      "population": 3061216
+    },
+    "ok_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2740%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "4283a3e56fda2ba1e38cab3e1172ea2b74044673d934889f93b1307ca94b2aa6",
+      "bytes": 40957,
+      "places": 248,
+      "population": 83176
+    },
+    "ut_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2749%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "1bcce18b34078854b63eed0fdd19443f8fff719d56e63df8cb0496cac3f1a742",
+      "bytes": 42619,
+      "places": 254,
+      "population": 3059480
+    },
+    "ut_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2749%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "c45c5a1e13398caad0e750a003f7d76158c1b27e75e93eff3a9a6c660bd7f492",
+      "bytes": 13694,
+      "places": 79,
+      "population": 76262
+    },
+    "wy_incorporated.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/26/query?where=STATE%3D%2756%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "48dccc705733eaba9d2c6e6bc7b9db68284f3acfa8f078da469b625db6ad29d0",
+      "bytes": 16992,
+      "places": 99,
+      "population": 398304
+    },
+    "wy_cdp.json": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/28/query?where=STATE%3D%2756%27&outFields=GEOID%2CSTATE%2CNAME%2CLSADC%2CFUNCSTAT%2CPOP100%2CINTPTLAT%2CINTPTLON&returnGeometry=false&orderByFields=GEOID&f=json",
+      "sha256": "5ba38a09ac03f23924d387a2a6ed5139b5f93b663133227c193fae3c2381351a",
+      "bytes": 18102,
+      "places": 106,
+      "population": 53079
+    }
+  }
+}
