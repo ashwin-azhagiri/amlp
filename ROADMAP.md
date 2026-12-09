@@ -107,10 +107,97 @@ its versioned serving release passes the same API checks. See
 
 ### 3. Data refresh and snapshot publication
 
-Coordinate this milestone as a team once the read API, UI, and model are ready
-to integrate. Assign ownership for ingestion, snapshot publication, and the
-operator UI at that point. The [refresh and upload contract](API.md#refresh-and-upload-contract)
-describes the job flow for this milestone.
+The [refresh and upload contract](API.md#refresh-and-upload-contract)
+describes the job flow for this milestone. Refresh is built around a **model
+release contract** so the model, the refresh pipeline, and the UI can change in
+parallel. The model release declares what the model needs and what to display.
+The backend fetches, builds, scores, and publishes from that declaration. The UI
+renders what the API reports. A new feature or display attribute then needs a
+new model release, not changes to backend or UI code. A new kind of source file
+is the exception: it needs a backend source adapter.
+
+#### Model release contract
+
+Each model release folder, such as `artifacts/latest_v2/`, includes a
+`model_release.json` that extends its `feature_contract.json`.
+
+| Field | Contents |
+| --- | --- |
+| `contract_schema` | Version of this format. The backend refuses versions it does not support. |
+| `model_version`, `model` | Release name, model file, SHA-256, and label order |
+| `features` | Ordered inputs, numeric and categorical lists, and definitions, as in `feature_contract.json` |
+| `builder` | `entrypoint` as `module:function` and the builder version |
+| `requires_sources` | Source kinds the builder reads, such as `gis_owp`, `gis_wells`, and `inspections`. This decides what a refresh fetches and what an upload must include. |
+| `display` | Attributes to show, each with `key`, `label`, `unit`, `group`, and `export` |
+| `change_fields` | Fields that count as a material change for the review queue, from the `SiteChange` field list in the API |
+
+The builder computes features for any published snapshot with one signature:
+
+```python
+def build_for_snapshot(db, snapshot_id, as_of, inspections_as_of):
+    """Yield one row per open site:
+    {"location_id", "values": {feature: value}, "display": {key: value},
+     "provenance": {...}, "quality_flags": [...]}"""
+```
+
+It reads only the harmonized tables for `snapshot_id`. It never writes training
+tables and never reads labels or scores. Rebuilding the November snapshot with
+the builder must reproduce the release's `feature_values_sha256` exactly. This
+check shows that serving computes the same features the model was trained on.
+
+#### Backend behavior
+
+- **Startup check.** At startup, and again before each publication, the
+  backend checks:
+  - the contract version and the model checksum
+  - that the builder imports
+  - that every `requires_sources` kind has an adapter
+  - that every `display` key is produced by the builder
+  - the November parity check, and agreement with `scripts/predict.py` on
+    reference sites
+- **Source adapters.** Each source kind is a small adapter with `fetch`,
+  `validate`, and `load` steps, registered by name. The GIS pair adapters reuse
+  the validation and comparison from the import handoff.
+- **Publication.** Each published snapshot is stored as rows keyed by
+  `snapshot_id` in the full database, with an active pointer and the previous
+  snapshot kept. Publishing, rollback, and restoring the November baseline only
+  move the pointer. Pointing the server at a different model release re-scores
+  the active snapshot as a new published version.
+
+#### API additions
+
+These extend the [OpenAPI contract](docs/openapi.json). Existing fields are
+unchanged, so current UI work keeps working.
+
+- **Site `attributes`.** Each site gets a list of
+  `{key, label, value, unit, group}` built from the release's `display`
+  entries. Site detail returns all of them. The export returns those marked
+  `export`. The UI formats each value by `unit` and groups the values by
+  `group`, without naming individual attributes.
+- **`GET /api/v1/admin/sources`.** Returns the upload fields the active release
+  requires, with labels and whether each needs an as-of date. The operator form
+  is built from this list.
+- **`POST /api/v1/admin/restore`.** Republishes the November baseline for the
+  demo tab, as an operator-only job.
+
+#### Ownership
+
+| Owner | Delivers | Integration check |
+| --- | --- | --- |
+| **Ashwin** | `model_release.json` for the served release and `build_for_snapshot` for its features. Decide the inference cutoff (below). | Rebuilding November reproduces `feature_values_sha256`, and the release passes the backend startup check. |
+| **Sam** | The JSON Schema for `model_release.json` and its validator, the source adapters, the job runner with operator routes, snapshot publication and rollback, `attributes` in the read API, and the OpenAPI update. A `latest_v1` builder wraps `build_ml_dataset.py` until Ashwin's builder is ready. | A December import publishes a new snapshot with the same model version. A failed, repeated, or stale import leaves the active snapshot unchanged. Restart keeps the active snapshot and job history. |
+| **Janvi** | Site detail renders `attributes` by group and unit. The operator screen builds its upload form from the sources route, follows job status to completion, shows the added, removed, changed, and review counts, and restores the baseline. | A new display attribute in the release appears without UI code changes. Viewers keep browsing while a job runs, and public visitors cannot start jobs. |
+
+Work order: Sam drafts the JSON Schema and the OpenAPI additions, and Ashwin and
+Janvi review them. After that, the three pieces proceed in parallel against
+the agreed contract, and the first integration uses `latest_v1`.
+
+**Open decision (Ashwin): the inference cutoff when only the GIS files change.**
+Inspection features are counted up to the cutoff date. If the cutoff moves to
+the GIS date while the inspection extract stays the same, every site's
+inspection recency grows, and predictions can change without new inspections.
+The alternative is to keep inspection features at their extract's cutoff until
+a newer extract is imported.
 
 Use Sam's December source for the first import pilot after verifying its format
 and cutoff. A separate December 6 GIS comparison identified nine entrants and 19
