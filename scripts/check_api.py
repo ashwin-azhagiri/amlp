@@ -22,6 +22,9 @@ CHECKS = [
     ("ready", "/healthz", 200, lambda b: b == {"status": "ok"}),
     ("ranked site 159818", "/api/v1/sites/159818/prediction", 200,
      lambda b: b["official_category"] == "Medium" and b["predicted_category"] == "Medium"),
+    ("site and well details", "/api/v1/sites/159818/prediction", 200,
+     lambda b: b["site"]["county"] == "Rio Blanco" and b["site"]["state"] == "Colorado"
+     and [w["api"] for w in b["wells"]] == b["site"]["well_apis"] == ["05-103-40674"]),
     ("unranked site 312749", "/api/v1/sites/312749/prediction", 200,
      lambda b: b["official_category"] is None and b["predicted_category"] in ("Low", "Medium", "High")
      and "no_official_priority" in b["site"]["review_reasons"]),
