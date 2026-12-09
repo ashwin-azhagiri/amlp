@@ -3,6 +3,7 @@ import json
 import logging
 import datetime
 import random
+import re
 import shutil
 import sqlite3
 import sys
@@ -12,6 +13,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -184,6 +186,32 @@ class ReadApiTest(unittest.TestCase):
             last = evidence["last_inspection_date"]
             days = None if last is None else (cutoff - datetime.date.fromisoformat(last)).days
             self.assertEqual((days, evidence["inspection_count_3y"]), (recency, recent), location_id)
+
+    def test_site_and_well_details_for_every_site(self):
+        _, body, _ = self.api.get("/api/v1/sites/export")
+        with_wells = 0
+        for site in body["items"]:
+            wells = self.api.release.prediction(site["location_id"])["wells"]
+            self.assertEqual(site["state"], "Colorado")
+            self.assertEqual(site["well_apis"], [w["api"] for w in wells], site["location_id"])
+            self.assertEqual(site["well_apis"], sorted(set(site["well_apis"])))
+            self.assertTrue(all(re.match(r"^05-[0-9]{3}-[0-9]{5}$", a) for a in site["well_apis"]))
+            self.assertEqual(site["county"] is not None, bool(wells), site["location_id"])  # no multi-county sites
+            for well in wells:
+                self.assertEqual(set(well), {"api", "well_name", "operator", "status"})
+                self.assertNotIn(well["operator"], ("", "UNKNOWN"))
+            with_wells += bool(wells)
+        self.assertEqual(with_wells, 2163)
+        self.assertTrue(all(i["site_name"] for i in body["items"]))
+        wells = self.api.get("/api/v1/sites/312749/prediction")[1]["wells"]
+        self.assertEqual(wells, [{"api": "05-081-05086", "well_name": "ILES DOME UNIT 25",
+                                  "operator": "POC-I LLC", "status": "SI"}])
+
+    def test_display_details_are_never_model_features(self):
+        self.assertFalse(set(serving.DISPLAY_ONLY_FIELDS) & set(serving.FEATURES))
+        with mock.patch.object(serving, "FEATURES", [*serving.FEATURES, "operator"]):
+            with self.assertRaisesRegex(serving.ReleaseError, "display-only"):
+                serving.Release(WAREHOUSE, MODEL_DIR)
 
     def test_invalid_remaining_well_count_is_served_as_null(self):
         site = self.api.get("/api/v1/sites/384593/prediction")[1]["site"]  # source: 1 remaining of 0 wells

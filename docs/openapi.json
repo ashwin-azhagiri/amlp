@@ -71,6 +71,12 @@
                   "items": [
                     {
                       "location_id": "159818",
+                      "site_name": "WRS A 1",
+                      "county": "Rio Blanco",
+                      "state": "Colorado",
+                      "well_apis": [
+                        "05-103-40674"
+                      ],
                       "remaining_wells": 0,
                       "coordinates": {
                         "latitude": 40.082694,
@@ -126,6 +132,12 @@
                     "value": {
                       "site": {
                         "location_id": "159818",
+                        "site_name": "WRS A 1",
+                        "county": "Rio Blanco",
+                        "state": "Colorado",
+                        "well_apis": [
+                          "05-103-40674"
+                        ],
                         "remaining_wells": 0,
                         "coordinates": {
                           "latitude": 40.082694,
@@ -145,6 +157,14 @@
                         "inspection_count_3y": 0,
                         "source_url": null
                       },
+                      "wells": [
+                        {
+                          "api": "05-103-40674",
+                          "well_name": "WRS A 1 (OWP)",
+                          "operator": null,
+                          "status": "PA"
+                        }
+                      ],
                       "changes": [],
                       "previous_snapshot_id": null
                     }
@@ -153,6 +173,12 @@
                     "value": {
                       "site": {
                         "location_id": "312749",
+                        "site_name": "ILES DOME UNIT 25",
+                        "county": "Moffat",
+                        "state": "Colorado",
+                        "well_apis": [
+                          "05-081-05086"
+                        ],
                         "remaining_wells": 1,
                         "coordinates": {
                           "latitude": 40.29629898,
@@ -174,6 +200,14 @@
                         "inspection_count_3y": 3,
                         "source_url": null
                       },
+                      "wells": [
+                        {
+                          "api": "05-081-05086",
+                          "well_name": "ILES DOME UNIT 25",
+                          "operator": "POC-I LLC",
+                          "status": "SI"
+                        }
+                      ],
                       "changes": [],
                       "previous_snapshot_id": null
                     }
@@ -183,6 +217,12 @@
                     "value": {
                       "site": {
                         "location_id": "159818",
+                        "site_name": "WRS A 1",
+                        "county": "Rio Blanco",
+                        "state": "Colorado",
+                        "well_apis": [
+                          "05-103-40674"
+                        ],
                         "remaining_wells": 0,
                         "coordinates": {
                           "latitude": 40.082694,
@@ -204,6 +244,14 @@
                         "inspection_count_3y": 1,
                         "source_url": null
                       },
+                      "wells": [
+                        {
+                          "api": "05-103-40674",
+                          "well_name": "WRS A 1 (OWP)",
+                          "operator": null,
+                          "status": "PA"
+                        }
+                      ],
                       "changes": [
                         {
                           "field": "inspection_records",
@@ -287,6 +335,12 @@
                   "items": [
                     {
                       "location_id": "159818",
+                      "site_name": "WRS A 1",
+                      "county": "Rio Blanco",
+                      "state": "Colorado",
+                      "well_apis": [
+                        "05-103-40674"
+                      ],
                       "remaining_wells": 0,
                       "coordinates": {
                         "latitude": 40.082694,
@@ -299,6 +353,12 @@
                     },
                     {
                       "location_id": "312749",
+                      "site_name": "ILES DOME UNIT 25",
+                      "county": "Moffat",
+                      "state": "Colorado",
+                      "well_apis": [
+                        "05-081-05086"
+                      ],
                       "remaining_wells": 1,
                       "coordinates": {
                         "latitude": 40.29629898,
@@ -589,6 +649,10 @@
         "type": "object",
         "required": [
           "location_id",
+          "site_name",
+          "county",
+          "state",
+          "well_apis",
           "remaining_wells",
           "coordinates",
           "official_category",
@@ -599,6 +663,33 @@
         "properties": {
           "location_id": {
             "$ref": "#/components/schemas/LocationId"
+          },
+          "site_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Site name from the ECMC orphaned well program list (SiteName). null when missing or when source rows disagree. Display only."
+          },
+          "county": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Colorado county of the site's linked wells, from the well API county code. null when the site has no linked well. Display only."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of the site. Always Colorado in this release."
+          },
+          "well_apis": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^05-[0-9]{3}-[0-9]{5}$"
+            },
+            "description": "APIs of the wells linked to the site in the same GIS snapshot, shown as 05-CCC-SSSSS and sorted. Empty when no well is linked. Display and search only; never a model input."
           },
           "remaining_wells": {
             "type": [
@@ -697,6 +788,7 @@
           "predicted_category",
           "official_category",
           "evidence",
+          "wells",
           "changes",
           "previous_snapshot_id"
         ],
@@ -766,6 +858,13 @@
                 "format": "uri"
               }
             }
+          },
+          "wells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Well"
+            },
+            "description": "Wells linked to the site, sorted by API. Empty when none is linked."
           },
           "changes": {
             "type": "array",
@@ -1019,6 +1118,44 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "Well": {
+        "type": "object",
+        "description": "A well linked to the site in the serving GIS snapshot. Every field is for display only and never a model input.",
+        "required": [
+          "api",
+          "well_name",
+          "operator",
+          "status"
+        ],
+        "properties": {
+          "api": {
+            "type": "string",
+            "pattern": "^05-[0-9]{3}-[0-9]{5}$",
+            "description": "Well API, 05-CCC-SSSSS."
+          },
+          "well_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Well name and number from the ECMC well file."
+          },
+          "operator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Operator of record in the ECMC well file. null when the source lists none or UNKNOWN."
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ECMC facility status code as published, for example PA (plugged and abandoned), SI (shut in), TA (temporarily abandoned)."
           }
         }
       }
