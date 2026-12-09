@@ -39,6 +39,8 @@ well, and inspection records needed for the application.
 | Site status, basin, and well counts | `harm_site_snapshots`, restricted to the same snapshot and open catalog |
 | Map coordinates and source site names | `raw_ecmc_owp`, restricted to `_raw_source_id = 'owp_2026'`, trimmed `TypeID = 'Location ID'`, and trimmed `SiteID = location_id` |
 | Well relationships and attributes | `harm_site_well_links` and `harm_well_observations`, restricted to the November GIS snapshot for current attributes |
+| Well operator and full well name | The `raw_ecmc_wells` row each November `harm_well_observations` row came from (`source_id`, `raw_row_number`): `Operator`, `Well_Name` and `Well_Num` |
+| County names | `raw_county_boundaries`, Colorado FIPS `08` plus the well API county code |
 | Inspection history | `harm_inspections`, joined by `location_id`; use the feature cutoff and provenance for evidence accompanying a prediction |
 | Model inputs and targets | `ml_features` and `ml_targets`, restricted to `dataset_version = 'latest_v1'` |
 
@@ -65,6 +67,20 @@ Source links can be `null` when a verified per-record link is unavailable.
   snapshot; leave it `null` when no point can be picked unambiguously. The lookup
   and prediction work either way. The current source has one point for 2,066
   sites and multiple distinct points for 197.
+- Site and well details are **display only**. They are never model inputs, and
+  the server refuses to start if any of them appears in the model's feature list.
+  Every site summary has `site_name` (`null` when missing or when source rows
+  disagree), `county` (from the linked wells' API county code, `null` when no
+  well is linked), `state` (always `Colorado`) and `well_apis`. `well_apis` lists
+  the APIs of the wells linked in the same GIS snapshot, formatted
+  `05-CCC-SSSSS`, sorted, and empty when none is linked. The prediction response
+  adds `wells`, one entry per linked well: `{api, well_name, operator, status}`.
+  `status` is the ECMC facility status code as published (for example `PA`
+  plugged and abandoned, `SI` shut in, `TA` temporarily abandoned). `operator` is
+  the operator of record in the ECMC well file, `null` when the file says
+  `UNKNOWN` or has none. A field whose duplicate source rows disagree is `null`.
+  Currently 2,163 of the 2,263 sites have linked wells (2,373 wells, 2,351 with
+  an operator).
 - `snapshot_id` identifies the deployed catalog and feature snapshot. Refreshing
   site, well, or inspection inputs creates a new snapshot even when the model
   stays the same. The release records each source and cutoff separately from
@@ -88,7 +104,8 @@ Source links can be `null` when a verified per-record link is unavailable.
   before/after evidence and the prior and current source snapshots. Keep
   unknown counts and dates as `null`.
 - The export sends a documented, bounded set of public fields, including
-  coordinates, categories, remaining wells, and review reasons. This gives
+  coordinates, categories, remaining wells, review reasons, site name, county,
+  state and well APIs. The per-well list stays in the prediction response. This gives
   the frontend freedom to build charts without backend changes per chart.
   Run parameterized SQL inside the service. Keep database access, raw records
   and private training metadata behind the server boundary.

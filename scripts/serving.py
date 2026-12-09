@@ -9,7 +9,14 @@ commands) read-only, following API.md "Application database":
                                                    than total wells, kept as null)
     map coordinates                                raw_ecmc_owp, source owp_2026, one distinct
                                                    valid point per Location ID or null
-    inspection evidence                            harm_inspections rows named in the site's
+    site name                                      raw_ecmc_owp SiteName, same rows; null when
+                                                   missing or conflicting
+    wells (API, name, operator, status), county    harm_site_well_links (November GIS links) ->
+                                                   harm_well_observations (same snapshot) -> its
+                                                   raw_ecmc_wells row; county name from the well
+                                                   API county code via raw_county_boundaries
+                                                   (display only: never model inputs)
+    inspection evidence                          harm_inspections rows named in the site's
                                                    latest_v1 feature provenance, with the
                                                    feature cutoff and 3-year window
     model inputs                                   ml_features, dataset_version latest_v1
@@ -51,6 +58,13 @@ DEFAULT_LIMIT, MAX_LIMIT, MAX_OFFSET = 25, 100, 100000
 # category, so High, Medium and Low predictions are all compared with the saved CLI.
 REFERENCE_SITES = ("159818", "312749")
 REFERENCES_PER_CATEGORY = 2
+# Display-only site and well details. They are read for people, not for the model:
+# Release checks that none of them is a model feature.
+STATE = "Colorado"
+STATE_FIPS = "08"
+DISPLAY_ONLY_FIELDS = ("site_name", "county", "state", "well_apis", "wells", "api", "well_name", "operator",
+                       "status")
+MISSING_TEXT = {"", "UNKNOWN", "#N/A", "N/A"}
 
 
 class ReleaseError(Exception):
@@ -124,6 +138,69 @@ def site_points(db):
     return points
 
 
+def clean_text(value):
+    """Source text with whitespace collapsed, or None for blanks and placeholders such as UNKNOWN."""
+    text = " ".join(str(value or "").split())
+    return None if text.upper() in MISSING_TEXT else text
+
+
+def format_api(api10):
+    """0510340674 -> 05-103-40674, the usual Colorado well API display form."""
+    return f"{api10[:2]}-{api10[2:5]}-{api10[5:]}" if api10 and len(api10) == 10 else api10
+
+
+def only_value(values):
+    """The single distinct known value, or None when none is known or the sources conflict."""
+    found = {v for v in values if v is not None}
+    return next(iter(found)) if len(found) == 1 else None
+
+
+def site_names(db):
+    """Location ID -> SiteName from its November OWP rows, None when missing or conflicting."""
+    names = collections.defaultdict(set)
+    query = ("SELECT TRIM(SiteID), SiteName FROM raw_ecmc_owp "
+             "WHERE _raw_source_id=? AND TRIM(TypeID)='Location ID'")
+    for sid, name in db.execute(query, (OWP_SOURCE,)):
+        names[sid].add(clean_text(name))
+    return {sid: only_value(found) for sid, found in names.items()}
+
+
+def county_names(db):
+    """Three-digit county code (the API county code) -> Colorado county name."""
+    counties = {}
+    for (record,) in db.execute("SELECT record_json FROM raw_county_boundaries"):
+        props = (json.loads(record) or {}).get("properties") or {}
+        fips, name = str(props.get("fips") or ""), clean_text(props.get("name"))
+        if len(fips) == 5 and fips.startswith(STATE_FIPS) and name:
+            counties[fips[2:]] = name
+    return counties
+
+
+def site_wells(db):
+    """Location ID -> {api10: {well_name, operator, status, county_code}} for its November GIS wells.
+
+    Duplicate well rows are merged; a field whose rows disagree is None.
+    """
+    rows = db.execute(
+        "SELECT l.location_id, l.api10, o.well_status, o.county_code, w.Well_Name, w.Well_Num, w.Operator "
+        "FROM harm_site_well_links l "
+        "LEFT JOIN harm_well_observations o ON o.api10=l.api10 AND o.snapshot_id=l.snapshot_id "
+        "     AND o.raw_table='raw_ecmc_wells' "
+        "LEFT JOIN raw_ecmc_wells w ON w._raw_source_id=o.source_id AND w._raw_row_number=o.raw_row_number "
+        "WHERE l.snapshot_id=? AND l.evidence_kind='current_gis_location' AND l.api10 IS NOT NULL",
+        (SNAPSHOT,))
+    seen = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
+    for sid, api10, status, county_code, name, number, operator in rows:
+        well = seen[sid][api10]
+        well["status"].add(clean_text(status))
+        well["county_code"].add(clean_text(county_code))
+        well["well_name"].add(clean_text(" ".join(filter(None, (clean_text(name), clean_text(number))))))
+        well["operator"].add(clean_text(operator))
+    return {sid: {api10: {field: only_value(values) for field, values in fields.items()}
+                  for api10, fields in wells.items()}
+            for sid, wells in seen.items()}
+
+
 def inspection_evidence(db, provenance_json):
     """Last eligible inspection date and 3-year document count, as the features define them."""
     try:
@@ -162,6 +239,8 @@ class Release:
         self.database, self.model_dir = Path(database).resolve(), Path(model_dir).resolve()
         self.snapshot_id, self.previous_snapshot_id = SNAPSHOT, None
         self.model_version, self.gis_as_of, self.inspections_as_of = MODEL_VERSION, GIS_AS_OF, None
+        if set(DISPLAY_ONLY_FIELDS) & set(FEATURES):
+            raise ReleaseError("display-only site details must not be model features")
         bundle = load_model(self.model_dir)
         try:
             with closing(connect(self.database)) as db:
@@ -174,7 +253,8 @@ class Release:
                 targets = dict(db.execute("SELECT location_id, priority_rank FROM ml_targets "
                                           "WHERE dataset_version=?", (DATASET_VERSION,)).fetchall())
                 points = site_points(db)
-        except sqlite3.Error as exc:
+                names, wells_by_site, counties = site_names(db), site_wells(db), county_names(db)
+        except (sqlite3.Error, ValueError) as exc:
             raise ReleaseError(f"database unreadable: {exc}")
 
         ids = [r["location_id"] for r in catalog]
@@ -195,13 +275,22 @@ class Release:
         self._provenance = {r["location_id"]: r["provenance_json"] for r in features}
         valid_wells = {r["location_id"]: r["remaining_wells"] for r in features}
 
-        self._summaries = {}
+        self._summaries, self._wells = {}, {}
         for r in catalog:
             sid, pts = r["location_id"], points.get(r["location_id"], set())
             point = next(iter(pts)) if len(pts) == 1 else None
             wells = valid_wells[sid]
+            linked = wells_by_site.get(sid, {})
+            self._wells[sid] = [{"api": format_api(api10), "well_name": w["well_name"],
+                                 "operator": w["operator"], "status": w["status"]}
+                                for api10, w in sorted(linked.items())]
+            county_code = only_value(w["county_code"] for w in linked.values())
             self._summaries[sid] = {
                 "location_id": sid,
+                "site_name": names.get(sid),
+                "county": counties.get(county_code),
+                "state": STATE,
+                "well_apis": [well["api"] for well in self._wells[sid]],
                 "remaining_wells": None if wells is None else int(wells),
                 "coordinates": {"latitude": point[0], "longitude": point[1]} if point else None,
                 "official_category": official[sid],
@@ -272,7 +361,8 @@ class Release:
             raise RequestError(503, "service_unavailable", "The prediction service is temporarily unavailable.")
         return {"site": site, "snapshot_id": self.snapshot_id, "model_version": self.model_version,
                 "predicted_category": site["predicted_category"], "official_category": site["official_category"],
-                "evidence": evidence, "changes": [], "previous_snapshot_id": self.previous_snapshot_id}
+                "evidence": evidence, "wells": self._wells[location_id], "changes": [],
+                "previous_snapshot_id": self.previous_snapshot_id}
 
     def export(self):
         return {"snapshot_id": self.snapshot_id, "previous_snapshot_id": self.previous_snapshot_id,
