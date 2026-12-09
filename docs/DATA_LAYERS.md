@@ -107,8 +107,12 @@ validation report into `docs/intake/`.
 uv sync --locked
 uv run --locked python -B scripts/build_research_db.py --database "$PWD/data/amlp_rebuild.sqlite" --phase all
 uv run --locked python -B scripts/build_ml_dataset.py --database data/amlp_rebuild.sqlite --output-dir artifacts/rebuild
+uv run --locked python -B scripts/inference.py --database data/amlp_rebuild.sqlite --prepare
 uv run --locked python -B -m unittest discover -s tests -v
 ```
+
+The `--prepare` step adds the derived inputs that the current model needs. Run
+it once after the two build commands.
 
 This rebuilds the raw and harmonized baseline and the evaluated `latest_v1`
 dataset. The optional Census features and development experiments are separate

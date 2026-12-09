@@ -20,10 +20,12 @@ uv sync --locked
 uv run --locked python -B -m unittest discover -s tests -q
 uv run --locked python -B scripts/build_research_db.py --phase all
 uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
-uv run --locked python scripts/predict.py 159818
+uv run --locked python -B scripts/inference.py --prepare
+uv run --locked python scripts/inference.py 159818
 ```
 
-The sample site returns **Medium**. Build the full `data/amlp.sqlite` database for
+The `--prepare` step adds the derived inputs the current model needs and is
+part of building the database. The sample site returns **Medium**. Build the full `data/amlp.sqlite` database for
 backend and UI development so the API can read site records, coordinates, wells,
 inspections, and model features together. Run these build commands on a fresh
 checkout. Existing database files and dataset versions are protected against

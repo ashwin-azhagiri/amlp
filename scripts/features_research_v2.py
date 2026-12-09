@@ -126,9 +126,11 @@ def derive(db, places):
         out[s]['tank_battery'] = tank_battery(tanks[s])
         provenance[s] = {'site_file_rows': sorted(rows_used[s]), 'point': chosen.get(s), 'points_available': len(points[s])}
 
-    for r in db.execute("SELECT location_id, county_population_2025 FROM ml_population_features WHERE feature_version='population_v1'"):
-        if r['location_id'] in out:
-            out[r['location_id']]['county_population_2025'] = r['county_population_2025']
+    # County population is an optional research input. A freshly built database does not have its table.
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='ml_population_features'").fetchone():
+        for r in db.execute("SELECT location_id, county_population_2025 FROM ml_population_features WHERE feature_version='population_v1'"):
+            if r['location_id'] in out:
+                out[r['location_id']]['county_population_2025'] = r['county_population_2025']
 
     base = {r['location_id']: r for r in db.execute(f"SELECT location_id, inspection_recency_days FROM ml_features WHERE dataset_version='{fv.BASE_DATASET}'")}
     for s in sites:
