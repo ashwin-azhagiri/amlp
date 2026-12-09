@@ -3,8 +3,11 @@
 A release (see build_serving_release.py) is a folder with release.json and
 serving.sqlite. Loading verifies every file checksum, the model bundle against its
 results.json, the ordered feature contract, the dataset version and one-to-one
-coverage of catalog and feature rows. Any failure raises ReleaseError and the
-server reports itself unavailable; the reason is logged, never sent to clients.
+coverage of catalog and feature rows, then repeats the release's reference
+predictions (recorded from scripts/predict.py when the release was built) as a
+smoke check. Any failure raises ReleaseError and the server falls back to the
+previous release or reports itself unavailable; the reason is logged, never sent
+to clients.
 
 Predictions come from the saved classifier (the preferred category path in
 results.json), computed once at load for every catalog site, exactly as
@@ -107,6 +110,15 @@ class Release:
         prediction = {r["location_id"]: str(p) for r, p in zip(features, predicted)}
         if any(p not in CATEGORIES for p in prediction.values()):
             raise ReleaseError("classifier returned an unknown category")
+        official = {s["location_id"]: s["official_category"] for s in sites}
+        references = meta.get("reference_predictions") or []
+        if not references:
+            raise ReleaseError("release has no reference predictions for the smoke check")
+        for ref in references:
+            sid = ref.get("location_id")
+            if (prediction.get(sid), official.get(sid)) != (ref.get("predicted_category"), ref.get("official_category")):
+                raise ReleaseError(f"smoke check failed for {sid}: served predictions differ from the saved CLI")
+        self.reference_count = len(references)
 
         self._summaries, self._evidence = {}, {}
         for s in sites:

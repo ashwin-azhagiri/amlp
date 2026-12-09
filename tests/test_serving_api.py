@@ -30,8 +30,8 @@ def example(path, name=None):
 
 
 class Server:
-    def __init__(self, release_dir):
-        self.server, self.release = serve_api.make_server(release_dir, port=0, allowed_origins=[ORIGIN])
+    def __init__(self, release_dir, **kwargs):
+        self.server, self.release = serve_api.make_server(release_dir, port=0, allowed_origins=[ORIGIN], **kwargs)
         self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
@@ -226,6 +226,24 @@ class ReleaseFailureTest(unittest.TestCase):
         (self.release / "release.json").write_text("{not json")
         self.assertUnavailable()
 
+    def test_smoke_check_failure_is_refused(self):
+        self.meta["reference_predictions"][0]["predicted_category"] = "High"
+        self.write()
+        self.assertUnavailable()
+        self.meta["reference_predictions"] = []
+        self.write()
+        self.assertUnavailable()
+
+    def test_previous_release_is_served_when_the_active_one_fails(self):
+        self.meta["files"]["model_bundle"]["sha256"] = "0" * 64
+        self.write()
+        api = Server(self.release, fallback_dir=RELEASE)
+        try:
+            self.assertEqual(api.get("/healthz")[0], 200)
+            self.assertEqual(api.get("/api/v1/sites/159818/prediction")[1]["snapshot_id"], "gis_2026_11_08")
+        finally:
+            api.close()
+
     def test_catalog_must_cover_the_feature_rows(self):
         with sqlite3.connect(self.release / "serving.sqlite") as db:
             db.execute("DELETE FROM serving_sites WHERE location_id='159818'")
@@ -233,6 +251,91 @@ class ReleaseFailureTest(unittest.TestCase):
         self.meta["files"]["serving_database"]["sha256"] = build_serving_release.sha256(self.release / "serving.sqlite")
         self.write()
         self.assertUnavailable()
+
+
+class StaticAndSignInTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        logging.disable(logging.CRITICAL)
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.ui = cls.tmp / "ui"
+        (cls.ui / "assets").mkdir(parents=True)
+        (cls.ui / "index.html").write_text("<!DOCTYPE html><title>UI</title>")
+        (cls.ui / "assets" / "app.js").write_text("console.log('ui')")
+        (cls.tmp / "secret.txt").write_text("outside the UI folder")
+        cls.credentials = cls.tmp / "viewers.json"
+        serve_api.add_viewer(cls.credentials, "viewer1", "correct horse battery")
+        cls.api = Server(RELEASE, static_dir=cls.ui, viewer_credentials=cls.credentials)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.api.close()
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+        logging.disable(logging.NOTSET)
+
+    def auth(self, user="viewer1", password="correct horse battery"):
+        import base64
+        return {"Authorization": "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()}
+
+    def raw(self, path, headers=None):
+        request = urllib.request.Request(self.api.base + path, headers=headers or {})
+        try:
+            with urllib.request.urlopen(request) as response:
+                return response.status, response.read(), response.headers
+        except urllib.error.HTTPError as err:
+            return err.code, err.read(), err.headers
+
+    def test_credentials_file_holds_only_salted_hashes(self):
+        text = self.credentials.read_text()
+        self.assertNotIn("correct horse", text)
+        self.assertIn("pbkdf2_sha256$", text)
+        self.assertEqual(self.credentials.stat().st_mode & 0o777, 0o600)
+
+    def test_sign_in_required_except_for_readiness(self):
+        self.assertEqual(self.api.get("/healthz")[0], 200)
+        for path in ("/", "/api/v1/sites", "/api/v1/sites/159818/prediction", "/api/v1/sites/export"):
+            status, body, headers = self.api.get(path)
+            self.assertEqual((status, body["error"]["code"]), (401, "authentication_required"), path)
+            self.assertIn("Basic", headers["WWW-Authenticate"])
+        for bad in (self.auth(password="wrong password"), self.auth(user="nobody"),
+                    {"Authorization": "Basic !!!"}, {"Authorization": "Bearer x"}):
+            self.assertEqual(self.api.get("/api/v1/sites", headers=bad)[0], 401)
+        status, body, _ = self.api.get("/api/v1/sites/159818/prediction", headers=self.auth())
+        self.assertEqual((status, body["predicted_category"]), (200, "Medium"))
+        self.assertEqual(self.api.get("/api/v1/admin/refresh", method="POST")[0], 401)
+
+    def test_ui_files_and_app_routes(self):
+        status, body, headers = self.raw("/", self.auth())
+        self.assertEqual((status, body), (200, b"<!DOCTYPE html><title>UI</title>"))
+        self.assertTrue(headers["Content-Type"].startswith("text/html"))
+        self.assertEqual(self.raw("/assets/app.js", self.auth())[1], b"console.log('ui')")
+        self.assertEqual(self.raw("/sites/159818", self.auth())[1], b"<!DOCTYPE html><title>UI</title>")
+        self.assertEqual(self.raw("/missing.png", self.auth())[0], 404)
+        self.assertEqual(self.raw("/api/v2/sites", self.auth())[0], 404)  # API typos never return the UI
+
+    def test_paths_outside_the_ui_folder_are_refused(self):
+        for path in ("/../secret.txt", "/%2e%2e/secret.txt", "/assets/../../secret.txt", "/%2e%2e%2fsecret.txt"):
+            status, body, _ = self.raw(path, self.auth())
+            self.assertNotIn(b"outside the UI folder", body, path)
+            self.assertIn(status, (200, 404), path)
+
+
+class CheckApiTest(unittest.TestCase):
+    def test_check_script_passes_against_the_release(self):
+        import contextlib
+        import io
+        import check_api
+        logging.disable(logging.CRITICAL)
+        api = Server(RELEASE)
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = check_api.main([api.base])
+            self.assertEqual(code, 0, out.getvalue())
+            self.assertIn("All checks passed.", out.getvalue())
+        finally:
+            api.close()
+            logging.disable(logging.NOTSET)
 
 
 class ReleaseBuildTest(unittest.TestCase):

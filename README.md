@@ -31,6 +31,24 @@ overwrite. See [onboarding](ONBOARDING.md#build-the-application-database) and
 [rebuild details](docs/DATA_LAYERS.md#query-and-rebuild). The generated database
 is excluded from Git.
 
+## Run the read API
+
+The [v1 read API](API.md) serves the frozen November release in
+`artifacts/serving/gis_2026_11_08/` with the saved forest. It uses only the
+standard library and listens on `127.0.0.1:8080` (or `$PORT`).
+
+```bash
+uv run --locked python scripts/serve_api.py --allow-origin http://localhost:5173
+uv run --locked python scripts/check_api.py http://127.0.0.1:8080
+```
+
+`--allow-origin` lets a development UI on another port call the API. For a
+one-origin demo, `--static` serves the built UI, `--fallback-release` names the
+previous release to serve if the active one fails its startup checks, and
+`--viewer-credentials` requires sign-in (create the file with `--add-viewer`
+and keep it outside Git). `scripts/build_serving_release.py` rebuilds the
+release from the tracked inputs.
+
 ## Find project materials
 
 | Topic | Start here |

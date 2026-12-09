@@ -9,8 +9,9 @@ Writes artifacts/serving/gis_2026_11_08/:
     release.json     snapshot and model IDs plus the SHA-256 of every file the server loads
 
 Inputs are only read: the inference SQLite (catalog, features, labels), the saved
-latest_v1 model metadata, and the November OWP GIS export for map points. The model
-is not loaded or retrained here.
+latest_v1 model, and the November OWP GIS export for map points. The model is not
+retrained. scripts/predict.py (the saved CLI) scores a few reference sites; the
+server repeats those predictions at startup as a smoke check.
 """
 
 from __future__ import annotations
@@ -36,6 +37,10 @@ MODEL_DIR = Path("artifacts/latest_v1")
 OWP = Path("data/raw/colorado_ecmc/2026-11-08/OWP_SHP.ZIP")
 OUTPUT = Path("artifacts/serving/gis_2026_11_08")
 SNAPSHOT_ID = "gis_2026_11_08"
+# The two contract examples plus the first sites of each official category, so the
+# startup smoke check covers High, Medium and Low predictions.
+REFERENCE_SITES = ("159818", "312749")
+REFERENCES_PER_CATEGORY = 3
 MODEL_VERSION = "latest_v1-random-forest"
 DATASET_VERSION = "latest_v1"
 FEATURE_CUTOFF = dt.date(2026, 11, 8)
@@ -107,6 +112,18 @@ def catalog_rows(database, owp_zip):
     return out
 
 
+def reference_predictions(database, model_dir, ids):
+    """Predictions from the saved CLI, recorded for the server's startup smoke check."""
+    from predict import predict  # loads the trusted local model only when building
+
+    refs = []
+    for sid in ids:
+        result = predict(database, model_dir, sid)
+        refs.append({"location_id": sid, "predicted_category": result["predicted_category"],
+                     "official_category": (result["official_observed"] or {}).get("priority_rank")})
+    return refs
+
+
 def build(root=ROOT, output=OUTPUT, database=DATABASE, model_dir=MODEL_DIR, owp=OWP):
     root = Path(root)
     output = root / output
@@ -137,6 +154,11 @@ def build(root=ROOT, output=OUTPUT, database=DATABASE, model_dir=MODEL_DIR, owp=
                               "sha256": sha256(root / model_dir / "results.json")},
         },
         "sources": {"owp_gis": {"path": str(owp), "sha256": sha256(root / owp)}},
+        "reference_predictions": reference_predictions(
+            root / database, root / model_dir,
+            list(REFERENCE_SITES) + [sid for category in ("High", "Medium", "Low") for sid in
+                                     [r[0] for r in rows if r[1] == category
+                                      and r[0] not in REFERENCE_SITES][:REFERENCES_PER_CATEGORY]]),
         "catalog_sites": len(rows),
         "sites_with_coordinates": sum(r[3] is not None for r in rows),
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

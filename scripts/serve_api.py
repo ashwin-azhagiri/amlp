@@ -1,30 +1,48 @@
 """Read API server for the orphan site review app (API.md, docs/openapi.json).
 
+Local development:
     uv run --locked python scripts/serve_api.py
-    uv run --locked python scripts/serve_api.py --port 8080 --allow-origin http://localhost:5173
+    uv run --locked python scripts/serve_api.py --allow-origin http://localhost:5173
 
-Routes (GET):
-    /healthz                                   200 {"status":"ok"} or 503
+One-origin demo (UI and API together, previous release as fallback, viewer sign-in):
+    uv run --locked python scripts/serve_api.py --host 0.0.0.0 --static path/to/ui/dist \\
+        --fallback-release artifacts/serving/<previous> --viewer-credentials ~/amlp-viewers.json
+
+Create a viewer credentials file (keep it outside Git; delete it after the class window):
+    uv run --locked python scripts/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
+
+Routes (GET/HEAD):
+    /healthz                                   200 {"status":"ok"} or 503 (never needs sign-in)
     /api/v1/sites?q=&review=&limit=&offset=    catalog and review queue, paged
     /api/v1/sites/{location_id}/prediction     one site with evidence
     /api/v1/sites/export                       every site summary for maps and charts
-
+    anything else                              files from --static (index.html for app routes)
 Refresh, upload and job routes belong to a later milestone and answer 503.
-Standard library only: no new dependencies. Bind to localhost unless deployed
-behind the documented tunnel or proxy.
+
+The port defaults to $PORT when set (Render, Heroku), otherwise 8080. Standard
+library only. Bind to localhost unless serving behind the documented tunnel or host.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+import getpass
+import hashlib
+import hmac
 import json
 import logging
+import mimetypes
+import os
 import re
+import secrets
 import sys
+import threading
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from serving import Release, ReleaseError, RequestError  # noqa: E402
@@ -32,62 +50,168 @@ from serving import Release, ReleaseError, RequestError  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RELEASE = ROOT / "artifacts/serving/gis_2026_11_08"
 PREDICTION = re.compile(r"^/api/v1/sites/([^/]+)/prediction$")
+PBKDF2_ITERATIONS = 310_000
+REQUEST_TIMEOUT_SECONDS = 20
 log = logging.getLogger("amlp.api")
 
 UNAVAILABLE = RequestError(503, "service_unavailable", "The prediction service is temporarily unavailable.")
 NOT_IMPLEMENTED = RequestError(503, "service_unavailable", "Refresh and upload are not available in this release.")
 UNKNOWN_ROUTE = RequestError(404, "invalid_request", "Unknown API route.")
+NOT_FOUND = RequestError(404, "invalid_request", "Page not found.")
+SIGN_IN = RequestError(401, "authentication_required", "Sign in to view the review app.")
 INTERNAL = RequestError(500, "internal_error", "The request could not be completed.")
 
 
+# ------------------------------------------------------------------ releases
 def load_release(release_dir, root=ROOT):
     """Return a Release, or None (logged) when the release cannot be served."""
     try:
         return Release(release_dir, root)
     except ReleaseError as exc:
-        log.error("release unavailable: %s", exc)
+        log.error("release %s unavailable: %s", release_dir, exc)
     except Exception:  # noqa: BLE001 - any load failure means "not ready", never a crash
-        log.error("release failed to load:\n%s", traceback.format_exc())
+        log.error("release %s failed to load:\n%s", release_dir, traceback.format_exc())
     return None
 
 
-def make_handler(release, allowed_origins=()):
+def choose_release(release_dir, fallback_dir=None, root=ROOT):
+    """Load the active release; if it fails its checks, serve the previous one instead."""
+    release = load_release(release_dir, root)
+    if release is None and fallback_dir:
+        release = load_release(fallback_dir, root)
+        if release is not None:
+            log.warning("serving fallback release %s (%s)", fallback_dir, release.snapshot_id)
+    return release
+
+
+# ------------------------------------------------------------------ viewer sign-in
+def hash_password(password, salt=None, iterations=PBKDF2_ITERATIONS):
+    salt = salt or secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), iterations).hex()
+    return f"pbkdf2_sha256${iterations}${salt}${digest}"
+
+
+class Viewers:
+    """Viewer accounts from a JSON file {"viewers": {"name": "pbkdf2_sha256$..."}}."""
+
+    def __init__(self, path):
+        data = json.loads(Path(path).read_text())
+        self._hashes = dict(data.get("viewers", {}))
+        if not self._hashes:
+            raise ValueError("credentials file has no viewers")
+        for name, stored in self._hashes.items():
+            if not re.match(r"^pbkdf2_sha256\$\d+\$[0-9a-f]+\$[0-9a-f]{64}$", stored):
+                raise ValueError(f"viewer {name!r} has an unsupported password hash")
+        self._verified, self._lock = set(), threading.Lock()
+
+    def check(self, header):
+        if not header or not header.startswith("Basic "):
+            return False
+        try:
+            user, _, password = base64.b64decode(header[6:], validate=True).decode().partition(":")
+        except (binascii.Error, UnicodeDecodeError):
+            return False
+        stored = self._hashes.get(user)
+        if stored is None:
+            hash_password(password, "0" * 32)  # same work for unknown users
+            return False
+        key = hashlib.sha256(f"{user}\0{password}\0{stored}".encode()).digest()
+        with self._lock:
+            if key in self._verified:
+                return True
+        _, iterations, salt, digest = stored.split("$")
+        ok = hmac.compare_digest(hash_password(password, salt, int(iterations)).split("$")[3], digest)
+        if ok:
+            with self._lock:
+                self._verified.add(key)
+        return ok
+
+
+def add_viewer(path, user, password):
+    path = Path(path)
+    data = json.loads(path.read_text()) if path.exists() else {"viewers": {}}
+    data.setdefault("viewers", {})[user] = hash_password(password)
+    path.write_text(json.dumps(data, indent=2) + "\n")
+    path.chmod(0o600)
+
+
+# ------------------------------------------------------------------ HTTP
+def make_handler(release, allowed_origins=(), static_dir=None, viewers=None):
     allowed = set(allowed_origins)
+    static = Path(static_dir).resolve() if static_dir else None
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "amlp-api"
         sys_version = ""
+        timeout = REQUEST_TIMEOUT_SECONDS  # drop stalled connections
 
-        def _send(self, status, body):
-            data = json.dumps(body, separators=(",", ":")).encode()
+        def _headers(self, status, kind, length, cache="no-store", extra=()):
             self.send_response(status)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(data)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(length))
+            self.send_header("Cache-Control", cache)
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
             origin = self.headers.get("Origin")
             if origin and origin in allowed:
                 self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Access-Control-Allow-Credentials", "true")
                 self.send_header("Vary", "Origin")
+            for name, value in extra:
+                self.send_header(name, value)
             self.end_headers()
+
+        def _send(self, status, body, extra=()):
+            data = json.dumps(body, separators=(",", ":")).encode()
+            self._headers(status, "application/json; charset=utf-8", len(data), extra=extra)
             if self.command != "HEAD":
                 self.wfile.write(data)
 
         def _error(self, err):
-            self._send(err.status, {"error": {"code": err.code, "message": err.message}})
+            extra = [("WWW-Authenticate", 'Basic realm="AMLP review", charset="UTF-8"')] if err.status == 401 else []
+            self._send(err.status, {"error": {"code": err.code, "message": err.message}}, extra)
+
+        def _file(self, path):
+            data = path.read_bytes()
+            kind = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+            if kind.startswith("text/") or kind in ("application/javascript", "application/json"):
+                kind += "; charset=utf-8"
+            cache = "no-cache" if path.suffix == ".html" else "public, max-age=300"
+            self._headers(200, kind, len(data), cache=cache)
+            if self.command != "HEAD":
+                self.wfile.write(data)
+
+        def _static(self, url_path):
+            if static is None:
+                return self._error(UNKNOWN_ROUTE)
+            relative = unquote(url_path).lstrip("/")
+            target = (static / relative).resolve() if relative else static / "index.html"
+            if static not in target.parents and target != static / "index.html":
+                return self._error(NOT_FOUND)  # path traversal
+            if target.is_dir():
+                target = target / "index.html"
+            if target.is_file():
+                return self._file(target)
+            if not Path(relative).suffix and (static / "index.html").is_file():
+                return self._file(static / "index.html")  # app routes handled by the UI
+            return self._error(NOT_FOUND)
 
         def do_GET(self):
             try:
                 url = urlsplit(self.path)
-                params = dict(parse_qsl(url.query, keep_blank_values=True))
                 if url.path == "/healthz":
                     return self._send(200, {"status": "ok"}) if release else self._error(UNAVAILABLE)
+                if viewers is not None and not viewers.check(self.headers.get("Authorization")):
+                    return self._error(SIGN_IN)
                 if url.path.startswith("/api/v1/admin/"):
                     return self._error(NOT_IMPLEMENTED)
+                if not url.path.startswith("/api/"):
+                    return self._static(url.path)
                 if not url.path.startswith("/api/v1/"):
                     return self._error(UNKNOWN_ROUTE)
                 if release is None:
                     return self._error(UNAVAILABLE)
+                params = dict(parse_qsl(url.query, keep_blank_values=True))
                 if url.path == "/api/v1/sites":
                     return self._send(200, release.sites(params))
                 if url.path == "/api/v1/sites/export":
@@ -106,14 +230,19 @@ def make_handler(release, allowed_origins=()):
 
         def do_POST(self):
             url = urlsplit(self.path)
+            if viewers is not None and not viewers.check(self.headers.get("Authorization")):
+                return self._error(SIGN_IN)
             return self._error(NOT_IMPLEMENTED if url.path.startswith("/api/v1/admin/") else UNKNOWN_ROUTE)
 
         def do_OPTIONS(self):
             origin = self.headers.get("Origin")
-            self.send_response(204 if origin in allowed else 403)
-            if origin in allowed:
+            ok = origin in allowed
+            self.send_response(204 if ok else 403)
+            if ok:
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Access-Control-Allow-Methods", "GET, HEAD")
+                self.send_header("Access-Control-Allow-Headers", "Authorization")
+                self.send_header("Access-Control-Allow-Credentials", "true")
                 self.send_header("Access-Control-Max-Age", "600")
                 self.send_header("Vary", "Origin")
             self.send_header("Content-Length", "0")
@@ -125,9 +254,13 @@ def make_handler(release, allowed_origins=()):
     return Handler
 
 
-def make_server(release_dir=DEFAULT_RELEASE, host="127.0.0.1", port=8080, allowed_origins=(), root=ROOT):
-    release = load_release(release_dir, root)
-    server = ThreadingHTTPServer((host, port), make_handler(release, allowed_origins))
+def make_server(release_dir=DEFAULT_RELEASE, host="127.0.0.1", port=8080, allowed_origins=(), root=ROOT,
+                fallback_dir=None, static_dir=None, viewer_credentials=None):
+    if static_dir and not (Path(static_dir) / "index.html").is_file():
+        raise SystemExit(f"--static {static_dir} has no index.html")
+    viewers = Viewers(viewer_credentials) if viewer_credentials else None
+    release = choose_release(release_dir, fallback_dir, root)
+    server = ThreadingHTTPServer((host, port), make_handler(release, allowed_origins, static_dir, viewers))
     server.daemon_threads = True
     return server, release
 
@@ -135,18 +268,37 @@ def make_server(release_dir=DEFAULT_RELEASE, host="127.0.0.1", port=8080, allowe
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Serve the read API.")
     parser.add_argument("--release", type=Path, default=DEFAULT_RELEASE)
+    parser.add_argument("--fallback-release", type=Path, help="previous release served if --release fails its checks")
+    parser.add_argument("--static", type=Path, help="built UI folder to serve at / (one-origin deployment)")
+    parser.add_argument("--viewer-credentials", type=Path, help="JSON file of viewer password hashes; enables sign-in")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8080)))
     parser.add_argument("--allow-origin", action="append", default=[],
                         help="development UI origin allowed to call the API (repeatable)")
+    parser.add_argument("--add-viewer", type=Path, metavar="FILE", help="add or reset a viewer in FILE and exit")
+    parser.add_argument("--user", help="viewer name for --add-viewer")
     args = parser.parse_args(argv)
+    if args.add_viewer:
+        if not args.user or not re.match(r"^[A-Za-z0-9_.-]{1,64}$", args.user):
+            parser.error("--add-viewer needs --user with letters, digits, '.', '_' or '-'")
+        password = getpass.getpass(f"Password for {args.user}: ")
+        if len(password) < 10 or password != getpass.getpass("Repeat password: "):
+            parser.error("passwords must match and be at least 10 characters")
+        add_viewer(args.add_viewer, args.user, password)
+        print(f"Saved viewer {args.user} in {args.add_viewer}")
+        return
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    server, release = make_server(args.release, args.host, args.port, args.allow_origin)
+    server, release = make_server(args.release, args.host, args.port, args.allow_origin,
+                                  fallback_dir=args.fallback_release, static_dir=args.static,
+                                  viewer_credentials=args.viewer_credentials)
+    address = f"http://{args.host}:{server.server_address[1]}"
     if release:
-        log.info("serving %s with %s (%d sites) on http://%s:%d", release.snapshot_id, release.model_version,
-                 len(release.export()["items"]), args.host, server.server_address[1])
+        log.info("serving %s with %s (%d sites, %d reference predictions checked) on %s%s%s",
+                 release.snapshot_id, release.model_version, len(release.export()["items"]),
+                 release.reference_count, address, " with viewer sign-in" if args.viewer_credentials else "",
+                 f", UI from {args.static}" if args.static else "")
     else:
-        log.warning("release unavailable; /healthz answers 503 on http://%s:%d", args.host, server.server_address[1])
+        log.warning("no servable release; /healthz answers 503 on %s", address)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
