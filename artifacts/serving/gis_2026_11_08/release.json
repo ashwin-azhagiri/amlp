@@ -1,0 +1,36 @@
+{
+  "release_schema": "1",
+  "snapshot_id": "gis_2026_11_08",
+  "previous_snapshot_id": null,
+  "model_version": "latest_v1-random-forest",
+  "dataset_version": "latest_v1",
+  "gis_as_of": "2026-11-08",
+  "inspections_as_of": null,
+  "files": {
+    "serving_database": {
+      "path": "artifacts/serving/gis_2026_11_08/serving.sqlite",
+      "sha256": "7b3a3b5296c87f2794615a3cf4fe5bbc3c3d94f48c8387d759904812500a6e44"
+    },
+    "feature_database": {
+      "path": "artifacts/submission_2026-11-08/data/inference.sqlite",
+      "sha256": "b8e49133dfe32ce40d4567f15cec62229a075f02a74dbc8dc1c9bc0463dddaf1"
+    },
+    "model_bundle": {
+      "path": "artifacts/latest_v1/bundle.pkl",
+      "sha256": "15b51c9fff03a26681d6e112c6d215fd9dbb8133a3abc7f7874ea3ae4123b245"
+    },
+    "model_results": {
+      "path": "artifacts/latest_v1/results.json",
+      "sha256": "cb13df2f95bc62917ad2f1c7fc777acfcbf77c3be5b9ed2cc8558c2ffab3212e"
+    }
+  },
+  "sources": {
+    "owp_gis": {
+      "path": "data/raw/colorado_ecmc/2026-11-08/OWP_SHP.ZIP",
+      "sha256": "f20c48df611eede1fb613e9ed77337575bb38bc5897a1f667e456d684124af18"
+    }
+  },
+  "catalog_sites": 2263,
+  "sites_with_coordinates": 2066,
+  "created_at": "2026-12-09T17:28:22+00:00"
+}
