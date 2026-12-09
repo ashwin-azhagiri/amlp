@@ -1,0 +1,155 @@
+{
+  "contract_version": "latest_v2",
+  "feature_order": [
+    "remaining_wells",
+    "linked_well_count",
+    "oldest_well_age",
+    "median_measured_depth",
+    "median_vertical_depth",
+    "inspection_recency_days",
+    "recent_inspection_count",
+    "source_total_wells",
+    "max_measured_depth",
+    "median_well_age",
+    "median_ground_elevation",
+    "corrective_action_documents_3y",
+    "spill_documents_all_history",
+    "fraction_status_PA",
+    "fraction_status_SI",
+    "fraction_status_PR",
+    "median_status_age_days",
+    "predominant_well_class",
+    "basin"
+  ],
+  "numeric": [
+    "remaining_wells",
+    "linked_well_count",
+    "oldest_well_age",
+    "median_measured_depth",
+    "median_vertical_depth",
+    "inspection_recency_days",
+    "recent_inspection_count",
+    "source_total_wells",
+    "max_measured_depth",
+    "median_well_age",
+    "median_ground_elevation",
+    "corrective_action_documents_3y",
+    "spill_documents_all_history",
+    "fraction_status_PA",
+    "fraction_status_SI",
+    "fraction_status_PR",
+    "median_status_age_days"
+  ],
+  "categorical": [
+    "predominant_well_class",
+    "basin"
+  ],
+  "missing_values": "numeric NULL stays missing; categorical NULL becomes Unknown",
+  "lineage": {
+    "cohort_labels_splits": "ml_features, ml_targets, ml_splits at dataset_version latest_v1",
+    "derived_inputs": "ml_feature_candidates at candidate_version research_v1, built by scripts/explore_ml_improvements.py derive()",
+    "snapshot_id": "gis_2026_11_08",
+    "cutoff": "2026-11-08",
+    "recent_window_start": "2023-11-08"
+  },
+  "definitions": {
+    "remaining_wells": {
+      "source": "harm_site_snapshots.remaining_wells",
+      "units": "count",
+      "aggregation": "source site count; invalid values NULL"
+    },
+    "linked_well_count": {
+      "source": "harm_well_observations current GIS",
+      "units": "count",
+      "aggregation": "distinct unambiguously attributed API10; no matching evidence NULL"
+    },
+    "oldest_well_age": {
+      "source": "current GIS spud_date",
+      "units": "years",
+      "aggregation": "maximum valid age; days/365.25"
+    },
+    "median_measured_depth": {
+      "source": "current GIS measured_depth / Max_MD",
+      "units": "feet",
+      "aggregation": "median per unique API; conflicting values NULL"
+    },
+    "median_vertical_depth": {
+      "source": "current GIS vertical_depth / Max_TVD",
+      "units": "feet",
+      "aggregation": "median per unique API; paired TVD>MD NULL"
+    },
+    "inspection_recency_days": {
+      "source": "harm_inspections inspection_date and direct location_id",
+      "units": "days",
+      "aggregation": "cutoff minus latest eligible date; no known history NULL"
+    },
+    "recent_inspection_count": {
+      "source": "harm_inspections inspection_id and direct location_id",
+      "units": "count",
+      "aggregation": "distinct documents in 3-year window; zero only with older known history, otherwise NULL"
+    },
+    "predominant_well_class": {
+      "source": "current GIS well_class",
+      "units": "categorical",
+      "aggregation": "mode of unique APIs; ties Mixed"
+    },
+    "source_total_wells": {
+      "source": "harm_site_snapshots.total_wells",
+      "units": "count",
+      "aggregation": "source site count as published"
+    },
+    "max_measured_depth": {
+      "source": "current GIS measured_depth",
+      "units": "feet",
+      "aggregation": "maximum across APIs; positive values only; conflicting values per API dropped"
+    },
+    "median_well_age": {
+      "source": "current GIS spud_date",
+      "units": "years",
+      "aggregation": "median across APIs of days/365.25 to the cutoff; future dates dropped"
+    },
+    "median_ground_elevation": {
+      "source": "current GIS ground_elevation",
+      "units": "feet",
+      "aggregation": "median across APIs; positive values only"
+    },
+    "corrective_action_documents_3y": {
+      "source": "harm_inspection_children correctiveactions",
+      "units": "documents",
+      "aggregation": "distinct inspections with a nonblank action dated in the three years to the cutoff; NULL without known inspection history"
+    },
+    "spill_documents_all_history": {
+      "source": "harm_inspection_children spills",
+      "units": "documents",
+      "aggregation": "distinct inspections with a spill record up to the cutoff; NULL without known inspection history"
+    },
+    "fraction_status_PA": {
+      "source": "current GIS well_status",
+      "units": "fraction",
+      "aggregation": "share of APIs with one unambiguous status equal to PA"
+    },
+    "fraction_status_SI": {
+      "source": "current GIS well_status",
+      "units": "fraction",
+      "aggregation": "share of APIs with one unambiguous status equal to SI"
+    },
+    "fraction_status_PR": {
+      "source": "current GIS well_status",
+      "units": "fraction",
+      "aggregation": "share of APIs with one unambiguous status equal to PR"
+    },
+    "median_status_age_days": {
+      "source": "current GIS status_date",
+      "units": "days",
+      "aggregation": "median across APIs of days from the status date to the cutoff; future dates dropped"
+    },
+    "basin": {
+      "source": "harm_site_snapshots.basin",
+      "units": "categorical",
+      "aggregation": "source site value"
+    }
+  },
+  "sites": 2263,
+  "feature_values_sha256": "b5650e601c2eedeef0a711516c35c0fadbc2679f0146bb19a5d7ec774f7e3532",
+  "verified": true
+}

@@ -1,0 +1,518 @@
+{
+  "contract_version": "latest_v2",
+  "base_dataset": "latest_v1",
+  "candidate_version": "research_v1",
+  "snapshot_id": "gis_2026_11_08",
+  "cutoff": {
+    "well_values_dropped": {},
+    "inspection_child_rows_after_cutoff_excluded": 0,
+    "latest_status_date_used": "2026-10-23"
+  },
+  "derived_features_created_by_this_run": false,
+  "labels_read": "development categories only; no held-out labels and no scores",
+  "checks": {
+    "one_row_per_open_site": {
+      "passed": true,
+      "detail": {
+        "joined_rows": 2263,
+        "candidate_rows": 2263,
+        "candidate_rows_outside_cohort": 0
+      }
+    },
+    "split_sizes": {
+      "passed": true,
+      "detail": {
+        "development": 1800,
+        "test": 450,
+        "unranked": 13
+      }
+    },
+    "labeled_sites": {
+      "passed": true,
+      "detail": {
+        "targets": 2250
+      }
+    },
+    "development_classes_match_baseline": {
+      "passed": true,
+      "detail": {
+        "Medium": 786,
+        "Low": 606,
+        "High": 408
+      }
+    },
+    "development_folds_match_baseline": {
+      "passed": true,
+      "detail": {
+        "0": {
+          "Medium": 262,
+          "Low": 202,
+          "High": 136
+        },
+        "1": {
+          "Medium": 262,
+          "Low": 202,
+          "High": 136
+        },
+        "2": {
+          "Medium": 262,
+          "High": 136,
+          "Low": 202
+        }
+      }
+    },
+    "test_sites_match_baseline_predictions": {
+      "passed": true,
+      "detail": {
+        "stored": 450,
+        "baseline_file": 450
+      }
+    },
+    "no_group_in_both_partitions": {
+      "passed": true
+    },
+    "held_out_labels_not_loaded": {
+      "passed": true
+    },
+    "base_dataset_frozen": {
+      "passed": true,
+      "detail": "frozen"
+    },
+    "stored_values_reproduce_with_original_code": {
+      "passed": true,
+      "detail": {
+        "mismatched_values": 0
+      }
+    },
+    "stored_values_match_independent_sql": {
+      "passed": true,
+      "detail": {}
+    },
+    "no_forbidden_inputs": {
+      "passed": true,
+      "detail": [
+        "remaining_wells",
+        "linked_well_count",
+        "oldest_well_age",
+        "median_measured_depth",
+        "median_vertical_depth",
+        "inspection_recency_days",
+        "recent_inspection_count",
+        "source_total_wells",
+        "max_measured_depth",
+        "median_well_age",
+        "median_ground_elevation",
+        "corrective_action_documents_3y",
+        "spill_documents_all_history",
+        "fraction_status_PA",
+        "fraction_status_SI",
+        "fraction_status_PR",
+        "median_status_age_days",
+        "predominant_well_class",
+        "basin"
+      ]
+    },
+    "matrix_shape": {
+      "passed": true,
+      "detail": [
+        2263,
+        19
+      ]
+    },
+    "no_single_input_reveals_the_label": {
+      "passed": true,
+      "detail": {
+        "strongest_single_input_accuracy": 0.5389
+      }
+    },
+    "no_value_from_after_cutoff": {
+      "passed": true
+    },
+    "values_in_valid_ranges": {
+      "passed": true,
+      "detail": {}
+    },
+    "consistent_with_base_inputs": {
+      "passed": true,
+      "detail": {}
+    },
+    "coverage_matches_exploratory_run": {
+      "passed": true,
+      "detail": {
+        "source_total_wells": 2263,
+        "max_measured_depth": 2056,
+        "median_well_age": 1911,
+        "median_ground_elevation": 2069,
+        "corrective_action_documents_3y": 1978,
+        "spill_documents_all_history": 1978,
+        "fraction_status_PA": 2163,
+        "fraction_status_SI": 2163,
+        "fraction_status_PR": 2163,
+        "median_status_age_days": 2163,
+        "basin": 2263
+      }
+    },
+    "missingness_similar_in_development_and_test": {
+      "passed": true,
+      "detail": {
+        "oldest_well_age": [
+          0.1589,
+          0.1311
+        ],
+        "median_well_age": [
+          0.1589,
+          0.1311
+        ]
+      }
+    },
+    "no_well_shared_between_sites": {
+      "passed": true,
+      "detail": 0
+    }
+  },
+  "single_input_development_accuracy": {
+    "majority_baseline": 0.4367,
+    "median_measured_depth": 0.5389,
+    "max_measured_depth": 0.5339,
+    "oldest_well_age": 0.5294,
+    "median_ground_elevation": 0.5228,
+    "median_well_age": 0.52,
+    "median_status_age_days": 0.5033,
+    "inspection_recency_days": 0.4706,
+    "spill_documents_all_history": 0.46,
+    "basin": 0.4561,
+    "median_vertical_depth": 0.4506,
+    "source_total_wells": 0.4494,
+    "fraction_status_SI": 0.4483,
+    "remaining_wells": 0.4367,
+    "recent_inspection_count": 0.4367,
+    "fraction_status_PR": 0.4367,
+    "predominant_well_class": 0.4356,
+    "fraction_status_PA": 0.4339,
+    "linked_well_count": 0.4328,
+    "corrective_action_documents_3y": 0.43
+  },
+  "numeric_ranges": {
+    "remaining_wells": {
+      "present": 2262,
+      "minimum": 0.0,
+      "maximum": 4.0
+    },
+    "linked_well_count": {
+      "present": 2163,
+      "minimum": 1.0,
+      "maximum": 18.0
+    },
+    "oldest_well_age": {
+      "present": 1911,
+      "minimum": 7.956194387405886,
+      "maximum": 108.88158795345653
+    },
+    "median_measured_depth": {
+      "present": 2056,
+      "minimum": 47.0,
+      "maximum": 18535.0
+    },
+    "median_vertical_depth": {
+      "present": 606,
+      "minimum": 876.0,
+      "maximum": 10910.0
+    },
+    "inspection_recency_days": {
+      "present": 1978,
+      "minimum": 47.0,
+      "maximum": 5344.0
+    },
+    "recent_inspection_count": {
+      "present": 1978,
+      "minimum": 0.0,
+      "maximum": 21.0
+    },
+    "source_total_wells": {
+      "present": 2263,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "max_measured_depth": {
+      "present": 2056,
+      "minimum": 47.0,
+      "maximum": 18535.0
+    },
+    "median_well_age": {
+      "present": 1911,
+      "minimum": 7.360711841204655,
+      "maximum": 108.88158795345653
+    },
+    "median_ground_elevation": {
+      "present": 2069,
+      "minimum": 3530.0,
+      "maximum": 8643.0
+    },
+    "corrective_action_documents_3y": {
+      "present": 1978,
+      "minimum": 0,
+      "maximum": 15
+    },
+    "spill_documents_all_history": {
+      "present": 1978,
+      "minimum": 0,
+      "maximum": 12
+    },
+    "fraction_status_PA": {
+      "present": 2163,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "fraction_status_SI": {
+      "present": 2163,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "fraction_status_PR": {
+      "present": 2163,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "median_status_age_days": {
+      "present": 2163,
+      "minimum": 16,
+      "maximum": 42001
+    }
+  },
+  "source_total_wells": {
+    "zero": 589,
+    "below_linked_well_count": 549
+  },
+  "missing": {
+    "remaining_wells": {
+      "all": 1,
+      "development": 1,
+      "test": 0,
+      "unranked": 0
+    },
+    "linked_well_count": {
+      "all": 100,
+      "development": 76,
+      "test": 24,
+      "unranked": 0
+    },
+    "oldest_well_age": {
+      "all": 352,
+      "development": 286,
+      "test": 59,
+      "unranked": 7
+    },
+    "median_measured_depth": {
+      "all": 207,
+      "development": 157,
+      "test": 48,
+      "unranked": 2
+    },
+    "median_vertical_depth": {
+      "all": 1657,
+      "development": 1320,
+      "test": 326,
+      "unranked": 11
+    },
+    "inspection_recency_days": {
+      "all": 285,
+      "development": 224,
+      "test": 61,
+      "unranked": 0
+    },
+    "recent_inspection_count": {
+      "all": 285,
+      "development": 224,
+      "test": 61,
+      "unranked": 0
+    },
+    "source_total_wells": {
+      "all": 0,
+      "development": 0,
+      "test": 0,
+      "unranked": 0
+    },
+    "max_measured_depth": {
+      "all": 207,
+      "development": 157,
+      "test": 48,
+      "unranked": 2
+    },
+    "median_well_age": {
+      "all": 352,
+      "development": 286,
+      "test": 59,
+      "unranked": 7
+    },
+    "median_ground_elevation": {
+      "all": 194,
+      "development": 154,
+      "test": 40,
+      "unranked": 0
+    },
+    "corrective_action_documents_3y": {
+      "all": 285,
+      "development": 224,
+      "test": 61,
+      "unranked": 0
+    },
+    "spill_documents_all_history": {
+      "all": 285,
+      "development": 224,
+      "test": 61,
+      "unranked": 0
+    },
+    "fraction_status_PA": {
+      "all": 100,
+      "development": 76,
+      "test": 24,
+      "unranked": 0
+    },
+    "fraction_status_SI": {
+      "all": 100,
+      "development": 76,
+      "test": 24,
+      "unranked": 0
+    },
+    "fraction_status_PR": {
+      "all": 100,
+      "development": 76,
+      "test": 24,
+      "unranked": 0
+    },
+    "median_status_age_days": {
+      "all": 100,
+      "development": 76,
+      "test": 24,
+      "unranked": 0
+    },
+    "predominant_well_class": {
+      "all": 113,
+      "development": 85,
+      "test": 28,
+      "unranked": 0
+    },
+    "basin": {
+      "all": 0,
+      "development": 0,
+      "test": 0,
+      "unranked": 0
+    }
+  },
+  "missing_by_development_class": {
+    "remaining_wells": {
+      "Low": 1,
+      "Medium": 0,
+      "High": 0
+    },
+    "linked_well_count": {
+      "Low": 9,
+      "Medium": 58,
+      "High": 9
+    },
+    "oldest_well_age": {
+      "Low": 94,
+      "Medium": 143,
+      "High": 49
+    },
+    "median_measured_depth": {
+      "Low": 37,
+      "Medium": 92,
+      "High": 28
+    },
+    "median_vertical_depth": {
+      "Low": 495,
+      "Medium": 546,
+      "High": 279
+    },
+    "inspection_recency_days": {
+      "Low": 92,
+      "Medium": 105,
+      "High": 27
+    },
+    "recent_inspection_count": {
+      "Low": 92,
+      "Medium": 105,
+      "High": 27
+    },
+    "source_total_wells": {
+      "Low": 0,
+      "Medium": 0,
+      "High": 0
+    },
+    "max_measured_depth": {
+      "Low": 37,
+      "Medium": 92,
+      "High": 28
+    },
+    "median_well_age": {
+      "Low": 94,
+      "Medium": 143,
+      "High": 49
+    },
+    "median_ground_elevation": {
+      "Low": 35,
+      "Medium": 96,
+      "High": 23
+    },
+    "corrective_action_documents_3y": {
+      "Low": 92,
+      "Medium": 105,
+      "High": 27
+    },
+    "spill_documents_all_history": {
+      "Low": 92,
+      "Medium": 105,
+      "High": 27
+    },
+    "fraction_status_PA": {
+      "Low": 9,
+      "Medium": 58,
+      "High": 9
+    },
+    "fraction_status_SI": {
+      "Low": 9,
+      "Medium": 58,
+      "High": 9
+    },
+    "fraction_status_PR": {
+      "Low": 9,
+      "Medium": 58,
+      "High": 9
+    },
+    "median_status_age_days": {
+      "Low": 9,
+      "Medium": 58,
+      "High": 9
+    },
+    "predominant_well_class": {
+      "Low": 10,
+      "Medium": 61,
+      "High": 14
+    },
+    "basin": {
+      "Low": 0,
+      "Medium": 0,
+      "High": 0
+    }
+  },
+  "sites_with_only_site_level_inputs": 70,
+  "ambiguous_links": {
+    "well_apis_linked_to_more_than_one_site": 0,
+    "cohort_sites_affected": 0,
+    "inspection_children_excluded_as_ambiguous": {
+      "child_rows": 0,
+      "inspections": 0,
+      "sites": 0
+    },
+    "inspection_documents_linked_to_more_than_one_site": 0
+  },
+  "findings": [
+    "fraction_status_PA/SI/PR, median_status_age_days, remaining_wells and source_total_wells describe how far cleanup has progressed. They are current-state inputs, valid for sites already in the inventory, and would not exist for a site that has just entered it.",
+    "source_total_wells is the program's published site count, not a physical well count. It is zero at 589 sites and below the linked GIS well count at 549 sites.",
+    "basin is geographic. It can capture regional practice and does not show the model transfers to other regions.",
+    "Action and spill counts are counts of recorded documents. NULL means no known inspection history; zero means history with no such record.",
+    "Inspection export receipt dates are unknown, so an event date before the cutoff does not prove the record was available when the category was assigned."
+  ],
+  "failures": []
+}

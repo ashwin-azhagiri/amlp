@@ -1,6 +1,6 @@
 # Latest-site ML MVP results
 
-Implemented 2026-11-08 for the [midterm snapshot](../SUBMISSION.md). Both models are trained;
+Implemented 2026-11-08 for the midterm snapshot. Both models are trained;
 this is a local evaluation/prediction MVP. No GUI or hosted API is integrated.
 
 ## Data and evaluation

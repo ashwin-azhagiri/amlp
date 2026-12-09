@@ -1,13 +1,14 @@
 # Deployment options
 
 The class demo needs a shareable URL that shows the model in action. Deploy
-the UI, Python service, trained model, and matching read-only SQLite file together
-at one public HTTPS origin. The existing baseline inference file is **1.5 MiB**.
-The 4.6 GiB research warehouse can stay local and be rebuilt from the tracked inputs.
+the UI, Python service, trained model, and full application SQLite database
+at one public HTTPS origin. Budget for the roughly 4.6 GiB database and working
+space on the backend host. Rebuild it from the tracked inputs using
+[onboarding](../ONBOARDING.md#build-the-application-database).
 See [the course requirements](course_requirements.md) and
-[the baseline inference snapshot](../SUBMISSION.md#demo--technical-handoff).
+[the baseline results](MVP_RESULTS.md).
 
-The static baseline can ship from the repository. Refresh and upload add a
+The baseline database can be rebuilt on the host from the repository. Refresh and upload add a
 worker and require durable storage for the active and previous release plus
 job status. On a host with temporary local files, persist those artifacts
 outside the web instance or run the import worker on a persistent machine.
@@ -26,10 +27,10 @@ Verify recovery after a restart before enabling operator uploads. See the
 | **Railway Free** | Another option for a low-traffic Python demo. | **$1/month of usage** after the trial. Services sleep when idle and stop for the rest of the billing cycle if the credit runs out. [Free plan](https://docs.railway.com/pricing/free-plan) |
 | **GitHub Pages** | A static explorer that shows precomputed predictions for existing sites. | Serve HTML and JSON at a public URL. Live Python inference needs a separate backend. [Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) |
 
-Start with **Render Free** for a standalone Python service, or **Heroku Basic**
-if student credit is active and avoiding idle wake-up matters. If the team uses
-the existing Streamlit UI, Community Cloud is the most direct fit. Recheck the
-provider's terms and account eligibility when deploying.
+Use the PC or persistent VM option below for the planned full-database demo.
+Before choosing a managed host from this list, verify storage, memory, and build
+limits against the full application database, along with current terms and
+student eligibility.
 
 ## Classroom demo: tunnel and access
 
@@ -80,10 +81,10 @@ before the app login. [Tunnel security](https://learn.microsoft.com/azure/develo
   model bundle, site catalog, and SQLite snapshot. If using the explorer,
   verify coverage by ECMC Location ID before displaying predictions. A static
   fallback can serve exported predictions if the course accepts that demo format.
-- Run the existing prediction check locally with the compact database.
+- Run the existing prediction check against the full application database.
 
   ```bash
-  uv run --locked python scripts/predict.py 159818 --database artifacts/submission_2026-11-08/data/inference.sqlite
+  uv run --locked python scripts/predict.py 159818 --database data/amlp.sqlite
   ```
 
 - Once deployed, check the public URL in a fresh browser and sign in if the

@@ -4,7 +4,6 @@ data/*.sqlite-*
 # Personal working notes and the retired archive that contained them.
 /HANDOFF.md
 /PLAN.md
-/artifacts/submission_2026-11-08/submission_bundle.zip
 # Local browser sessions and credentials must stay outside the snapshot.
 .playwright-cli/
 .env

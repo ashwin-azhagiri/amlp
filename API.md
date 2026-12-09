@@ -26,6 +26,33 @@ outside the serving snapshot, and `503` with `service_unavailable` for an
 unavailable release. Unexpected failures return `500` with `internal_error`.
 Display messages to people and branch on the code in client logic.
 
+## Application database
+
+Use the full `data/amlp.sqlite` built with the [onboarding commands](ONBOARDING.md#build-the-application-database).
+All application queries and model lookups use this database on the backend host.
+It provides the prediction inputs and targets along with the site, coordinate,
+well, and inspection records needed for the application.
+
+| App data | Database source |
+| --- | --- |
+| Open November catalog and official priorities | `research_current_open_sites`, keyed by `location_id`, with `snapshot_id = 'gis_2026_11_08'` |
+| Site status, basin, and well counts | `harm_site_snapshots`, restricted to the same snapshot and open catalog |
+| Map coordinates and source site names | `raw_ecmc_owp`, restricted to `_raw_source_id = 'owp_2026'`, trimmed `TypeID = 'Location ID'`, and trimmed `SiteID = location_id` |
+| Well relationships and attributes | `harm_site_well_links` and `harm_well_observations`, restricted to the November GIS snapshot for current attributes |
+| Inspection history | `harm_inspections`, joined by `location_id`; use the feature cutoff and provenance for evidence accompanying a prediction |
+| Model inputs and targets | `ml_features` and `ml_targets`, restricted to `dataset_version = 'latest_v1'` |
+
+For map pins, parse finite numeric latitude and longitude in valid geographic
+ranges and collect distinct pairs for each catalog ID. Use a pair only when
+exactly one valid pair exists. Preserve `null` for missing or ambiguous coordinates.
+The same source currently provides 2,066 sites with one point and 197 with
+multiple points. Keep one row per catalog ID in the API even when it joins to
+several source records. Preserve conflicting names as unresolved or list the
+source observations. The full identity registry includes sites outside the open
+catalog, so start application queries from `research_current_open_sites`.
+Use the [existing scorer](scripts/predict.py) with this database for parity.
+Source links can be `null` when a verified per-record link is unavailable.
+
 ## What the UI can rely on
 
 - The category strings are `Low`, `Medium`, and `High`. An absent official
@@ -110,20 +137,20 @@ worker for the demo. A managed database can follow if we need shared writes.
 
 ## Internal import handoff
 
-The import worker prepares a candidate in a staging directory. The model and
-serving code validates and scores it, derives the final review reasons, and
-publishes it.
-The worker can be exercised without starting HTTP or loading a model.
+At the refresh milestone, the team will agree on staging and publication within
+the full application database. The worker must validate imported records and
+prepare compatible features before the active snapshot changes. The table below
+records the logical handoff requirements for that work.
 
 | Candidate input | Required contents |
 | --- | --- |
 | `manifest.json` | `schema_version`, `snapshot_id`, `base_snapshot_id`, `feature_schema_id`, `as_of`, and `sources`. Each source record has an identifier, SHA-256, retrieval date, and source cutoff where known. `base_snapshot_id` names the active release used for the comparison. |
-| `candidate.sqlite` → `serving_sites` | One row per open `location_id`. Include official category, remaining wells, coordinates, last recorded inspection date, recent inspection count, and source URL where available. Use `NULL` for unavailable values. |
-| `candidate.sqlite` → `ml_features` | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](docs/FEATURES.md#trained-submission-models-latest_v1). The worker calls the shared feature builder maintained with the model. |
-| `candidate.sqlite` → `site_changes` | Rows keyed by `location_id` and changed field, using the before/after values in the API. Include added and removed IDs so serving can construct the job summary and review views. Compare actual source facts with the base release. |
+| Staged site records | One row per open `location_id`. Include official category, remaining wells, coordinates, last recorded inspection date, recent inspection count, and source URL where available. Use `NULL` for unavailable values. |
+| Staged feature records | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](docs/FEATURES.md#trained-submission-models-latest_v1). The worker calls the shared feature builder maintained with the model. |
+| Staged change records | Rows keyed by `location_id` and changed field, using the before/after values in the API. Include added and removed IDs so serving can construct the job summary and review views. Compare actual source facts with the base release. |
 
-For initial development, use the existing inference SQLite file as the feature
-fixture. Keep the training dataset version in model metadata. A new serving
+For initial development, use the full November database and its `latest_v1`
+feature rows. Keep the training dataset version in model metadata. A new serving
 snapshot can reuse the same model when its ordered feature schema matches.
 Serving checks unique ID coverage, compatible schema, source hashes, and the
 base snapshot before scoring and switching the active release. An import based

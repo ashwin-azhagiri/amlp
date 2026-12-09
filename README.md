@@ -10,20 +10,26 @@ experiment, and a local prediction command. The team is building the read API
 and UI while evaluating the next classifier. See the [roadmap](ROADMAP.md) for
 current milestones, including the later data refresh.
 
-## Run the baseline
+## Set up local development
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
 these commands from the repository root. The lockfile uses Python 3.12.
 
 ```bash
 uv sync --locked
-uv run --locked python scripts/predict.py 159818 --database artifacts/submission_2026-11-08/data/inference.sqlite
 uv run --locked python -B -m unittest discover -s tests -q
+uv run --locked python -B scripts/build_research_db.py --phase all
+uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
+uv run --locked python scripts/predict.py 159818
 ```
 
-The sample site returns **Medium**. The tracked inference database contains what
-the sample needs. For training or research, [rebuild the full SQLite warehouse](docs/DATA_LAYERS.md#query-and-rebuild)
-from the preserved inputs. The generated warehouse stays local.
+The sample site returns **Medium**. Build the full `data/amlp.sqlite` database for
+backend and UI development so the API can read site records, coordinates, wells,
+inspections, and model features together. Run these build commands on a fresh
+checkout. Existing database files and dataset versions are protected against
+overwrite. See [onboarding](ONBOARDING.md#build-the-application-database) and
+[rebuild details](docs/DATA_LAYERS.md#query-and-rebuild). The generated database
+is excluded from Git.
 
 ## Find project materials
 
@@ -32,9 +38,9 @@ from the preserved inputs. The generated warehouse stays local.
 | Team setup and roles | [Onboarding](ONBOARDING.md) and [roadmap](ROADMAP.md) |
 | Backend and frontend integration | [API contract](API.md) and [OpenAPI examples](docs/openapi.json) |
 | Data and reproducibility | [SQLite layers and rebuild](docs/DATA_LAYERS.md) and [site feasibility](docs/site_priority_feasibility_2026-11-08.md) |
-| Training and evaluation | [Baseline results](docs/MVP_RESULTS.md), [feature register](docs/FEATURES.md), and [candidate experiments](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md) |
+| Training and evaluation | [Baseline results](docs/MVP_RESULTS.md), [19-input classifier results](docs/CLASSIFIER_V2_RESULTS.md), [feature register](docs/FEATURES.md), and [candidate experiments](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md) |
 | Research history | [Research ledger](docs/research/RESEARCH_PLAN.md), [early project ideas](docs/research/early-exploration/), and [source and verification records](docs/intake/) |
-| Course deliverables | [Course requirements](docs/course_requirements.md), [v5 proposal](docs/proposals/Orphan_Well_Project_v5.docx), [midterm snapshot](SUBMISSION.md), [deck](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx), and [script](docs/presentations/MIDTERM_SCRIPT.md) |
+| Course deliverables | [Course requirements](docs/course_requirements.md), [v5 proposal](docs/proposals/Orphan_Well_Project_v5.docx), [midterm results](docs/MVP_RESULTS.md), [deck](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx), and [script](docs/presentations/MIDTERM_SCRIPT.md) |
 | Hosting | [Deployment options](docs/DEPLOYMENT.md) |
 
 ## Repository layout
@@ -44,7 +50,7 @@ from the preserved inputs. The generated warehouse stays local.
 | `apps/` | Sam's [explorer](apps/orphan_well_explorer/) and Janvi's [priority map](apps/orphan_well_map_project/), the two existing prototypes |
 | `scripts/`, `sql/`, `tests/` | Data and model commands, research queries, and automated checks |
 | `data/` | Official downloads in `raw/`, extracted pages in `interim/`, and derived data in `processed/` |
-| `artifacts/` | Saved models, evaluation outputs, and the frozen inference extract |
+| `artifacts/` | Saved models and evaluation outputs |
 | `docs/` | Data, model, deployment, research, and course references |
 | `archives/` | [Original handoff and earlier proposal](archives/README.md), including supplied raw inputs used in the SQLite rebuild |
 

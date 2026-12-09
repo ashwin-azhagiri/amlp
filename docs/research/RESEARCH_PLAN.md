@@ -11,14 +11,14 @@ model/loss/tuning, split and results within2minutes (3maximum), appended after
 proposal slide6. Three dense slides7–9 and a timed standalone/speaker-notes script
 are prepared; original deck and frozen model artifacts preserved. Each added
 slide was visually inspected via its layout preview. See the
-[submission](../../SUBMISSION.md) and [modeling script](../presentations/MIDTERM_SCRIPT.md).
+[midterm results](../MVP_RESULTS.md) and [modeling script](../presentations/MIDTERM_SCRIPT.md).
 No connector, new package, recording or
 upload was needed/performed.
 
 ## Submission freeze — prior instruction
 
 Close the current research/model iteration for submission. The frozen state
-is recorded in [SUBMISSION.md](../../SUBMISSION.md). Feature/model decisions
+is recorded in [MVP_RESULTS.md](../MVP_RESULTS.md). Feature/model decisions
 are in [FEATURES.md](../FEATURES.md). Exponential town population potential with
 5km/20km half-weight distances is the approved future addition; no town source
 or column has been computed. Older options/trials are recorded without converting

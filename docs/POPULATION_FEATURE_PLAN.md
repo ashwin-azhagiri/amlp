@@ -127,4 +127,4 @@ remain a more spatially faithful later source. No town-population source or
 distance feature has yet been ingested/computed.
 
 Submission freeze: no additional population implementation/training is required
-for this snapshot. See [SUBMISSION.md](../SUBMISSION.md) and [FEATURES.md](FEATURES.md).
+for this snapshot. See [FEATURES.md](FEATURES.md).
