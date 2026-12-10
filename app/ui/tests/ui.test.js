@@ -87,9 +87,10 @@ test("queue: no filter bar", async () => {
 });
 
 test("queue: model and official filters from a link narrow the list", async () => {
+  const highLow = await modelHighOfficialLow();
   const c = page(queue, "/queue?filter=all&model=High&official=Low");
   await until(() => rows(c).length, "queue rows");
-  assert(summaryText(c).startsWith("38 of 2263"), summaryText(c));
+  assert(summaryText(c).startsWith(`${highLow} of 2263`), summaryText(c));
   for (const row of rows(c)) assert(row.textContent.includes("Model High") && row.textContent.includes("Low"), row.textContent);
 });
 
@@ -377,9 +378,10 @@ test("site lookup: a unique name match opens the site; several list names", asyn
 });
 
 test("site lookup: filter bar works alone and with a search term", async () => {
+  const highLow = await modelHighOfficialLow();
   const c = page(site, "/sites?model=High&official=Low");
   await until(() => c.querySelector(".match-list"), "filtered results");
-  assert(c.querySelector(".summary").textContent.startsWith("38 matching"), c.querySelector(".summary").textContent);
+  assert(c.querySelector(".summary").textContent.startsWith(`${highLow} matching`), c.querySelector(".summary").textContent);
   equal(c.querySelector('select[name="model"]').value, "High");
   for (const name of ["model", "official", "wells", "reason", "pin"]) assert(c.querySelector(`select[name="${name}"]`), `${name} select`);
   const d = page(site, "/sites?q=ILES&model=High");
@@ -409,13 +411,19 @@ test("site detail and queue show the site name and well APIs", async () => {
 
 // Charts ----------------------------------------------------------------------
 
+async function modelHighOfficialLow() {
+  const { items } = await getExport();
+  return items.filter((s) => s.predicted_category === "High" && s.official_category === "Low").length;
+}
+
 test("charts: every non-zero bar and table count links to its sites", async () => {
   const c = page(charts, "/charts");
   await until(() => c.querySelector(".chart"), "charts");
   const bar = [...c.querySelectorAll("a.bar-row")].find((a) => a.textContent.startsWith("2–5"));
   assert(bar, "the 2–5 remaining-wells bar is not a link");
   equal(bar.getAttribute("href"), sitesLink({ wells: "2–5" }));
-  const cell = [...c.querySelectorAll(".agreement td a")].find((a) => a.textContent === "38");
+  const highLow = String(await modelHighOfficialLow());
+  const cell = [...c.querySelectorAll(".agreement td a")].find((a) => a.textContent === highLow);
   equal(cell.getAttribute("href"), "#/queue?filter=all&official=Low&model=High");
   assert(![...c.querySelectorAll("a.bar-row")].some((a) => a.textContent.includes(" 0 (")), "zero bars are not links");
 });
