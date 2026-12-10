@@ -15,7 +15,7 @@ selected model, a read API and import staging on `main`. The snapshot contains
 - **Model.** The current model is the 22-input boosted-tree classifier in
   `artifacts/model/`. See [results](docs/RESULTS.md).
 - **API.** The read API serves the November snapshot. It still loads the
-  Midterm forest from `artifacts/latest_v1`. Moving it to the current model
+  baseline forest from `artifacts/latest_v1`. Moving it to the current model
   through `training/inference.py` is open.
 - **UI.** The review UI is on the `frontend` branch and not yet on `main`.
 - **Refresh.** Import staging is on `main`. Publication of a refreshed
@@ -25,10 +25,10 @@ See [data layers](docs/DATA_LAYERS.md).
 
 ## Training freeze and refresh data
 
-**The November 8, 2026 Midterm snapshot is the fixed training and evaluation
+**The November 8, 2026 snapshot is the fixed training and evaluation
 baseline for this release.** Use its cohort, official labels, data cutoff, and
 stored splits when evaluating candidate models. A candidate can use a new feature
-set derived from those preserved inputs. Keep the saved Midterm model and results
+set derived from those preserved inputs. Keep the saved baseline model and results
 available for comparison.
 
 Start the demo on the November serving snapshot. Use Sam's December extract as
@@ -89,8 +89,8 @@ records the shared Python 3.12 and `uv` setup.
 
 See [onboarding](ONBOARDING.md) for setup and development checks.
 
-The frontend can reuse views from [Sam's explorer](apps/orphan_well_explorer/README.md)
-and [Janvi's priority map](apps/orphan_well_map_project/README.md). Both packages
+The frontend can reuse views from [Sam's explorer](archives/prototypes/orphan_well_explorer/README.md)
+and [Janvi's priority map](archives/prototypes/orphan_well_map_project/README.md). Both packages
 use inventories that differ from the serving cohort. Join reusable details by
 ECMC Location ID and use the API catalog to determine which sites are in scope.
 

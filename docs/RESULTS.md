@@ -4,7 +4,7 @@ One page for the numbers. Each row links to the full record.
 
 | Model | Inputs | Method | Accuracy on the 450 held-out sites | Accuracy in development cross-validation |
 | --- | ---: | --- | ---: | ---: |
-| Midterm forest | 8 | Random forest | 64.89% | 65.44%, on three folds |
+| Baseline forest | 8 | Random forest | 64.89% | 65.44%, on three folds |
 | 19-input classifier | 19 | Boosted trees | 72.67% | 72.04% |
 | **Current model**, `artifacts/model/` | 22 | Boosted trees | Not scored | **73.26%** |
 
@@ -25,7 +25,7 @@ Calling a High site Low is the worst mistake for a review queue.
 
 | Model | High sites found, of 101 held-out | High sites predicted Low |
 | --- | ---: | ---: |
-| Midterm forest | 61 (60.4%) | 6 |
+| Baseline forest | 61 (60.4%) | 6 |
 | 19-input classifier | 75 (74.3%) | 2 |
 
 In development cross-validation the current model finds 72.7% of High sites.
@@ -53,7 +53,7 @@ few of those factors.
 
 ## Full records
 
-- [Midterm models](MVP_RESULTS.md)
+- [Baseline models](BASELINE_RESULTS.md)
 - [19-input classifier and the held-out comparison](CLASSIFIER_V2_RESULTS.md)
 - [Improvement rounds 1 to 3 and the scoring-factor research](research/MODEL_IMPROVEMENT.md)
 - [The 22 model inputs](MODEL_INPUTS.md)

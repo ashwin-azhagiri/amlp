@@ -69,7 +69,7 @@ not independent confirmation that 75% has been reached.
 
 ## Derived features and bounded comparison
 
-Implemented [explore_ml_improvements.py](../../scripts/research/explore_ml_improvements.py).
+Implemented [explore_ml_improvements.py](../../training/research/explore_ml_improvements.py).
 Candidate features/row provenance are stored separately in SQLite
 `ml_feature_candidates` under `research_v1`; `latest_v1` features, models and
 original evaluation artifacts remain unchanged.

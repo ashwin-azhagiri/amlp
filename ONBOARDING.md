@@ -101,7 +101,7 @@ uv run --locked python training/inference.py 159818 312749   # chosen sites
 uv run --locked python training/inference.py                 # all 2,263 open sites
 ```
 
-`training/predict.py` still runs the Midterm eight-input forest and stays
+`training/predict.py` still runs the eight-input baseline forest and stays
 available as the baseline.
 
 ## Development rules

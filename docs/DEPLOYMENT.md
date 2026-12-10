@@ -6,7 +6,7 @@ at one public HTTPS origin. Budget for the roughly 4.6 GiB database and working
 space on the backend host. Rebuild it from the tracked inputs using
 [onboarding](../ONBOARDING.md#build-the-application-database).
 See [the course requirements](course_requirements.md) and
-[the baseline results](MVP_RESULTS.md).
+[the baseline results](BASELINE_RESULTS.md).
 
 The baseline database can be rebuilt on the host from the repository. Refresh and upload add a
 worker and require durable storage for the active and previous release plus

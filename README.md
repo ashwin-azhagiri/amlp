@@ -14,7 +14,7 @@ Institute of Technology, by Samuel Malwal, Ashwin Azhagiri and Janvi Balar.
 
 | Model | Inputs | Accuracy |
 | --- | ---: | --- |
-| Midterm random forest | 8 | 64.89% on 450 held-out sites |
+| Baseline random forest | 8 | 64.89% on 450 held-out sites |
 | Boosted-tree classifier | 19 | 72.67% on the same held-out sites |
 | **Current model** | 22 | 73.26% in development cross-validation, not yet scored on the held-out sites |
 
@@ -30,7 +30,7 @@ The repository holds two applications and the data build they share.
 | --- | --- | --- | --- |
 | **Data build** | `data_build/` | Turns the public source files into one SQLite database | Once per data snapshot |
 | **Training pipeline** | `training/` | Builds the model inputs, trains and evaluates models, and saves the chosen one | Offline, by the model owner |
-| **Web application** | `webapp/` | A read API and a review UI that serve predictions and site records | Live, for reviewers |
+| **Web application** | `app/` | A read API and a review UI that serve predictions and site records | Live, for reviewers |
 
 The two applications meet in two places only: the database, and the saved
 model in `artifacts/model/`. Training writes the model. The web application
@@ -47,7 +47,7 @@ flowchart LR
         I --> T[Training and evaluation]
         T --> M[artifacts/model]
     end
-    subgraph webapp
+    subgraph app
         DB --> API[Read API]
         M --> API
         API --> UI[Review UI]
@@ -60,7 +60,7 @@ flowchart LR
 - **Model.** scikit-learn histogram gradient-boosted trees on
   [22 inputs](docs/MODEL_INPUTS.md).
 - **Serving.** A standard-library Python server, described in the
-  [API contract](API.md). It currently serves the Midterm forest. Moving it to
+  [API contract](API.md). It currently serves the baseline forest. Moving it to
   the current model is in progress.
 - **UI.** A review queue, site detail, maps and charts. It is being merged
   from the `frontend` branch.
@@ -117,8 +117,8 @@ rows = predict("data/amlp.sqlite", ["159818"], model)   # chosen sites
 ## Run the read API
 
 ```bash
-uv run --locked python webapp/server/serve_api.py --allow-origin http://localhost:5173
-uv run --locked python webapp/server/check_api.py http://127.0.0.1:8080
+uv run --locked python app/server/serve_api.py --allow-origin http://localhost:5173
+uv run --locked python app/server/check_api.py http://127.0.0.1:8080
 ```
 
 The server reads `data/amlp.sqlite` read-only and listens on `127.0.0.1:8080`,
@@ -134,27 +134,27 @@ another port call it. `--viewer-credentials` requires sign-in. See the
 | `data_build/` | Readers for each source format, the harmonized tables and the database build command |
 | `training/` | Model inputs, training, evaluation, and `inference.py`, the entry point the web application calls |
 | `training/research/` | Comparison rounds and one-off analyses. They produced the results and are not needed to run the app |
-| `webapp/server/` | The read API server and the staging of new data imports. The review UI joins it as `webapp/ui/` when the `frontend` branch is merged |
+| `app/server/` | The read API server and the staging of new data imports. The review UI joins it as `app/ui/` when the `frontend` branch is merged |
 | `tests/` | Automated checks. Tests that need the database skip when it has not been built |
 | `data/raw/` | Source files as downloaded, by publisher: `colorado_ecmc/`, `colorado_jbc/`, `colorado_cdphe/`, `us_census/`, `usgs/` |
 | `data/interim/`, `data/processed/` | Extracted budget-briefing pages and the tables built from them |
+| `data/reference/` | County boundaries and three site and well reference files the database build reads |
 | `artifacts/` | [Saved models and results](artifacts/README.md). `artifacts/model/` is the current model |
 | `docs/` | Results, model inputs, data layers, deployment and course material |
 | `docs/archive/` | November working notes and early research, kept for the record |
-| `apps/` | Two early prototypes: Sam's [explorer](apps/orphan_well_explorer/) and Janvi's [priority map](apps/orphan_well_map_project/). The database build reads four reference files from the explorer |
-| `archives/` | The [original project handoff](archives/README.md) and an early proposal |
+| `archives/` | Material kept for the record: the [original project handoff](archives/README.md), an early proposal, and two early prototypes, Sam's [explorer](archives/prototypes/orphan_well_explorer/) and Janvi's [priority map](archives/prototypes/orphan_well_map_project/) |
 
 ## Documentation
 
 | Topic | Start here |
 | --- | --- |
 | Results | [Results](docs/RESULTS.md), [model inputs](docs/MODEL_INPUTS.md), [improvement research](docs/research/MODEL_IMPROVEMENT.md) |
-| Detailed evaluations | [Midterm models](docs/MVP_RESULTS.md), [19-input classifier](docs/CLASSIFIER_V2_RESULTS.md) |
+| Detailed evaluations | [Baseline models](docs/BASELINE_RESULTS.md), [19-input classifier](docs/CLASSIFIER_V2_RESULTS.md) |
 | Data | [SQLite layers and rebuild](docs/DATA_LAYERS.md) |
 | Team setup and roles | [Onboarding](ONBOARDING.md), [roadmap](ROADMAP.md) |
 | API and UI integration | [API contract](API.md), [OpenAPI examples](docs/openapi.json) |
 | Hosting | [Deployment options](docs/DEPLOYMENT.md) |
-| Course | [Requirements and dates](docs/course_requirements.md), [proposal](docs/proposals/Orphan_Well_Project_v5.docx), [Midterm deck](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx) |
+| Course | [Requirements and dates](docs/course_requirements.md), [proposal](docs/proposals/Orphan_Well_Project_v5.docx), [proposal deck](docs/presentations/Orphan_Well_Priority_Ranking_Deck_v5.pptx) |
 | History | [November working notes](docs/archive/) |
 
 ## AI tools used

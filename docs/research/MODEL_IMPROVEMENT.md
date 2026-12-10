@@ -109,7 +109,7 @@ Findings:
   wins on 14 of 30 splits. It raises High recall by 1.4 points and cuts the gap
   between training and unseen accuracy from 24 points to 14.
 - **The score model predicts scores well and categories worse.** Its mean
-  error is 5.4 score points, against 8.8 for the Midterm score model. Its
+  error is 5.4 score points, against 8.8 for the first score model. Its
   predictions pull toward the middle, so it labels 19.7% of sites High against
   22.4% for the classifier, and High recall falls to 66%.
 - **The course's main methods trail by 3.5 to 8.4 points.** None beat the

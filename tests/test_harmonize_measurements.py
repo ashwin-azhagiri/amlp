@@ -6,7 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 
-for _folder in ("data_build", "training", "webapp/server"):
+for _folder in ("data_build", "training", "app/server"):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / _folder))
 
 from harmonize_measurements import MIT_NUMBERS, PRODUCTION_NUMBERS, harmonize_measurements

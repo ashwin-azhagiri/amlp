@@ -303,9 +303,9 @@ a model will improve the workflow.
 
 ## 10. Reproduction and verification
 
-The standard-library scripts are [target extraction](../../scripts/extract_priority_targets.py),
-[site feasibility](../../scripts/audit_site_feasibility.py) and
-[production coverage](../../scripts/research/audit_production_features.py). Run target/site
+The standard-library scripts are [target extraction](../../data_build/extract_priority_targets.py),
+[site feasibility](../../data_build/audit_site_feasibility.py) and
+[production coverage](../../training/research/audit_production_features.py). Run target/site
 commands in the root README first. Then:
 
 ```bash

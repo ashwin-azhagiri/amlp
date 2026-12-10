@@ -70,7 +70,7 @@ well status during an MIT is separate from test approval status.
 definitions. It contains frozen `latest_v1`. `ml_features` has 2,263 rows, `ml_targets`
 and `ml_splits` each have 2,250; 1,800 development sites use three stored folds
 and 450 are final test. Thirteen unranked sites are prediction-only.
-See [MVP results](MVP_RESULTS.md) for evaluation and usage.
+See [MVP results](BASELINE_RESULTS.md) for evaluation and usage.
 Research availability CSVs are not automatically approved training datasets.
 
 The first model should remain small: roughly 2,250 latest ranked open sites and
@@ -78,7 +78,7 @@ about 8–12 vetted site features. Start with physical well/site attributes and
 readable inspection condition/history fields; production is optional and excluded
 from the initial proposal because coverage is sparse. Do not expose the official
 score as an input when predicting its category.
-The [midterm snapshot](MVP_RESULTS.md) uses two independent models with shared
+The [baseline evaluation](BASELINE_RESULTS.md) uses two independent models with shared
 features and splits: scaled-sigmoid score regression and random-forest category
 classification.
 

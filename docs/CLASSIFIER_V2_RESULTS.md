@@ -1,22 +1,22 @@
 # 19-input classifier (`latest_v2`): checks, training and held-out comparison
 
 December 9, 2026. This records the decision on whether the 19-input classifier
-replaces the Midterm eight-input forest for the demo.
+replaces the eight-input baseline forest for the demo.
 
 **Decision: use `latest_v2` for the demo.** It scored 72.67% accuracy on the 450
 held-out sites against 64.89% for the forest, with fewer High-priority
 mistakes. The 75% accuracy goal is not met.
 
-The 450 held-out sites were already used to report the Midterm forest. This is
+The 450 held-out sites were already used to report the baseline forest. This is
 a comparison on a reused holdout, not a fresh test. Any further model change
 needs another labeled dataset for an independent result.
 
 ## Held-out comparison
 
 Both saved models were scored once on the identical 450 sites (Low 152, Medium
-197, High 101). The forest reproduced its Midterm predictions exactly.
+197, High 101). The forest reproduced its saved predictions exactly.
 
-| Measure | `latest_v2` (19 inputs, boosted trees) | Midterm forest (8 inputs) | Change |
+| Measure | `latest_v2` (19 inputs, boosted trees) | Baseline forest (8 inputs) | Change |
 | --- | ---: | ---: | ---: |
 | Accuracy | **72.67%** | 64.89% | +7.78 points |
 | Macro F1 | **0.732** | 0.645 | +0.087 |
@@ -28,7 +28,7 @@ Both saved models were scored once on the identical 450 sites (Low 152, Medium
 Rows are the official category and columns are the prediction, in the order
 Low, Medium, High.
 
-| Official | `latest_v2` | Midterm forest |
+| Official | `latest_v2` | Baseline forest |
 | --- | --- | --- |
 | Low | 113 / 39 / 0 | 95 / 49 / 8 |
 | Medium | 32 / 139 / 26 | 33 / 136 / 28 |
@@ -73,8 +73,8 @@ development categories only. Full output is in
 
 - **Join.** One row for each of the 2,263 open sites. 1,800 development, 450
   held-out, 13 unranked.
-- **Labels and splits.** Development class and fold counts match the Midterm
-  QA. The 450 held-out Location IDs match the Midterm prediction file. No group
+- **Labels and splits.** Development class and fold counts match the baseline
+  QA. The 450 held-out Location IDs match the baseline prediction file. No group
   appears in both partitions.
 - **Values.** The 11 derived inputs stored in the database reproduce with the
   original code and with a separate SQL aggregation. Zero mismatches.

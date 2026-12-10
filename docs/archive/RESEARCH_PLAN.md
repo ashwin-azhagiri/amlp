@@ -11,14 +11,14 @@ model/loss/tuning, split and results within2minutes (3maximum), appended after
 proposal slide6. Three dense slides7–9 and a timed standalone/speaker-notes script
 are prepared; original deck and frozen model artifacts preserved. Each added
 slide was visually inspected via its layout preview. See the
-[midterm results](../MVP_RESULTS.md) and [modeling script](../presentations/MIDTERM_SCRIPT.md).
+[midterm results](../BASELINE_RESULTS.md) and [modeling script](midterm_presentation/MIDTERM_SCRIPT.md).
 No connector, new package, recording or
 upload was needed/performed.
 
 ## Submission freeze — prior instruction
 
 Close the current research/model iteration for submission. The frozen state
-is recorded in [MVP_RESULTS.md](../MVP_RESULTS.md). Feature/model decisions
+is recorded in [MVP_RESULTS.md](../BASELINE_RESULTS.md). Feature/model decisions
 are in [FEATURES.md](FEATURES.md). Exponential town population potential with
 5km/20km half-weight distances is the approved future addition; no town source
 or column has been computed. Older options/trials are recorded without converting
@@ -52,7 +52,7 @@ Original frozen dataset/models remain unchanged;75% has not yet been reached.
 
 User approved the final scope on 2026-11-08: **scaled-sigmoid score regression**
 and a **tree-based Low/Medium/High classifier**, implemented as a small random
-forest. The [midterm results](../MVP_RESULTS.md) record the implementation.
+forest. The [midterm results](../BASELINE_RESULTS.md) record the implementation.
 Earlier logistic, ridge and forest-regression proposals are superseded; do not
 silently restore them or expand the first-run model search.
 
@@ -92,7 +92,7 @@ See [setup evidence](course_modeling_setup.md).
 
 Status: **local ML MVP implemented and evaluated**. Frozen latest_v1 has 2,263
 feature rows and 2,250 targets/splits; both models trained. See
-[results and limitations](../MVP_RESULTS.md). Forest macroF1 .645, High recall
+[results and limitations](../BASELINE_RESULTS.md). Forest macroF1 .645, High recall
 60.4%; sigmoid MAE8.83, score-derived High recall9.9%. No test-based retuning. Original notebooks stay
 unchanged. The existing sibling deep-learning environments are not required.
 The one-hour target covers data → both model evaluations → local prediction;

@@ -1,7 +1,7 @@
 """Smoke-check a running read API, locally or at the deployed URL (docs/DEPLOYMENT.md).
 
-    uv run --locked python webapp/server/check_api.py http://127.0.0.1:8080
-    uv run --locked python webapp/server/check_api.py https://<demo-url> --user viewer1
+    uv run --locked python app/server/check_api.py http://127.0.0.1:8080
+    uv run --locked python app/server/check_api.py https://<demo-url> --user viewer1
 
 Checks readiness, a ranked site, a site without an official rank, an unknown ID,
 an invalid ID, the review queue, and that the export has sites without a map pin.

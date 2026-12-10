@@ -249,7 +249,7 @@ def main():
             row["availability_eligible"] = bool(receipt) and all(d is None or d < cutoff for d in row["availability_dates"])
             mit_by_api[api].append(row)
 
-    app_sites = json.loads(Path("apps/orphan_well_explorer/data/sites.json").read_text())
+    app_sites = json.loads(Path("data/reference/sites.json").read_text())
     app_ids = {s["id"] for s in app_sites}
     output = []
     for target in targets:

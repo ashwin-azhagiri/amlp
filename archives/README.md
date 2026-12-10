@@ -6,8 +6,10 @@
   [ECMC exports](../data/raw/colorado_ecmc/supplied_2026-10/) and the
   [USGS well list](../data/raw/usgs/).
 - [Early proposal draft](proposal.txt).
-- The extracted teammate prototypes live in [Sam's explorer](../apps/orphan_well_explorer/)
-  and [Janvi's priority map](../apps/orphan_well_map_project/).
+- Two early prototypes: [Sam's explorer](prototypes/orphan_well_explorer/) and
+  [Janvi's priority map](prototypes/orphan_well_map_project/). The explorer's four
+  data files are build inputs, so they live in `data/reference/`. The explorer
+  will not run from here without them.
 
 The outer handoff ZIP and the two app ZIPs were removed after all 68 file
 members matched their extracted copies byte for byte. The original ZIPs remain

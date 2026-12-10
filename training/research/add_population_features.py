@@ -24,7 +24,7 @@ from database_views import protect_raw_tables  # noqa: E402
 URL = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
 SOURCE_ID = "census_county_population_2025"
 RAW_PATH = Path("data/raw/us_census/2025/co-est2025-alldata.csv")
-BOUNDARY_PATH = Path("apps/orphan_well_explorer/data/co_counties.geojson")
+BOUNDARY_PATH = Path("data/reference/co_counties.geojson")
 SNAPSHOT = "gis_2026_11_08"
 RAW_TABLE = "raw_census_county_population"
 

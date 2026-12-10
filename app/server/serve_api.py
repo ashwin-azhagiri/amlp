@@ -1,19 +1,19 @@
 """Read API server for the orphan site review app (API.md, docs/openapi.json).
 
 Local development:
-    uv run --locked python webapp/server/serve_api.py
-    uv run --locked python webapp/server/serve_api.py --allow-origin http://localhost:5173
+    uv run --locked python app/server/serve_api.py
+    uv run --locked python app/server/serve_api.py --allow-origin http://localhost:5173
 
 The backend reads the full application database data/amlp.sqlite (build it with
 the ONBOARDING.md commands) read-only, with the saved model in artifacts/latest_v1.
 
 One-origin demo (UI and API together, previous database/model as fallback, viewer sign-in):
-    uv run --locked python webapp/server/serve_api.py --host 0.0.0.0 --static path/to/ui/dist \\
+    uv run --locked python app/server/serve_api.py --host 0.0.0.0 --static path/to/ui/dist \\
         --fallback-database <previous amlp.sqlite> --fallback-model-dir <previous model> \\
         --viewer-credentials ~/amlp-viewers.json
 
 Create a viewer credentials file (keep it outside Git; delete it after the class window):
-    uv run --locked python webapp/server/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
+    uv run --locked python app/server/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
 
 Routes (GET/HEAD):
     /healthz                                   200 {"status":"ok"} or 503 (never needs sign-in)

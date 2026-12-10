@@ -1,6 +1,6 @@
-# Midterm model results
+# Baseline model results
 
-Implemented 2026-11-08 for the Midterm snapshot. This records the eight-input
+Implemented on the November 8, 2026 snapshot. This records the eight-input
 forest and the score experiment as they stood then. Later models are in
 [results](RESULTS.md).
 

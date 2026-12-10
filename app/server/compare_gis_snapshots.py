@@ -3,7 +3,7 @@
 Library for the import worker (see stage_gis_import.py and API.md "Internal import
 handoff"). A quick summary is available from the command line:
 
-    uv run --locked python webapp/server/compare_gis_snapshots.py --base 2026-11-08 --fresh 2026-12-09
+    uv run --locked python app/server/compare_gis_snapshots.py --base 2026-11-08 --fresh 2026-12-09
 
 Raw files are only read. This module never trains, scores or loads a model; per
 ROADMAP.md the November 8, 2026 snapshot stays the training baseline and a newer

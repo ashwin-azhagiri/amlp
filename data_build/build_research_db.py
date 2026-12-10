@@ -22,9 +22,12 @@ from raw_formats import RawRecord, RawTable, columns_for, csv_table, dbf_table, 
 ROOT = Path(__file__).resolve().parents[1]
 SUPPLIED_ECMC = "data/raw/colorado_ecmc/supplied_2026-10/"
 SUPPLIED_USGS = "data/raw/usgs/"
-# Databases built before the supplied inputs moved under data/raw record their old locations.
+REFERENCE = "data/reference/"
+# Databases built before these inputs moved under data/ record their old locations.
 MOVED_INPUTS = {"US_orphaned_wells_2026.csv": SUPPLIED_USGS, "Inspections_csv.zip": SUPPLIED_ECMC,
-                "MIT.zip": SUPPLIED_ECMC, "DAD_Export.zip": SUPPLIED_ECMC}
+                "MIT.zip": SUPPLIED_ECMC, "DAD_Export.zip": SUPPLIED_ECMC,
+                "wells.csv": REFERENCE, "ranks_template.csv": REFERENCE, "sites.json": REFERENCE,
+                "co_counties.geojson": REFERENCE}
 
 
 def quote(value):
@@ -213,7 +216,7 @@ def raw_layer(conn):
                          (RawRecord(int(p.stem.split("_")[1]), (p.stem.split("_")[1], p.read_text()), {}) for p in pages),
                          {"format":"pypdf_layout_text", "full_pdf_retained":True,"saved_pages_only":True,"not_all_pdf_tables_extracted":True})
         load_table(conn, "raw_document_pages", pdf_id, table)
-    app = "apps/orphan_well_explorer/data/"
+    app = REFERENCE
     for filename, name in [("wells.csv","raw_teammate_wells"),("ranks_template.csv","raw_teammate_rank_template")]:
         sid = add_source(conn, name.removeprefix("raw_"), app + filename, "teammate_derived_csv", "teammate_explorer_supplied")
         load_table(conn, name, sid, csv_table(ROOT / (app + filename)))

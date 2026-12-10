@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-for _folder in ("data_build", "training", "webapp/server"):
+for _folder in ("data_build", "training", "app/server"):
     sys.path.insert(0, str(ROOT / _folder))
 import serve_api  # noqa: E402
 import serving  # noqa: E402

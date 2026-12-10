@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-for _folder in ("data_build", "training", "webapp/server"):
+for _folder in ("data_build", "training", "app/server"):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / _folder))
 from database_views import protect_raw_tables
 

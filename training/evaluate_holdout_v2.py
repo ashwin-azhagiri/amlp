@@ -1,7 +1,7 @@
 """Score the saved `latest_v2` classifier and the saved eight-input forest on the same 450 held-out sites.
 
 Runs once. The recipe and decision rule come from `training.json`, written before this script
-reads a held-out label. These 450 sites were already used to report the Midterm forest, so this
+reads a held-out label. These 450 sites were already used to report the baseline forest, so this
 is a comparison on a reused holdout, not a fresh test.
 """
 import argparse
@@ -76,14 +76,14 @@ def run(database='data/amlp.sqlite', new_dir='artifacts/archive/latest_v2', old_
     old_pred = old_bundle['classifier'].predict(base_matrix(rows))
     new_prob = new_bundle['classifier'].predict_proba(fv.matrix(rows))
 
-    # The saved forest must reproduce its own Midterm predictions on these sites.
+    # The saved forest must reproduce its own saved predictions on these sites.
     with (old_dir / 'test_predictions.csv').open() as file:
-        midterm = {r['location_id']: r['predicted_category'] for r in csv.DictReader(file)}
-    baseline_reproduced = all(midterm[r['location_id']] == p for r, p in zip(rows, old_pred))
+        saved = {r['location_id']: r['predicted_category'] for r in csv.DictReader(file)}
+    baseline_reproduced = all(saved[r['location_id']] == p for r, p in zip(rows, old_pred))
     new, old = category_metrics(y, new_pred), category_metrics(y, old_pred)
     baseline_reproduced = baseline_reproduced and old['confusion_matrix'] == old_results['test']['classifier']['confusion_matrix']
     if not baseline_reproduced:
-        raise ValueError('The saved forest does not reproduce its Midterm held-out predictions')
+        raise ValueError('The saved forest does not reproduce its saved held-out predictions')
 
     new_right, old_right = new_pred == y, old_pred == y
     paired = {'both_right': int(np.sum(new_right & old_right)), 'only_latest_v2_right': int(np.sum(new_right & ~old_right)),
@@ -101,11 +101,11 @@ def run(database='data/amlp.sqlite', new_dir='artifacts/archive/latest_v2', old_
     decision = decide(training['decision_rule'], contract['verified'] and not qa['failures'], training['development_result_reproduced']
                       and training['development_improvement_over_eight_input_forest'], new, old)
     result = {
-        'scope': 'One comparison on the 450 held-out sites. They were already used to report the Midterm forest, so this is a reused holdout.',
+        'scope': 'One comparison on the 450 held-out sites. They were already used to report the baseline forest, so this is a reused holdout.',
         'sites': len(rows), 'classes': {c: int(np.sum(y == c)) for c in fv.LABELS},
         'models': {'latest_v2': {'artifact_sha256': training['artifact_sha256'], 'inputs': 19, 'estimator': training['recipe']['estimator']},
                    'forest_8': {'artifact_sha256': old_results['artifact_sha256'], 'inputs': 8, 'estimator': 'sklearn.ensemble.RandomForestClassifier'}},
-        'label_order': fv.LABELS, 'latest_v2': new, 'forest_8': old, 'forest_8_reproduces_midterm_predictions': baseline_reproduced,
+        'label_order': fv.LABELS, 'latest_v2': new, 'forest_8': old, 'forest_8_reproduces_saved_predictions': baseline_reproduced,
         'difference': {'accuracy': new['accuracy'] - old['accuracy'], 'macro_f1': new['macro_f1'] - old['macro_f1'],
                        'high_recall': new['high_recall'] - old['high_recall'], 'high_to_low': new['high_to_low'] - old['high_to_low']},
         'paired': paired, 'subgroups': subgroups,

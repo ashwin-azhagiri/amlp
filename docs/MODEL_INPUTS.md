@@ -7,7 +7,7 @@ missing and is never given a zero in its place.
 The official priority score and category are never inputs. Neither are site identifiers,
 names or operators.
 
-## Midterm inputs (8)
+## Baseline inputs (8)
 
 | Input | Unit | Source | How it is computed |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ names or operators.
 
 | Inputs | Code |
 | --- | --- |
-| The eight Midterm inputs | `training/build_ml_dataset.py`, stored in the `ml_features` table |
+| The eight baseline inputs | `training/build_ml_dataset.py`, stored in the `ml_features` table |
 | The 11 added for the 19-input model | `derive()` in `training/features_v2.py` |
 | Town distance and surface ownership | `training/features_context.py` |
 | The ordered 22-input list | `training/features_v3.py` |
