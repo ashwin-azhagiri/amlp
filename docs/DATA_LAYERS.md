@@ -1,16 +1,15 @@
-> Population follow-up: added raw_census_county_population (3,195 source rows),
-> harm_county_population (64Colorado counties), and ml_population_features
-> population_v1 (2,263sites). Source bytes/metadata and raw immutability guards
-> appended. The initial warehouse counts below describe the pre-Census baseline.
-
 # SQLite data layers
+
+The counts below describe the November baseline build. A later optional step
+(`scripts/research/add_population_features.py`) adds county population tables.
+The model does not use them.
 
 Working database: [`data/amlp.sqlite`](../data/amlp.sqlite). Python's built-in
 `sqlite3` is sufficient; no database server or new dependency is required.
 Original files remain preserved. Raw and harmonized layers are complete and
 verified. The ML layer is populated as frozen `latest_v1`; both models are evaluated. The database is about
 4.5 GiB; [integration evidence](intake/2026-11-08_sqlite_integration_checks.json)
-records integrity, lineage, counts and query timings. All 33 focused tests pass (including ML dataset/model checks).
+records integrity, lineage, counts and query timings.
 
 ## Raw: `raw_*`
 
@@ -96,7 +95,7 @@ print(db.execute("SELECT priority_rank, count(*) FROM research_current_open_rank
 
 More queries: [`sql/research_queries.sql`](../sql/research_queries.sql).
 The snapshot includes the preserved inputs under `data/raw/`, the
-[original handoff inputs](../archives/orphan_well_project_handoff/original_inputs/),
+[supplied ECMC exports](../data/raw/colorado_ecmc/supplied_2026-10/) and [USGS well list](../data/raw/usgs/),
 the extracted budget tables, and the explorer reference data. Existing
 warehouses may still record the original root-level handoff paths. The builder
 resolves those paths in the archive when verifying stored source artifacts.
@@ -116,8 +115,8 @@ it once after the two build commands.
 
 This rebuilds the raw and harmonized baseline and the evaluated `latest_v1`
 dataset. The optional Census features and development experiments are separate
-steps. See [add_population_features.py](../scripts/add_population_features.py) and
-[explore_ml_improvements.py](../scripts/explore_ml_improvements.py). For inference
+steps. See [add_population_features.py](../scripts/research/add_population_features.py) and
+[explore_ml_improvements.py](../scripts/research/explore_ml_improvements.py). For inference
 with the saved model and the application API, use the full rebuilt database.
 [Onboarding](../ONBOARDING.md#build-the-application-database) gives the
 standard application setup at `data/amlp.sqlite`.

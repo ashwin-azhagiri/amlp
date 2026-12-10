@@ -76,7 +76,7 @@ before the app login. [Tunnel security](https://learn.microsoft.com/azure/develo
 
 ## Prepare and verify the demo
 
-- The current prediction entry point is a CLI. Serve its classifier through
+- The model's entry point is `scripts/inference.py`. Serve its classifier through
   the [v1 API](../API.md), using the locked Python environment and the matching
   model bundle, site catalog, and SQLite snapshot. If using the explorer,
   verify coverage by ECMC Location ID before displaying predictions. A static

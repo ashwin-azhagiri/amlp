@@ -19,7 +19,7 @@ upload was needed/performed.
 
 Close the current research/model iteration for submission. The frozen state
 is recorded in [MVP_RESULTS.md](../MVP_RESULTS.md). Feature/model decisions
-are in [FEATURES.md](../FEATURES.md). Exponential town population potential with
+are in [FEATURES.md](FEATURES.md). Exponential town population potential with
 5km/20km half-weight distances is the approved future addition; no town source
 or column has been computed. Older options/trials are recorded without converting
 proposed/excluded features into claimed experiments. No new training/tuning or
@@ -34,7 +34,7 @@ flagged. Density deferred: existing polygons lack official land-area values.
 User then asked about towns and polynomial/distance weighting: propose standard
 population-potential decay, especially exponential weights with fixed half-distance;
 town source/computation not yet implemented. Additional derived columns and
-source/timing/geometry checks: [population feature plan](../POPULATION_FEATURE_PLAN.md).
+source/timing/geometry checks: [population feature plan](POPULATION_FEATURE_PLAN.md).
 
 ## Earlier follow-up: feature audit, improvement toward 75% and split explanation
 
@@ -44,7 +44,7 @@ on development folds raised accuracy from65.44% to71.67% with a fixed sklearn
 boosted comparator. The450-site original test was not rerun. XGBoost and correctly
 dated historical augmentation are recommendations, not completed experiments.
 Full feature coverage, join audit, exact split and next decisions:
-[feature audit and experiments](../FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md).
+[feature audit and experiments](FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md).
 Candidate inputs/provenance are in SQLite ml_feature_candidates research_v1.
 Original frozen dataset/models remain unchanged;75% has not yet been reached.
 
@@ -88,7 +88,7 @@ SciPy image rotation/correlation. The simple sigmoid fit now follows Homework 1
 instead of SciPy L-BFGS-B. The midterm results record the training setup.
 Created an isolated `uv` project with Python 3.12 and locked NumPy, Matplotlib,
 scikit-learn dependencies. SciPy is transitive, not a selected direct optimizer.
-See [setup evidence](../course_modeling_setup.md).
+See [setup evidence](course_modeling_setup.md).
 
 Status: **local ML MVP implemented and evaluated**. Frozen latest_v1 has 2,263
 feature rows and 2,250 targets/splits; both models trained. See
@@ -202,7 +202,7 @@ not independent measurement of environmental risk or autonomous plugging orders.
 
 ### Completed reassessment and corrections
 
-- [Detailed report](../site_priority_feasibility_2026-11-08.md) and reproducible
+- [Detailed report](site_priority_feasibility_2026-11-08.md) and reproducible
   target/site/production audit scripts are now saved. Current-GIS covariates and
   dated event fields are explicitly separate; target grain is preserved.
 - July 2025: 1,632 sites have pre-snapshot inspections; 1,578 have historical
@@ -285,19 +285,19 @@ not independent measurement of environmental risk or autonomous plugging orders.
 - [FY26/27 PDF download and hash](../intake/2026-11-08_fy2026-27_download.json)
 - [Target extraction checks](../../data/processed/feasibility_2026-11-08/target_extraction_checks.json)
 - [Extracted target CSV](../../data/processed/feasibility_2026-11-08/fy2026_27_priority_targets.csv)
-- [Full reassessment](../site_priority_feasibility_2026-11-08.md)
+- [Full reassessment](site_priority_feasibility_2026-11-08.md)
 - [Site feature audit](../../data/processed/feasibility_2026-11-08/site_feature_checks.json)
 - [Historical 2021 audit](../../data/processed/feasibility_2026-11-08/historical_2021/site_feature_checks.json)
 - [Production audit](../../data/processed/feasibility_2026-11-08/production_feature_checks.json)
 - [Production downloads](../intake/2026-11-08_production_downloads.json)
 - [Final verification](../intake/2026-11-08_verification.json)
 - [SQLite layers](../DATA_LAYERS.md) and [integration checks](../intake/2026-11-08_sqlite_integration_checks.json)
-- [Latest score/coverage findings](../latest_model_feasibility.md)
+- [Latest score/coverage findings](latest_model_feasibility.md)
 - [2021/2025 site overlap](../../data/processed/feasibility_2026-11-08/panel_overlap_checks.json)
-- [Earlier feasibility](../orphaned_well_feasibility.md) and
-  [machine-readable September evidence](../orphaned_well_access_checks.json)
-- [October follow-up comparison](../orphaned_well_project_comparison.md)
-- [Supplied briefing index](amlp_colorado_budget_briefings.md)
+- [Earlier feasibility](orphaned_well_feasibility.md) and
+  [machine-readable September evidence](orphaned_well_access_checks.json)
+- [October follow-up comparison](orphaned_well_project_comparison.md)
+- [Supplied briefing index](colorado_budget_briefings.md)
 - [Course instructions](../aai_project.pdf) and [syllabus](../AAI_Syllabus_Stevens_F26.pdf)
 
 ## Boundaries and open decisions

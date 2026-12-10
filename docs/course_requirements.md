@@ -1,33 +1,61 @@
-# Local course requirements reference
+# Course requirements and dates
 
-Read 2026-11-08 from [project instructions](aai_project.pdf) and
-[syllabus](AAI_Syllabus_Stevens_F26.pdf). These are local supplied documents;
-current Canvas changes have not been checked.
+From the instructor's announcement of December 2026, the
+[project instructions](aai_project.pdf) and the
+[syllabus](AAI_Syllabus_Stevens_F26.pdf). The announcement is the current
+source for dates.
 
-The project instructions require a real societal problem and a functional,
-deployable application with AI/ML central to the solution. Predictive analytics
-and automation are valid approaches. At least one AI/ML framework/library is
-required. AI development tools are encouraged, with their use documented.
+## Final presentation: Thursday, December 10
 
-Required deliverables:
+- During class time on Zoom. Present live with a demo, or play a recorded
+  presentation. Both are graded the same way.
+- A recording had to be emailed by Wednesday, December 9, 11:59 PM ET.
+- Strict 10-minute limit. The presentation is stopped at 10 minutes.
+- It must cover: the problem and why it matters, with evidence of real-world
+  relevance; why AI is the right tool; the solution and model details; the AI
+  development tools used and how they helped; what is new about the approach;
+  the user experience; the societal impact; and a demo of the app in action.
 
-- Public GitHub repository with source, setup/dependencies, usage and AI-tool disclosure.
-- Working demonstration: live hosted version or a 2–5 minute walkthrough; the
-  instructions also describe deployability/accessibility and a live demonstration.
-  Resolve the precise final hosting/demo expectation with the instructor.
-- Problem statement of 1–2 pages; project description of 5–10 pages; architecture
-  diagram/flowchart; challenges/solutions and how AI tools supported development.
-- Proposal, midterm progress presentation and a 10-minute final pitch.
+## Submission package: Wednesday, December 16, 11:59 PM ET
 
-Project rubric: technical execution 30%, presentation/report 30%, problem/impact
-20%, innovation 10%, demonstration 10%. The classifier must therefore be evaluated
-and integrated into a functioning user flow; a data explorer alone does not
-complete the intended ML component.
+One submission per team on Canvas.
 
-The syllabus describes teams of up to four, project checkpoints, reproducible
-notebooks/project files and disclosure of AI use. Its tentative schedule lists
-proposal October 2, midterm presentation October 30, final presentation December 4,
-and final report December 11. Earlier prose uses week numbers that differ from the
-schedule. The PDF filename says F26, while the body says Spring 2026/CPE 595;
-the team's v5 materials say CS 590. Confirm Canvas/course identifiers and dates
-before making a delivery calendar; do not silently resolve these inconsistencies.
+| Item | Requirement |
+| --- | --- |
+| Presentation slides | PDF or PPTX, final version |
+| Project report (PDF): problem statement | Up to 2 pages. Define the problem, motivate it with evidence, explain why AI is the right tool and the societal impact |
+| Project report (PDF): project description | Up to 10 pages. Solution approach, AI/ML model details, an architecture diagram or flowchart, results and evaluation, challenges and solutions including how AI tools helped, and the expected impact |
+| Project report (PDF): team | Team members and each member's contribution |
+| Project report (PDF): pledge | Signed. "I pledge to adhere to the Stevens Graduate Student Code of Academic Integrity." |
+| Demo video | 2 to 5 minutes. The app in action, its key AI features and the user flow |
+| GitHub repository link | Encouraged, optional. Source code, a README with setup, dependencies, usage and AI tools used, and requirements.txt |
+
+## Grading
+
+Final presentation and report are 20% of the course grade.
+
+| Criterion | Weight |
+| --- | ---: |
+| Technical execution | 30% |
+| Presentation and report | 30% |
+| Problem definition and impact | 20% |
+| Innovation | 10% |
+| Demonstration, live or in the video | 10% |
+
+After the presentations, each student votes for their top three teams on
+Canvas by December 16, 11:59 PM ET. The top three teams earn 8%, 6% and 4%
+extra credit.
+
+## Late policy for the package
+
+Up to 24 hours late: 5% deduction. 48 hours to one week: 10%. More than one
+week: 50%.
+
+## Other points
+
+- The syllabus requires AI use to be cited. The README has an AI tools
+  section.
+- The repository uses `pyproject.toml` and `uv.lock` in place of
+  `requirements.txt`.
+- The course documents give the course code as CPE 595. The team's proposal
+  says CS 590. The repository does not state a code.

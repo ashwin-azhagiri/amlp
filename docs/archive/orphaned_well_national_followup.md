@@ -77,7 +77,7 @@ A defensible target is measured groundwater chemistry, such as log chloride or T
 
 This angle could become **prioritizing groundwater sampling or investigation**, rather than estimating cleanup benefit. For sparse or unmonitored areas, distinguish uncertainty and data need from predicted contamination. Lack of a nearby observation is missing data, not a clean-water label.
 
-The subsequent [groundwater project outline](research/early-exploration/groundwater_project_outline.md) develops the target, station-level training table, updated-data acquisition, validation and sampling app. Its additional date-filtered coverage audit confirms that recent observations are a key commitment gate.
+The subsequent [groundwater project outline](early-exploration/groundwater_project_outline.md) develops the target, station-level training table, updated-data acquisition, validation and sampling app. Its additional date-filtered coverage audit confirms that recent observations are a key commitment gate.
 
 **Regional methane studies are still useful**
 

@@ -1,7 +1,8 @@
-# Latest-site ML MVP results
+# Midterm model results
 
-Implemented 2026-11-08 for the midterm snapshot. Both models are trained;
-this is a local evaluation/prediction MVP. No GUI or hosted API is integrated.
+Implemented 2026-11-08 for the Midterm snapshot. This records the eight-input
+forest and the score experiment as they stood then. Later models are in
+[results](RESULTS.md).
 
 ## Data and evaluation
 
@@ -87,8 +88,8 @@ Rebuild into a fresh dataset version/output directory (the existing version and
 results refuse overwrite):
 
 ```bash
-uv run --locked python scripts/build_ml_dataset.py --version latest_v2 --output-dir artifacts/latest_v2
-uv run --locked python scripts/train_ml.py --version latest_v2 --output-dir artifacts/latest_v2
+uv run --locked python scripts/build_ml_dataset.py --version rebuild_check --output-dir artifacts/rebuild_check
+uv run --locked python scripts/train_ml.py --version rebuild_check --output-dir artifacts/rebuild_check
 ```
 
 That reproduces the fixed protocol; it is not a new independent test set. Any

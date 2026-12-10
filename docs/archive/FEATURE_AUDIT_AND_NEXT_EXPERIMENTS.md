@@ -69,7 +69,7 @@ not independent confirmation that 75% has been reached.
 
 ## Derived features and bounded comparison
 
-Implemented [explore_ml_improvements.py](../scripts/explore_ml_improvements.py).
+Implemented [explore_ml_improvements.py](../../scripts/research/explore_ml_improvements.py).
 Candidate features/row provenance are stored separately in SQLite
 `ml_feature_candidates` under `research_v1`; `latest_v1` features, models and
 original evaluation artifacts remain unchanged.
@@ -103,7 +103,7 @@ alone did not improve the baseline. These few comparisons do not identify which
 individual added feature causes the gain. Basin helps the boosted comparator
 modestly, but regional practice/proximity can inflate same-region performance.
 Results do not demonstrate generalization to unseen regions. **75% remains unmet.**
-Full fold metrics: [development_results.json](../artifacts/improvement_research/development_results.json).
+Full fold metrics: [development_results.json](../../artifacts/improvement_research/development_results.json).
 
 ## Additional feature leads, measured on ranked sites
 

@@ -4,7 +4,7 @@ The best starting point is a useful application built around an obtainable, meas
 
 This report researches 16 directions. Dataset facts come from the linked publishers, repositories, and papers. Proposed models, applications, scope, and difficulty assessments are my recommendations; no model performance or training cost has been measured. Small-file checks are recorded in [dataset_access_checks.json](dataset_access_checks.json). A successful metadata request is weaker evidence than loading the actual training data, and neither proves the proposed application will generalize.
 
-The team's subsequent oil-and-gas idea has a separate [orphaned-well feasibility assessment](../../orphaned_well_feasibility.md), covering measured outcomes, existing Colorado priority ranks, additional data, and a commitment gate. The [October 3 national follow-up](../../orphaned_well_national_followup.md) audits broader DOI cost/methane outcomes, a provisional inventory join, and national groundwater measurements.
+The team's subsequent oil-and-gas idea has a separate [orphaned-well feasibility assessment](../orphaned_well_feasibility.md), covering measured outcomes, existing Colorado priority ranks, additional data, and a commitment gate. The [October 3 national follow-up](../orphaned_well_national_followup.md) audits broader DOI cost/methane outcomes, a provisional inventory join, and national groundwater measurements.
 
 **What the course actually rewards**
 

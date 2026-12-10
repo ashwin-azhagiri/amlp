@@ -57,8 +57,8 @@ The features are four inspection history summaries, 20 child-document and
 corrective-action counts, ten comment keyword counts, 15 well summaries and
 counts, five geography fields, and three mechanical integrity test summaries.
 Her model excludes 265 sites without pre-cutoff inspection records from training
-and evaluation. [Feature builder](../apps/orphan_well_map_project/code/build_site_dataset.py)
-· [Results](../apps/orphan_well_map_project/RESULTS.md)
+and evaluation. [Feature builder](../../apps/orphan_well_map_project/code/build_site_dataset.py)
+· [Results](../../apps/orphan_well_map_project/RESULTS.md)
 
 - **Try first:** distance to the nearest city. It led her permutation importance
   ranking, and it can be recomputed for our snapshot. Compare it with the
@@ -149,4 +149,4 @@ not empirically defeated. SciPy L-BFGS-B was replaced before implementation by
 Homework1-style NumPy gradient descent. Deeper networks/AutoML remain unnecessary
 for the current scope. See [population plan](POPULATION_FEATURE_PLAN.md),
 [feature audit](FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md) and
-[original results](MVP_RESULTS.md) for evidence and limitations.
+[original results](../MVP_RESULTS.md) for evidence and limitations.

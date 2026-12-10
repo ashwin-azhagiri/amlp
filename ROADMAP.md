@@ -8,12 +8,20 @@ its record, and compare the official category with the model's suggestion.
 
 ## Current state
 
-The November baseline includes a reproducible SQLite data pipeline, trained
-models, evaluation results, and a working prediction CLI. The snapshot contains
-2,263 open sites, including 13 without a published category. The saved forest
-provides the first serving baseline. The HTTP service, connected UI, and import
-workflow are planned. See [baseline results](docs/MVP_RESULTS.md) and
-[data layers](docs/DATA_LAYERS.md).
+As of December 9, the project has a reproducible SQLite data pipeline, a
+selected model, a read API and import staging on `main`. The snapshot contains
+2,263 open sites, including 13 without a published category.
+
+- **Model.** The current model is the 22-input boosted-tree classifier in
+  `artifacts/model/`. See [results](docs/RESULTS.md).
+- **API.** The read API serves the November snapshot. It still loads the
+  Midterm forest from `artifacts/latest_v1`. Moving it to the current model
+  through `scripts/inference.py` is open.
+- **UI.** The review UI is on the `frontend` branch and not yet on `main`.
+- **Refresh.** Import staging is on `main`. Publication of a refreshed
+  snapshot is on the `sam/admin-refresh` branch.
+
+See [data layers](docs/DATA_LAYERS.md).
 
 ## Training freeze and refresh data
 
@@ -98,12 +106,15 @@ to complete the first API and UI integration.
 
 ### 2. Model evaluation and selection
 
-Reproduce development cross-validation for the 19-feature boosted candidate.
-Compare it with the saved forest on the same previously inspected 450-site
-holdout. Report accuracy, macro F1, High recall, severe errors, and results by
-remaining-well status. Promote the candidate if the comparison supports it and
-its versioned serving release passes the same API checks. See
-[development results](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md).
+**Evaluation done December 9. Serving is open.** The 19-input boosted classifier
+scored 72.67% on the 450-site holdout against 64.89% for the saved forest, with
+fewer High-priority errors. Three further rounds added town distance and
+surface ownership, giving the current 22-input model at 73.26% in development
+cross-validation. See [results](docs/RESULTS.md) and the
+[improvement research](docs/research/MODEL_IMPROVEMENT.md).
+
+Still to do: the server loads the current model from `artifacts/model/` and
+passes the same API checks.
 
 ### 3. Data refresh and snapshot publication
 
@@ -222,7 +233,8 @@ and the [course deliverables](docs/course_requirements.md).
   updates.
 - Reserve a fresh evaluation cohort and expand historical coverage where the
   features can be reconstructed at the time of the official labels.
-- Evaluate population and proximity features and other candidates in the
-  [feature register](docs/FEATURES.md).
+- Spill volumes, complaint records and habitat or water layers, which are
+  public and not yet used. See the
+  [improvement research](docs/research/MODEL_IMPROVEMENT.md#next).
 - Adopt a shared database service if the application needs several hosts or
   concurrent writes.

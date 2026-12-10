@@ -14,7 +14,7 @@ snapshot through the API for the first integration.
 | --- | --- | --- |
 | **Janvi — frontend** | Build the queue, site details, maps, and charts. Use one API client with the same response shapes for mocks and the live server. | Render ranked and unranked sites from the OpenAPI examples and build charts from the site export. |
 | **Sam — backend** | Build the Python HTTP server and read API using the full SQLite database for site records, map coordinates, wells, inspections, and model features. | Serve site search, predictions, maps/charts export, and readiness from the November database and saved forest. |
-| **Ashwin — model** | Own feature engineering, training, evaluation, and the versioned model bundle and scoring interface. | Compare the 19-feature classifier with the saved forest on the frozen November data. Provide the selected model, feature schema, and reference predictions for backend integration. |
+| **Ashwin — model** | Own feature engineering, training, evaluation, and the versioned model bundle and scoring interface. | Done: the 19-input classifier was compared with the saved forest and a 22-input model selected. The model is in `artifacts/model/` and `scripts/inference.py` runs it. |
 
 Branch from the shared `main`. Janvi can start with mocks while Sam connects
 the saved forest and full database to the API. Coordinate any new response

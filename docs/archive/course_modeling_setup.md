@@ -5,8 +5,8 @@ notebooks; did not execute their incomplete TODOs or modify their contents.
 
 | Reference | Packages actually imported | Training/evaluation pattern |
 |---|---|---|
-| [Homework 1](../../aml/homework_1.ipynb) | NumPy, Matplotlib | Linear prediction; manual MSE gradients; finite-difference gradient check; full-batch gradient descent; training-only standardization; fixed random seed; MSE/MAE/R² and loss/prediction plots |
-| [Homework 2](../../aml/homework_2-1.ipynb) | PyTorch (`torch`, `torch.nn`), NumPy, Matplotlib, SciPy, scikit-learn | NumPy CNN primitives, then PyTorch CNN/FC training with Adam (`lr=0.003`, batch 64, 60 epochs) and cross-entropy; scikit-learn supplies digits data; SciPy supplies image rotation/correlation |
+| [Homework 1](../../../aml/homework_1.ipynb) | NumPy, Matplotlib | Linear prediction; manual MSE gradients; finite-difference gradient check; full-batch gradient descent; training-only standardization; fixed random seed; MSE/MAE/R² and loss/prediction plots |
+| [Homework 2](../../../aml/homework_2-1.ipynb) | PyTorch (`torch`, `torch.nn`), NumPy, Matplotlib, SciPy, scikit-learn | NumPy CNN primitives, then PyTorch CNN/FC training with Adam (`lr=0.003`, batch 64, 60 epochs) and cross-entropy; scikit-learn supplies digits data; SciPy supplies image rotation/correlation |
 
 Homework 1's relevant sections are Tasks 3–5 and its gradient/standardization/
 training functions (`mse_gradients`, `numerical_gradients`, `gradient_descent_linear`).
@@ -40,8 +40,8 @@ gradient loop does not require an autodifferentiation/deep-learning framework.
 ## Reproducible runtime
 
 The user explicitly requested `uv` management of Python and modules.
-Project files: [pyproject.toml](../pyproject.toml), [.python-version](../.python-version),
-[uv.lock](../uv.lock); `.venv/` is local and ignored.
+Project files: [pyproject.toml](../../pyproject.toml), [.python-version](../../.python-version),
+[uv.lock](../../uv.lock); `.venv/` is local and ignored.
 Python is constrained to 3.12; the created environment uses installed CPython 3.12.3.
 Direct dependencies are NumPy, Matplotlib and scikit-learn. The generated lockfile
 records their exact versions and all transitive dependencies from public PyPI.
@@ -59,4 +59,4 @@ interfaces. To recreate the environment use `uv sync --locked`; to undo the
 environment setup remove only the project `.venv` after closing its processes.
 
 Runtime/import and regression-check results are recorded in
-[setup verification](intake/2026-11-08_uv_setup_checks.json).
+[setup verification](../intake/2026-11-08_uv_setup_checks.json).

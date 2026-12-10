@@ -84,7 +84,7 @@ These are different marginal/cohort counts, not a verified joint complete traini
 table. The attributes were **spud/drilling dates and measured/vertical depth**,
 not merely identifiers or record counts. The archives were not retained locally
 then. Fresh November downloads are now preserved with hashes; their current
-counts differ and are kept in a [separate audit](intake/2026-11-08_colorado_gis_audit.json).
+counts differ and are kept in a [separate audit](../intake/2026-11-08_colorado_gis_audit.json).
 
 ## 3. Source inventory and downloads
 
@@ -174,7 +174,7 @@ come from the GIS or underlying well forms, not from interpreting dashboard coun
 as individual attributes. MIT `PlugDepth` describes a bridge/cement plug; it is not
 total well depth.
 
-The supplied [MIT metadata](../archives/orphan_well_project_handoff/references/MITMetaData.pdf)
+The supplied [MIT metadata](../../data/raw/colorado_ecmc/supplied_2026-10/MITMetaData.pdf)
 corrects a particularly important field interpretation: `WellTestStatus` is the
 well's operational status during the test (observed values include SI/TA/IJ/PA),
 not pass/fail. `FormStatus` carries approval-status information; current values
@@ -303,9 +303,9 @@ a model will improve the workflow.
 
 ## 10. Reproduction and verification
 
-The standard-library scripts are [target extraction](../scripts/extract_priority_targets.py),
-[site feasibility](../scripts/audit_site_feasibility.py) and
-[production coverage](../scripts/audit_production_features.py). Run target/site
+The standard-library scripts are [target extraction](../../scripts/extract_priority_targets.py),
+[site feasibility](../../scripts/audit_site_feasibility.py) and
+[production coverage](../../scripts/research/audit_production_features.py). Run target/site
 commands in the root README first. Then:
 
 ```bash
