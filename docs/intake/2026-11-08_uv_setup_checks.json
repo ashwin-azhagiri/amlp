@@ -1,6 +1,6 @@
 {
   "python": "3.12.3",
-  "python_executable": "/home/agent/Projects/mscs/amlp/.venv/bin/python3",
+  "python_executable": ".venv/bin/python3",
   "direct_dependencies": {
     "numpy": "2.5.4",
     "matplotlib": "3.11.2",
@@ -36,7 +36,7 @@
     "existing_test_suite": {
       "passed": true,
       "command": [
-        "/home/agent/Projects/mscs/amlp/.venv/bin/python3",
+        ".venv/bin/python3",
         "-B",
         "-m",
         "unittest",

@@ -1,7 +1,7 @@
 // Records a ~2 min walkthrough of the map using CDP screencast (JPEG q92) with in-page captions + cursor.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const OUT = process.argv[2]; fs.mkdirSync(OUT + '/frames', { recursive: true });
-const PAGE = 'file:///home/claude/project/output/orphan_well_map.html';
+const PAGE = 'file://' + require('path').resolve(__dirname, '../output/orphan_well_map.html') + '';
 const W = 1920, H = 1080;
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H } });
@@ -97,7 +97,7 @@ const W = 1920, H = 1080;
   // 8 upload
   await cap('“Upload new site” takes a JSON file. The model runs right in the browser and places the new site on the map with its predicted rank.', 0);
   await moveTo('#uplBtn'); await wait(500); await p.mouse.down(); await wait(60); await p.mouse.up();
-  await p.setInputFiles('#uplFile', '/home/claude/project/data/example_new_site.json'); await wait(1500); await moveTo('#detail h2'); await wait(4500);
+  await p.setInputFiles('#uplFile', require('path').resolve(__dirname, '../data/example_new_site.json')); await wait(1500); await moveTo('#detail h2'); await wait(4500);
 
   await cap('', 300);
   await card('Decision support only', 'Final prioritization stays with Colorado’s staff', true); await wait(3000);

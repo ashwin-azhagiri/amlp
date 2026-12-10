@@ -21,3 +21,6 @@ __pycache__/
 
 # Claude Code local worktrees.
 .claude/worktrees/
+
+# Output of the onboarding build command.
+artifacts/local_baseline/
