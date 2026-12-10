@@ -117,7 +117,7 @@ class SnapshotBuilderTest(unittest.TestCase):
 
     def test_december_builds_its_open_catalog(self):
         built = snapshot_builder.build_snapshot(DECEMBER, WAREHOUSE)
-        self.assertEqual(len(built["sites"]), 2355)
+        self.assertEqual(len(built["sites"]), 2467)
         self.assertEqual(built["inspection_cutoff"], "2026-11-08")  # inspections carried forward
         self.assertEqual({s["kind"] for s in built["sources"]}, {"gis_owp", "gis_wells"})
 
@@ -313,17 +313,17 @@ class PublicationTest(unittest.TestCase):
             self.assertEqual(api.call("/api/v1/sites/export")[1]["snapshot_id"], "gis_2026_11_08")  # still browsing
             job = api.importer.wait(accepted["job_id"])
             self.assertEqual((job["status"], job["snapshot_id"], job["error"]), ("succeeded", "gis_2026_12_09", None))
-            self.assertEqual(job["counts"], {"added_sites": 95, "removed_sites": 3, "changed_sites": 27,
-                                             "needs_review_sites": 135})
+            self.assertEqual(job["counts"], {"added_sites": 207, "removed_sites": 3, "changed_sites": 27,
+                                             "needs_review_sites": 247})
 
             export = api.call("/api/v1/sites/export")[1]
             self.assertEqual((export["snapshot_id"], export["previous_snapshot_id"], export["gis_as_of"],
                               export["model_version"]), ("gis_2026_12_09", "gis_2026_11_08", "2026-12-09",
                                                          before["model_version"]))
             items = {i["location_id"]: i for i in export["items"]}
-            self.assertEqual(len(items), 2355)
+            self.assertEqual(len(items), 2467)
             statuses = [i["change_status"] for i in items.values()]
-            self.assertEqual((statuses.count("new"), statuses.count("changed")), (95, 27))
+            self.assertEqual((statuses.count("new"), statuses.count("changed")), (207, 27))
             new = next(i for i in items.values() if i["change_status"] == "new")
             self.assertIn("new_site", new["review_reasons"])
             self.assertTrue(new["predicted_category"])  # new sites are scored by the same model
@@ -334,8 +334,8 @@ class PublicationTest(unittest.TestCase):
             self.assertIn("data_changed", detail["site"]["review_reasons"])
             queue = api.call("/api/v1/sites?review=needs_review&limit=100&offset=0")[1]
             self.assertEqual(len(queue["items"]), 100)
-            changed_page = api.call("/api/v1/sites?review=changed&limit=100&offset=100")[1]
-            self.assertEqual(len(changed_page["items"]), 22)  # 95 new + 27 changed
+            changed_page = api.call("/api/v1/sites?review=changed&limit=100&offset=200")[1]
+            self.assertEqual(len(changed_page["items"]), 34)  # 207 new + 27 changed
             removed = {i["location_id"] for i in before["items"]} - set(items)
             self.assertEqual(len(removed), 3)
             self.assertEqual(api.call(f"/api/v1/sites/{removed.pop()}/prediction")[0], 404)
