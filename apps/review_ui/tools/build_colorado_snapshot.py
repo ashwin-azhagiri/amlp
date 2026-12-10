@@ -22,6 +22,8 @@ Sources in the warehouse, as listed under "Application database" in API.md:
   'latest_v1'.
 - Site name, county, state, well APIs (site summary) and wells (prediction
   response): the same rules as sam/site-details scripts/serving.py. Display only.
+- Official score and inspection summary: scripts/serving.py (site_scores and
+  inspection_summary), so they match the live API. Display only.
 - Predicted category: the saved classifier, checksum-verified as in
   scripts/predict.py.
 """
@@ -39,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from serving import inspection_summary, site_scores  # noqa: E402
 from train_ml import FEATURES, matrix  # noqa: E402
 
 DATABASE = ROOT / "data/amlp.sqlite"
@@ -182,6 +185,8 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
         }
         points = site_points(db, set(ids))
         names, wells_by_site, counties = site_names(db), site_wells(db), county_names(db)
+        scores = site_scores(db)
+        summaries = {location_id: inspection_summary(db, location_id) for location_id in ids}
 
     scored = [features[i] for i in ids if i in features]
     predictions = dict(zip((row["location_id"] for row in scored), bundle["classifier"].predict(matrix(scored)))) if scored else {}
@@ -203,6 +208,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             "remaining_wells": as_int(site["remaining_wells"]),
             "coordinates": {"latitude": point[0], "longitude": point[1]} if point else None,
             "official_category": official,
+            "official_score": scores.get(location_id),
             "predicted_category": category,
             "change_status": "no_comparison",
             "review_reasons": [] if official else ["no_official_priority"],
@@ -232,6 +238,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
         },
         "evidence": evidence,
         "wells": wells_out,
+        "inspection_summaries": summaries,
     }
 
 

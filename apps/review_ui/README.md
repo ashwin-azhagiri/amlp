@@ -47,7 +47,7 @@ against `main`'s server falls back to Location IDs.
 | `index.html` | App page. Loads Leaflet and `src/main.js`. |
 | `src/main.js` | App shell, navigation and route table. |
 | `src/router.js` | Hash router (`#/path?query`), works on any static server. |
-| `src/views/*.js` | One file per page: `queue`, `site`, `map`, `charts`. |
+| `src/views/*.js` | One file per page: `queue`, `site`, `map`, `charts`, `admin`. |
 | `src/ui/dom.js` | `h()` element builder. Text is never parsed as HTML. |
 | `src/ui/format.js` | Shared display rules: category badges, null vs. zero, dates, labels. |
 | `src/ui/states.js` | Shared loading, empty and error states (`loadInto`). |
@@ -59,18 +59,21 @@ against `main`'s server falls back to Location IDs.
 | `vendor/leaflet/` | Leaflet 1.9.4, copied from `apps/orphan_well_map_project/vendor`. |
 | `tools/build_fixtures.py` | Regenerates `fixtures.js` after the contract changes. |
 | `tests/index.html` | Browser tests for the client, mock and display rules. |
+| `tests/ui.html` | Interaction tests that render the real pages. |
 
 ## Add a page
 
 1. Create `src/views/<name>.js` that exports `title` and
-   `render({ client, getExport, params, query, container })`.
+   `render({ client, getExport, refreshData, mode, params, query, container })`.
    Append the page's elements to `container`; wrap API calls in
    `loadInto(element, async () => content)` to get loading and error states.
 2. Add a route and a nav item in `src/main.js`.
 3. Format categories, well counts and dates with `src/ui/format.js` so every page
    treats `null` the same way.
 
-`getExport()` returns the site export once per page load, shared by the map and charts.
+`getExport()` returns the site export once per page load, shared by the map, charts
+and header. `refreshData()` drops that cache; the admin page calls it after a
+publish or restore so every page shows the new snapshot.
 
 ## Run the tests
 
@@ -79,7 +82,7 @@ With the server above running, open these pages. Each tab title shows `PASS n/n`
 | Page | Covers |
 | --- | --- |
 | <http://localhost:8765/tests/index.html> | API client, mock, Colorado snapshot and display rules |
-| <http://localhost:8765/tests/ui.html> | Clicking through the real pages: queue filters from chart links, sorting and paging, site Previous/Next, chart links, map checkboxes and Find |
+| <http://localhost:8765/tests/ui.html> | Clicking through the real pages: queue filters from chart links, sorting and paging, site Previous/Next, chart links, map checkboxes and Find, site inspection history and Load more, admin sign-in, upload, failed import and restore |
 
 Python's server lets the browser cache files, so after editing code press
 Cmd+Shift+R (Ctrl+Shift+R on Windows) before rerunning, or the old code runs.
@@ -109,8 +112,56 @@ Pages choose the data source from the URL:
 | `?api=live` | Same-origin service at `/api/v1` |
 | `?api=live&apiBase=http://localhost:8000` | Separate dev server (its CORS allowlist must include this origin) |
 
-The mock accepts the operator token `mock-operator` for admin routes. The real
-token is kept in memory only (`setOperatorToken`), never in storage or the URL.
+In mock mode, sign in on `#/admin` as `demo` / `demo-password` (mock only).
+The mock also accepts the token `mock-operator` directly, for tests. The real
+token is kept in memory only (`setOperatorSession`), never in storage or the
+URL, so reloading the page signs the operator out of that tab. Any 401 from an
+admin route clears it.
+
+## Site inspection history
+
+Site detail shows the official score next to the official category, then an
+Inspection history section: the `inspection_summary` from the prediction
+(count, first and most recent date, findings by kind), then pages of
+`GET /api/v1/sites/{id}/inspections` with **Load N more**. Each inspection
+lists its well statuses and findings; corrective actions show their due date
+in bold. Result codes are shown raw, with a reading marked "unconfirmed"
+(`RESULT_CODE_LABELS` in `src/ui/format.js`) until ECMC confirms the code
+list; colors stay neutral on purpose. The history covers the full ECMC extract,
+while the model's inspection inputs use the November 8, 2026 cutoff, and the
+page says so.
+
+## Operator page (`#/admin`)
+
+The header shows "Data as of {gis_as_of} · {snapshot_id}" and an **Operator
+sign-in** link (it reads **Admin (name)** once signed in). The page:
+
+1. Signs in with `POST /api/v1/admin/login`, showing the API's message on 401
+   (wrong password) and 429 (too many attempts). "Signed in as X · expires
+   HH:MM" and **Sign out** (`POST /admin/logout`) follow.
+2. Shows the active snapshot, GIS date, site count and comparison snapshot.
+3. Uploads `OWP_SHP.ZIP` and `WELLS_SHP.ZIP` with their GIS as-of date through
+   `uploadSources`. Inspections are carried forward from the last extract, so
+   there are no inspection fields.
+4. Follows the job: Validating files → Building features → Scoring sites →
+   Publishing. On success it shows the new, removed, changed and needs-review
+   counts, links to `#/queue?filter=changed` and reloads the export. A failed
+   job shows its message and "The active data is unchanged". Uploading files
+   that are already published says "These files match the data already
+   published". 409 (another import running) and 413 (too large) show the
+   API's message.
+5. **Restore baseline** asks for confirmation, then republishes the November
+   snapshot as a job.
+
+To try it against the real API, create an operator and start the server (the
+password file belongs outside the repository):
+
+```bash
+uv run --locked python scripts/serve_api.py --add-operator ~/amlp-operators.json --user admin1
+uv run --locked python scripts/serve_api.py --port 8000 --operator-credentials ~/amlp-operators.json --allow-origin http://localhost:8765
+```
+
+Then open <http://localhost:8765/?api=live&apiBase=http://localhost:8000#/admin>.
 
 ## Colorado snapshot
 

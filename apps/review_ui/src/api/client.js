@@ -38,12 +38,13 @@ function checkInteger(value, name, min, max) {
  * @param {string} [options.baseUrl] Origin or prefix for the service. Empty means same origin (relative /api/v1 URLs).
  * @param {typeof fetch} [options.fetch] Transport. Pass createMockFetch() to use mocks.
  * @param {() => (string|null)} [options.getToken] Returns the operator bearer token for admin routes.
+ * @param {() => void} [options.onUnauthorized] Called when an admin route answers 401 (token missing, expired or signed out).
  */
-export function createApiClient({ baseUrl = "", fetch: transport, getToken = () => null } = {}) {
+export function createApiClient({ baseUrl = "", fetch: transport, getToken = () => null, onUnauthorized } = {}) {
   const send = transport ?? ((...args) => globalThis.fetch(...args));
   const root = baseUrl.replace(/\/+$/, "");
 
-  async function request(path, { method = "GET", query, body, operator = false, signal } = {}) {
+  async function request(path, { method = "GET", query, body, json, operator = false, signal } = {}) {
     let url = `${root}${path}`;
     if (query) {
       const params = new URLSearchParams();
@@ -55,6 +56,10 @@ export function createApiClient({ baseUrl = "", fetch: transport, getToken = () 
     }
 
     const headers = { Accept: "application/json" };
+    if (json !== undefined) {
+      headers["Content-Type"] = "application/json";
+      body = JSON.stringify(json);
+    }
     if (operator) {
       const token = getToken();
       if (token) headers.Authorization = `Bearer ${token}`;
@@ -76,6 +81,7 @@ export function createApiClient({ baseUrl = "", fetch: transport, getToken = () 
     }
 
     if (!response.ok) {
+      if (operator && response.status === 401) onUnauthorized?.();
       const detail = payload?.error;
       if (detail?.code && detail?.message) throw new ApiError(response.status, detail.code, detail.message);
       throw new ApiError(response.status, "internal_error", "The request could not be completed.");
@@ -137,6 +143,24 @@ export function createApiClient({ baseUrl = "", fetch: transport, getToken = () 
     return payload;
   }
 
+  /**
+   * One page of a site's ECMC inspection history, newest first.
+   * @param {string} locationId
+   * @param {object} [params]
+   * @param {number} [params.limit] 1–20, default 10.
+   * @param {number} [params.offset] Default 0.
+   */
+  async function getInspections(locationId, { limit = 10, offset = 0, signal } = {}) {
+    if (!isValidLocationId(locationId)) throw invalid("Enter a Location ID of 1 to 12 digits.");
+    checkInteger(limit, "limit", 1, 20);
+    checkInteger(offset, "offset", 0, 100000);
+    const { payload } = await request(`/api/v1/sites/${encodeURIComponent(locationId)}/inspections`, {
+      query: { limit, offset },
+      signal,
+    });
+    return payload;
+  }
+
   /** Full public site summary list for maps, charts and filters. */
   async function exportSites({ signal } = {}) {
     const { payload } = await request("/api/v1/sites/export", { signal });
@@ -151,6 +175,35 @@ export function createApiClient({ baseUrl = "", fetch: transport, getToken = () 
 
   function accepted({ payload, response }) {
     return { ...payload, statusUrl: response.headers.get("Location") };
+  }
+
+  /**
+   * Operator sign-in. Resolves with { token, token_type, username, expires_at };
+   * the caller stores the token (see setOperatorSession in index.js).
+   */
+  async function login(username, password, { signal } = {}) {
+    if (typeof username !== "string" || !username.trim() || typeof password !== "string" || !password) {
+      throw invalid("Enter your username and password.");
+    }
+    const { payload } = await request("/api/v1/admin/login", { method: "POST", json: { username: username.trim(), password }, signal });
+    return payload;
+  }
+
+  /** Operator: end the current token on the server. */
+  async function logout({ signal } = {}) {
+    const { payload } = await request("/api/v1/admin/logout", { method: "POST", operator: true, signal });
+    return payload;
+  }
+
+  /** Operator: who the token belongs to and when it expires. Throws 401 when it is no longer valid. */
+  async function getSession({ signal } = {}) {
+    const { payload } = await request("/api/v1/admin/session", { operator: true, signal });
+    return payload;
+  }
+
+  /** Operator: queue a job that republishes the November baseline. */
+  async function restoreBaseline({ signal } = {}) {
+    return accepted(await request("/api/v1/admin/restore", { method: "POST", operator: true, signal }));
   }
 
   /** Operator: refresh from the server's configured ECMC sources. */
@@ -231,8 +284,13 @@ export function createApiClient({ baseUrl = "", fetch: transport, getToken = () 
     listSites,
     listAllSites,
     getPrediction,
+    getInspections,
     exportSites,
     checkHealth,
+    login,
+    logout,
+    getSession,
+    restoreBaseline,
     startRefresh,
     uploadSources,
     getJob,

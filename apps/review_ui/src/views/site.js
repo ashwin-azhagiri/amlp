@@ -5,8 +5,11 @@ import {
   categoryBadge,
   CHANGE_FIELD_LABELS,
   CHANGE_STATUS_LABELS,
+  findingKindLabel,
   formatCount,
   formatDate,
+  formatResultCode,
+  formatScore,
   formatWells,
   formatWellStatus,
   reasonTags,
@@ -14,7 +17,7 @@ import {
   siteLink,
 } from "../ui/format.js";
 import { applyFilters, CATEGORY_VALUES, readFilters, WELL_BUCKETS } from "../ui/filters.js";
-import { empty, loadInto } from "../ui/states.js";
+import { empty, errorState, loadInto } from "../ui/states.js";
 import { browseContext, setBrowseList } from "../ui/browse.js";
 import { hasNames, searchSites } from "../ui/search.js";
 
@@ -31,7 +34,7 @@ export function render({ client, getExport, params, query, container }) {
     container.append(searchForm(query.get("q") ?? locationId, null), results);
     const nav = browseNav(locationId);
     if (nav) container.insertBefore(nav, results);
-    loadInto(results, async () => detail(await client.getPrediction(locationId)), { message: `Loading site ${locationId}…` });
+    loadInto(results, async () => detail(await client.getPrediction(locationId), client), { message: `Loading site ${locationId}…` });
     return;
   }
 
@@ -175,7 +178,7 @@ function searchForm(initial, filters) {
   );
 }
 
-function detail(prediction) {
+function detail(prediction, client) {
   const { site, evidence } = prediction;
   const disagree =
     prediction.official_category && prediction.predicted_category && prediction.official_category !== prediction.predicted_category;
@@ -193,8 +196,19 @@ function detail(prediction) {
         "div",
         { class: "card official-card" },
         h("h3", {}, "Official priority"),
-        categoryBadge(prediction.official_category, "official"),
-        h("p", { class: "muted" }, prediction.official_category ? "Published by ECMC." : "ECMC has not published a priority for this site."),
+        h(
+          "p",
+          { class: "category-line" },
+          categoryBadge(prediction.official_category, "official"),
+          formatScore(site.official_score) ? h("span", { class: "score" }, ` · ${formatScore(site.official_score)}`) : null,
+        ),
+        h(
+          "p",
+          { class: "muted" },
+          prediction.official_category
+            ? `Published by ECMC${formatScore(site.official_score) ? "; a higher score means a higher priority" : ""}.`
+            : "ECMC has not published a priority for this site.",
+        ),
       ),
       h(
         "div",
@@ -236,6 +250,8 @@ function detail(prediction) {
       fact("Source record", sourceLink(evidence.source_url)),
     ),
 
+    prediction.inspection_summary !== undefined ? inspectionSection(prediction, client) : null,
+
     Array.isArray(prediction.wells) && prediction.wells.length ? wellsTable(prediction.wells) : null,
 
     prediction.changes.length ? changesTable(prediction) : null,
@@ -265,6 +281,9 @@ function changesTable(prediction) {
   const show = (value) => (value === null || value === undefined ? h("span", { class: "unknown" }, "Unknown") : String(value));
   return [
     h("h3", {}, "What changed"),
+    prediction.previous_snapshot_id
+      ? h("p", { class: "muted" }, "Compared with ", h("code", {}, prediction.previous_snapshot_id), ".")
+      : null,
     h(
       "table",
       { class: "data-table" },
@@ -371,4 +390,112 @@ function wellsTable(wells) {
     ),
     h("p", { class: "muted" }, "Operator is the operator of record in the ECMC well file, usually the former operator for orphaned wells. Not recorded means the file says UNKNOWN or has none."),
   ];
+}
+
+// ECMC inspection history for the site: a summary from the prediction, then
+// pages of inspections from GET /sites/{id}/inspections, newest first.
+const INSPECTION_PAGE_SIZE = 10;
+
+function inspectionSection(prediction, client) {
+  const summary = prediction.inspection_summary;
+  const locationId = prediction.site.location_id;
+  const heading = h("h3", { id: "inspections" }, "Inspection history");
+  const cutoff = h(
+    "p",
+    { class: "muted" },
+    "Inspection history covers the full ECMC extract; the model's inspection inputs use an earlier cutoff, so counts can differ from Last inspection above.",
+  );
+  if (!summary || summary.inspection_count === 0) {
+    return [heading, empty(summary ? "ECMC has no inspections on record for this site." : "Inspection history is not available from this data source."), summary ? cutoff : null];
+  }
+
+  const chips = Object.entries(summary.finding_counts ?? {})
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .map(([kind, count]) => h("span", { class: "tag finding-chip" }, `${findingKindLabel(kind)} ${count}`));
+  const facts = h(
+    "dl",
+    { class: "facts" },
+    fact("Inspections", `${summary.inspection_count}`),
+    fact("First", formatDate(summary.first_inspection_date)),
+    fact("Most recent", formatDate(summary.last_inspection_date)),
+    fact("Findings by kind", chips.length ? h("span", { class: "chip-list" }, chips) : h("span", { class: "muted" }, "None recorded")),
+  );
+
+  const list = h("ol", { class: "inspection-list" });
+  const status = h("p", { class: "summary", "aria-live": "polite" });
+  const more = h("div", { class: "more-row" });
+  let nextOffset = 0;
+  let total = summary.inspection_count;
+
+  async function loadPage() {
+    more.replaceChildren(h("span", { class: "muted" }, "Loading inspections…"));
+    try {
+      const page = await client.getInspections(locationId, { limit: INSPECTION_PAGE_SIZE, offset: nextOffset });
+      total = page.total;
+      list.append(...page.items.map(inspectionItem));
+      nextOffset = page.next_offset;
+      status.textContent = `Showing ${list.children.length} of ${total} inspection${total === 1 ? "" : "s"}, newest first`;
+      more.replaceChildren(
+        nextOffset !== null
+          ? h("button", { type: "button", class: "secondary", onClick: loadPage }, `Load ${Math.min(INSPECTION_PAGE_SIZE, total - nextOffset)} more`)
+          : "",
+      );
+    } catch (error) {
+      more.replaceChildren(errorState(error, { onRetry: loadPage }));
+    }
+  }
+  loadPage();
+  return [heading, facts, cutoff, status, list, more];
+}
+
+function inspectionItem(inspection) {
+  return h(
+    "li",
+    { class: "inspection" },
+    h(
+      "div",
+      { class: "inspection-head" },
+      h("strong", {}, formatDate(inspection.inspection_date)),
+      h("span", { class: "muted" }, " · document ", h("code", {}, inspection.document_number)),
+      inspection.well_statuses.length
+        ? h(
+            "span",
+            { class: "well-statuses" },
+            inspection.well_statuses.map((w) =>
+              h("span", { class: "tag", title: `Well ${w.well_api}: ${w.status ? formatWellStatus(w.status) : "no status"}` }, `${w.well_api} ${w.status ?? "—"}`),
+            ),
+          )
+        : null,
+    ),
+    inspection.findings.length
+      ? h("ul", { class: "findings" }, inspection.findings.map(findingItem))
+      : h("p", { class: "muted" }, "No findings recorded."),
+  );
+}
+
+function findingItem(finding) {
+  return h(
+    "li",
+    { class: "finding" },
+    h("span", { class: "finding-kind" }, findingKindLabel(finding.kind)),
+    finding.item ? h("span", {}, ` · ${finding.item}`) : null,
+    finding.well_api ? h("span", { class: "muted" }, " · well ", h("code", {}, finding.well_api)) : null,
+    finding.result_code ? [" · ", formatResultCode(finding.result_code)] : null,
+    finding.amount !== null && finding.amount !== undefined ? h("span", {}, ` · amount ${finding.amount}`) : null,
+    finding.comment ? h("p", { class: "finding-comment" }, finding.comment) : null,
+    finding.corrective_action || finding.due_date
+      ? h(
+          "p",
+          { class: "corrective" },
+          h("strong", {}, "Corrective action"),
+          finding.due_date ? h("span", { class: "due" }, ` due ${formatDateText(finding.due_date)}`) : null,
+          finding.corrective_action ? `: ${finding.corrective_action}` : null,
+        )
+      : null,
+  );
+}
+
+function formatDateText(value) {
+  const formatted = formatDate(value);
+  return typeof formatted === "string" ? formatted : value;
 }

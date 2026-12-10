@@ -178,11 +178,110 @@ test("live mode uses relative /api/v1 URLs and a configured base", async () => {
   ]);
 });
 
+// Inspections ----------------------------------------------------------------
+
+test("first inspection page matches the OpenAPI example", async () => {
+  const page = await mockClient().getInspections("312749", { limit: 2 });
+  equal(page, fixtures.inspections);
+});
+
+test("inspection pages follow next_offset to the end", async () => {
+  const client = mockClient();
+  const seen = [];
+  let offset = 0;
+  let total = null;
+  while (offset !== null) {
+    const page = await client.getInspections("312749", { limit: 7, offset });
+    total = page.total;
+    seen.push(...page.items.map((item) => item.document_number));
+    offset = page.next_offset;
+  }
+  equal(seen.length, total);
+  equal(new Set(seen).size, total, "pages overlap");
+});
+
+test("inspection requests are checked and unknown sites are 404", async () => {
+  const client = mockClient();
+  await rejects(client.getInspections("159818", { limit: 21 }), "invalid_request", 400);
+  await rejects(client.getInspections("abc"), "invalid_request", 400);
+  await rejects(client.getInspections("999999999"), "site_not_found", 404);
+});
+
+test("prediction carries the inspection summary and official score; inspections agree with it", async () => {
+  const prediction = await mockClient().getPrediction("159818");
+  equal(prediction.site.official_score, 53);
+  const summary = prediction.inspection_summary;
+  const page = await mockClient().getInspections("159818");
+  equal(page.total, summary.inspection_count);
+  equal(page.items[0].inspection_date, summary.last_inspection_date);
+  equal(page.items.at(-1).inspection_date, summary.first_inspection_date);
+});
+
+test("a site without inspection data has an empty history", async () => {
+  const page = await mockClient().getInspections("900001");
+  equal(page, { location_id: "900001", snapshot_id: fixtures.export.snapshot_id, total: 0, items: [], next_offset: null });
+});
+
 // Operator jobs ---------------------------------------------------------------
 
 test("admin routes need an operator token", async () => {
   await rejects(mockClient().startRefresh(), "authentication_required", 401);
-  await rejects(mockClient({}, "wrong").startRefresh(), "operator_required", 403);
+  await rejects(mockClient({}, "wrong").startRefresh(), "authentication_required", 401);
+  // A viewer's Basic credentials on an admin route are refused with 403.
+  const response = await createMockFetch()("/api/v1/admin/session", { headers: { Authorization: "Basic dmlld2VyOng=" } });
+  equal(response.status, 403);
+  equal((await response.json()).error.code, "operator_required");
+});
+
+test("operator sign-in: wrong password, throttle, session and sign-out", async () => {
+  let token = null;
+  const transport = createMockFetch();
+  let unauthorized = 0;
+  const client = createApiClient({ fetch: transport, getToken: () => token, onUnauthorized: () => { unauthorized += 1; } });
+
+  await rejects(client.login("", ""), "invalid_request", 400);
+  const wrong = await rejects(client.login("demo", "nope"), "authentication_required", 401);
+  equal(wrong.message, "Wrong username or password.");
+  equal(unauthorized, 0, "a failed sign-in is not an expired session");
+
+  const signedIn = await client.login("demo", "demo-password");
+  equal(signedIn.token_type, "Bearer");
+  equal(signedIn.username, "demo");
+  assert(signedIn.expires_at > Date.now() / 1000, "token already expired");
+  token = signedIn.token;
+
+  const session = await client.getSession();
+  equal(session, { username: "demo", role: "operator", expires_at: signedIn.expires_at });
+  equal(await client.logout(), { status: "signed_out" });
+  await rejects(client.getSession(), "authentication_required", 401);
+  equal(unauthorized, 1, "401 on an admin route calls onUnauthorized");
+
+  const throttled = mockClient();
+  for (let i = 0; i < 5; i += 1) await rejects(throttled.login("demo", "wrong"), "authentication_required", 401);
+  await rejects(throttled.login("demo", "demo-password"), "too_many_attempts", 429);
+});
+
+test("login sends JSON with a Content-Type header", async () => {
+  let seen = null;
+  const capture = async (url, init) => {
+    seen = { url, method: init.method, type: init.headers["Content-Type"], body: JSON.parse(init.body) };
+    return new Response(JSON.stringify(fixtures.login), { status: 200 });
+  };
+  equal(await createApiClient({ fetch: capture }).login(" admin1 ", "pw"), fixtures.login);
+  equal(seen, { url: "/api/v1/admin/login", method: "POST", type: "application/json", body: { username: "admin1", password: "pw" } });
+});
+
+test("restore runs as a job, has no counts, and returns to the baseline snapshot", async () => {
+  const client = mockClient({}, "mock-operator");
+  await client.pollJob((await client.startRefresh()).job_id, { intervalMs: 0 });
+  equal((await client.exportSites()).snapshot_id, fixtures.predictions.ranked_changed.snapshot_id);
+  const accepted = await client.restoreBaseline();
+  equal(accepted.statusUrl, `/api/v1/admin/jobs/${accepted.job_id}`);
+  const job = await client.pollJob(accepted.job_id, { intervalMs: 0 });
+  equal(job.status, "succeeded");
+  equal(job.counts, null);
+  equal(job.snapshot_id, fixtures.export.snapshot_id);
+  equal((await client.exportSites()).snapshot_id, fixtures.export.snapshot_id);
 });
 
 test("refresh runs queued → running stages → succeeded and publishes a new snapshot", async () => {

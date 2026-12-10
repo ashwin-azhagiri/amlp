@@ -94,3 +94,63 @@ export function formatWellStatus(code, date) {
 export function formatLatLong(latitude, longitude) {
   return `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
 }
+
+/** "Medium · score 45" style suffix; null when ECMC published no score. */
+export function formatScore(score) {
+  return score === null || score === undefined ? null : `score ${score}`;
+}
+
+// Inspection record kinds in the ECMC inspection extract (record_kind).
+export const FINDING_KIND_LABELS = {
+  locations: "Location",
+  correctiveactions: "Corrective action",
+  stormwaters: "Stormwater",
+  reclamations: "Reclamation",
+  tankberms: "Tank berm",
+  productioncomments: "Production comment",
+  wellidles: "Idle well",
+  bradenheads: "Bradenhead",
+  uics: "Underground injection",
+  pits: "Pit",
+  spills: "Spill",
+  environmental: "Environmental",
+  workovercomments: "Workover comment",
+  cements: "Cement",
+  complaints: "Complaint",
+  welldrills: "Well drilling",
+  wastemanagement: "Waste management",
+  stimulations: "Stimulation",
+};
+
+export function findingKindLabel(kind) {
+  return FINDING_KIND_LABELS[kind] ?? kind;
+}
+
+// UNCONFIRMED reading of inspection result codes. ECMC has not published a
+// code list for the extract; these are inferred from how the codes are used,
+// so the page always shows the raw code next to the reading and keeps colors
+// neutral (no pass/fail styling). Correct this table once ECMC confirms.
+export const RESULT_CODE_LABELS = {
+  S: "satisfactory (unconfirmed)",
+  U: "unsatisfactory (unconfirmed)",
+  V: "violation (unconfirmed)",
+  Y: "leak found (unconfirmed)",
+  N: "no leak found (unconfirmed)",
+  SC: "unconfirmed meaning",
+  ADEQUATE: "adequate",
+  INADEQUATE: "inadequate",
+};
+
+export function formatResultCode(code) {
+  if (!code) return null;
+  const reading = RESULT_CODE_LABELS[code.toUpperCase()];
+  return h("span", { class: "result-code", title: reading ? `Result code ${code}: ${reading}` : `Result code ${code}` }, h("code", {}, code), reading ? ` ${reading}` : null);
+}
+
+/** Unix seconds → local "HH:MM" (today) or date and time. */
+export function formatExpiry(seconds) {
+  const date = new Date(seconds * 1000);
+  const sameDay = date.toDateString() === new Date().toDateString();
+  const time = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  return sameDay ? time : `${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })} ${time}`;
+}

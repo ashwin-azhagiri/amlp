@@ -20,6 +20,11 @@ const FIXTURE_JOB_IDS = {
 
 const clone = (value) => structuredClone(value);
 
+// Demo operator account the mock accepts on POST /admin/login. Mock only.
+export const MOCK_OPERATOR = { username: "demo", password: "demo-password" };
+const LOGIN_FAILURE_LIMIT = 5;
+const TOKEN_TTL_SECONDS = 3600;
+
 // Mock-only sites for cases the contract examples do not cover. IDs in the
 // 9000xx range are synthetic and do not exist in the ECMC inventory.
 export const SYNTHETIC_SITES = {
@@ -93,15 +98,56 @@ const SCENARIOS = {
  */
 function coloradoSnapshot(dataset) {
   const { items, ...meta } = dataset.export;
-  return buildSnapshot(meta, items, {}, dataset.evidence, dataset.wells);
+  return buildSnapshot(meta, items, {}, dataset.evidence, dataset.wells, dataset.inspection_summaries);
 }
 
-function buildSnapshot(meta, items, predictions, evidence = {}, wells = null) {
+function buildSnapshot(meta, items, predictions, evidence = {}, wells = null, inspectionSummaries = null) {
   const byId = new Map(items.map((site) => [site.location_id, site]));
-  return { meta, items, byId, predictions, evidence, wells };
+  return { meta, items, byId, predictions, evidence, wells, inspectionSummaries };
 }
 
 const UNKNOWN_EVIDENCE = { last_inspection_date: null, inspection_count_3y: null, source_url: null };
+
+// The OpenAPI inspection page shows the first two of 20 inspections. The mock
+// keeps those two and fills the rest with older visits that have no findings,
+// so paging (next_offset) can be exercised.
+function exampleInspections() {
+  const example = fixtures.inspections;
+  const items = clone(example.items);
+  const statuses = items[items.length - 1]?.well_statuses ?? [];
+  for (let i = items.length; i < example.total; i += 1) {
+    const year = 2024 - Math.ceil((i - 1) / 2);
+    const month = i % 2 ? "03" : "09";
+    items.push({ document_number: `mock-${example.location_id}-${i}`, inspection_date: `${year}-${month}-14`, well_statuses: clone(statuses), findings: [] });
+  }
+  return items;
+}
+
+// Inspections for a site the contract examples do not list, built from its
+// summary so the count and date range agree with the prediction.
+function inspectionsFromSummary(locationId, summary) {
+  if (!summary || !summary.inspection_count) return [];
+  const count = summary.inspection_count;
+  const last = Date.parse(`${summary.last_inspection_date}T00:00:00Z`);
+  const first = Date.parse(`${summary.first_inspection_date}T00:00:00Z`);
+  const findings = Object.entries(summary.finding_counts ?? {}).flatMap(([kind, n]) =>
+    Array.from({ length: n }, () => ({ kind, item: null, result_code: null, comment: null, corrective_action: null, due_date: null, amount: null, well_api: null })),
+  );
+  return Array.from({ length: count }, (_, i) => {
+    const time = count === 1 ? last : last - ((last - first) * i) / (count - 1);
+    return {
+      document_number: `mock-${locationId}-${i}`,
+      inspection_date: new Date(time).toISOString().slice(0, 10),
+      well_statuses: [],
+      findings: i === 0 ? findings : [],
+    };
+  });
+}
+
+function inspectionList(snapshot, site) {
+  if (site.location_id === fixtures.inspections.location_id) return exampleInspections();
+  return inspectionsFromSummary(site.location_id, predictionFor(snapshot, site).inspection_summary);
+}
 
 function predictionFor(snapshot, site) {
   if (snapshot.predictions[site.location_id]) return snapshot.predictions[site.location_id];
@@ -113,6 +159,7 @@ function predictionFor(snapshot, site) {
     predicted_category: site.predicted_category,
     official_category: site.official_category,
     evidence: snapshot.evidence[site.location_id] ?? UNKNOWN_EVIDENCE,
+    inspection_summary: snapshot.inspectionSummaries?.[site.location_id] ?? null,
     wells: snapshot.wells?.[site.location_id] ?? [],
     changes: [],
     previous_snapshot_id: snapshot.meta.previous_snapshot_id,
@@ -174,6 +221,13 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
 
   const jobs = new Map();
   let jobCounter = 0;
+  let signedIn = null; // { username, expires_at } while the demo token is valid
+  let loginFailures = 0;
+  // Snapshot the mock returns to on POST /admin/restore.
+  let baselineSnapshot = snapshot;
+  ready = ready.then(() => {
+    baselineSnapshot = snapshot;
+  });
 
   function activeJob() {
     for (const job of jobs.values()) if (!job.done) return job;
@@ -181,6 +235,12 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
   }
 
   function jobView(job) {
+    if (job.kind === "restore" && job.polls > 2) {
+      return { job_id: job.id, status: "succeeded", stage: "publishing", snapshot_id: baselineSnapshot.meta.snapshot_id, counts: null, error: null };
+    }
+    if (job.kind === "restore" && job.polls > 0) {
+      return { job_id: job.id, status: "running", stage: "publishing", snapshot_id: null, counts: null, error: null };
+    }
     if (job.outcome === "failed" && job.polls >= 2) {
       return { ...clone(fixtures.jobs.failed), job_id: job.id };
     }
@@ -204,11 +264,35 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
     return json(202, { ...clone(fixtures.importAccepted), job_id: job.id }, { Location: location });
   }
 
+  // Like the server: no token, or a wrong, expired or signed-out one, is 401;
+  // other credentials (a viewer's Basic sign-in) are 403.
   function requireOperator(init) {
     const header = new Headers(init?.headers).get("Authorization");
     if (!header) return error(401, "authentication_required");
-    if (header !== `Bearer ${operatorToken}`) return error(403, "operator_required");
+    if (!header.startsWith("Bearer ")) return error(403, "operator_required");
+    if (signedIn && signedIn.expires_at * 1000 <= Date.now()) signedIn = false;
+    if (header !== `Bearer ${operatorToken}` || signedIn === false) return error(401, "authentication_required");
     return null;
+  }
+
+  function login(init) {
+    let body = null;
+    try {
+      body = JSON.parse(init?.body ?? "");
+    } catch {
+      body = null;
+    }
+    if (!body || typeof body.username !== "string" || typeof body.password !== "string") {
+      return error(400, "invalid_request", "Send a JSON object with username and password.");
+    }
+    if (loginFailures >= LOGIN_FAILURE_LIMIT) return error(429, "too_many_attempts");
+    if (body.username !== MOCK_OPERATOR.username || body.password !== MOCK_OPERATOR.password) {
+      loginFailures += 1;
+      return error(401, "authentication_required", "Wrong username or password.");
+    }
+    loginFailures = 0;
+    signedIn = { username: body.username, expires_at: Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS };
+    return json(200, { token: operatorToken, token_type: "Bearer", ...signedIn });
   }
 
   function validateUpload(form) {
@@ -285,9 +369,38 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
       return json(200, clone(predictionFor(snapshot, site)));
     }
 
+    const inspections = apiPath.match(/^\/sites\/([^/]+)\/inspections$/);
+    if (inspections && method === "GET") {
+      const id = decodeURIComponent(inspections[1]);
+      const limit = parseInteger(url.searchParams.get("limit"), 10, 1, 20);
+      const offset = parseInteger(url.searchParams.get("offset"), 0, 0, 100000);
+      if (!LOCATION_ID.test(id) || Number.isNaN(limit) || Number.isNaN(offset)) return error(400, "invalid_request");
+      const site = snapshot.byId.get(id);
+      if (!site) return error(404, "site_not_found", `Location ID ${id} is outside this snapshot.`);
+      const all = inspectionList(snapshot, site);
+      return json(200, {
+        location_id: id,
+        snapshot_id: snapshot.meta.snapshot_id,
+        total: all.length,
+        items: clone(all.slice(offset, offset + limit)),
+        next_offset: offset + limit < all.length ? offset + limit : null,
+      });
+    }
+
+    if (apiPath === "/admin/login" && method === "POST") return login(init);
+
     if (apiPath.startsWith("/admin/")) {
       const denied = requireOperator(init);
       if (denied) return denied;
+
+      if (apiPath === "/admin/session" && method === "GET") {
+        return json(200, { username: signedIn?.username ?? fixtures.session.username, role: "operator", expires_at: signedIn?.expires_at ?? fixtures.session.expires_at });
+      }
+      if (apiPath === "/admin/logout" && method === "POST") {
+        signedIn = false;
+        return json(200, { status: "signed_out" });
+      }
+      if (apiPath === "/admin/restore" && method === "POST") return startJob("restore", "succeeded");
 
       if (apiPath === "/admin/refresh" && method === "POST") return startJob("refresh", "succeeded");
 
@@ -310,7 +423,8 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
           // Publishing switches readers to the refreshed snapshot; a failed
           // import leaves the active snapshot in place.
           // The Colorado data has no refreshed version yet, so it stays as is.
-          if (!job.done && view.status === "succeeded" && scenario !== "colorado") snapshot = SCENARIOS.refreshed();
+          if (!job.done && view.status === "succeeded" && job.kind === "restore") snapshot = baselineSnapshot;
+          else if (!job.done && view.status === "succeeded" && scenario !== "colorado") snapshot = SCENARIOS.refreshed();
           job.done = true;
         }
         return json(200, view);

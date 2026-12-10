@@ -16,6 +16,12 @@ const ERROR_TITLES = {
   service_unavailable: "Service unavailable",
   network_error: "Can't reach the service",
   snapshot_changed: "Data was updated",
+  authentication_required: "Sign-in needed",
+  operator_required: "Operator account needed",
+  too_many_attempts: "Too many attempts",
+  import_in_progress: "An import is already running",
+  upload_too_large: "Upload too large",
+  job_not_found: "Job not found",
 };
 
 /** Show the API's message to people; branch only on error.code. */

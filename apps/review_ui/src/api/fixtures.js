@@ -5,7 +5,7 @@ export default {
     "authentication_required": {
       "error": {
         "code": "authentication_required",
-        "message": "Sign in with an operator account."
+        "message": "Wrong username or password."
       }
     },
     "import_in_progress": {
@@ -50,6 +50,12 @@ export default {
         "message": "Location ID 9999999999 is outside this snapshot."
       }
     },
+    "too_many_attempts": {
+      "error": {
+        "code": "too_many_attempts",
+        "message": "Too many failed sign-ins. Wait a few minutes and try again."
+      }
+    },
     "upload_too_large": {
       "error": {
         "code": "upload_too_large",
@@ -70,6 +76,7 @@ export default {
         "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
+        "official_score": 53,
         "predicted_category": "Medium",
         "remaining_wells": 0,
         "review_reasons": [],
@@ -88,6 +95,7 @@ export default {
         "county": "Moffat",
         "location_id": "312749",
         "official_category": null,
+        "official_score": null,
         "predicted_category": "Medium",
         "remaining_wells": 1,
         "review_reasons": [
@@ -110,6 +118,67 @@ export default {
   "importAccepted": {
     "job_id": "import-example",
     "status": "queued"
+  },
+  "inspections": {
+    "items": [
+      {
+        "document_number": "694500805",
+        "findings": [
+          {
+            "amount": null,
+            "comment": "Oily soil at wellhead.",
+            "corrective_action": "remove oil soil and delineate to TAble 915-1.",
+            "due_date": "2025-10-07",
+            "item": "ILES DOME UNIT 25",
+            "kind": "correctiveactions",
+            "result_code": null,
+            "well_api": null
+          },
+          {
+            "amount": null,
+            "comment": "Oily soil at wellhead.",
+            "corrective_action": "remove oil soil and delineate to TAble 915-1.",
+            "due_date": "2025-10-07",
+            "item": "ILES DOME UNIT-64N92W 27NENW",
+            "kind": "correctiveactions",
+            "result_code": null,
+            "well_api": null
+          },
+          {
+            "amount": null,
+            "comment": null,
+            "corrective_action": "remove oil soil and delineate to TAble 915-1.",
+            "due_date": "2025-10-07",
+            "item": "PW/CO",
+            "kind": "spills",
+            "result_code": null,
+            "well_api": null
+          }
+        ],
+        "inspection_date": "2025-08-26",
+        "well_statuses": [
+          {
+            "status": "EI",
+            "well_api": "05-081-05086"
+          }
+        ]
+      },
+      {
+        "document_number": "694500721",
+        "findings": [],
+        "inspection_date": "2024-09-05",
+        "well_statuses": [
+          {
+            "status": "EI",
+            "well_api": "05-081-05086"
+          }
+        ]
+      }
+    ],
+    "location_id": "312749",
+    "next_offset": 2,
+    "snapshot_id": "gis_2026_11_08",
+    "total": 20
   },
   "jobs": {
     "failed": {
@@ -145,6 +214,12 @@ export default {
       "status": "running"
     }
   },
+  "login": {
+    "expires_at": 1796863945,
+    "token": "eyJzdWIiOiJhZG1pbjEi....signature",
+    "token_type": "Bearer",
+    "username": "admin1"
+  },
   "predictions": {
     "ranked": {
       "changes": [],
@@ -152,6 +227,15 @@ export default {
         "inspection_count_3y": 0,
         "last_inspection_date": "2020-03-10",
         "source_url": null
+      },
+      "inspection_summary": {
+        "finding_counts": {
+          "workovercomments": 1
+        },
+        "first_inspection_date": "2015-04-18",
+        "inspection_count": 2,
+        "last_inspection_date": "2020-03-10",
+        "result_counts": {}
       },
       "model_version": "latest_v1-random-forest",
       "official_category": "Medium",
@@ -166,6 +250,7 @@ export default {
         "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
+        "official_score": 53,
         "predicted_category": "Medium",
         "remaining_wells": 0,
         "review_reasons": [],
@@ -198,6 +283,15 @@ export default {
         "last_inspection_date": "2026-11-30",
         "source_url": null
       },
+      "inspection_summary": {
+        "finding_counts": {
+          "workovercomments": 1
+        },
+        "first_inspection_date": "2015-04-18",
+        "inspection_count": 2,
+        "last_inspection_date": "2020-03-10",
+        "result_counts": {}
+      },
       "model_version": "latest_v1-random-forest",
       "official_category": "Medium",
       "predicted_category": "Medium",
@@ -211,6 +305,7 @@ export default {
         "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
+        "official_score": 53,
         "predicted_category": "Medium",
         "remaining_wells": 0,
         "review_reasons": [
@@ -239,6 +334,24 @@ export default {
         "last_inspection_date": "2025-08-26",
         "source_url": null
       },
+      "inspection_summary": {
+        "finding_counts": {
+          "correctiveactions": 34,
+          "locations": 26,
+          "productioncomments": 8,
+          "spills": 5,
+          "wellidles": 1
+        },
+        "first_inspection_date": "2013-11-15",
+        "inspection_count": 20,
+        "last_inspection_date": "2025-08-26",
+        "result_counts": {
+          "N": 10,
+          "S": 7,
+          "U": 5,
+          "V": 1
+        }
+      },
       "model_version": "latest_v1-random-forest",
       "official_category": null,
       "predicted_category": "Medium",
@@ -252,6 +365,7 @@ export default {
         "county": "Moffat",
         "location_id": "312749",
         "official_category": null,
+        "official_score": null,
         "predicted_category": "Medium",
         "remaining_wells": 1,
         "review_reasons": [
@@ -274,6 +388,11 @@ export default {
       ]
     }
   },
+  "session": {
+    "expires_at": 1796863945,
+    "role": "operator",
+    "username": "admin1"
+  },
   "sitePage": {
     "items": [
       {
@@ -285,6 +404,7 @@ export default {
         "county": "Rio Blanco",
         "location_id": "159818",
         "official_category": "Medium",
+        "official_score": 53,
         "predicted_category": "Medium",
         "remaining_wells": 0,
         "review_reasons": [],

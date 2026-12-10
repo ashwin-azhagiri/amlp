@@ -10,6 +10,8 @@ import * as queue from "../src/views/queue.js";
 import * as charts from "../src/views/charts.js";
 import * as map from "../src/views/map.js";
 import * as site from "../src/views/site.js";
+import * as admin from "../src/views/admin.js";
+import { getOperatorToken, setOperatorSession } from "../src/api/index.js";
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
@@ -181,6 +183,137 @@ test("site: a generic attributes list renders as extra Site record rows", async 
 });
 
 // Search by ID, site name or well API -----------------------------------------
+
+test("site: official score, inspection summary and Load more through the history", async () => {
+  const ranked = page(site, "/sites/159818", ["159818"]);
+  await until(() => ranked.querySelector(".official-card .score"), "official score");
+  equal(ranked.querySelector(".official-card .score").textContent, " · score 53");
+
+  const c = page(site, "/sites/312749", ["312749"]);
+  await until(() => c.querySelectorAll(".inspection").length, "inspections");
+  const text = c.querySelector("#inspections").nextElementSibling.textContent;
+  assert(text.includes("Inspections"), text);
+  assert(c.textContent.includes("model's inspection inputs use an earlier cutoff"), "cutoff note missing");
+  equal(c.querySelectorAll(".inspection").length, 10);
+  const first = c.querySelector(".inspection");
+  assert(first.querySelector(".corrective .due")?.textContent.includes("due"), "due date not shown");
+  assert(first.textContent.includes("Corrective action") && first.textContent.includes("Spill"), first.textContent);
+  assert(first.querySelector(".well-statuses .tag")?.textContent.includes("05-081-05086"), "well status tag missing");
+  assert(!c.textContent.toLowerCase().includes("still open"), "no open/closed badges");
+  [...c.querySelectorAll(".more-row button")].find((b) => b.textContent.startsWith("Load")).click();
+  await until(() => c.querySelectorAll(".inspection").length === 20, "second page");
+  assert(!c.querySelector(".more-row button"), "Load more should disappear at the end");
+  assert(summaryText(c).includes("20 of 20"), summaryText(c));
+});
+
+test("site: a site with no inspections says so", async () => {
+  const { items } = await getExport();
+  const quiet = [];
+  for (const s of items.slice(0, 400)) {
+    const p = await client.getPrediction(s.location_id);
+    if (p.inspection_summary?.inspection_count === 0) { quiet.push(s.location_id); break; }
+  }
+  if (!quiet.length) return; // every sampled site has inspections
+  const c = page(site, `/sites/${quiet[0]}`, [quiet[0]]);
+  await until(() => c.querySelector("#inspections"), "inspection heading");
+  assert(c.textContent.includes("no inspections on record"), "empty state missing");
+});
+
+// Admin -----------------------------------------------------------------------
+
+function adminPage(scenario = "baseline") {
+  setOperatorSession(null);
+  const adminClient = createApiClient({ fetch: createMockFetch({ scenario }), getToken: getOperatorToken, onUnauthorized: () => setOperatorSession(null) });
+  let cached;
+  const state = { refreshed: 0 };
+  const getAdminExport = () => (cached ??= adminClient.exportSites());
+  history.replaceState(null, "", `${location.pathname}#/admin`);
+  const container = document.createElement("main");
+  stage.replaceChildren(container);
+  admin.render({ client: adminClient, getExport: getAdminExport, refreshData: () => { cached = null; state.refreshed += 1; }, mode: "mock", params: [], query: new URLSearchParams(), container });
+  return { c: container, state };
+}
+async function signIn(c, password) {
+  const form = c.querySelector("form.signin");
+  form.elements.username.value = "demo";
+  form.elements.password.value = password;
+  form.requestSubmit();
+}
+function chooseFiles(form) {
+  for (const [name, file] of [["owp_zip", "OWP_SHP.ZIP"], ["wells_zip", "WELLS_SHP.ZIP"]]) {
+    const dt = new DataTransfer();
+    dt.items.add(new File(["zip"], file, { type: "application/zip" }));
+    form.elements[name].files = dt.files;
+  }
+  form.elements.gis_as_of.value = "2026-12-09";
+}
+
+test("admin: wrong password shows the API message; right password signs in", async () => {
+  const { c } = adminPage();
+  await signIn(c, "wrong");
+  await until(() => c.querySelector(".state.error"), "sign-in error");
+  assert(c.textContent.includes("Wrong username or password."), c.textContent);
+  await signIn(c, "demo-password");
+  await until(() => c.querySelector(".session-bar"), "signed-in bar");
+  assert(c.querySelector(".session-bar").textContent.includes("Signed in as demo"), "username missing");
+  await until(() => c.textContent.includes("illustrative") || c.textContent.includes("Active snapshot"), "active data");
+  c.querySelector(".session-bar button").click();
+  await until(() => c.querySelector("form.signin"), "signed out");
+  setOperatorSession(null);
+});
+
+test("admin: upload runs through the steps, publishes, shows counts and reloads data", async () => {
+  const { c, state } = adminPage();
+  await signIn(c, "demo-password");
+  await until(() => c.querySelector('input[name="owp_zip"]'), "upload form");
+  assert(c.textContent.includes("Inspections are carried forward"), "carry-forward note missing");
+  const form = c.querySelector('input[name="owp_zip"]').form;
+  assert(!form.checkValidity(), "the form should refuse to submit without files");
+  chooseFiles(form);
+  form.requestSubmit();
+  await until(() => c.querySelector(".job-steps .step.active, .job-steps .step.done"), "job steps", 8000);
+  equal([...c.querySelectorAll(".job-steps .step")].map((s) => s.textContent.replace(/^[✓…✕]/, "").replace(" (in progress)", "")), ["Validating files", "Building features", "Scoring sites", "Publishing"]);
+  await until(() => c.querySelector(".count-tiles"), "published counts", 15000);
+  equal(c.querySelectorAll(".count-tile").length, 4);
+  assert(c.querySelector('a[href="#/queue?filter=changed"]'), "link to changed sites missing");
+  equal(state.refreshed, 1);
+  setOperatorSession(null);
+});
+
+test("admin: an empty archive fails and says the active data is unchanged", async () => {
+  const { c } = adminPage();
+  await signIn(c, "demo-password");
+  await until(() => c.querySelector('input[name="owp_zip"]'), "upload form");
+  const form = c.querySelector('input[name="owp_zip"]').form;
+  chooseFiles(form);
+  const dt = new DataTransfer();
+  dt.items.add(new File([], "OWP_SHP.ZIP"));
+  form.elements.owp_zip.files = dt.files;
+  form.requestSubmit();
+  await until(() => c.querySelector(".job-panel .state.error"), "failed job", 15000);
+  assert(c.querySelector(".job-panel").textContent.includes("The active data is unchanged."), "unchanged note missing");
+  setOperatorSession(null);
+});
+
+test("admin: restore asks first and runs as a job", async () => {
+  const { c } = adminPage();
+  await signIn(c, "demo-password");
+  await until(() => [...c.querySelectorAll("button")].find((b) => b.textContent === "Restore baseline"), "restore button");
+  const original = window.confirm;
+  let asked = 0;
+  window.confirm = () => { asked += 1; return asked > 1; };
+  try {
+    const button = [...c.querySelectorAll("button")].find((b) => b.textContent === "Restore baseline");
+    button.click();
+    await new Promise((r) => setTimeout(r, 50));
+    assert(!c.querySelector(".job-panel h2"), "restore started without confirmation");
+    button.click();
+    await until(() => c.querySelector(".job-panel")?.textContent.includes("Baseline restored"), "restore finished", 15000);
+  } finally {
+    window.confirm = original;
+    setOperatorSession(null);
+  }
+});
 
 test("search: Location ID, site name and well API (with or without dashes)", async () => {
   const { items } = await getExport();

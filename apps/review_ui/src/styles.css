@@ -295,3 +295,45 @@ a.button.secondary { background: var(--surface); color: var(--accent); border-co
 .map-wrap.base-none .map { background: #dfe3e7; }
 .map-find input { min-width: 20em; }
 @media (max-width: 600px) { .map-find input { min-width: 0; flex: 1; } }
+
+/* Header: active data and operator link */
+.header-meta { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 0.85rem; }
+.admin-link { color: var(--muted); }
+.admin-link.active { color: var(--accent); font-weight: 600; }
+
+/* Site detail: official score and inspection history */
+.category-line { margin: 0 0 4px; }
+.score { font-weight: 600; }
+.chip-list { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.inspection-list { list-style: none; padding: 0; margin: 8px 0; }
+.inspection { padding: 10px 12px; margin-bottom: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.inspection-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.well-statuses { margin-left: auto; }
+.findings { margin: 8px 0 0; padding-left: 18px; }
+.finding { margin: 6px 0; }
+.finding-kind { font-weight: 600; }
+.finding-comment { margin: 2px 0; }
+.corrective { margin: 4px 0 0; padding: 4px 8px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 4px; }
+.corrective .due { font-weight: 700; }
+.result-code code { padding: 0 4px; border: 1px solid var(--border); border-radius: 4px; }
+
+/* Admin page */
+.admin-card { margin-bottom: 16px; max-width: 640px; }
+.admin-card h2 { margin-top: 0; font-size: 1.1rem; }
+.admin-card .field { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.admin-card input:not([type="file"]) { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); max-width: 320px; }
+.signin { max-width: 380px; }
+.session-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; max-width: 640px; margin-bottom: 16px; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.job-panel:empty { display: none; }
+.job-panel { max-width: 640px; margin-bottom: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); }
+.job-panel h2 { margin-top: 0; font-size: 1.1rem; }
+.job-steps { list-style: none; padding: 0; margin: 8px 0; }
+.job-steps .step { display: flex; gap: 8px; align-items: center; padding: 3px 0; color: var(--muted); }
+.job-steps .step.done, .job-steps .step.active { color: var(--text); }
+.job-steps .step.active { font-weight: 600; }
+.job-steps .step.failed { color: var(--high); font-weight: 600; }
+.step-mark { display: inline-flex; justify-content: center; width: 1.4em; height: 1.4em; border-radius: 50%; border: 1px solid var(--border); font-size: 0.8rem; }
+.count-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+.count-tile { display: flex; flex-direction: column; padding: 10px; background: var(--bg); border-radius: var(--radius); }
+.count-tile strong { font-size: 1.4rem; }

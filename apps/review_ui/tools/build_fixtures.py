@@ -45,6 +45,9 @@ def build_fixtures(spec):
         "predictions": {name: example["value"] for name, example in predictions.items()},
         "jobs": {name: example["value"] for name, example in jobs.items()},
         "importAccepted": _json(responses["ImportAccepted"])["example"],
+        "inspections": _json(paths["/api/v1/sites/{location_id}/inspections"]["get"]["responses"]["200"])["example"],
+        "login": _json(paths["/api/v1/admin/login"]["post"]["responses"]["200"])["example"],
+        "session": _json(paths["/api/v1/admin/session"]["get"]["responses"]["200"])["example"],
         "errors": errors,
     }
 
