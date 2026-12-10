@@ -6,18 +6,19 @@ One page for the numbers. Each row links to the full record.
 | --- | ---: | --- | ---: | ---: |
 | Baseline forest | 8 | Random forest | 64.89% | 65.44%, on three folds |
 | 19-input classifier | 19 | Boosted trees | 72.67% | 72.04% |
-| **Current model**, `artifacts/model/` | 22 | Boosted trees | Not scored | **73.26%** |
+| **Current model**, `artifacts/model/` | 22 | Boosted trees | **75.33%** | 73.26% |
 
 - The task is predicting Colorado's official Low, Medium or High priority for
   an open orphan site. A model that always answered Medium would score 43.78%.
-- The goal was 75% accuracy. It was not reached.
+- The goal was 75% accuracy. The current model reaches 75.33% on the held-out
+  sites. Its cross-validation figure is 73.26%, and one 450-site check is
+  accurate to about two points either way, so the goal is met narrowly.
 - Held-out accuracy is measured on 450 sites that no model was trained on.
   Development cross-validation is measured inside the other 1,800 sites, by
   training on part of them and scoring on the rest, repeated over 30 splits.
-- The current model has not been scored on the held-out sites. That check is
-  kept for the final model, because every look at those sites makes them a
-  weaker test. Its held-out accuracy should be expected near the
-  cross-validation figure, as it was for the 19-input model.
+- The current model was scored on the held-out sites once, after it was
+  chosen. Those sites had already been used to report the two earlier models,
+  so this is a reused test. No choice about the current model was made from it.
 
 ## High-priority sites
 
@@ -27,8 +28,11 @@ Calling a High site Low is the worst mistake for a review queue.
 | --- | ---: | ---: |
 | Baseline forest | 61 (60.4%) | 6 |
 | 19-input classifier | 75 (74.3%) | 2 |
+| **Current model** | **80 (79.2%)** | **1** |
 
-In development cross-validation the current model finds 72.7% of High sites.
+Current model by site type: 77.66% on the 197 sites with wells remaining and
+73.52% on the 253 without. Full figures:
+`artifacts/model/holdout_evaluation.json`.
 
 ## What moved the number
 

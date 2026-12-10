@@ -1,0 +1,54 @@
+{
+  "model_version": "latest_v3",
+  "sites": 450,
+  "classes": {
+    "Low": 152,
+    "Medium": 197,
+    "High": 101
+  },
+  "accuracy": 0.7533333333333333,
+  "macro_f1": 0.7587756503886153,
+  "high_recall": 0.7920792079207921,
+  "high_to_low": 1,
+  "confusion_matrix": {
+    "order": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "rows_official_columns_predicted": [
+      [
+        120,
+        32,
+        0
+      ],
+      [
+        32,
+        139,
+        26
+      ],
+      [
+        1,
+        20,
+        80
+      ]
+    ]
+  },
+  "subgroups": {
+    "wells_remaining": {
+      "sites": 197,
+      "accuracy": 0.7766497461928934,
+      "macro_f1": 0.7455791203786214,
+      "high_recall": 0.75,
+      "high_to_low": 0
+    },
+    "no_wells_remaining": {
+      "sites": 253,
+      "accuracy": 0.7351778656126482,
+      "macro_f1": 0.7400735772501981,
+      "high_recall": 0.797752808988764,
+      "high_to_low": 1
+    }
+  },
+  "note": "These held-out sites were also used to report the two earlier models."
+}

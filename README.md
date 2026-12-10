@@ -16,10 +16,11 @@ Institute of Technology, by Samuel Malwal, Ashwin Azhagiri and Janvi Balar.
 | --- | ---: | --- |
 | Baseline random forest | 8 | 64.89% on 450 held-out sites |
 | Boosted-tree classifier | 19 | 72.67% on the same held-out sites |
-| **Current model** | 22 | 73.26% in development cross-validation, not yet scored on the held-out sites |
+| **Current model** | 22 | **75.33%** on the same held-out sites |
 
-Always answering Medium would score 43.78%. The goal was 75% and it was not
-reached. See [results](docs/RESULTS.md) for what each figure means, the
+Always answering Medium would score 43.78%. The goal was 75%. The current
+model meets it narrowly: its cross-validation figure is 73.26%, and the
+held-out sites were also used for the earlier models. See [results](docs/RESULTS.md) for what each figure means, the
 High-priority error counts and the limits.
 
 ## How it works

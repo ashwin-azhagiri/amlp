@@ -68,9 +68,8 @@ checking integration. The shared Python environment is pinned by `.python-versio
 The current model is the 22-input classifier `latest_v3`. Its file is
 `artifacts/model/model.pkl`, tracked in Git. Nobody needs to retrain it.
 It adds distance to the nearest town and surface ownership to the 19 inputs of
-`latest_v2`. In development cross-validation it scores 73.26% against 72.04%.
-It has not been scored on the held-out sites. The 19-input model's
-[held-out results](docs/CLASSIFIER_V2_RESULTS.md) are the latest tested figures.
+`latest_v2`. It scores 75.33% on the 450 held-out sites and 73.26% in
+development cross-validation. See [results](docs/RESULTS.md).
 
 `training/inference.py` is the one module the server needs. It reads the model
 inputs from the database and returns predictions.

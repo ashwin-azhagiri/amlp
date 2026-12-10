@@ -9,7 +9,9 @@ decision was made. The 19-input model's own results are in
 
 - The current model is `latest_v3`: the 19 inputs plus distance to the nearest
   town and surface ownership, 22 inputs in all. It scores 73.26% in development
-  cross-validation against 72.04% for the 19 inputs. The goal is 75%.
+  cross-validation against 72.04% for the 19 inputs. Scored once on the 450
+  held-out sites after it was chosen, it reaches 75.33%, meeting the 75% goal
+  narrowly.
 - Changing the method does not help. Regularized boosted trees tie with the
   current recipe. A score model, a forest, neural networks, an SVM and logistic
   regression all score lower.
