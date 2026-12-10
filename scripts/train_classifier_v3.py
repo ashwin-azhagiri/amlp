@@ -25,7 +25,7 @@ else:
     from train_ml import category_metrics
 
 
-def run(database='data/amlp.sqlite', out='artifacts/latest_v3'):
+def run(database='data/amlp.sqlite', out='artifacts/model'):
     out = Path(out)
     if (out / 'model.pkl').exists():
         raise ValueError('A saved model exists; preserve it and use a new output directory.')
@@ -62,7 +62,7 @@ def run(database='data/amlp.sqlite', out='artifacts/latest_v3'):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--database', default='data/amlp.sqlite')
-    p.add_argument('--output-dir', default='artifacts/latest_v3')
+    p.add_argument('--output-dir', default='artifacts/model')
     a = p.parse_args()
     with threadpool_limits(limits=1):
         result = run(a.database, a.output_dir)

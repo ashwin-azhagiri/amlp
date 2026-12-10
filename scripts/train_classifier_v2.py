@@ -61,7 +61,7 @@ def cross_validate(rows):
     return out
 
 
-def run(database='data/amlp.sqlite', out='artifacts/latest_v2', exploratory='artifacts/improvement_research/development_results.json'):
+def run(database='data/amlp.sqlite', out='artifacts/archive/latest_v2', exploratory='artifacts/improvement_research/development_results.json'):
     out = Path(out)
     if (out / 'model.pkl').exists() or (out / 'training.json').exists():
         raise ValueError('A saved model exists; preserve it and use a new output directory.')
@@ -122,7 +122,7 @@ def run(database='data/amlp.sqlite', out='artifacts/latest_v2', exploratory='art
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--database', default='data/amlp.sqlite')
-    p.add_argument('--output-dir', default='artifacts/latest_v2')
+    p.add_argument('--output-dir', default='artifacts/archive/latest_v2')
     a = p.parse_args()
     with threadpool_limits(limits=1):
         result = run(a.database, a.output_dir)

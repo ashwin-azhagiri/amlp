@@ -12,7 +12,7 @@ the derived inputs the models need. Prediction itself only reads the database.
 
 The model folder decides which inputs are used, so any saved release works:
 
-    model = load_model('artifacts/latest_v2')             # the earlier 19-input model
+    model = load_model('artifacts/archive/latest_v2')             # the earlier 19-input model
 """
 import argparse
 import hashlib
@@ -26,7 +26,7 @@ if __package__:
 else:
     import features_research_v2 as source
 
-MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'latest_v3'
+MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'model'
 
 
 def prepare(database):

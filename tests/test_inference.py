@@ -22,8 +22,8 @@ class InferenceTests(unittest.TestCase):
         self.assertTrue(all(abs(sum(r['class_probabilities_uncalibrated'].values()) - 1) < 1e-9 for r in rows))
 
     def test_earlier_release_matches_its_saved_held_out_predictions(self):
-        earlier = inference.load_model('artifacts/latest_v2')
-        with open('artifacts/latest_v2/holdout_predictions.csv') as file:
+        earlier = inference.load_model('artifacts/archive/latest_v2')
+        with open('artifacts/archive/latest_v2/holdout_predictions.csv') as file:
             saved = {r['location_id']: r['latest_v2_category'] for r in csv.DictReader(file)}
         rows = inference.predict(DATABASE, list(saved), earlier)
         self.assertEqual({r['model_version'] for r in rows}, {'latest_v2'})

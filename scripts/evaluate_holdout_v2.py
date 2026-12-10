@@ -55,7 +55,7 @@ def decide(rule, checks_passed, reproduced, new, old):
     return {'conditions': reasons, 'use_latest_v2_for_demo': all(reasons.values())}
 
 
-def run(database='data/amlp.sqlite', new_dir='artifacts/latest_v2', old_dir='artifacts/latest_v1'):
+def run(database='data/amlp.sqlite', new_dir='artifacts/archive/latest_v2', old_dir='artifacts/latest_v1'):
     new_dir, old_dir = Path(new_dir), Path(old_dir)
     target = new_dir / 'holdout_comparison.json'
     if target.exists():

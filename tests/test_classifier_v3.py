@@ -7,7 +7,7 @@ from pathlib import Path
 from scripts import features_v2 as fv
 from scripts import features_v3 as f3
 
-MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'latest_v3'
+MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'model'
 
 
 class LatestV3Tests(unittest.TestCase):

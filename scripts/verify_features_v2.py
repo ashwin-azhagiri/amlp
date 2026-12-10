@@ -126,7 +126,7 @@ def single_feature_signal(rows):
     return result, round(majority, 4)
 
 
-def verify(database='data/amlp.sqlite', output_dir='artifacts/latest_v2', baseline_dir='artifacts/latest_v1'):
+def verify(database='data/amlp.sqlite', output_dir='artifacts/archive/latest_v2', baseline_dir='artifacts/latest_v1'):
     out = Path(output_dir)
     baseline = Path(baseline_dir)
     created = fv.ensure_candidates(database)
@@ -300,7 +300,7 @@ def verify(database='data/amlp.sqlite', output_dir='artifacts/latest_v2', baseli
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--database', default='data/amlp.sqlite')
-    p.add_argument('--output-dir', default='artifacts/latest_v2')
+    p.add_argument('--output-dir', default='artifacts/archive/latest_v2')
     a = p.parse_args()
     result = verify(a.database, a.output_dir)
     for name, item in result['checks'].items():

@@ -51,7 +51,7 @@ for a High site that still has wells.
 
 ## Decision rule
 
-The rule was written to `artifacts/latest_v2/training.json` before any held-out
+The rule was written to `artifacts/archive/latest_v2/training.json` before any held-out
 label was read. All five conditions held.
 
 | Condition | Result |
@@ -69,7 +69,7 @@ or more than two additional High sites predicted Low.
 
 `scripts/verify_features_v2.py` checks the inputs before training and reads
 development categories only. Full output is in
-[feature_qa.json](../artifacts/latest_v2/feature_qa.json).
+[feature_qa.json](../artifacts/archive/latest_v2/feature_qa.json).
 
 - **Join.** One row for each of the 2,263 open sites. 1,800 development, 450
   held-out, 13 unranked.
@@ -90,7 +90,7 @@ development categories only. Full output is in
   inputs.
 
 The ordered input list, definitions and a checksum of the values are in
-[feature_contract.json](../artifacts/latest_v2/feature_contract.json).
+[feature_contract.json](../artifacts/archive/latest_v2/feature_contract.json).
 
 ## Training
 
@@ -136,12 +136,12 @@ figure is the one to quote.
 
 | File | Contents |
 | --- | --- |
-| `artifacts/latest_v2/model.pkl` | Saved classifier with its preprocessing and input list |
-| `artifacts/latest_v2/training.json` | Recipe, fold metrics, reproduction check, decision rule, model checksum |
-| `artifacts/latest_v2/holdout_comparison.json` | Full held-out metrics for both models |
-| `artifacts/latest_v2/holdout_predictions.csv` | Per-site held-out predictions for both models |
-| `artifacts/latest_v2/feature_contract.json` | Ordered inputs, definitions, lineage |
-| `artifacts/latest_v2/feature_qa.json` | Feature check results |
+| `artifacts/archive/latest_v2/model.pkl` | Saved classifier with its preprocessing and input list |
+| `artifacts/archive/latest_v2/training.json` | Recipe, fold metrics, reproduction check, decision rule, model checksum |
+| `artifacts/archive/latest_v2/holdout_comparison.json` | Full held-out metrics for both models |
+| `artifacts/archive/latest_v2/holdout_predictions.csv` | Per-site held-out predictions for both models |
+| `artifacts/archive/latest_v2/feature_contract.json` | Ordered inputs, definitions, lineage |
+| `artifacts/archive/latest_v2/feature_qa.json` | Feature check results |
 
 ## Rerun the checks
 

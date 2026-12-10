@@ -118,7 +118,7 @@ is the exception: it needs a backend source adapter.
 
 #### Model release contract
 
-Each model release folder, such as `artifacts/latest_v2/`, includes a
+Each model release folder, such as `artifacts/model/`, includes a
 `model_release.json` that extends its `feature_contract.json`.
 
 | Field | Contents |

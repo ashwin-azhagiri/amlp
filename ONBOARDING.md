@@ -66,7 +66,7 @@ checking integration. The shared Python environment is pinned by `.python-versio
 ## Run inference
 
 The current model is the 22-input classifier `latest_v3`. Its file is
-`artifacts/latest_v3/model.pkl`, tracked in Git. Nobody needs to retrain it.
+`artifacts/model/model.pkl`, tracked in Git. Nobody needs to retrain it.
 It adds distance to the nearest town and surface ownership to the 19 inputs of
 `latest_v2`. In development cross-validation it scores 73.26% against 72.04%.
 It has not been scored on the held-out sites. The 19-input model's
@@ -83,7 +83,7 @@ rows = predict("data/amlp.sqlite", model=model)         # every open site
 rows = predict("data/amlp.sqlite", ["159818"], model)   # chosen sites
 ```
 
-The model folder decides which inputs are used. `load_model("artifacts/latest_v2")`
+The model folder decides which inputs are used. `load_model("artifacts/archive/latest_v2")`
 runs the earlier 19-input model through the same `predict`, and a later release
 works the same way with no code change.
 
