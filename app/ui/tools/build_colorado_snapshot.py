@@ -30,10 +30,8 @@ Sources in the warehouse, as listed under "Application database" in API.md:
 
 import argparse
 import datetime as dt
-import hashlib
 import json
 import math
-import pickle
 import sqlite3
 import sys
 from pathlib import Path
@@ -43,28 +41,15 @@ for folder in ("app/server", "training", "data_build"):
     sys.path.insert(0, str(ROOT / folder))
 
 from serving import inspection_summary, site_scores  # noqa: E402
-from train_ml import FEATURES, matrix  # noqa: E402
+import inference  # noqa: E402
 
 DATABASE = ROOT / "data/amlp.sqlite"
-ARTIFACT_DIR = ROOT / "artifacts/latest_v1"
+ARTIFACT_DIR = ROOT / "artifacts/model"
 OUTPUT = ROOT / "app/ui/data/colorado_gis_2026_11_08.json"
 
 SNAPSHOT_ID = "gis_2026_11_08"
-MODEL_VERSION = "latest_v1-random-forest"
 CUTOFF = dt.date(2026, 11, 8)
 CATEGORIES = {"Low", "Medium", "High"}
-
-
-def load_model(artifact_dir):
-    metadata = json.loads((artifact_dir / "results.json").read_text())
-    data = (artifact_dir / "bundle.pkl").read_bytes()
-    if hashlib.sha256(data).hexdigest() != metadata["artifact_sha256"]:
-        raise ValueError("Artifact checksum mismatch")
-    # Trusted local artifact only, as in training/predict.py.
-    bundle = pickle.loads(data)
-    if bundle["features"] != FEATURES:
-        raise ValueError("Unsupported feature contract")
-    return bundle
 
 
 def site_points(db, catalog_ids):
@@ -165,8 +150,8 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
     database, artifact_dir = Path(database), Path(artifact_dir)
     if not database.exists():
         raise FileNotFoundError(f"{database} not found. Build it with the full pipeline in docs/DATA_LAYERS.md.")
-    bundle = load_model(artifact_dir)
-    version = bundle["dataset_version"]
+    model = inference.load_model(artifact_dir)
+    version = "latest_v1"
 
     with sqlite3.connect(f"file:{database}?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
@@ -189,8 +174,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
         scores = site_scores(db)
         summaries = {location_id: inspection_summary(db, location_id) for location_id in ids}
 
-    scored = [features[i] for i in ids if i in features]
-    predictions = dict(zip((row["location_id"] for row in scored), bundle["classifier"].predict(matrix(scored)))) if scored else {}
+    predictions = {r["location_id"]: r["predicted_category"] for r in inference.predict(database, model=model)}
 
     sites, evidence, wells_out = [], {}, {}
     for site in catalog:
@@ -232,7 +216,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
         "export": {
             "snapshot_id": SNAPSHOT_ID,
             "previous_snapshot_id": None,
-            "model_version": MODEL_VERSION,
+            "model_version": model["contract_version"],
             "gis_as_of": CUTOFF.isoformat(),
             "inspections_as_of": None,
             "items": sites,
@@ -246,7 +230,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--database", type=Path, default=DATABASE, help="Full research warehouse (default data/amlp.sqlite)")
-    parser.add_argument("--artifact-dir", type=Path, default=ARTIFACT_DIR, help="Saved model (default artifacts/latest_v1)")
+    parser.add_argument("--artifact-dir", type=Path, default=ARTIFACT_DIR, help="Saved model (default artifacts/model)")
     args = parser.parse_args()
     snapshot = build(args.database, args.artifact_dir)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
