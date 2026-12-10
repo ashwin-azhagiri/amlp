@@ -12,7 +12,7 @@ the derived inputs the models need. Prediction itself only reads the database.
 
 The model folder decides which inputs are used, so any saved release works:
 
-    model = load_model('artifacts/latest_v3')             # an earlier release
+    model = load_model('artifacts/latest_v2')             # the earlier 19-input model
 """
 import argparse
 import hashlib
@@ -22,13 +22,11 @@ import sqlite3
 from pathlib import Path
 
 if __package__:
-    from . import features_research_v2 as rv
-    from . import features_research_v3 as source
+    from . import features_research_v2 as source
 else:
-    import features_research_v2 as rv
-    import features_research_v3 as source
+    import features_research_v2 as source
 
-MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'latest_v4'
+MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'latest_v3'
 
 
 def prepare(database):
@@ -71,7 +69,7 @@ def predict(database, location_ids=None, model=None):
     absent = [k for k in model['features'] if rows and k not in rows[0]]
     if absent:
         raise ValueError(f'The feature code does not provide: {", ".join(absent)}')
-    X = rv.matrix(rows, model['numeric'], model['categorical'])
+    X = source.matrix(rows, model['numeric'], model['categorical'])
     categories = classifier.predict(X)
     probabilities = classifier.predict_proba(X)
     return [{'location_id': r['location_id'], 'model_version': model['contract_version'],

@@ -65,14 +65,12 @@ checking integration. The shared Python environment is pinned by `.python-versio
 
 ## Run inference
 
-The current model is the 23-input classifier `latest_v4`. Its file is
-`artifacts/latest_v4/model.pkl`, tracked in Git. Nobody needs to retrain it.
-It adds distance to the nearest town, surface ownership and years on the
-official list to the 19 inputs of `latest_v2`. In development cross-validation
-it scores 74.23% against 72.04%. It has not been scored on the held-out sites.
-The 19-input model's [held-out results](docs/CLASSIFIER_V2_RESULTS.md) are the
-latest tested figures. The [improvement research](docs/research/MODEL_IMPROVEMENT.md)
-records each round.
+The current model is the 22-input classifier `latest_v3`. Its file is
+`artifacts/latest_v3/model.pkl`, tracked in Git. Nobody needs to retrain it.
+It adds distance to the nearest town and surface ownership to the 19 inputs of
+`latest_v2`. In development cross-validation it scores 73.26% against 72.04%.
+It has not been scored on the held-out sites. The 19-input model's
+[held-out results](docs/CLASSIFIER_V2_RESULTS.md) are the latest tested figures.
 
 `scripts/inference.py` is the one module the server needs. It reads the model
 inputs from the database and returns predictions.
@@ -85,9 +83,9 @@ rows = predict("data/amlp.sqlite", model=model)         # every open site
 rows = predict("data/amlp.sqlite", ["159818"], model)   # chosen sites
 ```
 
-The model folder decides which inputs are used. `load_model("artifacts/latest_v3")`
-or `load_model("artifacts/latest_v2")` runs an earlier model through the same
-`predict`, and a later release works the same way with no code change.
+The model folder decides which inputs are used. `load_model("artifacts/latest_v2")`
+runs the earlier 19-input model through the same `predict`, and a later release
+works the same way with no code change.
 
 Each result has `location_id`, `model_version`, `predicted_category`,
 `class_probabilities_uncalibrated`, and `missing_features`. An unknown Location

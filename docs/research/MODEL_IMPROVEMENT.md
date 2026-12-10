@@ -7,10 +7,9 @@ decision was made. The 19-input model's own results are in
 
 ## Summary
 
-- The current model is `latest_v4`: the 19 inputs plus distance to the nearest
-  town, surface ownership and years on the official list, 23 inputs in all. It
-  scores 74.23% in development cross-validation against 72.04% for the 19
-  inputs. The goal is 75%.
+- The current model is `latest_v3`: the 19 inputs plus distance to the nearest
+  town and surface ownership, 22 inputs in all. It scores 73.26% in development
+  cross-validation against 72.04% for the 19 inputs. The goal is 75%.
 - Changing the method does not help. Regularized boosted trees tie with the
   current recipe. A score model, a forest, neural networks, an SVM and logistic
   regression all score lower.
@@ -18,7 +17,10 @@ decision was made. The 19-input model's own results are in
   to 2 points higher on 22 inputs than on 19.
 - Most of the factors the state scores are absent from the model. Inspection
   findings and community context were built to cover several of them, and
-  neither improved accuracy. How long a site has been on the list did.
+  neither improved accuracy.
+- An input for how long a site has been on the official list raised accuracy
+  to 74.23%. It was removed, because it works by teaching the model that new
+  sites are ranked Low.
 
 ## How results are measured
 
@@ -155,12 +157,12 @@ scores, and whether the complaint, access and community items add points. The
 state's own website refused automated access, so its annual reports were not
 read. S1 describes 2023 practice and S2 does not mention the community flag.
 
-## Round 3: inspection findings, community context, years on the list
+## Round 3: inspection findings, community context, and a removed input
 
 Script: `scripts/compare_research_v3.py`. Results:
 `artifacts/feature_research_v3/development_comparison.json`.
 
-Four blocks were built to mirror the state's factors.
+Four blocks were built to mirror the state's factors. F16 was later removed.
 
 - **F13 findings by kind.** Inspections with an unsatisfactory or violation
   item, counted for site condition, stormwater, tank berms, pits and idle
@@ -174,7 +176,7 @@ Four blocks were built to mirror the state's factors.
   floodplain share and an impaired-streams index. Files are in
   `data/raw/colorado_cdphe/di_communities_2024_11/`. 101 sites on tribal land
   in the San Juan basin fall outside the layer and stay blank.
-- **F16 years on the official list.** 2026 minus the year of the earliest
+- **F16 years on the official list (removed).** 2026 minus the year of the earliest
   held list containing the site (2019, 2021 or 2025). It reads only whether a
   site appears, never an earlier category or score. The 2020 and 2022 to 2024
   lists are not held, so the values are 0, 1, 5 and 7.
@@ -185,16 +187,15 @@ Four blocks were built to mirror the state's factors.
 | F13 findings by kind | 27 | 73.45% | +0.19 | -0.3 | 17 |
 | F14 findings summary | 27 | 72.99% | -0.27 | -0.9 | 8 |
 | F15 community context | 27 | 73.39% | +0.13 | -0.1 | 15 |
-| F16 years on the list (`latest_v4`) | 23 | 74.23% | +0.97 | 0.0 | 23 |
+| F16 years on the list (removed) | 23 | 74.23% | +0.97 | 0.0 | 23 |
 | F13 and F14 | 32 | 73.27% | +0.01 | -0.4 | 15 |
 | F15 and F16 | 28 | 74.21% | +0.94 | -0.1 | 20 |
 | All four | 38 | 74.03% | +0.77 | -0.5 | 21 |
 
 Findings:
 
-- **Years on the list is the only block that helps.** It gains 0.97 points,
-  wins on 23 of 30 splits, and cuts High sites predicted Low from 1.7 to 0.6
-  per split.
+- **Years on the list is the only block that raises accuracy.** It gains 0.97
+  points and wins on 23 of 30 splits. See below for why it was removed.
 - **Inspection findings add nothing.** This was the main hypothesis from the
   scoring-factor research and it did not hold. The state says it scores
   stormwater and surface-equipment problems, but the recorded inspection codes
@@ -202,11 +203,12 @@ Findings:
 - **Community context adds nothing.** Town distance already carries the
   location signal, and the community flag does not separate the categories.
 
-Decision: add F16 and save the 23-input model as `latest_v4`. It meets the
-keep rule. The other three blocks are not used.
+Decision: keep `latest_v3`. None of F13, F14 or F15 is used.
 
-Caveat on F16: it describes how long a site has been in the program, and the
-official category tracks it closely. On development sites:
+F16 met the keep rule, and a 23-input model was briefly saved as `latest_v4`.
+Ashwin removed both on December 9. The input describes how long a site has
+been in the program, and says nothing about the site itself. The official
+category tracks it closely. On development sites:
 
 | Years on the list | Sites | Low | Medium | High |
 | --- | ---: | ---: | ---: | ---: |
@@ -215,19 +217,19 @@ official category tracks it closely. On development sites:
 | 5, first seen in 2021 | 111 | 4% | 52% | 44% |
 | 7, first seen in 2019 | 298 | 1% | 41% | 58% |
 
-New sites are nearly always ranked Low, so the model learns that. 12 of the 13
-unranked sites are new, and `latest_v4` predicts Low for 7 of the 13, against 3
-for `latest_v3` and 1 for `latest_v2`. That matches how the state has ranked
-new sites. It also means the model leans on newness for exactly the sites the
-review queue exists to examine. Tank battery was kept out in round 1 for a
-similar reason. Whether the app should serve `latest_v4` or `latest_v3` is a
-product decision, recorded as open in the working plan.
+New sites are nearly always ranked Low, so a model given this input learns
+"new means Low". 12 of the 13 unranked sites are new, and the 23-input model
+predicted Low for 7 of the 13, against 3 for `latest_v3`. The gain came from
+program history, and it pushed the model toward Low for exactly the sites the
+review queue exists to examine. Tank battery was kept out in round 1 for the
+same reason. The feature code, the model and its training script were
+deleted. The saved round 3 results still hold the F16 rows as a record.
+
+Rule going forward: an input must describe the site or its surroundings. Its
+history in the program does not count.
 
 ## Next
 
-- **A finer first-listed year.** The coarse version gained a point. The 2018
-  to 2022 lists and the FY23 to FY25 annual reports are public PDFs keyed by
-  Location ID. Their text needs a custom parser.
 - **Public data not yet used.** All respond without a key. Spill reports with
   volumes and impact flags (`Spills.zip`, 21,542 rows). Complaint records
   (7,104 rows). Wildlife habitat, floodplain and water-supply layers, which

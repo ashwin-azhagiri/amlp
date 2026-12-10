@@ -46,13 +46,9 @@ class FindingTests(unittest.TestCase):
         self.assertTrue(all(v is None for v in outside.values()))
         self.assertTrue(all(v is None for v in r3.community_values(None, prepared).values()))
 
-    def test_years_on_list_uses_the_earliest_held_list(self):
-        self.assertEqual(r3.years_on_list([2025, 2019, 2021]), 7)
-        self.assertEqual(r3.years_on_list([2025]), 1)
-        self.assertEqual(r3.years_on_list([]), 0)
-
     def test_blocks_and_configurations(self):
-        self.assertEqual(len(r3.FEATURES), 16)
+        self.assertEqual(len(r3.FEATURES), 15)
+        self.assertNotIn('years_on_official_list', r3.FEATURES)
         self.assertEqual(set(r3.FEATURES), set(r3.DEFINITIONS))
         self.assertFalse(set(r3.FEATURES) & fv.FORBIDDEN)
         self.assertEqual(round3.CONFIGURATIONS[round3.REFERENCE], [])

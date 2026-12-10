@@ -1,4 +1,4 @@
-"""Candidate inputs `research_v3`: inspection findings, community context and time on the official list.
+"""Candidate inputs `research_v3`: inspection findings and community context.
 
 These follow the state's published scoring factors. Inspection records carry a result code per item: S satisfactory, U unsatisfactory, V violation.
 Stormwater records also carry a control-measure status: P, I inadequate, F failed. These map onto
@@ -7,8 +7,10 @@ attribution rules as the earlier candidates. A site without inspection history g
 site with history and no adverse finding gets zero.
 
 Community context comes from Colorado's disproportionately impacted community layer (CDPHE,
-November 2024), one polygon per 2020 Census block group. Time on the list uses only whether a
-site appears in the earlier official lists we hold. Earlier categories and scores are never read.
+November 2024), one polygon per 2020 Census block group.
+
+A "years on the official list" input was tried in round 3 and removed. It raised accuracy by
+teaching the model that new sites are ranked Low, which says nothing about a site itself.
 """
 import json
 import math
@@ -38,12 +40,9 @@ BLOCKS = {
                              'days_since_last_adverse_finding', 'stormwater_control_inadequate_documents'],
     'F15_community_context': ['di_flag_count', 'enviroscreen_percentile', 'block_group_population_density',
                               'floodplain_percent', 'impaired_streams_index'],
-    'F16_years_on_list': ['years_on_official_list'],
 }
 FINDING_FEATURES = BLOCKS['F13_findings_by_kind'] + BLOCKS['F14_findings_summary']
-# Earlier official lists held in the database, with the year each was published.
-EARLIER_LISTS = {'gis_2019_07_01': 2019, 'annual_2021_07_01': 2021, 'annual_2025_07_01': 2025, 'gis_2025_11_10': 2025}
-SNAPSHOT_YEAR = 2026
+
 FEATURES = [k for block in BLOCKS.values() for k in block]
 DEFINITIONS = {
     **{f'adverse_{name}_documents': f'Distinct inspections up to the cutoff with an unsatisfactory or violation {name.replace("_", " ")} item.'
@@ -58,7 +57,6 @@ DEFINITIONS = {
     'block_group_population_density': 'Block group population divided by its area in square kilometers.',
     'floodplain_percent': 'Share of that block group in a floodplain, from Colorado EnviroScreen.',
     'impaired_streams_index': 'Impaired streams and rivers indicator of that block group, from Colorado EnviroScreen.',
-    'years_on_official_list': '2026 minus the year of the earliest held official list containing the site (2019, 2021 or 2025). Zero when it first appears in 2026. Lists for 2020 and 2022 to 2024 are not held, so this is coarse.',
 }
 
 
@@ -123,24 +121,14 @@ def community_values(point, prepared):
     return values
 
 
-def years_on_list(listed_years):
-    """Years since the earliest held list containing the site. Zero when it is new in the current snapshot."""
-    return SNAPSHOT_YEAR - min(listed_years) if listed_years else 0
-
-
 def derive(db, groups):
     """All `research_v3` candidates for every open site, keyed by Location ID."""
     out = derive_findings(db)
     points = {r[0]: json.loads(r[1]).get('point') for r in db.execute(
         'SELECT location_id, provenance_json FROM ml_feature_candidates WHERE candidate_version=?', (rv.CANDIDATE_VERSION,))}
     prepared = prepare_groups(groups)
-    listed = defaultdict(list)
-    lists = ','.join(f"'{k}'" for k in EARLIER_LISTS)
-    for r in db.execute(f'SELECT location_id, snapshot_id FROM harm_site_labels WHERE snapshot_id IN ({lists})'):
-        listed[r[0]].append(EARLIER_LISTS[r[1]])
     for s in out:
         out[s].update(community_values(points.get(s), prepared))
-        out[s]['years_on_official_list'] = years_on_list(listed[s])
     return out
 
 
