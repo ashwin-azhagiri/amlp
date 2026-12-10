@@ -1,6 +1,6 @@
 """Stage a GIS refresh as an import candidate for serving (API.md "Internal import handoff").
 
-    uv run --locked python scripts/stage_gis_import.py --fresh 2026-12-09
+    uv run --locked python webapp/server/stage_gis_import.py --fresh 2026-12-09
 
 Reads the active base pair and a fresh pair under data/raw/colorado_ecmc/, validates
 them, compares their open catalogs and writes a candidate directory:

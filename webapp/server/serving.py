@@ -31,7 +31,7 @@ commands) read-only, following API.md "Application database":
 Loading checks the pipeline state, the frozen dataset and its snapshot, the saved
 model's checksum and feature contract, and that catalog, labels and feature rows
 agree. It scores every catalog site once with the saved classifier and repeats a few
-sites with scripts/predict.py on the same database as a parity smoke check. Any
+sites with training/predict.py on the same database as a parity smoke check. Any
 failure raises ReleaseError; the server then tries its fallback or reports itself
 unavailable. Reasons are logged, never sent to clients.
 """
@@ -50,6 +50,7 @@ from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training"))  # the model code
 from build_ml_dataset import CUTOFF, RECENT_START, SNAPSHOT, parse_date  # noqa: E402
 from train_ml import FEATURES, matrix  # noqa: E402
 
@@ -374,11 +375,11 @@ class Release:
             try:
                 cli = predict(self.database, self.model_dir, sid)
             except Exception as exc:  # noqa: BLE001 - any CLI failure fails the check
-                raise ReleaseError(f"smoke check could not score {sid} with scripts/predict.py: {exc!r}")
+                raise ReleaseError(f"smoke check could not score {sid} with training/predict.py: {exc!r}")
             site = self._summaries[sid]
             cli_official = (cli["official_observed"] or {}).get("priority_rank")
             if (site["predicted_category"], site["official_category"]) != (cli["predicted_category"], cli_official):
-                raise ReleaseError(f"smoke check failed for {sid}: served values differ from scripts/predict.py")
+                raise ReleaseError(f"smoke check failed for {sid}: served values differ from training/predict.py")
 
     # ------------------------------------------------------------ readiness
     def ready(self):

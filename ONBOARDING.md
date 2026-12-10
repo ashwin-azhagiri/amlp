@@ -14,7 +14,7 @@ snapshot through the API for the first integration.
 | --- | --- | --- |
 | **Janvi — frontend** | Build the queue, site details, maps, and charts. Use one API client with the same response shapes for mocks and the live server. | Render ranked and unranked sites from the OpenAPI examples and build charts from the site export. |
 | **Sam — backend** | Build the Python HTTP server and read API using the full SQLite database for site records, map coordinates, wells, inspections, and model features. | Serve site search, predictions, maps/charts export, and readiness from the November database and saved forest. |
-| **Ashwin — model** | Own feature engineering, training, evaluation, and the versioned model bundle and scoring interface. | Done: the 19-input classifier was compared with the saved forest and a 22-input model selected. The model is in `artifacts/model/` and `scripts/inference.py` runs it. |
+| **Ashwin — model** | Own feature engineering, training, evaluation, and the versioned model bundle and scoring interface. | Done: the 19-input classifier was compared with the saved forest and a 22-input model selected. The model is in `artifacts/model/` and `training/inference.py` runs it. |
 
 Branch from the shared `main`. Janvi can start with mocks while Sam connects
 the saved forest and full database to the API. Coordinate any new response
@@ -38,10 +38,10 @@ Sam and Janvi should each build the full November database for local development
 Run from the repository root on a fresh checkout.
 
 ```bash
-uv run --locked python -B scripts/build_research_db.py --phase all
-uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
-uv run --locked python -B scripts/inference.py --prepare
-uv run --locked python scripts/inference.py 159818
+uv run --locked python -B data_build/build_research_db.py --phase all
+uv run --locked python -B training/build_ml_dataset.py --output-dir artifacts/local_baseline
+uv run --locked python -B training/inference.py --prepare
+uv run --locked python training/inference.py 159818
 ```
 
 These commands create `data/amlp.sqlite` with raw, harmonized, and frozen
@@ -72,10 +72,12 @@ It adds distance to the nearest town and surface ownership to the 19 inputs of
 It has not been scored on the held-out sites. The 19-input model's
 [held-out results](docs/CLASSIFIER_V2_RESULTS.md) are the latest tested figures.
 
-`scripts/inference.py` is the one module the server needs. It reads the model
+`training/inference.py` is the one module the server needs. It reads the model
 inputs from the database and returns predictions.
 
 ```python
+import sys
+sys.path.insert(0, "training")   # from the repository root
 from inference import load_model, predict
 
 model = load_model()                                    # once, at startup
@@ -95,11 +97,11 @@ naming the `--prepare` command. Prediction only reads the database.
 From the command line:
 
 ```bash
-uv run --locked python scripts/inference.py 159818 312749   # chosen sites
-uv run --locked python scripts/inference.py                 # all 2,263 open sites
+uv run --locked python training/inference.py 159818 312749   # chosen sites
+uv run --locked python training/inference.py                 # all 2,263 open sites
 ```
 
-`scripts/predict.py` still runs the Midterm eight-input forest and stays
+`training/predict.py` still runs the Midterm eight-input forest and stays
 available as the baseline.
 
 ## Development rules

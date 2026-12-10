@@ -24,16 +24,34 @@ High-priority error counts and the limits.
 
 ## How it works
 
+The repository holds two applications and the data build they share.
+
+| Part | Folder | What it does | When it runs |
+| --- | --- | --- | --- |
+| **Data build** | `data_build/` | Turns the public source files into one SQLite database | Once per data snapshot |
+| **Training pipeline** | `training/` | Builds the model inputs, trains and evaluates models, and saves the chosen one | Offline, by the model owner |
+| **Web application** | `webapp/` | A read API and a review UI that serve predictions and site records | Live, for reviewers |
+
+The two applications meet in two places only: the database, and the saved
+model in `artifacts/model/`. Training writes the model. The web application
+reads it through `training/inference.py` and never trains.
+
 ```mermaid
 flowchart LR
-    A[Public source files] --> B[SQLite database: raw and harmonized tables]
-    B --> C[One row of inputs per site]
-    C --> D[Training and evaluation]
-    D --> E[Saved model in artifacts/model]
-    C --> F[Inference]
-    E --> F
-    F --> G[Python read API]
-    G --> H[Review UI]
+    S[Public source files] --> DB[(SQLite database)]
+    subgraph data_build
+        S
+    end
+    subgraph training
+        DB --> I[Model inputs, one row per site]
+        I --> T[Training and evaluation]
+        T --> M[artifacts/model]
+    end
+    subgraph webapp
+        DB --> API[Read API]
+        M --> API
+        API --> UI[Review UI]
+    end
 ```
 
 - **Data.** Colorado Energy and Carbon Management Commission (ECMC) site and
@@ -62,12 +80,13 @@ Dependencies are listed in `pyproject.toml` and pinned in `uv.lock`.
 ## Build the database
 
 ```bash
-uv run --locked python -B scripts/build_research_db.py --phase all
-uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
-uv run --locked python -B scripts/inference.py --prepare
+uv run --locked python -B data_build/build_research_db.py --phase all
+uv run --locked python -B training/build_ml_dataset.py --output-dir artifacts/local_baseline
+uv run --locked python -B training/inference.py --prepare
 ```
 
-This creates `data/amlp.sqlite` from the tracked source files. Allow about
+The first command is the data build. The other two add the model's tables and
+inputs. This creates `data/amlp.sqlite` from the tracked source files. Allow about
 seven minutes and 4.6 GiB. The `--prepare` step adds the inputs the current
 model needs. The database is not stored in Git, and existing database files are
 protected against overwrite. See
@@ -76,14 +95,16 @@ protected against overwrite. See
 ## Use the model
 
 ```bash
-uv run --locked python scripts/inference.py 159818 312749   # chosen sites
-uv run --locked python scripts/inference.py                 # all 2,263 open sites
+uv run --locked python training/inference.py 159818 312749   # chosen sites
+uv run --locked python training/inference.py                 # all 2,263 open sites
 ```
 
 Site `159818` returns **Medium**. Site `312749` has no official category.
 From Python:
 
 ```python
+import sys
+sys.path.insert(0, "training")   # from the repository root
 from inference import load_model, predict
 
 model = load_model()                                    # once, at startup
@@ -96,8 +117,8 @@ rows = predict("data/amlp.sqlite", ["159818"], model)   # chosen sites
 ## Run the read API
 
 ```bash
-uv run --locked python scripts/serve_api.py --allow-origin http://localhost:5173
-uv run --locked python scripts/check_api.py http://127.0.0.1:8080
+uv run --locked python webapp/server/serve_api.py --allow-origin http://localhost:5173
+uv run --locked python webapp/server/check_api.py http://127.0.0.1:8080
 ```
 
 The server reads `data/amlp.sqlite` read-only and listens on `127.0.0.1:8080`,
@@ -110,8 +131,10 @@ another port call it. `--viewer-credentials` requires sign-in. See the
 
 | Path | Contents |
 | --- | --- |
-| `scripts/` | The pipeline: database build, model inputs, training, inference, the API server and import staging |
-| `scripts/research/` | Comparison rounds and one-off analyses. They produced the results and are not needed to run the app |
+| `data_build/` | Readers for each source format, the harmonized tables and the database build command |
+| `training/` | Model inputs, training, evaluation, and `inference.py`, the entry point the web application calls |
+| `training/research/` | Comparison rounds and one-off analyses. They produced the results and are not needed to run the app |
+| `webapp/server/` | The read API server and the staging of new data imports. The review UI joins it as `webapp/ui/` when the `frontend` branch is merged |
 | `tests/` | Automated checks. Tests that need the database skip when it has not been built |
 | `data/raw/` | Source files as downloaded, by publisher: `colorado_ecmc/`, `colorado_jbc/`, `colorado_cdphe/`, `us_census/`, `usgs/` |
 | `data/interim/`, `data/processed/` | Extracted budget-briefing pages and the tables built from them |

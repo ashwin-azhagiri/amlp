@@ -1,5 +1,5 @@
 import unittest
-from scripts.train_ml import select_category_path
+from training.train_ml import select_category_path
 
 class SelectionTests(unittest.TestCase):
     def test_recall_then_severe_errors_break_macro_f1_ties(self):

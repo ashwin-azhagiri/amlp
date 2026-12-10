@@ -48,12 +48,12 @@ names or operators.
 
 | Inputs | Code |
 | --- | --- |
-| The eight Midterm inputs | `scripts/build_ml_dataset.py`, stored in the `ml_features` table |
-| The 11 added for the 19-input model | `derive()` in `scripts/features_v2.py` |
-| Town distance and surface ownership | `scripts/features_context.py` |
-| The ordered 22-input list | `scripts/features_v3.py` |
+| The eight Midterm inputs | `training/build_ml_dataset.py`, stored in the `ml_features` table |
+| The 11 added for the 19-input model | `derive()` in `training/features_v2.py` |
+| Town distance and surface ownership | `training/features_context.py` |
+| The ordered 22-input list | `training/features_v3.py` |
 
-`scripts/inference.py --prepare` computes the derived inputs for a freshly built database.
+`training/inference.py --prepare` computes the derived inputs for a freshly built database.
 
 ## Inputs that were tried and left out
 

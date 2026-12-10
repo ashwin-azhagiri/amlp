@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from scripts.research import compare_methods_round2 as r2
-from scripts import features_v2 as fv
+from training.research import compare_methods_round2 as r2
+from training import features_v2 as fv
 
 
 class FixedScores:

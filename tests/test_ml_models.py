@@ -4,7 +4,7 @@ import numpy as np
 from sklearn.base import clone
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from scripts.ml_models import ScaledSigmoidRegressor, bands, loss_gradient, sigmoid
+from training.ml_models import ScaledSigmoidRegressor, bands, loss_gradient, sigmoid
 
 
 class ModelTests(unittest.TestCase):

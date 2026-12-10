@@ -1,19 +1,19 @@
 """Read API server for the orphan site review app (API.md, docs/openapi.json).
 
 Local development:
-    uv run --locked python scripts/serve_api.py
-    uv run --locked python scripts/serve_api.py --allow-origin http://localhost:5173
+    uv run --locked python webapp/server/serve_api.py
+    uv run --locked python webapp/server/serve_api.py --allow-origin http://localhost:5173
 
 The backend reads the full application database data/amlp.sqlite (build it with
 the ONBOARDING.md commands) read-only, with the saved model in artifacts/latest_v1.
 
 One-origin demo (UI and API together, previous database/model as fallback, viewer sign-in):
-    uv run --locked python scripts/serve_api.py --host 0.0.0.0 --static path/to/ui/dist \\
+    uv run --locked python webapp/server/serve_api.py --host 0.0.0.0 --static path/to/ui/dist \\
         --fallback-database <previous amlp.sqlite> --fallback-model-dir <previous model> \\
         --viewer-credentials ~/amlp-viewers.json
 
 Create a viewer credentials file (keep it outside Git; delete it after the class window):
-    uv run --locked python scripts/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
+    uv run --locked python webapp/server/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
 
 Routes (GET/HEAD):
     /healthz                                   200 {"status":"ok"} or 503 (never needs sign-in)
@@ -53,7 +53,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from serving import Release, ReleaseError, RequestError  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATABASE = ROOT / "data/amlp.sqlite"
 DEFAULT_MODEL_DIR = ROOT / "artifacts/latest_v1"
 PREDICTION = re.compile(r"^/api/v1/sites/([^/]+)/prediction$")
@@ -309,7 +309,7 @@ def main(argv=None):
                                   viewer_credentials=args.viewer_credentials)
     address = f"http://{args.host}:{server.server_address[1]}"
     if release:
-        log.info("serving %s with %s (%d sites, %d sites checked against scripts/predict.py) on %s%s%s",
+        log.info("serving %s with %s (%d sites, %d sites checked against training/predict.py) on %s%s%s",
                  release.snapshot_id, release.model_version, len(release.export()["items"]),
                  len(release.reference_ids), address, " with viewer sign-in" if args.viewer_credentials else "",
                  f", UI from {args.static}" if args.static else "")

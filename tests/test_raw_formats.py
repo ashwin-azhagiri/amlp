@@ -7,7 +7,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+for _folder in ("data_build", "training", "webapp/server"):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / _folder))
 from raw_formats import csv_table, dbf_table, xlsx_tables
 
 

@@ -9,7 +9,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+for _folder in ("data_build", "training", "webapp/server"):
+    sys.path.insert(0, str(ROOT / _folder))
 import compare_gis_snapshots as cgs
 import stage_gis_import as sgi
 

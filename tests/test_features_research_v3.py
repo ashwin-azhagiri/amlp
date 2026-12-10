@@ -2,9 +2,9 @@
 import unittest
 from datetime import date
 
-from scripts.research import compare_research_v3 as round3
-from scripts.research import features_research_v3 as r3
-from scripts import features_v2 as fv
+from training.research import compare_research_v3 as round3
+from training.research import features_research_v3 as r3
+from training import features_v2 as fv
 
 CUTOFF = date(2026, 11, 8)
 

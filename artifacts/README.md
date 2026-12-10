@@ -11,7 +11,7 @@
 `model/` always holds the model to serve. When a better model is adopted, the
 old contents move to `archive/` under their version name and the new files
 take their place, so nothing that loads `artifacts/model` needs to change.
-`scripts/inference.py` loads `artifacts/model` by default and reports the
+`training/inference.py` loads `artifacts/model` by default and reports the
 version it finds in `model_version`.
 
 The current model is version `latest_v3`: 22 inputs, 73.26% accuracy in

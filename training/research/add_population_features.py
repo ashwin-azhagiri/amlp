@@ -18,11 +18,8 @@ import re
 import sqlite3
 import urllib.request
 
-if __package__:
-    from ..database_views import protect_raw_tables
-else:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from database_views import protect_raw_tables
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_build"))
+from database_views import protect_raw_tables  # noqa: E402
 
 URL = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
 SOURCE_ID = "census_county_population_2025"

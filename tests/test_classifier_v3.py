@@ -4,8 +4,8 @@ import pickle
 import unittest
 from pathlib import Path
 
-from scripts import features_v2 as fv
-from scripts import features_v3 as f3
+from training import features_v2 as fv
+from training import features_v3 as f3
 
 MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'model'
 

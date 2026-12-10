@@ -16,7 +16,7 @@ selected model, a read API and import staging on `main`. The snapshot contains
   `artifacts/model/`. See [results](docs/RESULTS.md).
 - **API.** The read API serves the November snapshot. It still loads the
   Midterm forest from `artifacts/latest_v1`. Moving it to the current model
-  through `scripts/inference.py` is open.
+  through `training/inference.py` is open.
 - **UI.** The review UI is on the `frontend` branch and not yet on `main`.
 - **Refresh.** Import staging is on `main`. Publication of a refreshed
   snapshot is on the `sam/admin-refresh` branch.
@@ -164,7 +164,7 @@ check shows that serving computes the same features the model was trained on.
   - that the builder imports
   - that every `requires_sources` kind has an adapter
   - that every `display` key is produced by the builder
-  - the November parity check, and agreement with `scripts/predict.py` on
+  - the November parity check, and agreement with `training/predict.py` on
     reference sites
 - **Source adapters.** Each source kind is a small adapter with `fetch`,
   `validate`, and `load` steps, registered by name. The GIS pair adapters reuse

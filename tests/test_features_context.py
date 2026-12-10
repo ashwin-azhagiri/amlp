@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from scripts import features_context as rv
-from scripts import features_v2 as fv
+from training import features_context as rv
+from training import features_v2 as fv
 
 
 class ResearchV2Tests(unittest.TestCase):

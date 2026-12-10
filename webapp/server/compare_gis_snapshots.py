@@ -3,7 +3,7 @@
 Library for the import worker (see stage_gis_import.py and API.md "Internal import
 handoff"). A quick summary is available from the command line:
 
-    uv run --locked python scripts/compare_gis_snapshots.py --base 2026-11-08 --fresh 2026-12-09
+    uv run --locked python webapp/server/compare_gis_snapshots.py --base 2026-11-08 --fresh 2026-12-09
 
 Raw files are only read. This module never trains, scores or loads a model; per
 ROADMAP.md the November 8, 2026 snapshot stays the training baseline and a newer
@@ -36,6 +36,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_build"))  # source-file readers
 from audit_site_feasibility import api10, dbf, number  # noqa: E402
 
 RAW_ROOT = Path("data/raw/colorado_ecmc")

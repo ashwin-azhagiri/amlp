@@ -2,7 +2,7 @@
 
 Uses only the Python standard library. Outputs separate current-GIS and
 historical-event feature columns; neither is silently declared training-ready.
-Run from the project root after scripts/extract_priority_targets.py.
+Run from the project root after data_build/extract_priority_targets.py.
 """
 
 import argparse

@@ -3,7 +3,7 @@ import json
 import sqlite3
 import tempfile
 from pathlib import Path
-from scripts.build_ml_dataset import build_dataset, band, component_groups, inspection_features, make_splits, summarize_wells
+from training.build_ml_dataset import build_dataset, band, component_groups, inspection_features, make_splits, summarize_wells
 
 class DatasetTests(unittest.TestCase):
     def test_score_boundaries(self):

@@ -1,7 +1,7 @@
 """Training-fold isolation and metric contracts for the ML experiment."""
 import unittest
 import numpy as np
-from scripts.train_ml import FEATURES, category_metrics, matrix, preprocessor, score_metrics
+from training.train_ml import FEATURES, category_metrics, matrix, preprocessor, score_metrics
 
 
 def row(value, category='Gas'):

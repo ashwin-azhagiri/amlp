@@ -8,7 +8,7 @@ import json
 import statistics
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_build"))
 from audit_site_feasibility import api10, date, dbf, number  # noqa: E402
 
 

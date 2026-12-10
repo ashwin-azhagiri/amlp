@@ -73,8 +73,8 @@ From the project root:
 ```bash
 uv sync --locked
 uv run --locked python -B -m unittest discover -s tests -v
-uv run --locked python scripts/predict.py 159818
-uv run --locked python scripts/predict.py 312749
+uv run --locked python training/predict.py 159818
+uv run --locked python training/predict.py 312749
 ```
 
 The second example is unranked and was never used in supervised training. Unknown
@@ -88,8 +88,8 @@ Rebuild into a fresh dataset version/output directory (the existing version and
 results refuse overwrite):
 
 ```bash
-uv run --locked python scripts/build_ml_dataset.py --version rebuild_check --output-dir artifacts/rebuild_check
-uv run --locked python scripts/train_ml.py --version rebuild_check --output-dir artifacts/rebuild_check
+uv run --locked python training/build_ml_dataset.py --version rebuild_check --output-dir artifacts/rebuild_check
+uv run --locked python training/train_ml.py --version rebuild_check --output-dir artifacts/rebuild_check
 ```
 
 That reproduces the fixed protocol; it is not a new independent test set. Any

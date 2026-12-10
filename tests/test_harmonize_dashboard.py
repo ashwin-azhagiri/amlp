@@ -7,7 +7,8 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+for _folder in ("data_build", "training", "webapp/server"):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / _folder))
 from harmonize_dashboard import ACTIVITY_SPECS, SUMMARY_SPECS, harmonize_dashboard
 
 

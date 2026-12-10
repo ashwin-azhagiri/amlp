@@ -113,7 +113,7 @@ def specification(i):
             8,
             "Two simple models, a small controlled search",
             "FUNCTION → LOSS → OPTIMIZATION  •  NumPy + scikit-learn  •  Shared features and splits",
-            "Evidence: scripts/ml_models.py; train_ml.py; latest_v1 development-fold metrics and selected settings.",
+            "Evidence: training/ml_models.py; train_ml.py; latest_v1 development-fold metrics and selected settings.",
         )
         s += [
             rect(0.6, 1.65, 5.95, 4.65),

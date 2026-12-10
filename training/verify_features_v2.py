@@ -285,7 +285,7 @@ def verify(database='data/amlp.sqlite', output_dir='artifacts/archive/latest_v2'
     contract = {'contract_version': fv.CONTRACT_VERSION, 'feature_order': fv.FEATURES, 'numeric': fv.NUMERIC, 'categorical': fv.CATEGORICAL,
                 'missing_values': 'numeric NULL stays missing; categorical NULL becomes Unknown',
                 'lineage': {'cohort_labels_splits': f'ml_features, ml_targets, ml_splits at dataset_version {fv.BASE_DATASET}',
-                            'derived_inputs': f'ml_feature_candidates at candidate_version {fv.CANDIDATE_VERSION}, built by scripts/explore_ml_improvements.py derive()',
+                            'derived_inputs': f'ml_feature_candidates at candidate_version {fv.CANDIDATE_VERSION}, built by derive() in training/features_v2.py',
                             'snapshot_id': fv.SNAPSHOT, 'cutoff': fv.CUTOFF, 'recent_window_start': fv.RECENT_START},
                 'definitions': {**{k: base_definitions[k] for k in fv.BASE_FEATURES}, **fv.DERIVED_DEFINITIONS},
                 'sites': 2263, 'feature_values_sha256': digest, 'verified': not failures}

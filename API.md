@@ -1,7 +1,7 @@
 # Demo API contract
 
 This is the v1 contract for the UI and backend workstreams. The current runnable
-implementation is the [local CLI](scripts/predict.py). Teammates can build against
+implementation is the [local CLI](training/predict.py). Teammates can build against
 the examples in the [OpenAPI 3.1 contract](docs/openapi.json) before the HTTP
 service is ready. The production UI should use relative `/api/v1` URLs when it
 shares an origin with the service. A separate development UI can use a configured
@@ -55,7 +55,7 @@ multiple points. Keep one row per catalog ID in the API even when it joins to
 several source records. Preserve conflicting names as unresolved or list the
 source observations. The full identity registry includes sites outside the open
 catalog, so start application queries from `research_current_open_sites`.
-Use the [existing scorer](scripts/predict.py) with this database for parity.
+Use the [existing scorer](training/predict.py) with this database for parity.
 Source links can be `null` when a verified per-record link is unavailable.
 
 ## What the UI can rely on

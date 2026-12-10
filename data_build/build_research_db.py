@@ -204,7 +204,7 @@ def raw_layer(conn):
         pdf_id = add_source(conn, "pdf_fy" + fy, pdf, "primary_pdf", snapshot)
         filename = base + f"fy{fy}_priority_targets.csv"
         sid = add_source(conn, "annual_table_fy" + fy, filename, "extracted_pdf_table", snapshot,
-                         {"extractor":"scripts/extract_priority_targets.py", "source_table":"Table 4", "source_fields_and_layout_preserved":True})
+                         {"extractor":"data_build/extract_priority_targets.py", "source_table":"Table 4", "source_fields_and_layout_preserved":True})
         conn.execute("INSERT INTO meta_lineage VALUES (?,?,?)", (sid, pdf_id, "extract Table 4"))
         conn.commit()
         load_table(conn, "raw_annual_priority_tables", sid, csv_table(ROOT / filename))

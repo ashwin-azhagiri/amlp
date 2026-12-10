@@ -127,4 +127,4 @@ def harmonize(conn):
 
 
 if __name__ == "__main__":
-    raise SystemExit("Run scripts/build_research_db.py --phase harmonized")
+    raise SystemExit("Run data_build/build_research_db.py --phase harmonized")

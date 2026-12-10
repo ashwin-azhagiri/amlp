@@ -1,7 +1,7 @@
 # SQLite data layers
 
 The counts below describe the November baseline build. A later optional step
-(`scripts/research/add_population_features.py`) adds county population tables.
+(`training/research/add_population_features.py`) adds county population tables.
 The model does not use them.
 
 Working database: [`data/amlp.sqlite`](../data/amlp.sqlite). Python's built-in
@@ -104,9 +104,9 @@ validation report into `docs/intake/`.
 
 ```bash
 uv sync --locked
-uv run --locked python -B scripts/build_research_db.py --database "$PWD/data/amlp_rebuild.sqlite" --phase all
-uv run --locked python -B scripts/build_ml_dataset.py --database data/amlp_rebuild.sqlite --output-dir artifacts/rebuild
-uv run --locked python -B scripts/inference.py --database data/amlp_rebuild.sqlite --prepare
+uv run --locked python -B data_build/build_research_db.py --database "$PWD/data/amlp_rebuild.sqlite" --phase all
+uv run --locked python -B training/build_ml_dataset.py --database data/amlp_rebuild.sqlite --output-dir artifacts/rebuild
+uv run --locked python -B training/inference.py --database data/amlp_rebuild.sqlite --prepare
 uv run --locked python -B -m unittest discover -s tests -v
 ```
 
@@ -115,8 +115,8 @@ it once after the two build commands.
 
 This rebuilds the raw and harmonized baseline and the evaluated `latest_v1`
 dataset. The optional Census features and development experiments are separate
-steps. See [add_population_features.py](../scripts/research/add_population_features.py) and
-[explore_ml_improvements.py](../scripts/research/explore_ml_improvements.py). For inference
+steps. See [add_population_features.py](../training/research/add_population_features.py) and
+[explore_ml_improvements.py](../training/research/explore_ml_improvements.py). For inference
 with the saved model and the application API, use the full rebuilt database.
 [Onboarding](../ONBOARDING.md#build-the-application-database) gives the
 standard application setup at `data/amlp.sqlite`.

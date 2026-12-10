@@ -3,7 +3,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from scripts import inference
+from training import inference
 
 DATABASE = Path('data/amlp.sqlite')
 

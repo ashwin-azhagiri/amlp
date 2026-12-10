@@ -3,10 +3,10 @@ import unittest
 
 import numpy as np
 
-from scripts import features_v2 as fv
-from scripts.evaluate_holdout_v2 import decide, sign_test
-from scripts.train_classifier_v2 import DECISION_RULE, candidate
-from scripts.verify_features_v2 import close
+from training import features_v2 as fv
+from training.evaluate_holdout_v2 import decide, sign_test
+from training.train_classifier_v2 import DECISION_RULE, candidate
+from training.verify_features_v2 import close
 
 
 def row(value=1.0, category='GAS', basin='Denver'):

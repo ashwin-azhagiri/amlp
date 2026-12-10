@@ -7,7 +7,7 @@ This is the one module a server needs for predictions:
     rows = predict('data/amlp.sqlite', model=model)       # every open site
     rows = predict('data/amlp.sqlite', ['159818'], model) # chosen sites
 
-Run `python scripts/inference.py --prepare` once after building the database. It adds
+Run `python training/inference.py --prepare` once after building the database. It adds
 the derived inputs the models need. Prediction itself only reads the database.
 
 The model folder decides which inputs are used, so any saved release works:
@@ -51,7 +51,7 @@ def features(database, location_ids=None):
     try:
         rows = source.load(database)
     except (sqlite3.OperationalError, ValueError) as error:
-        raise ValueError(f'Model inputs are missing. Run: python scripts/inference.py --prepare ({error})') from None
+        raise ValueError(f'Model inputs are missing. Run: python training/inference.py --prepare ({error})') from None
     if location_ids is None:
         return rows
     by_id = {r['location_id']: r for r in rows}

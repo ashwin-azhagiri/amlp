@@ -36,7 +36,7 @@ half a point are unresolved.
 
 ## Round 1: candidate features
 
-Script: `scripts/research/compare_research_v2.py`. Results:
+Script: `training/research/compare_research_v2.py`. Results:
 `artifacts/feature_research_v2/development_comparison.json`.
 
 A development-only look at the 19-input model's errors motivated the round.
@@ -81,7 +81,7 @@ Bureau's TIGERweb service. The files are in `data/raw/us_census/2020_places/`.
 
 ## Round 2: methods
 
-Script: `scripts/research/compare_methods_round2.py`. Results:
+Script: `training/research/compare_methods_round2.py`. Results:
 `artifacts/method_research_v1/development_comparison.json`.
 
 Seven models were fixed in advance, with four regularization settings and two
@@ -159,7 +159,7 @@ read. S1 describes 2023 practice and S2 does not mention the community flag.
 
 ## Round 3: inspection findings, community context, and a removed input
 
-Script: `scripts/research/compare_research_v3.py`. Results:
+Script: `training/research/compare_research_v3.py`. Results:
 `artifacts/feature_research_v3/development_comparison.json`.
 
 Four blocks were built to mirror the state's factors. F16 was later removed.

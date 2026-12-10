@@ -67,7 +67,7 @@ or more than two additional High sites predicted Low.
 
 ## Feature checks
 
-`scripts/verify_features_v2.py` checks the inputs before training and reads
+`training/verify_features_v2.py` checks the inputs before training and reads
 development categories only. Full output is in
 [feature_qa.json](../artifacts/archive/latest_v2/feature_qa.json).
 
@@ -94,7 +94,7 @@ The ordered input list, definitions and a checksum of the values are in
 
 ## Training
 
-`scripts/train_classifier_v2.py` uses the 1,800 development sites only.
+`training/train_classifier_v2.py` uses the 1,800 development sites only.
 
 | Inputs and model | Development accuracy | Macro F1 | High recall | High predicted Low |
 | --- | ---: | ---: | ---: | ---: |
@@ -146,7 +146,7 @@ figure is the one to quote.
 ## Rerun the checks
 
 ```bash
-uv run --locked python -B scripts/verify_features_v2.py
+uv run --locked python -B training/verify_features_v2.py
 uv run --locked python -B -m unittest tests.test_classifier_v2 -v
 ```
 
