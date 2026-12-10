@@ -347,6 +347,9 @@ def make_handler(state, allowed_origins=(), static_dir=None, viewers=None, opera
 
         def _file(self, path):
             data = path.read_bytes()
+            if static is not None and path == static / "index.html":
+                # The page is served next to the API, so it reads live data by default.
+                data = data.replace(b"<head>", b'<head>\n  <meta name="data-source" content="live">', 1)
             kind = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
             if kind.startswith("text/") or kind in ("application/javascript", "application/json"):
                 kind += "; charset=utf-8"

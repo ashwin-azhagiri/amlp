@@ -4,7 +4,8 @@
 //   ?scenario=baseline        only the OpenAPI example sites, plus one synthetic no-pin site
 //   ?scenario=refreshed       illustrative refresh from the OpenAPI examples
 //   ?scenario=unavailable     every call returns 503
-//   ?api=live                 same-origin service at /api/v1
+//   ?api=live                 same-origin service at /api/v1 (the default when the server serves this page)
+//   ?api=mock                 the bundled data even when the server serves this page
 //   ?api=live&apiBase=http://localhost:8000   separate development server
 //
 // The operator token lives in memory only, never in localStorage or the URL.
@@ -66,7 +67,8 @@ export function createClientFromUrl(href = globalThis.location?.href ?? "http://
   // A 401 on an admin route means the token expired or was signed out elsewhere.
   const onUnauthorized = () => setOperatorSession(null);
 
-  if (params.get("api") === "live") {
+  const servedLive = globalThis.document?.querySelector('meta[name="data-source"]')?.content === "live";
+  if (params.get("api") === "live" || (servedLive && !params.has("api") && !params.has("scenario"))) {
     return { mode: "live", client: createApiClient({ baseUrl: params.get("apiBase") ?? "", getToken, onUnauthorized }) };
   }
 
