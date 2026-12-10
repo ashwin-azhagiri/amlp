@@ -20,10 +20,12 @@ uv sync --locked
 uv run --locked python -B -m unittest discover -s tests -q
 uv run --locked python -B scripts/build_research_db.py --phase all
 uv run --locked python -B scripts/build_ml_dataset.py --output-dir artifacts/local_baseline
-uv run --locked python scripts/predict.py 159818
+uv run --locked python -B scripts/inference.py --prepare
+uv run --locked python scripts/inference.py 159818
 ```
 
-The sample site returns **Medium**. Build the full `data/amlp.sqlite` database for
+The `--prepare` step adds the derived inputs the current model needs and is
+part of building the database. The sample site returns **Medium**. Build the full `data/amlp.sqlite` database for
 backend and UI development so the API can read site records, coordinates, wells,
 inspections, and model features together. Run these build commands on a fresh
 checkout. Existing database files and dataset versions are protected against
@@ -50,6 +52,24 @@ the server uses `--fallback-database` (and `--fallback-model-dir`) when given.
 `--allow-origin` lets a development UI on another port call the API. `--static`
 serves a built UI and `--viewer-credentials` requires sign-in (create the file
 with `--add-viewer` and keep it outside Git).
+
+### Operator imports
+
+An operator can sign in, upload a newer ECMC GIS pair (`OWP_SHP.ZIP`,
+`WELLS_SHP.ZIP`) and publish it. The server rebuilds the model inputs, scores
+every site with the same saved model and updates the review queue. Nothing
+retrains. Create an operator account (keep the file outside Git), then start the
+server with it:
+
+```bash
+uv run --locked python scripts/serve_api.py --add-operator ~/amlp-operators.json --user admin1
+uv run --locked python scripts/serve_api.py --operator-credentials ~/amlp-operators.json \
+    --allow-origin http://localhost:5173
+```
+
+Published snapshots, uploads and job records are kept in `data/serving/`. See
+[What this release implements](API.md#what-this-release-implements) for the
+routes, checks and limits.
 
 ## Find project materials
 

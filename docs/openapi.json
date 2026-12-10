@@ -83,6 +83,7 @@
                         "longitude": -108.827778
                       },
                       "official_category": "Medium",
+                      "official_score": 53,
                       "predicted_category": "Medium",
                       "change_status": "no_comparison",
                       "review_reasons": []
@@ -144,6 +145,7 @@
                           "longitude": -108.827778
                         },
                         "official_category": "Medium",
+                        "official_score": 53,
                         "predicted_category": "Medium",
                         "change_status": "no_comparison",
                         "review_reasons": []
@@ -156,6 +158,15 @@
                         "last_inspection_date": "2020-03-10",
                         "inspection_count_3y": 0,
                         "source_url": null
+                      },
+                      "inspection_summary": {
+                        "inspection_count": 2,
+                        "first_inspection_date": "2015-04-18",
+                        "last_inspection_date": "2020-03-10",
+                        "finding_counts": {
+                          "workovercomments": 1
+                        },
+                        "result_counts": {}
                       },
                       "wells": [
                         {
@@ -185,6 +196,7 @@
                           "longitude": -107.7004395
                         },
                         "official_category": null,
+                        "official_score": null,
                         "predicted_category": "Medium",
                         "change_status": "no_comparison",
                         "review_reasons": [
@@ -199,6 +211,24 @@
                         "last_inspection_date": "2025-08-26",
                         "inspection_count_3y": 3,
                         "source_url": null
+                      },
+                      "inspection_summary": {
+                        "inspection_count": 20,
+                        "first_inspection_date": "2013-11-15",
+                        "last_inspection_date": "2025-08-26",
+                        "finding_counts": {
+                          "correctiveactions": 34,
+                          "locations": 26,
+                          "productioncomments": 8,
+                          "spills": 5,
+                          "wellidles": 1
+                        },
+                        "result_counts": {
+                          "N": 10,
+                          "S": 7,
+                          "U": 5,
+                          "V": 1
+                        }
                       },
                       "wells": [
                         {
@@ -229,6 +259,7 @@
                           "longitude": -108.827778
                         },
                         "official_category": "Medium",
+                        "official_score": 53,
                         "predicted_category": "Medium",
                         "change_status": "changed",
                         "review_reasons": [
@@ -243,6 +274,15 @@
                         "last_inspection_date": "2026-11-30",
                         "inspection_count_3y": 1,
                         "source_url": null
+                      },
+                      "inspection_summary": {
+                        "inspection_count": 2,
+                        "first_inspection_date": "2015-04-18",
+                        "last_inspection_date": "2020-03-10",
+                        "finding_counts": {
+                          "workovercomments": 1
+                        },
+                        "result_counts": {}
                       },
                       "wells": [
                         {
@@ -262,6 +302,127 @@
                       "previous_snapshot_id": "gis_2026_11_08"
                     }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/SiteNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{location_id}/inspections": {
+      "get": {
+        "operationId": "listSiteInspections",
+        "summary": "Inspection history and findings for a known site, newest first",
+        "parameters": [
+          {
+            "name": "location_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/LocationId"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of inspections.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionPage"
+                },
+                "example": {
+                  "location_id": "312749",
+                  "snapshot_id": "gis_2026_11_08",
+                  "total": 20,
+                  "items": [
+                    {
+                      "document_number": "694500805",
+                      "inspection_date": "2025-08-26",
+                      "well_statuses": [
+                        {
+                          "well_api": "05-081-05086",
+                          "status": "EI"
+                        }
+                      ],
+                      "findings": [
+                        {
+                          "kind": "correctiveactions",
+                          "item": "ILES DOME UNIT 25",
+                          "result_code": null,
+                          "comment": "Oily soil at wellhead.",
+                          "corrective_action": "remove oil soil and delineate to TAble 915-1.",
+                          "due_date": "2025-10-07",
+                          "amount": null,
+                          "well_api": null
+                        },
+                        {
+                          "kind": "correctiveactions",
+                          "item": "ILES DOME UNIT-64N92W 27NENW",
+                          "result_code": null,
+                          "comment": "Oily soil at wellhead.",
+                          "corrective_action": "remove oil soil and delineate to TAble 915-1.",
+                          "due_date": "2025-10-07",
+                          "amount": null,
+                          "well_api": null
+                        },
+                        {
+                          "kind": "spills",
+                          "item": "PW/CO",
+                          "result_code": null,
+                          "comment": null,
+                          "corrective_action": "remove oil soil and delineate to TAble 915-1.",
+                          "due_date": "2025-10-07",
+                          "amount": null,
+                          "well_api": null
+                        }
+                      ]
+                    },
+                    {
+                      "document_number": "694500721",
+                      "inspection_date": "2024-09-05",
+                      "well_statuses": [
+                        {
+                          "well_api": "05-081-05086",
+                          "status": "EI"
+                        }
+                      ],
+                      "findings": []
+                    }
+                  ],
+                  "next_offset": 2
                 }
               }
             }
@@ -347,6 +508,7 @@
                         "longitude": -108.827778
                       },
                       "official_category": "Medium",
+                      "official_score": 53,
                       "predicted_category": "Medium",
                       "change_status": "no_comparison",
                       "review_reasons": []
@@ -365,6 +527,7 @@
                         "longitude": -107.7004395
                       },
                       "official_category": null,
+                      "official_score": null,
                       "predicted_category": "Medium",
                       "change_status": "no_comparison",
                       "review_reasons": [
@@ -375,6 +538,142 @@
                 }
               }
             }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/login": {
+      "post": {
+        "operationId": "operatorLogin",
+        "summary": "Sign in as an operator and receive a token",
+        "description": "Failed sign-ins are limited per client: after five failures in five minutes the route answers 429. Answers 503 when the server runs without operator accounts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorToken"
+                },
+                "example": {
+                  "token": "eyJzdWIiOiJhZG1pbjEi....signature",
+                  "token_type": "Bearer",
+                  "username": "admin1",
+                  "expires_at": 1796863945
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadLogin"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyAttempts"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/logout": {
+      "post": {
+        "operationId": "operatorLogout",
+        "summary": "End the operator token",
+        "security": [
+          {
+            "OperatorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "signed_out"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "signed_out"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/OperatorRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/OperatorForbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/session": {
+      "get": {
+        "operationId": "operatorSession",
+        "summary": "Check the operator token",
+        "security": [
+          {
+            "OperatorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The signed-in operator.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorSession"
+                },
+                "example": {
+                  "username": "admin1",
+                  "role": "operator",
+                  "expires_at": 1796863945
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/OperatorRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/OperatorForbidden"
           },
           "500": {
             "$ref": "#/components/responses/InternalError"
@@ -416,7 +715,8 @@
           "503": {
             "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "description": "Not available in this release: answers 503 after operator sign-in. Upload the files instead."
       }
     },
     "/api/v1/admin/uploads": {
@@ -517,6 +817,39 @@
           },
           "413": {
             "$ref": "#/components/responses/UploadTooLarge"
+          }
+        },
+        "description": "Upload a new ECMC GIS pair (OWP_SHP.ZIP and WELLS_SHP.ZIP) with its as-of date. A background job validates the pair, compares it with the active snapshot, rebuilds the model inputs with the inspection extract carried forward (2026-11-08 cutoff), scores every site with the same saved model and publishes the new snapshot in one step. gis_as_of must be after the active snapshot's date. Inspection uploads (inspections_zip, inspections_as_of) answer 400 in this release. One job runs at a time (409). The size limit is configured on the server (default 100 MB, 413)."
+      }
+    },
+    "/api/v1/admin/restore": {
+      "post": {
+        "operationId": "restoreBaseline",
+        "summary": "Republish the November baseline",
+        "security": [
+          {
+            "OperatorAuth": []
+          }
+        ],
+        "description": "Queues a job that moves the active pointer back to the November 2026 baseline. Earlier published snapshots are kept; uploading the same files again republishes them.",
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/ImportAccepted"
+          },
+          "409": {
+            "$ref": "#/components/responses/ImportInProgress"
+          },
+          "401": {
+            "$ref": "#/components/responses/OperatorRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/OperatorForbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         }
       }
@@ -656,6 +989,7 @@
           "remaining_wells",
           "coordinates",
           "official_category",
+          "official_score",
           "predicted_category",
           "change_status",
           "review_reasons"
@@ -717,6 +1051,14 @@
                 "type": "null"
               }
             ]
+          },
+          "official_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "ECMC's published numeric priority score (PrioritySc) behind official_category. null when the site has none or source rows disagree. Display only: it is the source of the training target and never a model input. ECMC does not publish the per-criterion breakdown."
           },
           "predicted_category": {
             "oneOf": [
@@ -788,6 +1130,7 @@
           "predicted_category",
           "official_category",
           "evidence",
+          "inspection_summary",
           "wells",
           "changes",
           "previous_snapshot_id"
@@ -858,6 +1201,9 @@
                 "format": "uri"
               }
             }
+          },
+          "inspection_summary": {
+            "$ref": "#/components/schemas/InspectionSummary"
           },
           "wells": {
             "type": "array",
@@ -1002,7 +1348,8 @@
               "operator_required",
               "job_not_found",
               "import_in_progress",
-              "upload_too_large"
+              "upload_too_large",
+              "too_many_attempts"
             ]
           },
           "message": {
@@ -1119,7 +1466,8 @@
               }
             ]
           }
-        }
+        },
+        "description": "stage is the step running, or the last step reached when the job finished. counts are null for a restore. A duplicate import succeeds with the active snapshot_id and zero counts."
       },
       "Well": {
         "type": "object",
@@ -1156,6 +1504,300 @@
               "null"
             ],
             "description": "ECMC facility status code as published, for example PA (plugged and abandoned), SI (shut in), TA (temporarily abandoned)."
+          }
+        }
+      },
+      "InspectionSummary": {
+        "type": "object",
+        "description": "Counts over the site's whole inspection history in the inspection extract, with no feature cutoff (evidence keeps the model's cutoff). Display only.",
+        "required": [
+          "inspection_count",
+          "first_inspection_date",
+          "last_inspection_date",
+          "finding_counts",
+          "result_counts"
+        ],
+        "properties": {
+          "inspection_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "first_inspection_date": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Earliest inspection date, null without inspections."
+          },
+          "last_inspection_date": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Latest inspection date, null without inspections."
+          },
+          "finding_counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Findings by kind (see InspectionFinding.kind). Kinds without findings are omitted."
+          },
+          "result_counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Findings by result_code as published (S, U, V, N, Y, SC, Adequate, Inadequate). Codes without findings are omitted."
+          }
+        }
+      },
+      "InspectionFinding": {
+        "type": "object",
+        "description": "One inspection record that carries a result, comment, corrective action, due date or amount. Text is as ECMC published it. Display only.",
+        "required": [
+          "kind",
+          "item",
+          "result_code",
+          "comment",
+          "corrective_action",
+          "due_date",
+          "amount",
+          "well_api"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "ECMC inspection table the record came from: locations, correctiveactions, spills, wellidles, bradenheads, stormwaters, tankberms, pits, reclamations, environmental, complaints, uics, cements, productioncomments, workovercomments, wastemanagement. Treat unknown kinds as text."
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What was inspected, e.g. WELLHEAD or TANK LABELS/PLACARDS, or the facility name for corrective actions."
+          },
+          "result_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Result as published, e.g. S, U, V, SC, Y, N, Adequate, Inadequate. The meanings are not confirmed against ECMC's legend yet: see API.md."
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Inspector comment."
+          },
+          "corrective_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Corrective action required by the inspector."
+          },
+          "due_date": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Due date for the corrective action."
+          },
+          "amount": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reported amount text, for spills and environmental records."
+          },
+          "well_api": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^05-[0-9]{3}-[0-9]{5}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Inspection": {
+        "type": "object",
+        "required": [
+          "document_number",
+          "inspection_date",
+          "well_statuses",
+          "findings"
+        ],
+        "properties": {
+          "document_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ECMC inspection document number (DocNum)."
+          },
+          "inspection_date": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inspection date."
+          },
+          "well_statuses": {
+            "type": "array",
+            "description": "Each inspected well's status code at the inspection (e.g. SI, PA, TA). Not an inspection result.",
+            "items": {
+              "type": "object",
+              "required": [
+                "well_api",
+                "status"
+              ],
+              "properties": {
+                "well_api": {
+                  "type": "string",
+                  "pattern": "^05-[0-9]{3}-[0-9]{5}$"
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Well status code, null when the records disagree."
+                }
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InspectionFinding"
+            }
+          }
+        }
+      },
+      "InspectionPage": {
+        "type": "object",
+        "required": [
+          "location_id",
+          "snapshot_id",
+          "total",
+          "items",
+          "next_offset"
+        ],
+        "properties": {
+          "location_id": {
+            "$ref": "#/components/schemas/LocationId"
+          },
+          "snapshot_id": {
+            "$ref": "#/components/schemas/SnapshotId"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "All inspections of the site."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Inspection"
+            }
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "OperatorToken": {
+        "type": "object",
+        "required": [
+          "token",
+          "token_type",
+          "username",
+          "expires_at"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1
+          },
+          "token_type": {
+            "const": "Bearer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix time, seconds."
+          }
+        }
+      },
+      "OperatorSession": {
+        "type": "object",
+        "required": [
+          "username",
+          "role",
+          "expires_at"
+        ],
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "role": {
+            "const": "operator"
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix time, seconds."
           }
         }
       }
@@ -1327,13 +1969,45 @@
             "example": "/api/v1/admin/jobs/import-example"
           }
         }
+      },
+      "TooManyAttempts": {
+        "description": "Too many failed sign-ins from this client.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "too_many_attempts",
+                "message": "Too many failed sign-ins. Wait a few minutes and try again."
+              }
+            }
+          }
+        }
+      },
+      "BadLogin": {
+        "description": "Wrong username or password.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "authentication_required",
+                "message": "Wrong username or password."
+              }
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
       "OperatorAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Operator credential verified by the backend. Issuing credentials is outside this contract."
+        "description": "Operator token from POST /api/v1/admin/login, sent as 'Authorization: Bearer <token>'. Tokens are signed by the server, expire after a configured lifetime (default one hour) and end at logout."
       }
     }
   }

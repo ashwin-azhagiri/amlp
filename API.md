@@ -11,9 +11,14 @@ base URL and an allowlisted origin. See [OpenAPI 3.1.1](https://spec.openapis.or
 | --- | --- |
 | `GET /api/v1/sites` | Browse and search the active catalog. Optional `q` matches a Location ID prefix. Optional `review=needs_review` or `review=changed` filters the queue. Page with `limit` (default 25, maximum 100) and `offset` (default 0). Follow `next_offset` until it is `null`. The review queue sorts High, Medium, Low, and no prediction, then by Location ID string. Other results sort by Location ID string. |
 | `GET /api/v1/sites/{location_id}/prediction` | Return the selected site's official category, predicted category, review reasons, evidence and changes for the active snapshot. A known site without an official category can still receive a prediction. |
+| `GET /api/v1/sites/{location_id}/inspections` | Return the site's inspection history, newest first, with each inspection's findings and well statuses. Page with `limit` (default 10, maximum 20) and `offset` (default 0); `total` counts all of the site's inspections. Follow `next_offset` until it is `null`. Display only. |
 | `GET /api/v1/sites/export` | Return the active snapshot and the complete compact list of the same public site summaries for maps, charts, and filters. Janvi can group, filter, and chart these rows locally. |
-| `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. Returns `202` and a job ID. |
-| `POST /api/v1/admin/uploads` | Accept a multipart upload of supported source exports and start the same import. Returns `202` and a job ID. |
+| `POST /api/v1/admin/login` | Check an operator's `{"username","password"}` and return a signed bearer token with its expiry. |
+| `POST /api/v1/admin/logout` | End the operator token. |
+| `GET /api/v1/admin/session` | Return the signed-in operator and the token's expiry, so the UI can tell whether the token still works. |
+| `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. **Not available in this release** (`503`); upload the files instead. |
+| `POST /api/v1/admin/uploads` | Accept a multipart upload of a GIS pair and start an import. Returns `202` and a job ID. |
+| `POST /api/v1/admin/restore` | Republish the November baseline as a job. Returns `202` and a job ID. |
 | `GET /api/v1/admin/jobs/{job_id}` | Return a job's status, current processing step, and the resulting snapshot ID or a safe validation error. |
 | `GET /healthz` | Return `200` after the service can use the matching model and SQLite release, or `503` while unavailable. |
 
@@ -42,6 +47,8 @@ well, and inspection records needed for the application.
 | Well operator and full well name | The `raw_ecmc_wells` row each November `harm_well_observations` row came from (`source_id`, `raw_row_number`): `Operator`, `Well_Name` and `Well_Num` |
 | County names | `raw_county_boundaries`, Colorado FIPS `08` plus the well API county code |
 | Inspection history | `harm_inspections`, joined by `location_id`; use the feature cutoff and provenance for evidence accompanying a prediction |
+| Inspection findings | `harm_inspection_children` rows of the site's inspections that carry a result code, comment, corrective action, due date or amount; `wellnamestatuses` rows become per-inspection well statuses |
+| Official numeric score | `raw_ecmc_owp` `PrioritySc`, same rows as the site name |
 | Model inputs and targets | `ml_features` and `ml_targets`, restricted to `dataset_version = 'latest_v1'` |
 
 For map pins, parse finite numeric latitude and longitude in valid geographic
@@ -81,6 +88,35 @@ Source links can be `null` when a verified per-record link is unavailable.
   `UNKNOWN` or has none. A field whose duplicate source rows disagree is `null`.
   Currently 2,163 of the 2,263 sites have linked wells (2,373 wells, 2,351 with
   an operator).
+- `official_score` is ECMC's published numeric priority score behind
+  `official_category`, an integer or `null` (2,250 sites have one; the 13
+  unranked sites do not). The Low, Medium and High score bands do not overlap.
+  It is display only: the score is where the training target comes from, so it
+  is never a model input. ECMC does not publish the per-criterion breakdown of
+  the score, so the API cannot show which criteria produced it.
+- Inspection details are **display only**. The prediction response adds
+  `inspection_summary`: `inspection_count`, `first_inspection_date`,
+  `last_inspection_date`, `finding_counts` (by kind) and `result_counts` (by
+  result code). The summary and the inspections route cover the site's whole
+  inspection extract with **no feature cutoff**, so they can include inspections
+  after the model's cutoff. `evidence` keeps the cutoff, and the two can differ.
+  Each inspection has `document_number` (ECMC DocNum), `inspection_date`,
+  `well_statuses` (`{well_api, status}`, the well's status code at that
+  inspection, not a result) and `findings`. A finding is
+  `{kind, item, result_code, comment, corrective_action, due_date, amount, well_api}`,
+  with text as ECMC published it and `null` for blanks. `kind` names the ECMC
+  inspection table (`locations`, `correctiveactions`, `spills`, `wellidles`,
+  `bradenheads`, `stormwaters`, `tankberms`, `pits`, …). Checklist rows that
+  only name an item are left out. Corrective actions have no completion status
+  in the extract, so a past due date does not mean the action is still open.
+- **Result codes are served as published and are not yet confirmed** against
+  ECMC's inspection data guide. Until they are, the UI should show the code and
+  label any meaning as unconfirmed. Observed in the data: `S`, `U` and `V` (and
+  rarely `SC`) mark inspected items such as WELLHEAD or TANK LABELS/PLACARDS and
+  most likely mean satisfactory, unsatisfactory and violation. `Y` and `N` sit on
+  rows with no item, whose comments describe leaks ("Active gas release found…"
+  for `Y`, "No leaks detected…" for `N`), so they most likely answer a
+  leak-or-release question. `wastemanagement` uses `Adequate` and `Inadequate`.
 - `snapshot_id` identifies the deployed catalog and feature snapshot. Refreshing
   site, well, or inspection inputs creates a new snapshot even when the model
   stays the same. The release records each source and cutoff separately from
@@ -151,6 +187,49 @@ and return a safe job error. A duplicate effective import succeeds with the
 existing snapshot ID and zero new changes. Keep the active release and previous
 release durable across restarts. This can be file or object storage with one
 worker for the demo. A managed database can follow if we need shared writes.
+
+### What this release implements
+
+- **Operator accounts.** Create them with
+  `scripts/serve_api.py --add-operator FILE --user NAME` (salted PBKDF2 hashes;
+  keep the file outside Git) and start the server with
+  `--operator-credentials FILE`. Without it, every admin route answers `503`.
+- **Sign-in.** `POST /api/v1/admin/login` returns
+  `{token, token_type: "Bearer", username, expires_at}`. Send
+  `Authorization: Bearer <token>` on the admin routes. Tokens are signed with a
+  server secret (`AMLP_TOKEN_SECRET`, or a random one per start, which signs
+  everyone out on restart), expire after `--token-ttl` seconds (default 3600) and
+  end at logout. Five failed sign-ins from one client in five minutes answer
+  `429 too_many_attempts`. A viewer's credentials on an admin route answer
+  `403 operator_required`. A valid operator token also passes viewer sign-in, and
+  `401` responses on admin routes use `WWW-Authenticate: Bearer`, so browsers do
+  not show a password pop-up.
+- **Upload.** `owp_zip`, `wells_zip` and `gis_as_of` are required.
+  `gis_as_of` must be a date after the active snapshot's and not in the future.
+  Inspection uploads answer `400` for now: the inspection extract is carried
+  forward with its 2026-11-08 feature cutoff (the conservative option in the
+  ROADMAP's open decision), so predictions change only when GIS facts change.
+  Uploads above `--max-upload-mb` (default 100) answer `413`.
+- **Job.** One worker runs one job at a time (`409` otherwise). Stages:
+  `validating` (archive checks, blocking data problems, comparison with the
+  active snapshot's pair), `building_features` (the baseline must still rebuild
+  exactly, then the new pair is built by `scripts/snapshot_builder.py`),
+  `scoring` (the saved classifier scores every site and the snapshot passes the
+  serving checks) and `publishing`. `counts` has added, removed and changed
+  sites and the size of the new review queue.
+- **Publication.** The snapshot is written to `--store` (default
+  `data/serving/`, ignored by Git), then the active pointer moves and the
+  read API switches in one step. Viewers keep browsing the previous snapshot
+  until then. New sites get `change_status: "new"` and `new_site`; sites with a
+  material change get `"changed"`, `data_changed` and their `changes`; removed
+  sites leave the catalog. `?review=changed` lists new and changed sites.
+- **Duplicates, restore and restart.** Files identical to the active data
+  succeed with the active `snapshot_id` and zero counts. Restore moves the
+  pointer back to November; uploading an already published pair again moves it
+  forward without rebuilding. A restart serves the active snapshot again (or the
+  baseline if its file fails its checksum) and marks interrupted jobs as failed.
+- **Not yet:** fetching from ECMC (`/refresh`), inspection uploads,
+  `model_release.json` and site `attributes` (ROADMAP section 3).
 
 ## Internal import handoff
 
