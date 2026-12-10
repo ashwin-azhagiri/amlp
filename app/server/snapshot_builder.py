@@ -40,13 +40,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_build"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training"))
 import build_ml_dataset as features_v1  # noqa: E402
+import download_census_places as places_source  # noqa: E402
+import features as site_features  # noqa: E402
+import features_context as context_inputs  # noqa: E402
+import features_v3 as model_inputs  # noqa: E402
+import inference  # noqa: E402
 from audit_site_feasibility import dbf  # noqa: E402
 from harmonize_research_db import norm_api, norm_date, norm_id, norm_number  # noqa: E402
-from serving import (CATEGORIES, FEATURES, clean_text, connect, county_names, format_api,  # noqa: E402
+from serving import (CATEGORIES, clean_text, connect, county_names, format_api,  # noqa: E402
                      only_value)
 
 OWP_FILE, WELLS_FILE = "OWP_SHP.ZIP", "WELLS_SHP.ZIP"
 INSPECTION_CUTOFF = features_v1.CUTOFF.isoformat()
+RECENT_START = features_v1.RECENT_START.isoformat()
+FEATURES = model_inputs.FEATURES
 OPEN, CLOSED = {"Planned", "In_Progress"}, {"Completed", "Federal"}
 STATUS = {"in_progress": "In_Progress", "planned": "Planned", "completed": "Completed", "federal": "Federal",
           "plugged": "Plugged", "unplugged": "Unplugged"}
@@ -133,7 +140,12 @@ def _owp_sites(path):
         valid_remaining = remaining
         if remaining is not None and total is not None and remaining > total:
             valid_remaining = None  # build_ml_dataset: more remaining than total wells
+        model_point, surface, _ = site_features.owp_point_and_surface(display_rows)
         sites[sid] = {
+            "total_wells": total,
+            "basin": only_value({_text(r.get("BasinName")) for r in rows} - {None}),
+            "model_point": model_point,
+            "surface_ownership": surface,
             "official_category": _category(rows),
             "official_score": _score(display_rows),
             "site_name": only_value({clean_text(r.get("SiteName")) for r in display_rows}),
@@ -157,20 +169,24 @@ def _wells(path, open_ids):
         observations.append({"api10": api, "location_id": loc, "spud_date": norm_date(row.get("Spud_Date")),
                              "measured_depth": norm_number(row.get("Max_MD")),
                              "vertical_depth": norm_number(row.get("Max_TVD")),
-                             "well_class": _text(row.get("Well_Class"))})
+                             "ground_elevation": norm_number(row.get("Ground_Ele")),
+                             "well_class": _text(row.get("Well_Class")),
+                             "well_status": _text(row.get("Facil_Stat")),
+                             "status_date": norm_date(row.get("Stat_Date"))})
         well = display[loc][api]
         well["status"].add(clean_text(row.get("Facil_Stat")))
         well["county_code"].add(clean_text(row.get("API_County")))
         well["well_name"].add(clean_text(" ".join(filter(None, (clean_text(row.get("Well_Name")),
                                                                  clean_text(row.get("Well_Num")))))))
         well["operator"].add(clean_text(row.get("Operator")))
-    by_site = collections.defaultdict(list)
+    by_site, every_well = collections.defaultdict(list), collections.defaultdict(list)
     for obs in observations:
+        every_well[obs["location_id"]].append(obs)
         if len(api_sites[obs["api10"]]) == 1:  # build_ml_dataset: ambiguous wells are excluded
             by_site[obs["location_id"]].append(obs)
     merged = {sid: {api: {k: only_value(v) for k, v in fields.items()} for api, fields in wells.items()}
               for sid, wells in display.items()}
-    return by_site, merged
+    return by_site, every_well, merged
 
 
 def _inspections(db, open_ids):
@@ -182,6 +198,11 @@ def _inspections(db, open_ids):
         if row["location_id"] in open_ids and row["inspection_id"] not in ambiguous:
             found[row["location_id"]].append(row)
     return found
+
+
+def features_v1_extra():
+    """The derived inputs computed here in addition to the eight base inputs."""
+    return [name for name in FEATURES if name not in model_inputs.ADDED and name not in features_v1.FEATURES]
 
 
 def build_snapshot(pair_folder, database):
@@ -202,16 +223,22 @@ def build_snapshot(pair_folder, database):
             raise BuildError("the OWP file has no open sites")
         if any(s["official_category"] not in (None, *CATEGORIES) for s in sites.values()):
             raise BuildError("unknown official category")
-        attributed, display = _wells(wells_file, set(sites))
+        attributed, every_well, display = _wells(wells_file, set(sites))
     except (ValueError, KeyError, UnicodeDecodeError) as exc:
         raise BuildError(f"unreadable GIS files: {exc}")
     try:
         with closing(connect(database)) as db:
             inspections = _inspections(db, set(sites))
             counties = county_names(db)
+            actions, spills, _ = site_features.inspection_documents(db, INSPECTION_CUTOFF, RECENT_START)
     except (sqlite3.Error, ValueError) as exc:
         raise BuildError(f"application database unreadable: {exc}")
 
+    located = [sid for sid in sorted(sites) if sites[sid]["model_point"]]
+    town = context_inputs.town_features([sites[sid]["model_point"] for sid in located], places_source.load()) if located else {}
+    distances = {sid: {k: float(town[k][i]) for k in ("distance_to_nearest_place_km", "distance_to_nearest_city_km")}
+                 for i, sid in enumerate(located)}
+    cutoff = features_v1.CUTOFF
     out = {}
     for sid in sorted(sites):
         site = sites[sid]
@@ -219,6 +246,13 @@ def build_snapshot(pair_folder, database):
         history, inspection_ids = features_v1.inspection_features(inspections.get(sid, []))
         values.update(history)
         values["remaining_wells"] = site["remaining_wells"]
+        values.update(dict.fromkeys(model_inputs.ADDED + features_v1_extra(), None))
+        values.update(site_features.well_values(every_well.get(sid, []), cutoff) if every_well.get(sid) else {})
+        values.update(source_total_wells=site["total_wells"], basin=site["basin"],
+                      surface_ownership=site["surface_ownership"], **distances.get(sid, {}))
+        if history["inspection_recency_days"] is not None:
+            values.update(corrective_action_documents_3y=len(actions.get(sid, ())),
+                          spill_documents_all_history=len(spills.get(sid, ())))
         linked = display.get(sid, {})
         wells = [{"api": format_api(api), "well_name": w["well_name"], "operator": w["operator"],
                   "status": w["status"]} for api, w in sorted(linked.items())]
@@ -244,19 +278,20 @@ def check_baseline_parity(database, baseline_pair, dataset_version="latest_v1"):
     """Raise BuildError unless rebuilding the baseline pair reproduces the stored model inputs."""
     built = build_snapshot(baseline_pair, database)["sites"]
     try:
+        stored = {r["location_id"]: r for r in inference.features(database)}
         with closing(connect(database)) as db:
-            stored = {r["location_id"]: r for r in db.execute(
-                "SELECT * FROM ml_features WHERE dataset_version=?", (dataset_version,))}
-    except sqlite3.Error as exc:
+            provenance = {r["location_id"]: r["provenance_json"] for r in db.execute(
+                "SELECT location_id, provenance_json FROM ml_features WHERE dataset_version=?", (dataset_version,))}
+    except (sqlite3.Error, ValueError) as exc:
         raise BuildError(f"application database unreadable: {exc}")
     if set(built) != set(stored):
         raise BuildError("rebuilding the baseline pair does not reproduce the baseline catalog")
     for sid, site in built.items():
         for name in FEATURES:
             a, b = site["features"][name], stored[sid][name]
-            same = a == b or (a is not None and b is not None and isinstance(b, float) and abs(float(a) - b) < 1e-9)
+            same = a == b or (isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(float(a) - float(b)) < 1e-9)
             if not same:
-                raise BuildError(f"rebuilding the baseline pair changes {name} for site {sid}")
-        if json.loads(stored[sid]["provenance_json"]).get("inspection_ids", []) != site["provenance"]["inspection_ids"]:
+                raise BuildError(f"rebuilding the baseline pair changes {name} for site {sid}: {a!r} != {b!r}")
+        if json.loads(provenance[sid]).get("inspection_ids", []) != site["provenance"]["inspection_ids"]:
             raise BuildError(f"rebuilding the baseline pair changes the inspection evidence for site {sid}")
     return len(built)
