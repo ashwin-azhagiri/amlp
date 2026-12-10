@@ -84,7 +84,7 @@ before the app login. [Tunnel security](https://learn.microsoft.com/azure/develo
 - Run the existing prediction check against the full application database.
 
   ```bash
-  uv run --locked python training/predict.py 159818 --database data/amlp.sqlite
+  uv run --locked python training/inference.py 159818 --database data/amlp.sqlite
   ```
 
 - Once deployed, check the public URL in a fresh browser and sign in if the

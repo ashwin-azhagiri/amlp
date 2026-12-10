@@ -18,14 +18,13 @@ Sources in the warehouse, as listed under "Application database" in API.md:
 - Coordinates: raw_ecmc_owp rows with _raw_source_id 'owp_2026', trimmed
   TypeID 'Location ID' and trimmed SiteID = location_id. A site gets a point
   only when those rows have exactly one distinct valid pair; otherwise null.
-- Model inputs and inspection evidence: ml_features for dataset_version
-  'latest_v1'.
+- Inspection evidence: ml_features for dataset_version 'latest_v1'.
 - Site name, county, state, well APIs (site summary) and wells (prediction
-  response): the same rules as sam/site-details app/server/serving.py. Display only.
+  response): the same rules as app/server/serving.py. Display only.
 - Official score and inspection summary: app/server/serving.py (site_scores and
   inspection_summary), so they match the live API. Display only.
-- Predicted category: the saved classifier, checksum-verified as in
-  training/predict.py.
+- Predicted category: the saved model in artifacts/model, through
+  training/inference.py.
 """
 
 import argparse

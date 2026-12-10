@@ -1,4 +1,4 @@
-"""Build a serving snapshot (sites, display details and latest_v1 model inputs) from a raw GIS pair.
+"""Build a serving snapshot (sites, display details and model inputs) from a raw GIS pair.
 
 The refresh worker (publication.py) calls build_snapshot() on an uploaded
 ECMC pair, OWP_SHP.ZIP and WELLS_SHP.ZIP. It applies the same rules as the full
@@ -10,9 +10,10 @@ raw files directly, so a new pair needs no database rebuild:
     official score, site name,            the same rows; serving.site_scores / site_names /
     coordinates                           site_points rules
     model inputs                          build_ml_dataset.summarize_wells over the pair's
-                                          unambiguously attributed wells, and
-                                          inspection_features over the supplied inspection
-                                          extract in data/amlp.sqlite
+                                          unambiguously attributed wells; training/features.py
+                                          over all of a site's wells and its site-file rows;
+                                          town distances from the 2020 Census places; and
+                                          inspection counts from the extract in data/amlp.sqlite
     wells and county (display only)       the pair's Wells rows linked by Loc_ID;
                                           serving.site_wells rules
 
@@ -20,7 +21,7 @@ Inspections are carried forward: the extract and its 2026-11-08 feature cutoff s
 the same until a newer extract is imported (ROADMAP.md open decision; the
 conservative option, so predictions change only when source facts change).
 
-Rebuilding the November pair reproduces the latest_v1 features, catalog and display
+Rebuilding the November pair reproduces the stored model inputs, catalog and display
 fields exactly (tests/test_refresh.py); publication checks this before every import.
 Nothing here trains, scores or reads labels into features.
 """
@@ -200,16 +201,14 @@ def _inspections(db, open_ids):
     return found
 
 
-def features_v1_extra():
-    """The derived inputs computed here in addition to the eight base inputs."""
-    return [name for name in FEATURES if name not in model_inputs.ADDED and name not in features_v1.FEATURES]
+DERIVED = [name for name in FEATURES if name not in model_inputs.ADDED and name not in features_v1.FEATURES]
 
 
 def build_snapshot(pair_folder, database):
     """Return {"sites": {location_id: {...}}, "sources": [...]} for the pair's open catalog.
 
     Each site has official_category, official_score, site_name, county, coordinates
-    ([lat, lon] or None), remaining_wells, wells (display list), features (latest_v1
+    ([lat, lon] or None), remaining_wells, wells (display list), features (model
     inputs) and provenance (inspection_ids and linked well APIs).
     """
     folder = Path(pair_folder)
@@ -246,7 +245,7 @@ def build_snapshot(pair_folder, database):
         history, inspection_ids = features_v1.inspection_features(inspections.get(sid, []))
         values.update(history)
         values["remaining_wells"] = site["remaining_wells"]
-        values.update(dict.fromkeys(model_inputs.ADDED + features_v1_extra(), None))
+        values.update(dict.fromkeys(model_inputs.ADDED + DERIVED, None))
         values.update(site_features.well_values(every_well.get(sid, []), cutoff) if every_well.get(sid) else {})
         values.update(source_total_wells=site["total_wells"], basin=site["basin"],
                       surface_ownership=site["surface_ownership"], **distances.get(sid, {}))

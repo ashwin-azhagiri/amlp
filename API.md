@@ -1,10 +1,10 @@
-# Demo API contract
+# API contract
 
-This is the v1 contract for the UI and backend workstreams. The current runnable
-implementation is the [local CLI](training/predict.py). Teammates can build against
-the examples in the [OpenAPI 3.1 contract](docs/openapi.json) before the HTTP
-service is ready. The production UI should use relative `/api/v1` URLs when it
-shares an origin with the service. A separate development UI can use a configured
+This is the v1 contract between the review UI and the server in `app/server/`.
+The [OpenAPI 3.1 contract](docs/openapi.json) holds the request and response
+examples, which the UI's mock data is generated from. The server scores sites
+with the saved model in `artifacts/model/` through `training/inference.py`. The
+UI uses relative `/api/v1` URLs when it shares an origin with the server. A separate development UI can use a configured
 base URL and an allowlisted origin. See [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html).
 
 | Method and path | Behavior |
@@ -49,7 +49,8 @@ well, and inspection records needed for the application.
 | Inspection history | `harm_inspections`, joined by `location_id`; use the feature cutoff and provenance for evidence accompanying a prediction |
 | Inspection findings | `harm_inspection_children` rows of the site's inspections that carry a result code, comment, corrective action, due date or amount; `wellnamestatuses` rows become per-inspection well statuses |
 | Official numeric score | `raw_ecmc_owp` `PrioritySc`, same rows as the site name |
-| Model inputs and targets | `ml_features` and `ml_targets`, restricted to `dataset_version = 'latest_v1'` |
+| Model inputs | `training/inference.py`: the base inputs in `ml_features` and the derived inputs in `ml_feature_candidates`, for `dataset_version = 'latest_v1'` |
+| Official categories | `ml_targets` for the same dataset version |
 
 For map pins, parse finite numeric latitude and longitude in valid geographic
 ranges and collect distinct pairs for each catalog ID. Use a pair only when
@@ -59,7 +60,7 @@ multiple points. Keep one row per catalog ID in the API even when it joins to
 several source records. Preserve conflicting names as unresolved or list the
 source observations. The full identity registry includes sites outside the open
 catalog, so start application queries from `research_current_open_sites`.
-Use the [existing scorer](training/predict.py) with this database for parity.
+Predictions must equal `training/inference.py` on the same database and model.
 Source links can be `null` when a verified per-record link is unavailable.
 
 ## What the UI can rely on

@@ -14,12 +14,12 @@ selected model, a read API and import staging on `main`. The snapshot contains
 
 - **Model.** The current model is the 22-input boosted-tree classifier in
   `artifacts/model/`. See [results](docs/RESULTS.md).
-- **API.** The read API serves the November snapshot. It still loads the
-  baseline forest from `artifacts/latest_v1`. Moving it to the current model
-  through `training/inference.py` is open.
+- **API.** The read API serves the November snapshot and scores it with the
+  current model through `training/inference.py`.
 - **UI.** The review UI is in `app/ui/`, served by the same server.
-- **Refresh.** Import staging is on `main`. Publication of a refreshed
-  snapshot is on the `sam/admin-refresh` branch.
+- **Refresh.** An operator uploads a new ECMC GIS pair. The server rebuilds the
+  22 inputs, re-scores with the same model, publishes the snapshot and can
+  restore the baseline.
 
 See [data layers](docs/DATA_LAYERS.md).
 

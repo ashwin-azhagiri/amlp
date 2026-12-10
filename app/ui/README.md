@@ -197,7 +197,7 @@ uv run --locked python app/ui/tools/build_colorado_snapshot.py
 | Open catalog, official category, remaining wells | `research_current_open_sites`, snapshot `gis_2026_11_08` (13 sites have no official category) |
 | Coordinates | `raw_ecmc_owp`, source `owp_2026`, `TypeID = 'Location ID'`; set only when a site has one distinct valid pair (2,066 of 2,263) |
 | Last inspection date, inspections in 3 years | `ml_features` (`latest_v1`): cutoff 2026-11-08 minus `inspection_recency_days`, and `recent_inspection_count` |
-| Model suggestion | Saved `artifacts/latest_v1` classifier on `ml_features`, checksum-verified as in `training/predict.py` |
+| Model suggestion | The saved model in `artifacts/model`, through `training/inference.py` |
 
 `tests/test_review_ui_fixtures.py` fails if the file drifts from the database,
 and skips that check when `data/amlp.sqlite` has not been built.

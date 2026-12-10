@@ -60,8 +60,8 @@ flowchart LR
 - **Model.** scikit-learn histogram gradient-boosted trees on
   [22 inputs](docs/MODEL_INPUTS.md).
 - **Serving.** A standard-library Python server, described in the
-  [API contract](API.md). It currently serves the baseline forest. Moving it to
-  the current model is in progress.
+  [API contract](API.md). It scores sites with the current model through
+  `training/inference.py`.
 - **UI.** A review queue, site lookup and detail, a map, charts, and an admin
   page for uploading new data. Plain JavaScript modules with no build step,
   served by the same server. See [the UI](app/ui/README.md).
