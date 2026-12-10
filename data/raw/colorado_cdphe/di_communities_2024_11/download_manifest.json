@@ -1,0 +1,38 @@
+{
+  "source": "Colorado Department of Public Health and Environment, disproportionately impacted communities, November 2024",
+  "geography": "2020 Census block groups",
+  "simplification": "maxAllowableOffset 0.0005 degrees",
+  "retrieved_at": "2026-12-10T00:29:10.961112+00:00",
+  "files": {
+    "block_groups_00000.geojson": {
+      "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/ArcGIS/rest/services/OEJ_Reg3_Nov2024_DI_CBGs_FeatureLayer_view/FeatureServer/0/query?where=1%3D1&outFields=GEOID%2CD_I_C%2CES_S_%2CTtl_P%2CFldpl%2CIm___&orderByFields=OBJECTID&outSR=4326&maxAllowableOffset=0.0005&geometryPrecision=5&resultOffset=0&resultRecordCount=1000&f=geojson",
+      "sha256": "3cebfd8ab447145adb5feeea9651b9bc5f9fbe44e53819b3c5a9546591c4bee0",
+      "bytes": 779107,
+      "block_groups": 1000
+    },
+    "block_groups_01000.geojson": {
+      "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/ArcGIS/rest/services/OEJ_Reg3_Nov2024_DI_CBGs_FeatureLayer_view/FeatureServer/0/query?where=1%3D1&outFields=GEOID%2CD_I_C%2CES_S_%2CTtl_P%2CFldpl%2CIm___&orderByFields=OBJECTID&outSR=4326&maxAllowableOffset=0.0005&geometryPrecision=5&resultOffset=1000&resultRecordCount=1000&f=geojson",
+      "sha256": "35c44d2ccec45ec48dc0f687bf123319f5f2ef81c0efcb2a4073b11221fe4989",
+      "bytes": 640624,
+      "block_groups": 1000
+    },
+    "block_groups_02000.geojson": {
+      "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/ArcGIS/rest/services/OEJ_Reg3_Nov2024_DI_CBGs_FeatureLayer_view/FeatureServer/0/query?where=1%3D1&outFields=GEOID%2CD_I_C%2CES_S_%2CTtl_P%2CFldpl%2CIm___&orderByFields=OBJECTID&outSR=4326&maxAllowableOffset=0.0005&geometryPrecision=5&resultOffset=2000&resultRecordCount=1000&f=geojson",
+      "sha256": "b4dee537dd59ae3add98767e23de343ef4a3d9676b0e3dae7e723491fc553606",
+      "bytes": 742907,
+      "block_groups": 1000
+    },
+    "block_groups_03000.geojson": {
+      "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/ArcGIS/rest/services/OEJ_Reg3_Nov2024_DI_CBGs_FeatureLayer_view/FeatureServer/0/query?where=1%3D1&outFields=GEOID%2CD_I_C%2CES_S_%2CTtl_P%2CFldpl%2CIm___&orderByFields=OBJECTID&outSR=4326&maxAllowableOffset=0.0005&geometryPrecision=5&resultOffset=3000&resultRecordCount=1000&f=geojson",
+      "sha256": "9f55b68e2eac7619a214d195f207f9d47dcc214735dfb99f3f7e88fd2ee43510",
+      "bytes": 728613,
+      "block_groups": 1000
+    },
+    "block_groups_04000.geojson": {
+      "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/ArcGIS/rest/services/OEJ_Reg3_Nov2024_DI_CBGs_FeatureLayer_view/FeatureServer/0/query?where=1%3D1&outFields=GEOID%2CD_I_C%2CES_S_%2CTtl_P%2CFldpl%2CIm___&orderByFields=OBJECTID&outSR=4326&maxAllowableOffset=0.0005&geometryPrecision=5&resultOffset=4000&resultRecordCount=1000&f=geojson",
+      "sha256": "b846eee46018a599e6c074fd9ef66c26e3d2f3bce77fa74efa7eeecd50987a1b",
+      "bytes": 45405,
+      "block_groups": 48
+    }
+  }
+}

@@ -1,22 +1,33 @@
-"""Candidate inputs `research_v3`: inspection findings.
+"""Candidate inputs `research_v3`: inspection findings, community context and time on the official list.
 
-Inspection records carry a result code per item: S satisfactory, U unsatisfactory, V violation.
+These follow the state's published scoring factors. Inspection records carry a result code per item: S satisfactory, U unsatisfactory, V violation.
 Stormwater records also carry a control-measure status: P, I inadequate, F failed. These map onto
 the state's stormwater and surface-equipment scoring factors. Same snapshot, cutoff and site
 attribution rules as the earlier candidates. A site without inspection history gets NULL, and a
 site with history and no adverse finding gets zero.
+
+Community context comes from Colorado's disproportionately impacted community layer (CDPHE,
+November 2024), one polygon per 2020 Census block group. Time on the list uses only whether a
+site appears in the earlier official lists we hold. Earlier categories and scores are never read.
 """
 import json
+import math
 import sqlite3
 from collections import defaultdict
 from datetime import date
 
 if __package__:
+    from . import download_di_communities as communities
+    from . import features_research_v2 as rv
     from . import features_v2 as fv
     from . import features_v3 as f3
+    from .add_population_features import geometry_position
 else:
+    import download_di_communities as communities
+    import features_research_v2 as rv
     import features_v2 as fv
     import features_v3 as f3
+    from add_population_features import geometry_position
 
 CANDIDATE_VERSION = 'research_v3'
 ADVERSE = ('U', 'V')
@@ -25,7 +36,14 @@ BLOCKS = {
     'F13_findings_by_kind': [f'adverse_{name}_documents' for name in KINDS.values()],
     'F14_findings_summary': ['adverse_documents', 'adverse_document_share', 'violation_documents',
                              'days_since_last_adverse_finding', 'stormwater_control_inadequate_documents'],
+    'F15_community_context': ['di_flag_count', 'enviroscreen_percentile', 'block_group_population_density',
+                              'floodplain_percent', 'impaired_streams_index'],
+    'F16_years_on_list': ['years_on_official_list'],
 }
+FINDING_FEATURES = BLOCKS['F13_findings_by_kind'] + BLOCKS['F14_findings_summary']
+# Earlier official lists held in the database, with the year each was published.
+EARLIER_LISTS = {'gis_2019_07_01': 2019, 'annual_2021_07_01': 2021, 'annual_2025_07_01': 2025, 'gis_2025_11_10': 2025}
+SNAPSHOT_YEAR = 2026
 FEATURES = [k for block in BLOCKS.values() for k in block]
 DEFINITIONS = {
     **{f'adverse_{name}_documents': f'Distinct inspections up to the cutoff with an unsatisfactory or violation {name.replace("_", " ")} item.'
@@ -35,6 +53,12 @@ DEFINITIONS = {
     'violation_documents': 'Distinct inspections up to the cutoff with any violation item of the five kinds.',
     'days_since_last_adverse_finding': 'Days from the latest unsatisfactory or violation item to the cutoff. NULL when there is none.',
     'stormwater_control_inadequate_documents': 'Distinct inspections up to the cutoff with a stormwater control measure marked inadequate or failed.',
+    'di_flag_count': 'Number of disproportionately impacted community flags for the block group containing the site (CDPHE, November 2024).',
+    'enviroscreen_percentile': 'Colorado EnviroScreen percentile score of that block group.',
+    'block_group_population_density': 'Block group population divided by its area in square kilometers.',
+    'floodplain_percent': 'Share of that block group in a floodplain, from Colorado EnviroScreen.',
+    'impaired_streams_index': 'Impaired streams and rivers indicator of that block group, from Colorado EnviroScreen.',
+    'years_on_official_list': '2026 minus the year of the earliest held official list containing the site (2019, 2021 or 2025). Zero when it first appears in 2026. Lists for 2020 and 2022 to 2024 are not held, so this is coarse.',
 }
 
 
@@ -60,7 +84,67 @@ def summarise(inspection_count, findings, cutoff):
     return values
 
 
-def derive(db):
+def polygon_area_km2(geometry):
+    """Approximate area of a longitude/latitude polygon, outer rings minus holes."""
+    polygons = [geometry['coordinates']] if geometry['type'] == 'Polygon' else geometry['coordinates']
+    total = 0.0
+    for polygon in polygons:
+        for i, ring in enumerate(polygon):
+            twice = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
+            latitude = sum(point[1] for point in ring) / len(ring)
+            area = abs(twice) / 2 * 111.32 ** 2 * math.cos(math.radians(latitude))
+            total += area if i == 0 else -area
+    return total
+
+
+def prepare_groups(groups):
+    """Block groups with a bounding box and area, ready for point lookups."""
+    prepared = []
+    for g in groups:
+        polygons = [g['geometry']['coordinates']] if g['geometry']['type'] == 'Polygon' else g['geometry']['coordinates']
+        points = [point for polygon in polygons for point in polygon[0]]
+        box = (min(p[0] for p in points), min(p[1] for p in points), max(p[0] for p in points), max(p[1] for p in points))
+        prepared.append((box, polygon_area_km2(g['geometry']), g))
+    return prepared
+
+
+def community_values(point, prepared):
+    """Context values for a (latitude, longitude) point, or all NULL when no block group contains it."""
+    values = dict.fromkeys(BLOCKS['F15_community_context'])
+    if point is None:
+        return values
+    x, y = point[1], point[0]
+    for (xmin, ymin, xmax, ymax), area, g in prepared:
+        if xmin <= x <= xmax and ymin <= y <= ymax and geometry_position((x, y), g['geometry']):
+            values.update(di_flag_count=g['di_flag_count'], enviroscreen_percentile=g['enviroscreen_percentile'],
+                          floodplain_percent=g['floodplain_percent'], impaired_streams_index=g['impaired_streams_index'],
+                          block_group_population_density=g['population'] / area if g['population'] is not None and area > 0 else None)
+            return values
+    return values
+
+
+def years_on_list(listed_years):
+    """Years since the earliest held list containing the site. Zero when it is new in the current snapshot."""
+    return SNAPSHOT_YEAR - min(listed_years) if listed_years else 0
+
+
+def derive(db, groups):
+    """All `research_v3` candidates for every open site, keyed by Location ID."""
+    out = derive_findings(db)
+    points = {r[0]: json.loads(r[1]).get('point') for r in db.execute(
+        'SELECT location_id, provenance_json FROM ml_feature_candidates WHERE candidate_version=?', (rv.CANDIDATE_VERSION,))}
+    prepared = prepare_groups(groups)
+    listed = defaultdict(list)
+    lists = ','.join(f"'{k}'" for k in EARLIER_LISTS)
+    for r in db.execute(f'SELECT location_id, snapshot_id FROM harm_site_labels WHERE snapshot_id IN ({lists})'):
+        listed[r[0]].append(EARLIER_LISTS[r[1]])
+    for s in out:
+        out[s].update(community_values(points.get(s), prepared))
+        out[s]['years_on_official_list'] = years_on_list(listed[s])
+    return out
+
+
+def derive_findings(db):
     """Finding counts for every open site, keyed by Location ID."""
     cohort = f"SELECT location_id FROM ml_features WHERE dataset_version='{fv.BASE_DATASET}'"
     sites = [r[0] for r in db.execute(cohort + ' ORDER BY location_id')]
@@ -78,10 +162,10 @@ def derive(db):
           AND (ch.status_raw IN ('U','V') OR ch.bmp_status_raw IN ('I','F'))""", {'cutoff': fv.CUTOFF}):
         findings[r['site']].append((r['kind'], r['doc'], r['status'], r['control'], r['day']))
     cutoff = date.fromisoformat(fv.CUTOFF)
-    return {s: summarise(inspections[s], findings[s], cutoff) if s in inspections else dict.fromkeys(FEATURES) for s in sites}
+    return {s: summarise(inspections[s], findings[s], cutoff) if s in inspections else dict.fromkeys(FINDING_FEATURES) for s in sites}
 
 
-def ensure(database):
+def ensure(database, raw_dir=communities.RAW_DIR):
     """Create the `research_v3` candidates when absent. Returns True when rows were written."""
     f3.ensure(database)
     db = fv.connect(database)
@@ -89,7 +173,7 @@ def ensure(database):
     if count:
         db.close()
         return False
-    out = derive(db)
+    out = derive(db, communities.load(raw_dir))
     db.close()
     with sqlite3.connect(database) as w:
         w.executemany('INSERT INTO ml_feature_candidates VALUES(?,?,?,?)',

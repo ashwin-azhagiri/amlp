@@ -30,10 +30,29 @@ class FindingTests(unittest.TestCase):
         self.assertEqual(values['adverse_documents'], 0)
         self.assertEqual(values['adverse_document_share'], 0)
         self.assertIsNone(values['days_since_last_adverse_finding'])
-        self.assertEqual(set(values), set(r3.FEATURES))
+        self.assertEqual(set(values), set(r3.FINDING_FEATURES))
+
+    def test_community_lookup_and_area(self):
+        square = {'type': 'Polygon', 'coordinates': [[[-105.0, 40.0], [-104.9, 40.0], [-104.9, 40.1], [-105.0, 40.1], [-105.0, 40.0]]]}
+        area = r3.polygon_area_km2(square)
+        self.assertAlmostEqual(area, 0.1 * 0.1 * 111.32 ** 2 * 0.7654, delta=1.0)
+        group = {'geoid': '080010001001', 'di_flag_count': 2, 'enviroscreen_percentile': 71.5, 'population': 950,
+                 'floodplain_percent': 3.0, 'impaired_streams_index': 40.0, 'geometry': square}
+        prepared = r3.prepare_groups([group])
+        inside = r3.community_values((40.05, -104.95), prepared)
+        self.assertEqual(inside['di_flag_count'], 2)
+        self.assertAlmostEqual(inside['block_group_population_density'], 950 / area)
+        outside = r3.community_values((41.0, -104.95), prepared)
+        self.assertTrue(all(v is None for v in outside.values()))
+        self.assertTrue(all(v is None for v in r3.community_values(None, prepared).values()))
+
+    def test_years_on_list_uses_the_earliest_held_list(self):
+        self.assertEqual(r3.years_on_list([2025, 2019, 2021]), 7)
+        self.assertEqual(r3.years_on_list([2025]), 1)
+        self.assertEqual(r3.years_on_list([]), 0)
 
     def test_blocks_and_configurations(self):
-        self.assertEqual(len(r3.FEATURES), 10)
+        self.assertEqual(len(r3.FEATURES), 16)
         self.assertEqual(set(r3.FEATURES), set(r3.DEFINITIONS))
         self.assertFalse(set(r3.FEATURES) & fv.FORBIDDEN)
         self.assertEqual(round3.CONFIGURATIONS[round3.REFERENCE], [])

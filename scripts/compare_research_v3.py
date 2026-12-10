@@ -1,4 +1,4 @@
-"""Round 3: compare the inspection-finding blocks with the 22-input `latest_v3` recipe.
+"""Round 3: compare inspection findings, community context and time on the list with the 22-input `latest_v3` recipe.
 
 Development sites only. The 450 held-out sites and December data are never read.
 Same recipe and same splits as rounds 1 and 2.
@@ -27,8 +27,10 @@ else:
 
 REFERENCE = 'latest_v3_22_inputs'
 # Fixed before any result is seen.
-CONFIGURATIONS = {REFERENCE: [], 'F13_findings_by_kind': ['F13_findings_by_kind'], 'F14_findings_summary': ['F14_findings_summary'],
-                  'F13_and_F14': ['F13_findings_by_kind', 'F14_findings_summary']}
+FINDINGS = ['F13_findings_by_kind', 'F14_findings_summary']
+CONTEXT = ['F15_community_context', 'F16_years_on_list']
+CONFIGURATIONS = {REFERENCE: [], **{block: [block] for block in r3.BLOCKS},
+                  'findings_F13_F14': FINDINGS, 'context_F15_F16': CONTEXT, 'all_four_blocks': FINDINGS + CONTEXT}
 KEEP_RULE = round1.KEEP_RULE
 KNOWN_STORED_FOLD_ACCURACY = 0.73
 METRICS = ['accuracy', 'macro_f1', 'high_recall', 'high_to_low']

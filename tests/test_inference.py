@@ -17,7 +17,7 @@ class InferenceTests(unittest.TestCase):
     def test_every_open_site_gets_a_category(self):
         rows = inference.predict(DATABASE, model=self.model)
         self.assertEqual(len(rows), 2263)
-        self.assertEqual({r['model_version'] for r in rows}, {'latest_v3'})
+        self.assertEqual({r['model_version'] for r in rows}, {'latest_v4'})
         self.assertTrue(all(r['predicted_category'] in ('Low', 'Medium', 'High') for r in rows))
         self.assertTrue(all(abs(sum(r['class_probabilities_uncalibrated'].values()) - 1) < 1e-9 for r in rows))
 

@@ -1,0 +1,345 @@
+{
+  "scope": "Development cross-validation only. No held-out or December label was read.",
+  "development_sites": 1800,
+  "recipe": {
+    "estimator": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "parameters": {
+      "max_iter": 150,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "splits": {
+    "stored_folds": 3,
+    "repeated": "10 repeats of stratified 3-fold, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  "keep_rule": {
+    "measure": "mean paired difference from latest_v2_19_inputs over the repeated splits",
+    "keep_when": {
+      "accuracy_gain_at_least": 0.005,
+      "macro_f1_not_lower": true,
+      "high_recall_drop_at_most": 0.01
+    }
+  },
+  "feature_definitions": {
+    "adverse_location_documents": "Distinct inspections up to the cutoff with an unsatisfactory or violation location item.",
+    "adverse_stormwater_documents": "Distinct inspections up to the cutoff with an unsatisfactory or violation stormwater item.",
+    "adverse_tank_berm_documents": "Distinct inspections up to the cutoff with an unsatisfactory or violation tank berm item.",
+    "adverse_pit_documents": "Distinct inspections up to the cutoff with an unsatisfactory or violation pit item.",
+    "adverse_idle_well_documents": "Distinct inspections up to the cutoff with an unsatisfactory or violation idle well item.",
+    "adverse_documents": "Distinct inspections up to the cutoff with any unsatisfactory or violation item of the five kinds.",
+    "adverse_document_share": "adverse_documents divided by all inspections of the site up to the cutoff.",
+    "violation_documents": "Distinct inspections up to the cutoff with any violation item of the five kinds.",
+    "days_since_last_adverse_finding": "Days from the latest unsatisfactory or violation item to the cutoff. NULL when there is none.",
+    "stormwater_control_inadequate_documents": "Distinct inspections up to the cutoff with a stormwater control measure marked inadequate or failed.",
+    "di_flag_count": "Number of disproportionately impacted community flags for the block group containing the site (CDPHE, November 2024).",
+    "enviroscreen_percentile": "Colorado EnviroScreen percentile score of that block group.",
+    "block_group_population_density": "Block group population divided by its area in square kilometers.",
+    "floodplain_percent": "Share of that block group in a floodplain, from Colorado EnviroScreen.",
+    "impaired_streams_index": "Impaired streams and rivers indicator of that block group, from Colorado EnviroScreen.",
+    "years_on_official_list": "2026 minus the year of the earliest held official list containing the site (2019, 2021 or 2025). Zero when it first appears in 2026. Lists for 2020 and 2022 to 2024 are not held, so this is coarse."
+  },
+  "configurations": {
+    "latest_v3_22_inputs": {
+      "blocks": [],
+      "inputs": 22,
+      "stored_folds": {
+        "accuracy": 0.73,
+        "macro_f1": 0.7324459658631772,
+        "high_recall": 0.7230392156862745,
+        "high_to_low": 2.6666666666666665
+      },
+      "repeated": {
+        "accuracy": 0.7326111111111112,
+        "macro_f1": 0.7356060627783368,
+        "high_recall": 0.7272058823529411,
+        "high_to_low": 1.7
+      }
+    },
+    "F13_findings_by_kind": {
+      "blocks": [
+        "F13_findings_by_kind"
+      ],
+      "inputs": 27,
+      "stored_folds": {
+        "accuracy": 0.7383333333333333,
+        "macro_f1": 0.7398732908056648,
+        "high_recall": 0.7205882352941176,
+        "high_to_low": 2.0,
+        "accuracy_difference": 0.00833333333333334,
+        "accuracy_difference_std": 0.006009252125773285,
+        "macro_f1_difference": 0.007427324942487619,
+        "macro_f1_difference_std": 0.004160631724773276,
+        "high_recall_difference": -0.002450980392156854,
+        "high_recall_difference_std": 0.018504496164879335,
+        "high_to_low_difference": -0.6666666666666666,
+        "high_to_low_difference_std": 1.1547005383792517,
+        "splits_better_on_accuracy": 3
+      },
+      "repeated": {
+        "accuracy": 0.7345,
+        "macro_f1": 0.7371001953510089,
+        "high_recall": 0.7240196078431372,
+        "high_to_low": 1.5333333333333334,
+        "accuracy_difference": 0.0018888888888888918,
+        "accuracy_difference_std": 0.009666204243134286,
+        "macro_f1_difference": 0.00149413257267208,
+        "macro_f1_difference_std": 0.009412304410398769,
+        "high_recall_difference": -0.003186274509803925,
+        "high_recall_difference_std": 0.018589936780763584,
+        "high_to_low_difference": -0.16666666666666666,
+        "high_to_low_difference_std": 0.7466399831028447,
+        "splits_better_on_accuracy": 17
+      },
+      "meets_keep_rule": false
+    },
+    "F14_findings_summary": {
+      "blocks": [
+        "F14_findings_summary"
+      ],
+      "inputs": 27,
+      "stored_folds": {
+        "accuracy": 0.7294444444444445,
+        "macro_f1": 0.7326106359808343,
+        "high_recall": 0.7205882352941176,
+        "high_to_low": 2.3333333333333335,
+        "accuracy_difference": -0.0005555555555555314,
+        "accuracy_difference_std": 0.004811252243246865,
+        "macro_f1_difference": 0.00016467011765708417,
+        "macro_f1_difference_std": 0.004478005615747586,
+        "high_recall_difference": -0.002450980392156854,
+        "high_recall_difference_std": 0.027837786008824875,
+        "high_to_low_difference": -0.3333333333333333,
+        "high_to_low_difference_std": 1.5275252316519468,
+        "splits_better_on_accuracy": 1
+      },
+      "repeated": {
+        "accuracy": 0.7298888888888887,
+        "macro_f1": 0.7328003354960063,
+        "high_recall": 0.7181372549019609,
+        "high_to_low": 1.5666666666666667,
+        "accuracy_difference": -0.0027222222222222222,
+        "accuracy_difference_std": 0.007446917299589274,
+        "macro_f1_difference": -0.00280572728233075,
+        "macro_f1_difference_std": 0.007717764364512393,
+        "high_recall_difference": -0.0090686274509804,
+        "high_recall_difference_std": 0.021212933917916173,
+        "high_to_low_difference": -0.13333333333333333,
+        "high_to_low_difference_std": 0.6288102248298564,
+        "splits_better_on_accuracy": 8
+      },
+      "meets_keep_rule": false
+    },
+    "F15_community_context": {
+      "blocks": [
+        "F15_community_context"
+      ],
+      "inputs": 27,
+      "stored_folds": {
+        "accuracy": 0.7333333333333334,
+        "macro_f1": 0.7360968031262383,
+        "high_recall": 0.7303921568627452,
+        "high_to_low": 1.3333333333333333,
+        "accuracy_difference": 0.003333333333333336,
+        "accuracy_difference_std": 0.0028867513459481637,
+        "macro_f1_difference": 0.0036508372630610353,
+        "macro_f1_difference_std": 0.004748120488430337,
+        "high_recall_difference": 0.007352941176470636,
+        "high_recall_difference_std": 0.03205072752603438,
+        "high_to_low_difference": -1.3333333333333333,
+        "high_to_low_difference_std": 1.1547005383792517,
+        "splits_better_on_accuracy": 3
+      },
+      "repeated": {
+        "accuracy": 0.7339444444444444,
+        "macro_f1": 0.7370124971238997,
+        "high_recall": 0.7262254901960784,
+        "high_to_low": 1.4333333333333333,
+        "accuracy_difference": 0.001333333333333331,
+        "accuracy_difference_std": 0.011508783918368319,
+        "macro_f1_difference": 0.0014064343455626681,
+        "macro_f1_difference_std": 0.01165748389465361,
+        "high_recall_difference": -0.0009803921568627527,
+        "high_recall_difference_std": 0.02386404204830997,
+        "high_to_low_difference": -0.26666666666666666,
+        "high_to_low_difference_std": 0.6914918072835209,
+        "splits_better_on_accuracy": 15
+      },
+      "meets_keep_rule": false
+    },
+    "F16_years_on_list": {
+      "blocks": [
+        "F16_years_on_list"
+      ],
+      "inputs": 23,
+      "stored_folds": {
+        "accuracy": 0.7394444444444445,
+        "macro_f1": 0.741484346426715,
+        "high_recall": 0.7181372549019608,
+        "high_to_low": 0.0,
+        "accuracy_difference": 0.009444444444444441,
+        "accuracy_difference_std": 0.0058531409738071015,
+        "macro_f1_difference": 0.009038380563537821,
+        "macro_f1_difference_std": 0.006851230668357922,
+        "high_recall_difference": -0.004901960784313708,
+        "high_recall_difference_std": 0.011231803173911332,
+        "high_to_low_difference": -2.6666666666666665,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 3
+      },
+      "repeated": {
+        "accuracy": 0.7423333333333334,
+        "macro_f1": 0.7448594195635674,
+        "high_recall": 0.7272058823529413,
+        "high_to_low": 0.6,
+        "accuracy_difference": 0.009722222222222224,
+        "accuracy_difference_std": 0.011769524687366896,
+        "macro_f1_difference": 0.009253356785230326,
+        "macro_f1_difference_std": 0.011941507212458173,
+        "high_recall_difference": 0.0,
+        "high_recall_difference_std": 0.021152792712590476,
+        "high_to_low_difference": -1.1,
+        "high_to_low_difference_std": 1.295882072114429,
+        "splits_better_on_accuracy": 23
+      },
+      "meets_keep_rule": true
+    },
+    "findings_F13_F14": {
+      "blocks": [
+        "F13_findings_by_kind",
+        "F14_findings_summary"
+      ],
+      "inputs": 32,
+      "stored_folds": {
+        "accuracy": 0.7283333333333332,
+        "macro_f1": 0.7300615532652892,
+        "high_recall": 0.7058823529411765,
+        "high_to_low": 2.0,
+        "accuracy_difference": -0.001666666666666668,
+        "accuracy_difference_std": 0.0033333333333332993,
+        "macro_f1_difference": -0.0023844125978880935,
+        "macro_f1_difference_std": 0.0038856699304709768,
+        "high_recall_difference": -0.017156862745098016,
+        "high_recall_difference_std": 0.022463606347822785,
+        "high_to_low_difference": -0.6666666666666666,
+        "high_to_low_difference_std": 1.1547005383792517,
+        "splits_better_on_accuracy": 1
+      },
+      "repeated": {
+        "accuracy": 0.7326666666666669,
+        "macro_f1": 0.7354248106165436,
+        "high_recall": 0.7235294117647059,
+        "high_to_low": 1.7,
+        "accuracy_difference": 5.555555555555314e-05,
+        "accuracy_difference_std": 0.007737099426472506,
+        "macro_f1_difference": -0.00018125216179314027,
+        "macro_f1_difference_std": 0.007617372908418691,
+        "high_recall_difference": -0.0036764705882352884,
+        "high_recall_difference_std": 0.02331209864948891,
+        "high_to_low_difference": 0.0,
+        "high_to_low_difference_std": 0.5872202195147035,
+        "splits_better_on_accuracy": 15
+      },
+      "meets_keep_rule": false
+    },
+    "context_F15_F16": {
+      "blocks": [
+        "F15_community_context",
+        "F16_years_on_list"
+      ],
+      "inputs": 28,
+      "stored_folds": {
+        "accuracy": 0.7444444444444445,
+        "macro_f1": 0.7467294694338055,
+        "high_recall": 0.7230392156862746,
+        "high_to_low": 0.0,
+        "accuracy_difference": 0.014444444444444446,
+        "accuracy_difference_std": 0.0058531409738071015,
+        "macro_f1_difference": 0.014283503570628353,
+        "macro_f1_difference_std": 0.007416240814988546,
+        "high_recall_difference": 3.700743415417188e-17,
+        "high_recall_difference_std": 0.019454053757827865,
+        "high_to_low_difference": -2.6666666666666665,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 3
+      },
+      "repeated": {
+        "accuracy": 0.7420555555555555,
+        "macro_f1": 0.7448544743375185,
+        "high_recall": 0.7264705882352942,
+        "high_to_low": 0.3,
+        "accuracy_difference": 0.009444444444444441,
+        "accuracy_difference_std": 0.015252242679974558,
+        "macro_f1_difference": 0.00924841155918153,
+        "macro_f1_difference_std": 0.015555755849756282,
+        "high_recall_difference": -0.0007352941176470562,
+        "high_recall_difference_std": 0.030735306249209053,
+        "high_to_low_difference": -1.4,
+        "high_to_low_difference_std": 1.1017227888394958,
+        "splits_better_on_accuracy": 20
+      },
+      "meets_keep_rule": true
+    },
+    "all_four_blocks": {
+      "blocks": [
+        "F13_findings_by_kind",
+        "F14_findings_summary",
+        "F15_community_context",
+        "F16_years_on_list"
+      ],
+      "inputs": 38,
+      "stored_folds": {
+        "accuracy": 0.7288888888888888,
+        "macro_f1": 0.730153192609686,
+        "high_recall": 0.6960784313725489,
+        "high_to_low": 0.0,
+        "accuracy_difference": -0.0011111111111110998,
+        "accuracy_difference_std": 0.005091750772173103,
+        "macro_f1_difference": -0.002292773253491198,
+        "macro_f1_difference_std": 0.00427208244073685,
+        "high_recall_difference": -0.026960784313725505,
+        "high_recall_difference_std": 0.03474864431068093,
+        "high_to_low_difference": -2.6666666666666665,
+        "high_to_low_difference_std": 0.5773502691896258,
+        "splits_better_on_accuracy": 1
+      },
+      "repeated": {
+        "accuracy": 0.7402777777777777,
+        "macro_f1": 0.7427831907691488,
+        "high_recall": 0.7225490196078432,
+        "high_to_low": 0.3,
+        "accuracy_difference": 0.00766666666666667,
+        "accuracy_difference_std": 0.01189513568117501,
+        "macro_f1_difference": 0.00717712799081186,
+        "macro_f1_difference_std": 0.012229887470673276,
+        "high_recall_difference": -0.004656862745098034,
+        "high_recall_difference_std": 0.027409218571447277,
+        "high_to_low_difference": -1.4,
+        "high_to_low_difference_std": 1.1919268665368752,
+        "splits_better_on_accuracy": 21
+      },
+      "meets_keep_rule": true
+    }
+  },
+  "coverage": {
+    "adverse_location_documents": 1576,
+    "adverse_stormwater_documents": 1576,
+    "adverse_tank_berm_documents": 1576,
+    "adverse_pit_documents": 1576,
+    "adverse_idle_well_documents": 1576,
+    "adverse_documents": 1576,
+    "adverse_document_share": 1576,
+    "violation_documents": 1576,
+    "days_since_last_adverse_finding": 703,
+    "stormwater_control_inadequate_documents": 1576,
+    "di_flag_count": 1721,
+    "enviroscreen_percentile": 1721,
+    "block_group_population_density": 1721,
+    "floodplain_percent": 1721,
+    "impaired_streams_index": 1721,
+    "years_on_official_list": 1800
+  }
+}
