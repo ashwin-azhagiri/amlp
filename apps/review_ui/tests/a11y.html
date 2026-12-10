@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Accessibility checks</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; }
+    li { list-style: none; }
+    .pass { color: #1a7f37; }
+    .fail { color: #cf222e; font-weight: 600; white-space: pre-wrap; }
+    #app { width: 1200px; height: 900px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Accessibility checks (axe-core, WCAG 2.1 AA)</h1>
+  <ul id="results"><li>Running…</li></ul>
+  <iframe id="app" title="Review app under test"></iframe>
+  <script type="module">
+    import { run } from "./a11y.test.js";
+    run(document.getElementById("results"));
+  </script>
+</body>
+</html>
