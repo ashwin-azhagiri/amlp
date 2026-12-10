@@ -1,7 +1,6 @@
-"""Round 3: compare inspection findings and community context with the 22-input `latest_v3` recipe.
+"""Compare inspection-finding and community-context inputs against the 22-input classifier by cross-validation.
 
-Development sites only. The 450 held-out sites and December data are never read.
-Same recipe and same splits as rounds 1 and 2.
+Development sites only. Held-out labels are never read.
 """
 import sys
 import argparse
@@ -25,13 +24,11 @@ else:
     from train_classifier_v2 import BOOSTED
     import features_research_v3 as r3
 
-REFERENCE = 'latest_v3_22_inputs'
-# Fixed before any result is seen.
-FINDINGS = ['F13_findings_by_kind', 'F14_findings_summary']
-CONTEXT = ['F15_community_context']
-# The saved results also hold a removed block, F16 years on the official list, and its combinations.
+REFERENCE = 'reference_22_inputs'
+FINDINGS = ['findings_by_kind', 'findings_summary']
+CONTEXT = ['community_context']
 CONFIGURATIONS = {REFERENCE: [], **{block: [block] for block in r3.BLOCKS},
-                  'findings_F13_F14': FINDINGS, 'all_three_blocks': FINDINGS + CONTEXT}
+                  'all_findings': FINDINGS, 'all_three_blocks': FINDINGS + CONTEXT}
 KEEP_RULE = cv.KEEP_RULE
 KNOWN_STORED_FOLD_ACCURACY = 0.73
 

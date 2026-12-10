@@ -1,9 +1,7 @@
-"""Site context inputs: location, ownership and the other round 1 candidates.
+"""Site context inputs: location, ownership and other candidates computed from the site file.
 
-The current model uses three of these: distance to the nearest place, distance to the nearest
-city, and surface ownership. The rest were compared in round 1 and not adopted. All are stored
-together in `ml_feature_candidates` under the version name `research_v2`. They use the
-November 8, 2026 snapshot and cutoff. Town features use 2020 Census places.
+The model uses distance to the nearest place, distance to the nearest city, and surface ownership.
+Town features use 2020 Census places.
 """
 import json
 import math
@@ -26,18 +24,16 @@ CITY_POPULATION = 10_000
 EQUIPMENT_KINDS = {'tankberms': 'has_tank_berm_inspection', 'pits': 'has_pit_inspection',
                    'wellidles': 'has_idle_well_inspection', 'bradenheads': 'has_bradenhead_inspection'}
 
-# Blocks follow the feature IDs in the working plan (F1, F2, ...).
 BLOCKS = {
-    'F1_town_population': {'numeric': ['town_population_potential_h5km', 'town_population_potential_h20km'], 'categorical': []},
-    'F2_town_distance': {'numeric': ['distance_to_nearest_place_km', 'distance_to_nearest_city_km'], 'categorical': []},
-    'F3_county_population': {'numeric': ['county_population_2025'], 'categorical': []},
-    'F4_surface_ownership': {'numeric': [], 'categorical': ['surface_ownership']},
-    'F7_equipment': {'numeric': list(EQUIPMENT_KINDS.values()), 'categorical': []},
-    'F10_action_recency': {'numeric': ['days_since_last_corrective_action'], 'categorical': []},
-    # Diagnostic only. The field is blank for every unranked site, so it is kept out of combined sets.
-    'tank_battery_diagnostic': {'numeric': [], 'categorical': ['tank_battery']},
+    'town_population': {'numeric': ['town_population_potential_h5km', 'town_population_potential_h20km'], 'categorical': []},
+    'town_distance': {'numeric': ['distance_to_nearest_place_km', 'distance_to_nearest_city_km'], 'categorical': []},
+    'county_population': {'numeric': ['county_population_2025'], 'categorical': []},
+    'surface_ownership': {'numeric': [], 'categorical': ['surface_ownership']},
+    'inspection_equipment': {'numeric': list(EQUIPMENT_KINDS.values()), 'categorical': []},
+    'action_recency': {'numeric': ['days_since_last_corrective_action'], 'categorical': []},
+    'tank_battery': {'numeric': [], 'categorical': ['tank_battery']},
 }
-DIAGNOSTIC_BLOCKS = ['tank_battery_diagnostic']
+DIAGNOSTIC_BLOCKS = ['tank_battery']
 NUMERIC = [k for block in BLOCKS.values() for k in block['numeric']]
 CATEGORICAL = [k for block in BLOCKS.values() for k in block['categorical']]
 FEATURES = NUMERIC + CATEGORICAL
@@ -128,7 +124,7 @@ def derive(db, places):
         out[s]['tank_battery'] = tank_battery(tanks[s])
         provenance[s] = {'site_file_rows': sorted(rows_used[s]), 'point': chosen.get(s), 'points_available': len(points[s])}
 
-    # County population is an optional research input. A freshly built database does not have its table.
+    # The county population table is optional.
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='ml_population_features'").fetchone():
         for r in db.execute("SELECT location_id, county_population_2025 FROM ml_population_features WHERE feature_version='population_v1'"):
             if r['location_id'] in out:
@@ -141,7 +137,6 @@ def derive(db, places):
             for column in EQUIPMENT_KINDS.values():
                 out[s][column] = 0
 
-    # Inspection children, with the same site attribution and cutoff rules as the `research_v1` inputs.
     children = f"""FROM harm_inspection_children ch JOIN harm_inspections i USING(inspection_id)
         WHERE i.location_id IN ({cohort}) AND (ch.location_id IS NULL OR ch.location_id=i.location_id)
           AND i.inspection_date IS NOT NULL AND substr(i.inspection_date,1,10)<='{fv.CUTOFF}'

@@ -1,6 +1,6 @@
-"""Compare the `research_v2` candidate blocks with the 19-input `latest_v2` recipe on development sites.
+"""Compare candidate site-context inputs against the 19-input classifier by cross-validation.
 
-Development sites only. The 450 held-out sites and December data are never read.
+Development sites only. Held-out labels are never read.
 Every configuration is scored on identical splits: the three stored folds, plus repeated
 stratified three-fold splits with fixed seeds.
 """
@@ -22,10 +22,9 @@ else:
     import features_context as rv
     from train_classifier_v2 import BOOSTED
 
-# Fixed before any result is seen.
-NO_NEW_DATA = ['F3_county_population', 'F4_surface_ownership', 'F7_equipment', 'F10_action_recency']
-TOWN = ['F1_town_population', 'F2_town_distance']
-CONFIGURATIONS = {'latest_v2_19_inputs': [], **{block: [block] for block in rv.BLOCKS},
+NO_NEW_DATA = ['county_population', 'surface_ownership', 'inspection_equipment', 'action_recency']
+TOWN = ['town_population', 'town_distance']
+CONFIGURATIONS = {'reference_19_inputs': [], **{block: [block] for block in rv.BLOCKS},
                   'no_new_data_blocks': NO_NEW_DATA, 'town_blocks': TOWN, 'all_blocks': NO_NEW_DATA + TOWN}
 KEEP_RULE, REPEAT_SEEDS, splits, summarise = cv.KEEP_RULE, cv.REPEAT_SEEDS, cv.splits, cv.summarise
 
@@ -50,10 +49,10 @@ def run(database='data/amlp.sqlite', out='artifacts/feature_research_v2'):
     raw, result = {}, {}
     for name, blocks in CONFIGURATIONS.items():
         raw[name], inputs = evaluate(rows, blocks, plan)
-        reference = raw['latest_v2_19_inputs']
+        reference = raw['reference_19_inputs']
         result[name] = {'blocks': blocks, 'inputs': inputs,
-                        **{split: summarise(raw[name][split], None if name == 'latest_v2_19_inputs' else reference[split]) for split in plan}}
-        if name != 'latest_v2_19_inputs':
+                        **{split: summarise(raw[name][split], None if name == 'reference_19_inputs' else reference[split]) for split in plan}}
+        if name != 'reference_19_inputs':
             d = result[name]['repeated']
             rule = KEEP_RULE['keep_when']
             result[name]['diagnostic_only'] = any(b in rv.DIAGNOSTIC_BLOCKS for b in blocks)

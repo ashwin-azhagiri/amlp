@@ -18,7 +18,6 @@ else:
     from train_classifier_v2 import BOOSTED
     from train_ml import category_metrics
 
-# Fixed before any result was seen.
 REPEAT_SEEDS = list(range(10))
 KEEP_RULE = {'measure': 'mean paired difference from the reference over the repeated splits',
              'keep_when': {'accuracy_gain_at_least': 0.005, 'macro_f1_not_lower': True, 'high_recall_drop_at_most': 0.01}}

@@ -1,7 +1,4 @@
-"""Measure the 22-input set by development cross-validation, then fit and save `latest_v3`.
-
-Development sites only. Same recipe and same splits as the round 1 feature comparison.
-"""
+"""Cross-validate the 22-input classifier on the development sites, then fit and save it."""
 import argparse
 import hashlib
 import json

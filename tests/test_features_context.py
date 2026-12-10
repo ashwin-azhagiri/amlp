@@ -52,7 +52,7 @@ class ResearchV2Tests(unittest.TestCase):
         self.assertNotIn('tank_battery', rv.columns([b for b in rv.BLOCKS if b not in rv.DIAGNOSTIC_BLOCKS])[1])
 
     def test_matrix_keeps_missing_values(self):
-        numeric, categorical = rv.columns(['F4_surface_ownership', 'F10_action_recency'])
+        numeric, categorical = rv.columns(['surface_ownership', 'action_recency'])
         row = {**dict.fromkeys(numeric), **dict.fromkeys(categorical), 'priority_rank': 'High'}
         result = rv.matrix([row], numeric, categorical)
         self.assertEqual(result.shape, (1, 21))

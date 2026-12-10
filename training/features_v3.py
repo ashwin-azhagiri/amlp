@@ -9,7 +9,7 @@ else:
     import features_context as rv
 
 CONTRACT_VERSION = 'latest_v3'
-BLOCKS = ['F2_town_distance', 'F4_surface_ownership']
+BLOCKS = ['town_distance', 'surface_ownership']
 NUMERIC, CATEGORICAL = rv.columns(BLOCKS)
 FEATURES = NUMERIC + CATEGORICAL
 ADDED = [k for k in FEATURES if k in rv.FEATURES]

@@ -8,9 +8,6 @@ site with history and no adverse finding gets zero.
 
 Community context comes from Colorado's disproportionately impacted community layer (CDPHE,
 November 2024), one polygon per 2020 Census block group.
-
-A "years on the official list" input was tried in round 3 and removed. It raised accuracy by
-teaching the model that new sites are ranked Low, which says nothing about a site itself.
 """
 import sys
 import json
@@ -38,13 +35,13 @@ CANDIDATE_VERSION = 'research_v3'
 ADVERSE = ('U', 'V')
 KINDS = {'locations': 'location', 'stormwaters': 'stormwater', 'tankberms': 'tank_berm', 'pits': 'pit', 'wellidles': 'idle_well'}
 BLOCKS = {
-    'F13_findings_by_kind': [f'adverse_{name}_documents' for name in KINDS.values()],
-    'F14_findings_summary': ['adverse_documents', 'adverse_document_share', 'violation_documents',
+    'findings_by_kind': [f'adverse_{name}_documents' for name in KINDS.values()],
+    'findings_summary': ['adverse_documents', 'adverse_document_share', 'violation_documents',
                              'days_since_last_adverse_finding', 'stormwater_control_inadequate_documents'],
-    'F15_community_context': ['di_flag_count', 'enviroscreen_percentile', 'block_group_population_density',
+    'community_context': ['di_flag_count', 'enviroscreen_percentile', 'block_group_population_density',
                               'floodplain_percent', 'impaired_streams_index'],
 }
-FINDING_FEATURES = BLOCKS['F13_findings_by_kind'] + BLOCKS['F14_findings_summary']
+FINDING_FEATURES = BLOCKS['findings_by_kind'] + BLOCKS['findings_summary']
 
 FEATURES = [k for block in BLOCKS.values() for k in block]
 DEFINITIONS = {
@@ -111,7 +108,7 @@ def prepare_groups(groups):
 
 def community_values(point, prepared):
     """Context values for a (latitude, longitude) point, or all NULL when no block group contains it."""
-    values = dict.fromkeys(BLOCKS['F15_community_context'])
+    values = dict.fromkeys(BLOCKS['community_context'])
     if point is None:
         return values
     x, y = point[1], point[0]

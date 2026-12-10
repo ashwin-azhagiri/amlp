@@ -29,7 +29,6 @@ def run(database="data/amlp.sqlite", out="artifacts/improvement_research"):
         raise ValueError("Preserve existing exploration outputs")
     c = sqlite3.connect(f"file:{database}?mode=ro", uri=True)
     c.row_factory = sqlite3.Row
-    # No held-out labels or scores are loaded for this experiment.
     rs = c.execute(
         "SELECT f.*,t.priority_rank,s.cv_fold FROM ml_features f JOIN ml_targets t USING(dataset_version,location_id) JOIN ml_splits s USING(dataset_version,location_id) WHERE f.dataset_version='latest_v1' AND s.role='development' ORDER BY location_id"
     ).fetchall()

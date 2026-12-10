@@ -25,7 +25,7 @@ else:
 
 BOOSTED = dict(max_iter=150, max_leaf_nodes=15, learning_rate=.05, l2_regularization=1., early_stopping=False, random_state=42)
 FOREST = dict(n_estimators=100, max_depth=10, min_samples_leaf=5, random_state=42, n_jobs=1)
-# Fixed before the held-out sites are scored. "Sites" are counts among the 450 held-out sites.
+# Limits are counts of sites among the 450 held-out sites.
 DECISION_RULE = {
     'switch_requires': ['feature checks passed', 'development result reproduced',
                         'held-out accuracy above the baseline', 'held-out macro F1 above the baseline',
@@ -77,7 +77,6 @@ def run(database='data/amlp.sqlite', out='artifacts/archive/latest_v2', explorat
         raise ValueError('Expected 1800 labeled development sites')
     cv = cross_validate(dev)
 
-    # Compare with the November exploratory run on the same folds.
     reference = {(e['features'], e['model']): e for e in json.loads(Path(exploratory).read_text())['experiments']}
     pairs = {'boosted_19': ('derived', 'boosted'), 'forest_19': ('derived', 'forest'), 'forest_8': ('baseline', 'forest')}
     reproduction = {}
@@ -105,7 +104,7 @@ def run(database='data/amlp.sqlite', out='artifacts/archive/latest_v2', explorat
         'development_sites': len(dev), 'feature_values_sha256': digest,
         'recipe': {'estimator': 'sklearn.ensemble.HistGradientBoostingClassifier', 'parameters': BOOSTED,
                    'preprocessing': 'median imputation with missing indicators for numeric inputs; one-hot categories with unseen values ignored; fit on training rows only',
-                   'class_weights': None, 'tuning': 'none; settings fixed by the November exploratory run', 'fit_on': 'all 1,800 development sites'},
+                   'class_weights': None, 'tuning': 'none', 'fit_on': 'all 1,800 development sites'},
         'comparator_parameters': {'forest': FOREST},
         'cross_validation': cv, 'reproduction_of_november_run': reproduction, 'development_result_reproduced': reproduced,
         'development_improvement_over_eight_input_forest': improved,

@@ -1,11 +1,7 @@
-"""Round 2: compare methods on the development sites, with the inputs held fixed.
+"""Compare model families on fixed inputs by cross-validation on the development sites.
 
-Development sites only. The 450 held-out sites and December data are never read.
-Every model runs on the 19 `latest_v2` inputs and on the 22 `latest_v3` inputs, over the
-same splits as round 1: the three stored folds plus ten repeats of stratified three-fold.
-
-Each configuration writes its own result file, so runs can be split across processes
-and tracked. `--summarise` combines them.
+Each model runs on the 19-input and 22-input sets over the same splits. Held-out labels are
+never read. Each configuration writes its own result file, and `--summarise` combines them.
 """
 import sys
 import argparse
@@ -44,7 +40,6 @@ else:
 
 OUT = Path('artifacts/method_research_v1')
 INPUT_SETS = {'inputs_19': (fv.NUMERIC, fv.CATEGORICAL), 'inputs_22': (f3.NUMERIC, f3.CATEGORICAL)}
-# Fixed before any result is seen.
 MODELS = {
     'R1_boosted_classifier': ('classifier', 'tree', lambda: HistGradientBoostingClassifier(**BOOSTED)),
     'R2_boosted_score_regressor': ('score', 'tree', lambda: HistGradientBoostingRegressor(**BOOSTED)),
@@ -63,7 +58,6 @@ MODELS = {
         hidden_layer_sizes=(64, 32), alpha=1e-3, early_stopping=True, validation_fraction=0.15, n_iter_no_change=20, max_iter=1000, random_state=42)),
 }
 REFERENCE = 'R1_boosted_classifier'
-# The reference must reproduce the saved round 1 and `latest_v3` numbers on the stored folds.
 KNOWN_STORED_FOLD_ACCURACY = {'inputs_19': 0.7166666666666667, 'inputs_22': 0.73}
 METRICS = ['accuracy', 'macro_f1', 'high_recall', 'high_to_low', 'train_accuracy', 'predicted_high_share']
 
