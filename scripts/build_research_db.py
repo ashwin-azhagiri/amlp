@@ -20,8 +20,11 @@ from pathlib import Path
 from raw_formats import RawRecord, RawTable, columns_for, csv_table, dbf_table, xlsx_tables
 
 ROOT = Path(__file__).resolve().parents[1]
-LEGACY_HANDOFF = "orphan_well_project_handoff/"
-ARCHIVED_HANDOFF = "archives/" + LEGACY_HANDOFF
+SUPPLIED_ECMC = "data/raw/colorado_ecmc/supplied_2026-10/"
+SUPPLIED_USGS = "data/raw/usgs/"
+# Databases built before the supplied inputs moved under data/raw record their old locations.
+MOVED_INPUTS = {"US_orphaned_wells_2026.csv": SUPPLIED_USGS, "Inspections_csv.zip": SUPPLIED_ECMC,
+                "MIT.zip": SUPPLIED_ECMC, "DAD_Export.zip": SUPPLIED_ECMC}
 
 
 def quote(value):
@@ -160,9 +163,9 @@ def load_table(conn, name, source_id, table):
 
 
 def raw_layer(conn):
-    original = ARCHIVED_HANDOFF + "original_inputs/"
-    sid = add_source(conn, "usgs_2026", original + "US_orphaned_wells_2026.csv", "primary_csv", "usgs_2026")
-    load_table(conn, "raw_usgs_wells", sid, csv_table(ROOT / (original + "US_orphaned_wells_2026.csv")))
+    original = SUPPLIED_ECMC
+    sid = add_source(conn, "usgs_2026", SUPPLIED_USGS + "US_orphaned_wells_2026.csv", "primary_csv", "usgs_2026")
+    load_table(conn, "raw_usgs_wells", sid, csv_table(ROOT / (SUPPLIED_USGS + "US_orphaned_wells_2026.csv")))
     sid = add_source(conn, "inspections_supplied", original + "Inspections_csv.zip", "primary_csv_archive", "inspections_supplied")
     with zipfile.ZipFile(ROOT / (original + "Inspections_csv.zip")) as archive:
         members = [n for n in archive.namelist() if n.lower().endswith(".csv")]
@@ -267,8 +270,8 @@ def main():
         if args.phase == "artifacts":
             for source_id, filename, expected in list(conn.execute("SELECT source_id,relative_path,sha256 FROM meta_sources")):
                 path = ROOT / filename
-                if not path.is_file() and filename.startswith(LEGACY_HANDOFF):
-                    path = ROOT / ARCHIVED_HANDOFF / filename.removeprefix(LEGACY_HANDOFF)
+                if not path.is_file() and path.name in MOVED_INPUTS:
+                    path = ROOT / MOVED_INPUTS[path.name] / path.name
                 if checksum(path) != expected:
                     raise ValueError(f"Source artifact changed: {source_id}")
                 store_artifact(conn, source_id, path)

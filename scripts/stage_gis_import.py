@@ -48,7 +48,7 @@ INTAKE = Path("docs/intake")
 DATABASE = Path("data/amlp.sqlite")
 FEATURE_DATASET = "latest_v1"
 FEATURE_CUTOFF = dt.date(2026, 11, 8)
-INSPECTIONS = Path("archives/orphan_well_project_handoff/original_inputs/Inspections_csv.zip")
+INSPECTIONS = Path("data/raw/colorado_ecmc/supplied_2026-10/Inspections_csv.zip")
 
 SCHEMA = """
 CREATE TABLE serving_sites(

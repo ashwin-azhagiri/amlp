@@ -113,7 +113,7 @@ def csv_rows(archive, name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--targets", type=Path, default=Path("data/processed/feasibility_2026-11-08/fy2026_27_priority_targets.csv"))
-    parser.add_argument("--inputs", type=Path, default=Path("archives/orphan_well_project_handoff/original_inputs"))
+    parser.add_argument("--inputs", type=Path, default=Path("data/raw/colorado_ecmc/supplied_2026-10"))
     parser.add_argument("--gis-dir", type=Path, default=Path("data/raw/colorado_ecmc/2026-11-08"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed/feasibility_2026-11-08"))
     args = parser.parse_args()
