@@ -60,7 +60,7 @@ with `--add-viewer` and keep it outside Git).
 | Team setup and roles | [Onboarding](ONBOARDING.md) and [roadmap](ROADMAP.md) |
 | Backend and frontend integration | [API contract](API.md) and [OpenAPI examples](docs/openapi.json) |
 | Data and reproducibility | [SQLite layers and rebuild](docs/DATA_LAYERS.md) and [site feasibility](docs/site_priority_feasibility_2026-11-08.md) |
-| Training and evaluation | [Baseline results](docs/MVP_RESULTS.md), [19-input classifier results](docs/CLASSIFIER_V2_RESULTS.md), [feature register](docs/FEATURES.md), and [candidate experiments](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md) |
+| Training and evaluation | [Baseline results](docs/MVP_RESULTS.md), [19-input classifier results](docs/CLASSIFIER_V2_RESULTS.md), [feature register](docs/FEATURES.md), and [candidate experiments](docs/FEATURE_AUDIT_AND_NEXT_EXPERIMENTS.md), and [model improvement research](docs/research/MODEL_IMPROVEMENT.md) |
 | Research history | [Research ledger](docs/research/RESEARCH_PLAN.md), [early project ideas](docs/research/early-exploration/), and [source and verification records](docs/intake/) |
 | Course deliverables | [Course requirements](docs/course_requirements.md), [v5 proposal](docs/proposals/Orphan_Well_Project_v5.docx), [midterm results](docs/MVP_RESULTS.md), [deck](docs/presentations/Orphan_Well_Priority_Ranking_Midterm.pptx), and [script](docs/presentations/MIDTERM_SCRIPT.md) |
 | Hosting | [Deployment options](docs/DEPLOYMENT.md) |
