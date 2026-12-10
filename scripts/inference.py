@@ -22,9 +22,9 @@ import sqlite3
 from pathlib import Path
 
 if __package__:
-    from . import features_research_v2 as source
+    from . import features_context as source
 else:
-    import features_research_v2 as source
+    import features_context as source
 
 MODEL_DIR = Path(__file__).resolve().parent.parent / 'artifacts' / 'model'
 

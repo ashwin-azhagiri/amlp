@@ -12,23 +12,26 @@ November 2024), one polygon per 2020 Census block group.
 A "years on the official list" input was tried in round 3 and removed. It raised accuracy by
 teaching the model that new sites are ranked Low, which says nothing about a site itself.
 """
+import sys
 import json
 import math
 import sqlite3
 from collections import defaultdict
 from datetime import date
+from pathlib import Path
 
 if __package__:
+    from .. import features_context as rv
+    from .. import features_v2 as fv
+    from .. import features_v3 as f3
     from . import download_di_communities as communities
-    from . import features_research_v2 as rv
-    from . import features_v2 as fv
-    from . import features_v3 as f3
     from .add_population_features import geometry_position
 else:
-    import download_di_communities as communities
-    import features_research_v2 as rv
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import features_context as rv
     import features_v2 as fv
     import features_v3 as f3
+    import download_di_communities as communities
     from add_population_features import geometry_position
 
 CANDIDATE_VERSION = 'research_v3'

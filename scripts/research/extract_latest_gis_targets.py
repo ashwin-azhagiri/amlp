@@ -1,5 +1,6 @@
 """Create a current GIS site cohort without substituting it for annual labels."""
 
+import sys
 import collections
 import csv
 import datetime as dt
@@ -7,7 +8,8 @@ import json
 import statistics
 from pathlib import Path
 
-from audit_site_feasibility import api10, date, dbf, number
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from audit_site_feasibility import api10, date, dbf, number  # noqa: E402
 
 
 def write_csv(path, rows):

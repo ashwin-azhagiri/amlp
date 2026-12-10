@@ -1,7 +1,7 @@
 import csv
 import io
 import unittest
-from scripts.add_population_features import (assign_population_rows,county_for_point,fips,
+from scripts.research.add_population_features import (assign_population_rows,county_for_point,fips,
     geometry_position,prepare_boundaries,read_population)
 
 

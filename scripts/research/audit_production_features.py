@@ -4,6 +4,7 @@ Read historical site/well links from audit_site_feasibility.py. One output row
 per target site/date; absence of a report is missing evidence, not zero output.
 """
 
+import sys
 import argparse
 import collections
 import csv
@@ -13,7 +14,8 @@ import json
 import zipfile
 from pathlib import Path
 
-from audit_site_feasibility import api10, date, number
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from audit_site_feasibility import api10, date, number  # noqa: E402
 
 
 def main():

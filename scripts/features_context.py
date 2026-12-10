@@ -1,6 +1,8 @@
-"""Candidate inputs `research_v2`: location, ownership, equipment and corrective-action features.
+"""Site context inputs: location, ownership and the other round 1 candidates.
 
-These extend the 19 `latest_v2` inputs for development comparison only. They use the same
+The current model uses three of these: distance to the nearest place, distance to the nearest
+city, and surface ownership. The rest were compared in round 1 and not adopted. All are stored
+together in `ml_feature_candidates` under the version name `research_v2`. They use the
 November 8, 2026 snapshot and cutoff. Town features use 2020 Census places.
 """
 import json

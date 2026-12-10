@@ -7,6 +7,7 @@ same splits as round 1: the three stored folds plus ten repeats of stratified th
 Each configuration writes its own result file, so runs can be split across processes
 and tracked. `--summarise` combines them.
 """
+import sys
 import argparse
 import json
 import time
@@ -24,16 +25,17 @@ from sklearn.svm import SVC
 from threadpoolctl import threadpool_limits
 
 if __package__:
-    from . import compare_research_v2 as round1
-    from . import features_research_v2 as rv
-    from . import features_v2 as fv
-    from . import features_v3 as f3
-    from .ml_models import bands
-    from .train_classifier_v2 import BOOSTED, FOREST
-    from .train_ml import category_metrics
+    from .. import cross_validation as cv
+    from .. import features_context as rv
+    from .. import features_v2 as fv
+    from .. import features_v3 as f3
+    from ..ml_models import bands
+    from ..train_classifier_v2 import BOOSTED, FOREST
+    from ..train_ml import category_metrics
 else:
-    import compare_research_v2 as round1
-    import features_research_v2 as rv
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import cross_validation as cv
+    import features_context as rv
     import features_v2 as fv
     import features_v3 as f3
     from ml_models import bands
@@ -128,7 +130,7 @@ def load_inputs(database):
         if str(bands([scores[r['location_id']]])[0]) != r['priority_rank']:
             raise ValueError('An official score and category disagree')
     y = np.array([r['priority_rank'] for r in rows])
-    return rows, scores, round1.splits(y, np.array([r['cv_fold'] for r in rows]))
+    return rows, scores, cv.splits(y, np.array([r['cv_fold'] for r in rows]))
 
 
 def run(names, database='data/amlp.sqlite', out=OUT, smoke=False):
@@ -180,7 +182,7 @@ def summarise(out=OUT):
             row['splits_better_than_reference'] = int(np.sum(np.array([s['accuracy'] for s in repeated]) > np.array([s['accuracy'] for s in reference['splits']['repeated']])))
         table.setdefault(name, {})[input_set] = row
     document = {'scope': 'Development cross-validation only. No held-out or December label was read.',
-                'splits': {'stored_folds': 3, 'repeated': f'{len(round1.REPEAT_SEEDS)} repeats of stratified 3-fold, seeds {round1.REPEAT_SEEDS}'},
+                'splits': {'stored_folds': 3, 'repeated': f'{len(cv.REPEAT_SEEDS)} repeats of stratified 3-fold, seeds {cv.REPEAT_SEEDS}'},
                 'reference': REFERENCE, 'missing': missing, 'models': table}
     if not missing:
         (out / 'development_comparison.json').write_text(json.dumps(document, indent=2, allow_nan=False) + '\n')

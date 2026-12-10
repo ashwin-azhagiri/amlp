@@ -12,13 +12,15 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 if __package__:
-    from . import compare_research_v2 as compare
+    from . import cross_validation as cv
+    from . import features_v2 as fv
     from . import features_v3 as f3
     from .features_v2 import LABELS
     from .train_classifier_v2 import BOOSTED
     from .train_ml import category_metrics
 else:
-    import compare_research_v2 as compare
+    import cross_validation as cv
+    import features_v2 as fv
     import features_v3 as f3
     from features_v2 import LABELS
     from train_classifier_v2 import BOOSTED
@@ -34,13 +36,13 @@ def run(database='data/amlp.sqlite', out='artifacts/model'):
     if len(rows) != 1800:
         raise ValueError('Expected 1800 development sites')
     y = np.array([r['priority_rank'] for r in rows])
-    plan = compare.splits(y, np.array([r['cv_fold'] for r in rows]))
-    reference, _ = compare.evaluate(rows, [], plan)
-    candidate, _ = compare.evaluate(rows, f3.BLOCKS, plan)
-    cv = {name: {'inputs_19': compare.summarise(reference[name]), 'inputs_22': compare.summarise(candidate[name], reference[name])} for name in plan}
+    plan = cv.splits(y, np.array([r['cv_fold'] for r in rows]))
+    reference = cv.evaluate(fv.matrix(rows), y, fv.NUMERIC, fv.CATEGORICAL, plan)
+    candidate = cv.evaluate(f3.matrix(rows), y, f3.NUMERIC, f3.CATEGORICAL, plan)
+    scores = {name: {'inputs_19': cv.summarise(reference[name]), 'inputs_22': cv.summarise(candidate[name], reference[name])} for name in plan}
 
     X = f3.matrix(rows)
-    model = compare.model(f3.NUMERIC, f3.CATEGORICAL).fit(X, y)
+    model = cv.model(f3.NUMERIC, f3.CATEGORICAL).fit(X, y)
     bundle = {'contract_version': f3.CONTRACT_VERSION, 'features': f3.FEATURES, 'numeric': f3.NUMERIC, 'categorical': f3.CATEGORICAL,
               'label_order': LABELS, 'classifier': model}
     data = pickle.dumps(bundle)
@@ -50,8 +52,8 @@ def run(database='data/amlp.sqlite', out='artifacts/model'):
                 'recipe': {'estimator': 'sklearn.ensemble.HistGradientBoostingClassifier', 'parameters': BOOSTED,
                            'preprocessing': 'median imputation with missing indicators; one-hot categories; fit on training rows only',
                            'fit_on': 'all 1,800 development sites'},
-                'splits': {'stored_folds': 3, 'repeated': f'{len(compare.REPEAT_SEEDS)} repeats of stratified 3-fold, seeds {compare.REPEAT_SEEDS}'},
-                'cross_validation': cv, 'training_fit_accuracy': category_metrics(y, model.predict(X))['accuracy'],
+                'splits': {'stored_folds': 3, 'repeated': f'{len(cv.REPEAT_SEEDS)} repeats of stratified 3-fold, seeds {cv.REPEAT_SEEDS}'},
+                'cross_validation': scores, 'training_fit_accuracy': category_metrics(y, model.predict(X))['accuracy'],
                 'artifact_sha256': hashlib.sha256(data).hexdigest()}
     out.mkdir(parents=True, exist_ok=True)
     (out / 'model.pkl').write_bytes(data)

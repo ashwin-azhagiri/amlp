@@ -3,6 +3,7 @@
 County population is a broad geographic proxy, not population near a well.
 Vintage 2025 estimates reference July 2025 and were released March 2026.
 """
+import sys
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -16,9 +17,10 @@ import re
 import sqlite3
 import urllib.request
 
-try:
-    from .database_views import protect_raw_tables
-except ImportError:
+if __package__:
+    from ..database_views import protect_raw_tables
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from database_views import protect_raw_tables
 
 URL = 'https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv'

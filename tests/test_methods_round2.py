@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from scripts import compare_methods_round2 as r2
+from scripts.research import compare_methods_round2 as r2
 from scripts import features_v2 as fv
 
 

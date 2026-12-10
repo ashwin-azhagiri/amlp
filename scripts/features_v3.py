@@ -4,9 +4,9 @@ The 19 `latest_v2` inputs plus distance to the nearest place, distance to the ne
 and surface ownership. The saved `latest_v3` model is trained on exactly this list.
 """
 if __package__:
-    from . import features_research_v2 as rv
+    from . import features_context as rv
 else:
-    import features_research_v2 as rv
+    import features_context as rv
 
 CONTRACT_VERSION = 'latest_v3'
 BLOCKS = ['F2_town_distance', 'F4_surface_ownership']

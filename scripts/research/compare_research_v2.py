@@ -4,79 +4,36 @@ Development sites only. The 450 held-out sites and December data are never read.
 Every configuration is scored on identical splits: the three stored folds, plus repeated
 stratified three-fold splits with fixed seeds.
 """
+import sys
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.impute import SimpleImputer
-from sklearn.model_selection import StratifiedKFold
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
 from threadpoolctl import threadpool_limits
 
 if __package__:
-    from . import features_research_v2 as rv
-    from .train_classifier_v2 import BOOSTED
-    from .train_ml import category_metrics
+    from .. import cross_validation as cv
+    from .. import features_context as rv
+    from ..train_classifier_v2 import BOOSTED
 else:
-    import features_research_v2 as rv
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import cross_validation as cv
+    import features_context as rv
     from train_classifier_v2 import BOOSTED
-    from train_ml import category_metrics
 
 # Fixed before any result is seen.
-REPEAT_SEEDS = list(range(10))
 NO_NEW_DATA = ['F3_county_population', 'F4_surface_ownership', 'F7_equipment', 'F10_action_recency']
 TOWN = ['F1_town_population', 'F2_town_distance']
 CONFIGURATIONS = {'latest_v2_19_inputs': [], **{block: [block] for block in rv.BLOCKS},
                   'no_new_data_blocks': NO_NEW_DATA, 'town_blocks': TOWN, 'all_blocks': NO_NEW_DATA + TOWN}
-KEEP_RULE = {'measure': 'mean paired difference from latest_v2_19_inputs over the repeated splits',
-             'keep_when': {'accuracy_gain_at_least': 0.005, 'macro_f1_not_lower': True, 'high_recall_drop_at_most': 0.01}}
-METRICS = ['accuracy', 'macro_f1', 'high_recall', 'high_to_low']
-
-
-def model(numeric, categorical):
-    pre = ColumnTransformer([
-        ('num', SimpleImputer(strategy='median', add_indicator=True, keep_empty_features=True), list(range(len(numeric)))),
-        ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), list(range(len(numeric), len(numeric) + len(categorical))))])
-    return Pipeline([('pre', pre), ('model', HistGradientBoostingClassifier(**BOOSTED))])
-
-
-def splits(y, stored_folds):
-    """Named lists of (train, validation) index pairs shared by every configuration."""
-    stored = [(np.where(stored_folds != f)[0], np.where(stored_folds == f)[0]) for f in range(3)]
-    repeated = []
-    for seed in REPEAT_SEEDS:
-        repeated.extend(StratifiedKFold(n_splits=3, shuffle=True, random_state=seed).split(np.zeros(len(y)), y))
-    return {'stored_folds': stored, 'repeated': repeated}
+KEEP_RULE, REPEAT_SEEDS, splits, summarise = cv.KEEP_RULE, cv.REPEAT_SEEDS, cv.splits, cv.summarise
 
 
 def evaluate(rows, blocks, plan):
     numeric, categorical = rv.columns(blocks)
-    X = rv.matrix(rows, numeric, categorical)
     y = np.array([r['priority_rank'] for r in rows])
-    out = {}
-    for name, pairs in plan.items():
-        per_split = []
-        for train, validation in pairs:
-            fitted = model(numeric, categorical).fit(X[train], y[train])
-            m = category_metrics(y[validation], fitted.predict(X[validation]))
-            per_split.append({k: m[k] for k in METRICS})
-        out[name] = per_split
-    return out, len(numeric) + len(categorical)
-
-
-def summarise(per_split, reference=None):
-    summary = {k: float(np.mean([s[k] for s in per_split])) for k in METRICS}
-    if reference is not None:
-        for k in METRICS:
-            difference = np.array([s[k] for s in per_split]) - np.array([s[k] for s in reference])
-            summary[k + '_difference'] = float(difference.mean())
-            summary[k + '_difference_std'] = float(difference.std(ddof=1))
-        summary['splits_better_on_accuracy'] = int(np.sum(np.array([s['accuracy'] for s in per_split]) > np.array([s['accuracy'] for s in reference])))
-    return summary
+    return cv.evaluate(rv.matrix(rows, numeric, categorical), y, numeric, categorical, plan), len(numeric) + len(categorical)
 
 
 def run(database='data/amlp.sqlite', out='artifacts/feature_research_v2'):
