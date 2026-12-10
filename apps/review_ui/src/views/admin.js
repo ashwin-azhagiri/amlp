@@ -34,11 +34,14 @@ export function render({ client, getExport, refreshData, mode, container }) {
   const controller = new AbortController();
   addEventListener("hashchange", () => controller.abort(), { once: true });
 
-  const draw = () => {
+  // focus: move keyboard focus after a sign-in or sign-out replaces the page,
+  // so screen-reader and keyboard users are not left on a removed element.
+  const draw = ({ focus = false } = {}) => {
     const session = getOperatorSession();
     mount(body, session ? signedInView(session) : signInForm());
+    if (focus) (session ? body.querySelector(".session-status") : body.querySelector('input[name="username"]'))?.focus();
   };
-  const unsubscribe = onOperatorSessionChange(() => (body.isConnected ? draw() : unsubscribe()));
+  const unsubscribe = onOperatorSessionChange(() => (body.isConnected ? draw({ focus: true }) : unsubscribe()));
   controller.signal.addEventListener("abort", () => unsubscribe(), { once: true });
   draw();
 
@@ -109,13 +112,15 @@ export function render({ client, getExport, refreshData, mode, container }) {
           onUpdate: (update) => job.isConnected && job.children[1]?.replaceWith(stepList(update.stage, update.status)),
         });
         mount(job, ...jobResult(final, kind, activeBefore));
+        focusHeading(job);
         if (final.status === "succeeded") {
           refreshData();
           showCurrent();
         }
       } catch (error) {
         if (error?.name === "AbortError") return;
-        mount(job, errorState(error), error?.status === 0 || error?.status >= 500 ? h("p", { class: "muted" }, "The active data is unchanged unless the job page says otherwise.") : null);
+        mount(job, h("h2", {}, kind === "restore" ? "Restore not started" : "Upload not started"), errorState(error), error?.status === 0 || error?.status >= 500 ? h("p", { class: "muted" }, "The active data is unchanged unless the job page says otherwise.") : null);
+        focusHeading(job);
       } finally {
         setBusy(false);
       }
@@ -151,7 +156,7 @@ export function render({ client, getExport, refreshData, mode, container }) {
       h(
         "div",
         { class: "session-bar" },
-        h("span", {}, "Signed in as ", h("strong", {}, session.username), h("span", { class: "muted" }, ` · expires ${formatExpiry(session.expires_at)}`)),
+        h("span", { class: "session-status", tabindex: "-1" }, "Signed in as ", h("strong", {}, session.username), h("span", { class: "muted" }, ` · expires ${formatExpiry(session.expires_at)}`)),
         h(
           "button",
           {
@@ -175,6 +180,14 @@ export function render({ client, getExport, refreshData, mode, container }) {
       restore,
     ];
   }
+}
+
+// Announce a finished job by moving focus to its heading.
+function focusHeading(panel) {
+  const heading = panel.querySelector("h2");
+  if (!heading) return;
+  heading.setAttribute("tabindex", "-1");
+  heading.focus();
 }
 
 function uploadForm(onSubmit) {

@@ -60,6 +60,20 @@ against `main`'s server falls back to Location IDs.
 | `tools/build_fixtures.py` | Regenerates `fixtures.js` after the contract changes. |
 | `tests/index.html` | Browser tests for the client, mock and display rules. |
 | `tests/ui.html` | Interaction tests that render the real pages. |
+| `tests/a11y.html` | axe-core WCAG 2.1 AA scan of every page and admin state, plus focus checks. |
+| `vendor/axe-core/` | axe-core 4.14.1 (MPL-2.0, license included), used only by `tests/a11y.html`. |
+
+## Safety and accessibility rules
+
+- Never put API or file data into HTML strings. Build elements with `h()`,
+  which inserts text as text. Leaflet treats string tooltips and popups as
+  HTML, so pass it an element (see `markerLabel` in `src/views/map.js`).
+- Only `http(s)` URLs become links.
+- Text must meet WCAG AA contrast (4.5:1) in both themes. Solid official badges
+  use `--on-category` for their text; do not fade text with `opacity`.
+- When a page replaces the element that had focus (sign-in, job results),
+  move focus to the new heading or field.
+- `tests/a11y.html` must pass in light and dark mode before merging.
 
 ## Add a page
 
@@ -82,7 +96,8 @@ With the server above running, open these pages. Each tab title shows `PASS n/n`
 | Page | Covers |
 | --- | --- |
 | <http://localhost:8765/tests/index.html> | API client, mock, Colorado snapshot and display rules |
-| <http://localhost:8765/tests/ui.html> | Clicking through the real pages: queue filters from chart links, sorting and paging, site Previous/Next, chart links, map checkboxes and Find, site inspection history and Load more, admin sign-in, upload, failed import and restore |
+| <http://localhost:8765/tests/ui.html> | Clicking through the real pages: queue filters from chart links, sorting and paging, site Previous/Next, chart links, map checkboxes and Find, site inspection history and Load more, admin sign-in, upload, failed import and restore, markup in source data staying plain text |
+| <http://localhost:8765/tests/a11y.html> | Accessibility: axe-core WCAG 2.1 A/AA rules on the queue, lookup, site detail, map, charts and admin page (sign-in, error, signed in, job result), and where focus lands after sign-in, sign-out and a finished job. Run it once more with the system in dark mode; the title shows which theme was checked |
 
 Python's server lets the browser cache files, so after editing code press
 Cmd+Shift+R (Ctrl+Shift+R on Windows) before rerunning, or the old code runs.

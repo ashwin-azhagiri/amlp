@@ -9,6 +9,7 @@ import { hasNames, searchSites } from "../src/ui/search.js";
 import * as queue from "../src/views/queue.js";
 import * as charts from "../src/views/charts.js";
 import * as map from "../src/views/map.js";
+import { markerLabel } from "../src/views/map.js";
 import * as site from "../src/views/site.js";
 import * as admin from "../src/views/admin.js";
 import { getOperatorToken, setOperatorSession } from "../src/api/index.js";
@@ -217,6 +218,39 @@ test("site: a site with no inspections says so", async () => {
   const c = page(site, `/sites/${quiet[0]}`, [quiet[0]]);
   await until(() => c.querySelector("#inspections"), "inspection heading");
   assert(c.textContent.includes("no inspections on record"), "empty state missing");
+});
+
+// Sanitization ----------------------------------------------------------------
+
+test("markup in source data shows as text on every page and in map labels", async () => {
+  const payload = '<img src=x onerror="window.__injected=1"><b>bold</b>';
+  const dataset = await loadColorado();
+  const target = dataset.export.items.find((s) => s.location_id === "159818");
+  Object.assign(target, { site_name: payload, county: payload });
+  dataset.wells["159818"] = [{ api: "05-103-40674", well_name: payload, operator: payload, status: payload }];
+  const hostile = createApiClient({ fetch: createMockFetch({ scenario: "colorado", loadColorado: async () => dataset }) });
+  const render = async (view, hash, params, ready) => {
+    history.replaceState(null, "", `${location.pathname}#${hash}`);
+    const container = document.createElement("main");
+    stage.replaceChildren(container);
+    let cached;
+    view.render({ client: hostile, getExport: () => (cached ??= hostile.exportSites()), params, query: new URLSearchParams(hash.split("?")[1] ?? ""), container });
+    await until(() => ready(container), hash);
+    return container;
+  };
+  const pages = [
+    await render(site, "/sites/159818", ["159818"], (c) => c.querySelector(".site-detail")),
+    await render(queue, "/queue?filter=all&id=159818", [], (c) => c.querySelector("tbody tr")),
+    await render(site, "/sites?q=WRS", [], (c) => c.querySelector(".results").children.length),
+  ];
+  const label = markerLabel(target);
+  for (const c of [...pages, label]) {
+    assert(!c.querySelector("img, b"), `markup was parsed: ${c.innerHTML.slice(0, 120)}`);
+  }
+  assert(pages[0].textContent.includes(payload), "payload should appear as literal text");
+  assert(label.textContent.includes(payload), "map label should show the payload as text");
+  await new Promise((r) => setTimeout(r, 50));
+  equal(window.__injected, undefined, "injected handler ran");
 });
 
 // Admin -----------------------------------------------------------------------

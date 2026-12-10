@@ -6,12 +6,13 @@
   --border: #d9dcdf;
   --accent: #1f5fa8;
   --high: #c0362c;
-  --medium: #b37200;
+  --medium: #9a6200;
   --low: #2f7a46;
   --none: #6b7178;
   --warn-bg: #fff4d6;
   --error-bg: #fde8e6;
   --radius: 8px;
+  --on-category: #ffffff; /* text on solid official badges */
   color-scheme: light;
 }
 
@@ -29,6 +30,7 @@
     --none: #9aa0a7;
     --warn-bg: #3a3014;
     --error-bg: #3d1f1c;
+    --on-category: #15181c;
     color-scheme: dark;
   }
 }
@@ -95,15 +97,15 @@ button {
   display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
   white-space: nowrap; border: 1.5px solid currentColor;
 }
-.badge.official.cat-high { background: var(--high); border-color: var(--high); color: #fff; }
-.badge.official.cat-medium { background: var(--medium); border-color: var(--medium); color: #fff; }
-.badge.official.cat-low { background: var(--low); border-color: var(--low); color: #fff; }
+.badge.official.cat-high { background: var(--high); border-color: var(--high); color: var(--on-category); }
+.badge.official.cat-medium { background: var(--medium); border-color: var(--medium); color: var(--on-category); }
+.badge.official.cat-low { background: var(--low); border-color: var(--low); color: var(--on-category); }
 .badge.model { background: transparent; border-style: dashed; }
 .badge.model.cat-high { color: var(--high); }
 .badge.model.cat-medium { color: var(--medium); }
 .badge.model.cat-low { color: var(--low); }
 .badge.none { color: var(--none); font-weight: 500; border-style: dotted; }
-.badge-kind { font-weight: 500; opacity: 0.8; }
+.badge-kind { font-weight: 500; }
 
 .tag {
   display: inline-block; margin: 1px 4px 1px 0; padding: 0 6px; border-radius: 4px;

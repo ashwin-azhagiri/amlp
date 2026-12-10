@@ -87,6 +87,7 @@ export function render({ client, getExport, query, container }) {
       { class: "page-header" },
       h("h1", {}, title),
       h("p", { class: "muted" }, "Open sites in the active snapshot. Hover a point or county for counts, click a point for its name, API and well details, or click a county to filter to it."),
+      h("p", { class: "hint", id: "map-keyboard-hint" }, "Using a keyboard or screen reader? Map points cannot be reached with Tab. Use Find below to open a site on the map, or ", h("a", { href: "#/sites" }, "Site lookup"), " and the ", h("a", { href: "#/queue?filter=all" }, "site list"), " for the same information."),
     ),
     body,
   );
@@ -115,7 +116,7 @@ function mapView(data, counties, query, client) {
   for (const site of allPinned) if (site.county) pinnedPerCounty.set(site.county, (pinnedPerCounty.get(site.county) ?? 0) + 1);
 
   // ---- elements ----
-  const mapEl = h("div", { class: "map", role: "region", "aria-label": "Map of open sites" });
+  const mapEl = h("div", { class: "map", role: "region", "aria-label": "Map of open sites", "aria-describedby": "map-keyboard-hint" });
   const cardSlot = h("div", { class: "site-card-slot" });
   const tip = h("div", { class: "map-tip", role: "presentation" });
   const mapWrap = h("div", { class: `map-wrap base-${baseId}` }, mapEl, cardSlot, tip);
@@ -451,7 +452,9 @@ function mapView(data, counties, query, client) {
         fillOpacity: 0.9,
         cat: key,
       })
-        .bindTooltip(`Site ${site.location_id}${site.site_name ? ` · ${site.site_name}` : ""}${site.county ? ` · ${site.county}` : ""}`, { direction: "top", offset: [0, -4] })
+        // Leaflet parses string content as HTML; an element keeps names from the
+        // uploaded ECMC files as plain text.
+        .bindTooltip(() => markerLabel(site), { direction: "top", offset: [0, -4] })
         .on("click", (event) => {
           L.DomEvent.stopPropagation(event);
           openCard(site, event.target);
@@ -479,4 +482,9 @@ function mapView(data, counties, query, client) {
         )
       : null,
   ];
+}
+
+/** Hover label for a map point, built as text so source values cannot inject markup. */
+export function markerLabel(site) {
+  return h("span", {}, `Site ${site.location_id}${site.site_name ? ` · ${site.site_name}` : ""}${site.county ? ` · ${site.county}` : ""}`);
 }
