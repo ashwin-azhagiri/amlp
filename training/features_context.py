@@ -4,7 +4,6 @@ The model uses distance to the nearest place, distance to the nearest city, and 
 Town features use 2020 Census places.
 """
 import json
-import math
 import sqlite3
 from collections import defaultdict
 from datetime import date
@@ -13,9 +12,11 @@ import numpy as np
 
 if __package__:
     from . import download_census_places as places_source
+    from . import features as site_features
     from . import features_v2 as fv
 else:
     import download_census_places as places_source
+    import features as site_features
     import features_v2 as fv
 
 CANDIDATE_VERSION = 'research_v2'
@@ -54,9 +55,7 @@ DEFINITIONS = {
 }
 
 
-def site_point(points):
-    """One point per site: highest latitude, ties broken by highest longitude."""
-    return max(points, key=lambda p: (p[0], p[1])) if points else None
+site_point = site_features.site_point
 
 
 def distances_km(sites, places):
@@ -99,30 +98,24 @@ def derive(db, places):
     provenance = {s: {} for s in sites}
 
     # Program site file: coordinates, ownership and tank battery.
-    points, surface, tanks, rows_used = defaultdict(set), defaultdict(set), defaultdict(list), defaultdict(list)
-    for r in db.execute(f"""SELECT _raw_row_number, TRIM(SiteID) site, Latitude, Longitude, TRIM(Surface) surface, TankBatter
+    site_rows, tanks, rows_used = defaultdict(list), defaultdict(list), defaultdict(list)
+    for r in db.execute(f"""SELECT _raw_row_number, TRIM(SiteID) site, Latitude, Longitude, Surface, TankBatter
                             FROM raw_ecmc_owp WHERE _raw_source_id='owp_2026' AND TRIM(TypeID)='Location ID' AND TRIM(SiteID) IN ({cohort})"""):
         rows_used[r['site']].append(r['_raw_row_number'])
-        try:
-            lat, lon = float(r['Latitude']), float(r['Longitude'])
-            if math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180:
-                points[r['site']].add((lat, lon))
-        except (TypeError, ValueError):
-            pass
-        if r['surface']:
-            surface[r['site']].add(r['surface'])
+        site_rows[r['site']].append(r)
         tanks[r['site']].append(r['TankBatter'])
-    located = [s for s in sites if points[s]]
-    chosen = {s: site_point(points[s]) for s in located}
+    owp = {s: site_features.owp_point_and_surface(site_rows[s]) for s in sites}
+    located = [s for s in sites if owp[s][0]]
+    chosen = {s: owp[s][0] for s in located}
     if located:
         town = town_features([chosen[s] for s in located], places)
         for i, s in enumerate(located):
             for k, values in town.items():
                 out[s][k] = float(values[i])
     for s in sites:
-        out[s]['surface_ownership'] = next(iter(surface[s])) if len(surface[s]) == 1 else None
+        out[s]['surface_ownership'] = owp[s][1]
         out[s]['tank_battery'] = tank_battery(tanks[s])
-        provenance[s] = {'site_file_rows': sorted(rows_used[s]), 'point': chosen.get(s), 'points_available': len(points[s])}
+        provenance[s] = {'site_file_rows': sorted(rows_used[s]), 'point': chosen.get(s), 'points_available': owp[s][2]}
 
     # The county population table is optional.
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='ml_population_features'").fetchone():
