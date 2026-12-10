@@ -1,0 +1,78 @@
+{
+  "note": "Sites new in the December 9, 2026 GIS pair that already carry an official category, scored by the current model. Too few for an accuracy figure.",
+  "model_version": "latest_v3",
+  "sites": [
+    {
+      "location_id": "382592",
+      "site_name": "LUKASSEN 1",
+      "county": "Fremont",
+      "official_category": "High",
+      "official_score": 79,
+      "predicted_category": "High"
+    },
+    {
+      "location_id": "382593",
+      "site_name": "COLON ORCHARD 1",
+      "county": "Fremont",
+      "official_category": "High",
+      "official_score": 73,
+      "predicted_category": "High"
+    },
+    {
+      "location_id": "386837",
+      "site_name": "GRAHAM 1",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 41,
+      "predicted_category": "Low"
+    },
+    {
+      "location_id": "386838",
+      "site_name": "GRAHAM 1A",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 35,
+      "predicted_category": "Low"
+    },
+    {
+      "location_id": "386839",
+      "site_name": "GRAHAM 1B",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 35,
+      "predicted_category": "Low"
+    },
+    {
+      "location_id": "386840",
+      "site_name": "GRAHAM 2A",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 35,
+      "predicted_category": "Low"
+    },
+    {
+      "location_id": "386841",
+      "site_name": "GRAHAM 2",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 35,
+      "predicted_category": "Low"
+    },
+    {
+      "location_id": "386842",
+      "site_name": "GRAHAM 3",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 35,
+      "predicted_category": "Low"
+    },
+    {
+      "location_id": "386843",
+      "site_name": "GRAHAM 4",
+      "county": "Las Animas",
+      "official_category": "Low",
+      "official_score": 35,
+      "predicted_category": "Low"
+    }
+  ]
+}

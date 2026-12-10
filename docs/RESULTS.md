@@ -20,6 +20,14 @@ One page for the numbers. Each row links to the full record.
   chosen. Those sites had already been used to report the two earlier models,
   so this is a reused test. No choice about the current model was made from it.
 
+## December's new sites
+
+The December 9 GIS pair adds 207 open sites. Only 9 already carry an official
+category: 2 High and 7 Low, 7 of them from one family of Las Animas wells. The
+current model agrees on all 9. That is too few, and too alike, to report as
+accuracy. They were never used for training, tuning or selection. List:
+`artifacts/model/december_new_sites.json`.
+
 ## High-priority sites
 
 Calling a High site Low is the worst mistake for a review queue.
