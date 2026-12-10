@@ -195,7 +195,7 @@ records the logical handoff requirements for that work.
 | --- | --- |
 | `manifest.json` | `schema_version`, `snapshot_id`, `base_snapshot_id`, `feature_schema_id`, `as_of`, and `sources`. Each source record has an identifier, SHA-256, retrieval date, and source cutoff where known. `base_snapshot_id` names the active release used for the comparison. |
 | Staged site records | One row per open `location_id`. Include official category, remaining wells, coordinates, last recorded inspection date, recent inspection count, and source URL where available. Use `NULL` for unavailable values. |
-| Staged feature records | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](docs/FEATURES.md#trained-submission-models-latest_v1). The worker calls the shared feature builder maintained with the model. |
+| Staged feature records | One feature row per catalog ID, with provenance and quality flags. Keep the existing [baseline feature definitions](docs/archive/FEATURES.md#trained-submission-models-latest_v1). The worker calls the shared feature builder maintained with the model. |
 | Staged change records | Rows keyed by `location_id` and changed field, using the before/after values in the API. Include added and removed IDs so serving can construct the job summary and review views. Compare actual source facts with the base release. |
 
 For initial development, use the full November database and its `latest_v1`
