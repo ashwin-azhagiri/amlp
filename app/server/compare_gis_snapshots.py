@@ -47,7 +47,8 @@ MAX_ARCHIVE_BYTES = {"owp": 50 * 2**20, "wells": 200 * 2**20}
 MAX_UNPACKED_BYTES = 1024 * 2**20
 OWP_FIELDS = {"OWPStatus", "ProjName", "SiteName", "SiteID", "TypeID", "CountUnplu",
               "PrioritySc", "PriorityRk", "BasinName", "Latitude", "Longitude", "APInumber"}
-WELL_FIELDS = {"API_County", "API_Seq", "Loc_ID", "Spud_Date", "Max_MD", "Max_TVD", "Well_Class"}
+WELL_ATTRIBUTES = ("Spud_Date", "Max_MD", "Max_TVD", "Well_Class", "Ground_Ele", "Facil_Stat", "Stat_Date")
+WELL_FIELDS = {"API_County", "API_Seq", "Loc_ID", *WELL_ATTRIBUTES}
 SITE_STATUSES = {"Planned", "In_Progress", "Completed", "Federal"}
 WELL_STATUSES = {"Plugged", "Unplugged"}
 OPEN, CLOSED = {"Planned", "In_Progress"}, {"Completed", "Federal"}
@@ -189,8 +190,7 @@ def build_sites(owp_rows, well_rows):
         raw_loc = str(row.get("Loc_ID") or "").strip()
         api = api10(row.get("API_County"), row.get("API_Seq"))
         if api:
-            attributes[api].add("|".join(str(row.get(f) or "").strip()
-                                         for f in ("Spud_Date", "Max_MD", "Max_TVD", "Well_Class")))
+            attributes[api].add("|".join(str(row.get(f) or "").strip() for f in WELL_ATTRIBUTES))
         if not raw_loc:
             counts["well_rows_blank_loc_id"] += 1
             continue

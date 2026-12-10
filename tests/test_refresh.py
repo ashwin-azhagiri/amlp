@@ -22,7 +22,7 @@ import serving  # noqa: E402
 import snapshot_builder  # noqa: E402
 
 WAREHOUSE = ROOT / "data/amlp.sqlite"
-MODEL_DIR = ROOT / "artifacts/latest_v1"
+MODEL_DIR = ROOT / "artifacts/model"
 NOVEMBER = ROOT / "data/raw/colorado_ecmc/2026-11-08"
 DECEMBER = ROOT / "data/raw/colorado_ecmc/2026-12-09"
 NEEDS_DATA = unittest.skipUnless(WAREHOUSE.is_file() and (DECEMBER / "WELLS_SHP.ZIP").is_file(),
@@ -313,8 +313,8 @@ class PublicationTest(unittest.TestCase):
             self.assertEqual(api.call("/api/v1/sites/export")[1]["snapshot_id"], "gis_2026_11_08")  # still browsing
             job = api.importer.wait(accepted["job_id"])
             self.assertEqual((job["status"], job["snapshot_id"], job["error"]), ("succeeded", "gis_2026_12_09", None))
-            self.assertEqual(job["counts"], {"added_sites": 207, "removed_sites": 3, "changed_sites": 27,
-                                             "needs_review_sites": 247})
+            self.assertEqual(job["counts"], {"added_sites": 207, "removed_sites": 3, "changed_sites": 61,
+                                             "needs_review_sites": 281})
 
             export = api.call("/api/v1/sites/export")[1]
             self.assertEqual((export["snapshot_id"], export["previous_snapshot_id"], export["gis_as_of"],
@@ -323,7 +323,7 @@ class PublicationTest(unittest.TestCase):
             items = {i["location_id"]: i for i in export["items"]}
             self.assertEqual(len(items), 2467)
             statuses = [i["change_status"] for i in items.values()]
-            self.assertEqual((statuses.count("new"), statuses.count("changed")), (207, 27))
+            self.assertEqual((statuses.count("new"), statuses.count("changed")), (207, 61))
             new = next(i for i in items.values() if i["change_status"] == "new")
             self.assertIn("new_site", new["review_reasons"])
             self.assertTrue(new["predicted_category"])  # new sites are scored by the same model
@@ -335,7 +335,7 @@ class PublicationTest(unittest.TestCase):
             queue = api.call("/api/v1/sites?review=needs_review&limit=100&offset=0")[1]
             self.assertEqual(len(queue["items"]), 100)
             changed_page = api.call("/api/v1/sites?review=changed&limit=100&offset=200")[1]
-            self.assertEqual(len(changed_page["items"]), 34)  # 207 new + 27 changed
+            self.assertEqual(len(changed_page["items"]), 68)  # 207 new + 61 changed
             removed = {i["location_id"] for i in before["items"]} - set(items)
             self.assertEqual(len(removed), 3)
             self.assertEqual(api.call(f"/api/v1/sites/{removed.pop()}/prediction")[0], 404)

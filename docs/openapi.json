@@ -151,7 +151,7 @@
                         "review_reasons": []
                       },
                       "snapshot_id": "gis_2026_11_08",
-                      "model_version": "latest_v1-random-forest",
+                      "model_version": "latest_v3",
                       "predicted_category": "Medium",
                       "official_category": "Medium",
                       "evidence": {
@@ -204,7 +204,7 @@
                         ]
                       },
                       "snapshot_id": "gis_2026_11_08",
-                      "model_version": "latest_v1-random-forest",
+                      "model_version": "latest_v3",
                       "predicted_category": "Medium",
                       "official_category": null,
                       "evidence": {
@@ -267,7 +267,7 @@
                         ]
                       },
                       "snapshot_id": "illustrative_next_snapshot",
-                      "model_version": "latest_v1-random-forest",
+                      "model_version": "latest_v3",
                       "predicted_category": "Medium",
                       "official_category": "Medium",
                       "evidence": {
@@ -490,7 +490,7 @@
                 "example": {
                   "snapshot_id": "gis_2026_11_08",
                   "previous_snapshot_id": null,
-                  "model_version": "latest_v1-random-forest",
+                  "model_version": "latest_v3",
                   "gis_as_of": "2026-11-08",
                   "inspections_as_of": null,
                   "items": [

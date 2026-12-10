@@ -5,7 +5,7 @@ Local development:
     uv run --locked python app/server/serve_api.py --allow-origin http://localhost:5173
 
 The backend reads the full application database data/amlp.sqlite (build it with
-the ONBOARDING.md commands) read-only, with the saved model in artifacts/latest_v1.
+the ONBOARDING.md commands) read-only, with the saved model in artifacts/model.
 
 One-origin demo (UI and API together, previous database/model as fallback, viewer sign-in):
     uv run --locked python app/server/serve_api.py --host 0.0.0.0 --static app/ui \\
@@ -72,7 +72,7 @@ from serving import Release, ReleaseError, RequestError  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATABASE = ROOT / "data/amlp.sqlite"
-DEFAULT_MODEL_DIR = ROOT / "artifacts/latest_v1"
+DEFAULT_MODEL_DIR = ROOT / "artifacts/model"
 DEFAULT_STORE = ROOT / "data/serving"
 DEFAULT_BASELINE_PAIR = ROOT / "data/raw/colorado_ecmc/2026-11-08"
 PREDICTION = re.compile(r"^/api/v1/sites/([^/]+)/prediction$")
@@ -622,7 +622,7 @@ def main(argv=None):
                                   max_upload_mb=args.max_upload_mb)
     address = f"http://{args.host}:{server.server_address[1]}"
     if release:
-        log.info("serving %s with %s (%d sites, %d sites checked against training/predict.py) on %s%s%s%s",
+        log.info("serving %s with %s (%d sites, %d sites checked against inference.predict) on %s%s%s%s",
                  release.snapshot_id, release.model_version, len(release.export()["items"]),
                  len(release.reference_ids), address, " with viewer sign-in" if args.viewer_credentials else "",
                  " with operator imports" if args.operator_credentials else "",

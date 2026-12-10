@@ -20,12 +20,12 @@ for _folder in ("data_build", "training", "app/server"):
     sys.path.insert(0, str(ROOT / _folder))
 import serve_api  # noqa: E402
 import serving  # noqa: E402
-from predict import predict  # noqa: E402
+import inference  # noqa: E402
 
 # The full application database (docs/DATA_LAYERS.md). It is generated, not tracked;
 # checks that need it are skipped until it has been built with the onboarding commands.
 WAREHOUSE = ROOT / "data/amlp.sqlite"
-MODEL_DIR = ROOT / "artifacts/latest_v1"
+MODEL_DIR = ROOT / "artifacts/model"
 NEEDS_WAREHOUSE = unittest.skipUnless(WAREHOUSE.is_file(), "full database data/amlp.sqlite not built")
 OPENAPI = json.loads((ROOT / "docs/openapi.json").read_text())
 ORIGIN = "http://localhost:5173"
@@ -87,15 +87,10 @@ class ReadApiTest(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertEqual(body, example("/api/v1/sites/{location_id}/prediction", name))
 
-    def test_predictions_match_the_saved_cli(self):
-        ids = [i["location_id"] for i in self.api.get("/api/v1/sites/export")[1]["items"]]
-        sample = ["159818", "312749"] + random.Random(7).sample(ids, 20)
-        for location_id in sample:
-            cli = predict(WAREHOUSE, MODEL_DIR, location_id)
-            _, body, _ = self.api.get(f"/api/v1/sites/{location_id}/prediction")
-            self.assertEqual(body["predicted_category"], cli["predicted_category"], location_id)
-            official = (cli["official_observed"] or {}).get("priority_rank")
-            self.assertEqual(body["official_category"], official, location_id)
+    def test_predictions_match_inference_for_every_site(self):
+        expected = {r["location_id"]: r["predicted_category"] for r in inference.predict(WAREHOUSE)}
+        items = self.api.get("/api/v1/sites/export")[1]["items"]
+        self.assertEqual({i["location_id"]: i["predicted_category"] for i in items}, expected)
 
     def test_catalog_example_and_prefix_search(self):
         status, body, _ = self.api.get("/api/v1/sites?q=159818")
@@ -209,8 +204,9 @@ class ReadApiTest(unittest.TestCase):
                                   "operator": "POC-I LLC", "status": "SI"}])
 
     def test_display_details_are_never_model_features(self):
-        self.assertFalse(set(serving.DISPLAY_ONLY_FIELDS) & set(serving.FEATURES))
-        with mock.patch.object(serving, "FEATURES", [*serving.FEATURES, "operator"]):
+        model = inference.load_model(MODEL_DIR)
+        self.assertFalse(set(serving.DISPLAY_ONLY_FIELDS) & set(model["features"]))
+        with mock.patch.object(inference, "load_model", return_value={**model, "features": [*model["features"], "operator"]}):
             with self.assertRaisesRegex(serving.ReleaseError, "display-only"):
                 serving.Release(WAREHOUSE, MODEL_DIR)
 
@@ -317,17 +313,17 @@ class ReleaseFailureTest(unittest.TestCase):
     @NEEDS_WAREHOUSE
     def test_wrong_model_checksum_is_refused(self):
         model_dir = self.model_copy()
-        results = json.loads((model_dir / "results.json").read_text())
-        results["artifact_sha256"] = "0" * 64
-        (model_dir / "results.json").write_text(json.dumps(results))
+        training = json.loads((model_dir / "training.json").read_text())
+        training["artifact_sha256"] = "0" * 64
+        (model_dir / "training.json").write_text(json.dumps(training))
         self.assertUnavailable(model_dir=model_dir)
 
     @NEEDS_WAREHOUSE
     def test_missing_or_unreadable_model_is_refused(self):
         model_dir = self.model_copy()
-        (model_dir / "results.json").write_text("{not json")
+        (model_dir / "training.json").write_text("{not json")
         self.assertUnavailable(model_dir=model_dir)
-        (model_dir / "bundle.pkl").unlink()
+        (model_dir / "model.pkl").unlink()
         self.assertUnavailable(model_dir=model_dir)
 
     @NEEDS_WAREHOUSE

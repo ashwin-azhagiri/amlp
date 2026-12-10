@@ -1,7 +1,7 @@
 """Operator imports: validate an uploaded GIS pair, rebuild and re-score, and publish atomically.
 
 Used by serve_api.py for the operator routes (API.md "Refresh and upload
-contract"). The model stays fixed: an import rebuilds the latest_v1 inputs for the
+contract"). The model stays fixed: an import rebuilds the model inputs for the
 new pair (snapshot_builder.py) and scores them with the saved classifier. Nothing
 retrains.
 
@@ -41,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare_gis_snapshots as cgs  # noqa: E402
 import snapshot_builder  # noqa: E402
-from serving import FEATURES, MODEL_VERSION, SNAPSHOT, GIS_AS_OF, Release, ReleaseError, RequestError  # noqa: E402
+from serving import SNAPSHOT, GIS_AS_OF, Release, ReleaseError, RequestError, model_contract  # noqa: E402
 
 log = logging.getLogger("amlp.publication")
 SCHEMA_VERSION = "1"
@@ -337,10 +337,11 @@ class Importer:
         for sid, site in built["sites"].items():
             site["change_status"] = status.get(sid, "unchanged")
             site["changes"] = changes.get(sid, [])
+        model_version, feature_schema = model_contract(self.model_dir)
         payload = {
             "schema_version": SCHEMA_VERSION, "snapshot_id": snapshot_id,
-            "previous_snapshot_id": base["snapshot_id"], "model_version": MODEL_VERSION,
-            "feature_schema": FEATURES, "gis_as_of": gis_as_of, "inspections_as_of": None,
+            "previous_snapshot_id": base["snapshot_id"], "model_version": model_version,
+            "feature_schema": feature_schema, "gis_as_of": gis_as_of, "inspections_as_of": None,
             "inspection_cutoff": built["inspection_cutoff"], "sources": built["sources"],
             "created_at": _now(), "job_id": job["job_id"], "created_by": job["user"],
             "sites": built["sites"],

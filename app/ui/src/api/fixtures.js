@@ -108,7 +108,7 @@ export default {
         ]
       }
     ],
-    "model_version": "latest_v1-random-forest",
+    "model_version": "latest_v3",
     "previous_snapshot_id": null,
     "snapshot_id": "gis_2026_11_08"
   },
@@ -237,7 +237,7 @@ export default {
         "last_inspection_date": "2020-03-10",
         "result_counts": {}
       },
-      "model_version": "latest_v1-random-forest",
+      "model_version": "latest_v3",
       "official_category": "Medium",
       "predicted_category": "Medium",
       "previous_snapshot_id": null,
@@ -292,7 +292,7 @@ export default {
         "last_inspection_date": "2020-03-10",
         "result_counts": {}
       },
-      "model_version": "latest_v1-random-forest",
+      "model_version": "latest_v3",
       "official_category": "Medium",
       "predicted_category": "Medium",
       "previous_snapshot_id": "gis_2026_11_08",
@@ -352,7 +352,7 @@ export default {
           "V": 1
         }
       },
-      "model_version": "latest_v1-random-forest",
+      "model_version": "latest_v3",
       "official_category": null,
       "predicted_category": "Medium",
       "previous_snapshot_id": null,

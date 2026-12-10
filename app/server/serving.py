@@ -31,7 +31,7 @@ commands) read-only, following API.md "Application database":
 Loading checks the pipeline state, the frozen dataset and its snapshot, the saved
 model's checksum and feature contract, and that catalog, labels and feature rows
 agree. It scores every catalog site once with the saved classifier and repeats a few
-sites with training/predict.py on the same database as a parity smoke check. Any
+sites with inference.predict on the same database as a parity smoke check. Any
 failure raises ReleaseError; the server then tries its fallback or reports itself
 unavailable. Reasons are logged, never sent to clients.
 """
@@ -51,11 +51,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training"))  # the model code
+import features_context  # noqa: E402
+import inference  # noqa: E402
 from build_ml_dataset import CUTOFF, RECENT_START, SNAPSHOT, parse_date  # noqa: E402
-from train_ml import FEATURES, matrix  # noqa: E402
 
 DATASET_VERSION = "latest_v1"
-MODEL_VERSION = "latest_v1-random-forest"
 OWP_SOURCE = "owp_2026"
 GIS_AS_OF = "2026-11-08"
 LOCATION_ID = re.compile(r"^[0-9]{1,12}$")
@@ -63,7 +63,7 @@ CATEGORIES = ("Low", "Medium", "High")
 QUEUE_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 DEFAULT_LIMIT, MAX_LIMIT, MAX_OFFSET = 25, 100, 100000
 # Parity smoke check: the two contract examples plus the first sites of each official
-# category, so High, Medium and Low predictions are all compared with the saved CLI.
+# category, so High, Medium and Low predictions are all compared with inference.predict.
 REFERENCE_SITES = ("159818", "312749")
 REFERENCES_PER_CATEGORY = 2
 # Display-only site and well details. They are read for people, not for the model:
@@ -105,22 +105,26 @@ def connect(database):
 
 
 def load_model(model_dir):
-    model_dir = Path(model_dir)
+    """The saved model from `model_dir`, checked by `inference.load_model`."""
     try:
-        results = json.loads((model_dir / "results.json").read_text())
-        data = (model_dir / "bundle.pkl").read_bytes()
-    except (OSError, ValueError) as exc:
-        raise ReleaseError(f"model files unreadable: {exc}")
-    if hashlib.sha256(data).hexdigest() != results.get("artifact_sha256"):
-        raise ReleaseError("model bundle checksum does not match results.json")
-    if results.get("preferred_category_path") != "classifier":
-        raise ReleaseError("unsupported preferred category path")
-    bundle = pickle.loads(data)  # trusted local bundle, verified against results.json above
-    if bundle.get("features") != FEATURES:
-        raise ReleaseError("model feature contract does not match train_ml.FEATURES")
-    if bundle.get("dataset_version") != DATASET_VERSION:
-        raise ReleaseError("model dataset version does not match the served dataset")
-    return bundle
+        model = inference.load_model(model_dir)
+    except (OSError, ValueError, KeyError) as exc:
+        raise ReleaseError(f"model unavailable: {exc}")
+    if set(DISPLAY_ONLY_FIELDS) & set(model["features"]):
+        raise ReleaseError("display-only site details must not be model features")
+    return model
+
+
+def model_contract(model_dir):
+    """The version and ordered input list a published snapshot records for `model_dir`."""
+    model = load_model(model_dir)
+    return model["contract_version"], model["features"]
+
+
+def score(model, rows):
+    """Predicted category for each row, in order."""
+    X = features_context.matrix(rows, model["numeric"], model["categorical"])
+    return [str(p) for p in model["classifier"].predict(X)]
 
 
 def check_database(db):
@@ -299,10 +303,8 @@ class Release:
     def __init__(self, database, model_dir, snapshot=None):
         self.database, self.model_dir = Path(database).resolve(), Path(model_dir).resolve()
         self.snapshot_id, self.previous_snapshot_id = SNAPSHOT, None
-        self.model_version, self.gis_as_of, self.inspections_as_of = MODEL_VERSION, GIS_AS_OF, None
-        if set(DISPLAY_ONLY_FIELDS) & set(FEATURES):
-            raise ReleaseError("display-only site details must not be model features")
         bundle = load_model(self.model_dir)
+        self.model_version, self.gis_as_of, self.inspections_as_of = bundle["contract_version"], GIS_AS_OF, None
         if snapshot is not None:
             self._load_published(snapshot, bundle)
             return
@@ -312,20 +314,21 @@ class Release:
                 catalog = db.execute("SELECT location_id, priority_rank, remaining_wells "
                                      "FROM research_current_open_sites WHERE snapshot_id=? ORDER BY location_id",
                                      (SNAPSHOT,)).fetchall()
-                features = db.execute("SELECT * FROM ml_features WHERE dataset_version=? ORDER BY location_id",
-                                      (DATASET_VERSION,)).fetchall()
+                stored = db.execute("SELECT location_id, remaining_wells, provenance_json FROM ml_features "
+                                    "WHERE dataset_version=? ORDER BY location_id", (DATASET_VERSION,)).fetchall()
                 targets = dict(db.execute("SELECT location_id, priority_rank FROM ml_targets "
                                           "WHERE dataset_version=?", (DATASET_VERSION,)).fetchall())
                 points = site_points(db)
                 names, wells_by_site, counties = site_names(db), site_wells(db), county_names(db)
                 scores = site_scores(db)
+            features = inference.features(self.database)
         except (sqlite3.Error, ValueError) as exc:
             raise ReleaseError(f"database unreadable: {exc}")
 
         ids = [r["location_id"] for r in catalog]
         if not ids or len(ids) != len(set(ids)) or not all(LOCATION_ID.match(i or "") for i in ids):
             raise ReleaseError("catalog Location IDs are missing, invalid or duplicated")
-        if set(ids) != {r["location_id"] for r in features} or len(features) != len(ids):
+        if set(ids) != {r["location_id"] for r in stored} or set(ids) != {r["location_id"] for r in features}:
             raise ReleaseError("catalog and feature rows do not cover the same sites")
         official = {r["location_id"]: r["priority_rank"] for r in catalog}
         if any(official[i] not in (None, *CATEGORIES) for i in ids):
@@ -333,7 +336,7 @@ class Release:
         if any(official.get(i) != rank for i, rank in targets.items()):
             raise ReleaseError("catalog official priorities differ from the training targets")
 
-        valid_wells = {r["location_id"]: r["remaining_wells"] for r in features}
+        valid_wells = {r["location_id"]: r["remaining_wells"] for r in stored}
         rows = {}
         for r in catalog:
             sid, pts = r["location_id"], points.get(r["location_id"], set())
@@ -353,13 +356,13 @@ class Release:
                 "change_status": "no_comparison",
                 "changes": [],
             }
-        self._finish(rows, features, {r["location_id"]: r["provenance_json"] for r in features}, bundle)
-        self._smoke_check()
+        self._finish(rows, features, {r["location_id"]: r["provenance_json"] for r in stored}, bundle)
+        self._smoke_check(bundle)
 
     def _load_published(self, snapshot, bundle):
         """Serve a snapshot written by publication.py; inspection records stay in the database."""
         try:
-            if snapshot.get("model_version") != MODEL_VERSION or snapshot.get("feature_schema") != FEATURES:
+            if snapshot.get("model_version") != self.model_version or snapshot.get("feature_schema") != bundle["features"]:
                 raise ReleaseError("published snapshot was built for a different model or feature schema")
             sites = snapshot["sites"]
             self.snapshot_id = snapshot["snapshot_id"]
@@ -388,8 +391,7 @@ class Release:
 
     def _finish(self, rows, features, provenance, bundle):
         """Score every site with the saved classifier and build the served summaries and queues."""
-        predicted = bundle["classifier"].predict(matrix(features))
-        prediction = {r["location_id"]: str(p) for r, p in zip(features, predicted)}
+        prediction = dict(zip((r["location_id"] for r in features), score(bundle, features)))
         if set(prediction) != set(rows) or any(p not in CATEGORIES for p in prediction.values()):
             raise ReleaseError("classifier output does not cover the catalog with known categories")
         self._provenance = provenance
@@ -422,19 +424,15 @@ class Release:
                              key=lambda i: (QUEUE_ORDER.get(self._summaries[i]["predicted_category"], 3), i))
         self._changed = [i for i in self._by_id if self._summaries[i]["change_status"] in ("changed", "new")]
 
-    def _smoke_check(self):
-        from predict import predict  # the saved CLI, on the same database and model
-
+    def _smoke_check(self, model):
         self.reference_ids = reference_ids(self._summaries)
-        for sid in self.reference_ids:
-            try:
-                cli = predict(self.database, self.model_dir, sid)
-            except Exception as exc:  # noqa: BLE001 - any CLI failure fails the check
-                raise ReleaseError(f"smoke check could not score {sid} with training/predict.py: {exc!r}")
-            site = self._summaries[sid]
-            cli_official = (cli["official_observed"] or {}).get("priority_rank")
-            if (site["predicted_category"], site["official_category"]) != (cli["predicted_category"], cli_official):
-                raise ReleaseError(f"smoke check failed for {sid}: served values differ from training/predict.py")
+        try:
+            checked = inference.predict(self.database, self.reference_ids, model)
+        except Exception as exc:  # noqa: BLE001 - any failure fails the check
+            raise ReleaseError(f"smoke check could not score the reference sites with inference.predict: {exc!r}")
+        for row in checked:
+            if self._summaries[row["location_id"]]["predicted_category"] != row["predicted_category"]:
+                raise ReleaseError(f"smoke check failed for {row['location_id']}: served value differs from inference.predict")
 
     @property
     def needs_review_count(self):

@@ -16,7 +16,8 @@ import stage_gis_import as sgi
 
 OWP_COLUMNS = ["OWPStatus", "ProjName", "SiteName", "SiteID", "TypeID", "CountWells", "CountUnplu",
                "PrioritySc", "PriorityRk", "BasinName", "Latitude", "Longitude", "APInumber"]
-WELL_COLUMNS = ["API_County", "API_Seq", "Loc_ID", "Spud_Date", "Max_MD", "Max_TVD", "Well_Class"]
+WELL_COLUMNS = ["API_County", "API_Seq", "Loc_ID", "Spud_Date", "Max_MD", "Max_TVD", "Well_Class",
+                "Ground_Ele", "Facil_Stat", "Stat_Date"]
 
 
 def owp(site, status, **values):
@@ -37,7 +38,8 @@ def well(site, api, status="Unplugged", **values):
 
 def gis_well(loc, county="1", seq="1", md="5000"):
     return {"API_County": county, "API_Seq": seq, "Loc_ID": loc, "Spud_Date": "19800101",
-            "Max_MD": md, "Max_TVD": "4900", "Well_Class": "OW"}
+            "Max_MD": md, "Max_TVD": "4900", "Well_Class": "OW",
+            "Ground_Ele": "5200", "Facil_Stat": "SI", "Stat_Date": "2020-01-01"}
 
 
 def dbf_bytes(columns, rows):
