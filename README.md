@@ -62,8 +62,9 @@ flowchart LR
 - **Serving.** A standard-library Python server, described in the
   [API contract](API.md). It currently serves the baseline forest. Moving it to
   the current model is in progress.
-- **UI.** A review queue, site detail, maps and charts. It is being merged
-  from the `frontend` branch.
+- **UI.** A review queue, site lookup and detail, a map, charts, and an admin
+  page for uploading new data. Plain JavaScript modules with no build step,
+  served by the same server. See [the UI](app/ui/README.md).
 
 ## Set up
 
@@ -124,8 +125,27 @@ uv run --locked python app/server/check_api.py http://127.0.0.1:8080
 The server reads `data/amlp.sqlite` read-only and listens on `127.0.0.1:8080`,
 or `$PORT`. At startup it checks the database, the dataset and the model, and
 answers `503` if a check fails. `--allow-origin` lets a development UI on
-another port call it. `--viewer-credentials` requires sign-in. See the
-[API contract](API.md).
+another port call it. `--static` serves the UI from the same address.
+`--viewer-credentials` requires sign-in. Create that file with `--add-viewer`
+and keep it outside Git. See the [API contract](API.md).
+
+### Operator imports
+
+An operator can sign in, upload a newer ECMC GIS pair (`OWP_SHP.ZIP`,
+`WELLS_SHP.ZIP`) and publish it. The server rebuilds the model inputs, scores
+every site with the same saved model and updates the review queue. Nothing
+retrains. Create an operator account (keep the file outside Git), then start the
+server with it:
+
+```bash
+uv run --locked python app/server/serve_api.py --add-operator ~/amlp-operators.json --user admin1
+uv run --locked python app/server/serve_api.py --operator-credentials ~/amlp-operators.json \
+    --allow-origin http://localhost:5173
+```
+
+Published snapshots, uploads and job records are kept in `data/serving/`. See
+[What this release implements](API.md#what-this-release-implements) for the
+routes, checks and limits.
 
 ## Repository layout
 
@@ -134,7 +154,8 @@ another port call it. `--viewer-credentials` requires sign-in. See the
 | `data_build/` | Readers for each source format, the harmonized tables and the database build command |
 | `training/` | Model inputs, training, evaluation, and `inference.py`, the entry point the web application calls |
 | `training/research/` | Comparison rounds and one-off analyses. They produced the results and are not needed to run the app |
-| `app/server/` | The read API server and the staging of new data imports. The review UI joins it as `app/ui/` when the `frontend` branch is merged |
+| `app/server/` | The read API server, sign-in, and the upload, re-scoring and publication of new data |
+| `app/ui/` | The review UI, its tests and the tools that build its bundled data |
 | `tests/` | Automated checks. Tests that need the database skip when it has not been built |
 | `data/raw/` | Source files as downloaded, by publisher: `colorado_ecmc/`, `colorado_jbc/`, `colorado_cdphe/`, `us_census/`, `usgs/` |
 | `data/interim/`, `data/processed/` | Extracted budget-briefing pages and the tables built from them |

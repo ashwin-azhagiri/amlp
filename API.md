@@ -13,8 +13,12 @@ base URL and an allowlisted origin. See [OpenAPI 3.1.1](https://spec.openapis.or
 | `GET /api/v1/sites/{location_id}/prediction` | Return the selected site's official category, predicted category, review reasons, evidence and changes for the active snapshot. A known site without an official category can still receive a prediction. |
 | `GET /api/v1/sites/{location_id}/inspections` | Return the site's inspection history, newest first, with each inspection's findings and well statuses. Page with `limit` (default 10, maximum 20) and `offset` (default 0); `total` counts all of the site's inspections. Follow `next_offset` until it is `null`. Display only. |
 | `GET /api/v1/sites/export` | Return the active snapshot and the complete compact list of the same public site summaries for maps, charts, and filters. Janvi can group, filter, and chart these rows locally. |
-| `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. Returns `202` and a job ID. |
-| `POST /api/v1/admin/uploads` | Accept a multipart upload of supported source exports and start the same import. Returns `202` and a job ID. |
+| `POST /api/v1/admin/login` | Check an operator's `{"username","password"}` and return a signed bearer token with its expiry. |
+| `POST /api/v1/admin/logout` | End the operator token. |
+| `GET /api/v1/admin/session` | Return the signed-in operator and the token's expiry, so the UI can tell whether the token still works. |
+| `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. **Not available in this release** (`503`); upload the files instead. |
+| `POST /api/v1/admin/uploads` | Accept a multipart upload of a GIS pair and start an import. Returns `202` and a job ID. |
+| `POST /api/v1/admin/restore` | Republish the November baseline as a job. Returns `202` and a job ID. |
 | `GET /api/v1/admin/jobs/{job_id}` | Return a job's status, current processing step, and the resulting snapshot ID or a safe validation error. |
 | `GET /healthz` | Return `200` after the service can use the matching model and SQLite release, or `503` while unavailable. |
 
@@ -183,6 +187,49 @@ and return a safe job error. A duplicate effective import succeeds with the
 existing snapshot ID and zero new changes. Keep the active release and previous
 release durable across restarts. This can be file or object storage with one
 worker for the demo. A managed database can follow if we need shared writes.
+
+### What this release implements
+
+- **Operator accounts.** Create them with
+  `app/server/serve_api.py --add-operator FILE --user NAME` (salted PBKDF2 hashes;
+  keep the file outside Git) and start the server with
+  `--operator-credentials FILE`. Without it, every admin route answers `503`.
+- **Sign-in.** `POST /api/v1/admin/login` returns
+  `{token, token_type: "Bearer", username, expires_at}`. Send
+  `Authorization: Bearer <token>` on the admin routes. Tokens are signed with a
+  server secret (`AMLP_TOKEN_SECRET`, or a random one per start, which signs
+  everyone out on restart), expire after `--token-ttl` seconds (default 3600) and
+  end at logout. Five failed sign-ins from one client in five minutes answer
+  `429 too_many_attempts`. A viewer's credentials on an admin route answer
+  `403 operator_required`. A valid operator token also passes viewer sign-in, and
+  `401` responses on admin routes use `WWW-Authenticate: Bearer`, so browsers do
+  not show a password pop-up.
+- **Upload.** `owp_zip`, `wells_zip` and `gis_as_of` are required.
+  `gis_as_of` must be a date after the active snapshot's and not in the future.
+  Inspection uploads answer `400` for now: the inspection extract is carried
+  forward with its 2026-11-08 feature cutoff (the conservative option in the
+  ROADMAP's open decision), so predictions change only when GIS facts change.
+  Uploads above `--max-upload-mb` (default 100) answer `413`.
+- **Job.** One worker runs one job at a time (`409` otherwise). Stages:
+  `validating` (archive checks, blocking data problems, comparison with the
+  active snapshot's pair), `building_features` (the baseline must still rebuild
+  exactly, then the new pair is built by `app/server/snapshot_builder.py`),
+  `scoring` (the saved classifier scores every site and the snapshot passes the
+  serving checks) and `publishing`. `counts` has added, removed and changed
+  sites and the size of the new review queue.
+- **Publication.** The snapshot is written to `--store` (default
+  `data/serving/`, ignored by Git), then the active pointer moves and the
+  read API switches in one step. Viewers keep browsing the previous snapshot
+  until then. New sites get `change_status: "new"` and `new_site`; sites with a
+  material change get `"changed"`, `data_changed` and their `changes`; removed
+  sites leave the catalog. `?review=changed` lists new and changed sites.
+- **Duplicates, restore and restart.** Files identical to the active data
+  succeed with the active `snapshot_id` and zero counts. Restore moves the
+  pointer back to November; uploading an already published pair again moves it
+  forward without rebuilding. A restart serves the active snapshot again (or the
+  baseline if its file fails its checksum) and marks interrupted jobs as failed.
+- **Not yet:** fetching from ECMC (`/refresh`), inspection uploads,
+  `model_release.json` and site `attributes` (ROADMAP section 3).
 
 ## Internal import handoff
 

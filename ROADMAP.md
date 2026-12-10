@@ -17,7 +17,7 @@ selected model, a read API and import staging on `main`. The snapshot contains
 - **API.** The read API serves the November snapshot. It still loads the
   baseline forest from `artifacts/latest_v1`. Moving it to the current model
   through `training/inference.py` is open.
-- **UI.** The review UI is on the `frontend` branch and not yet on `main`.
+- **UI.** The review UI is in `app/ui/`, served by the same server.
 - **Refresh.** Import staging is on `main`. Publication of a refreshed
   snapshot is on the `sam/admin-refresh` branch.
 

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UI interaction tests</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="../src/styles.css">
+  <script src="../vendor/leaflet/leaflet.js"></script>
+  <script src="../vendor/markercluster/leaflet.markercluster.js"></script>
+  <style>
+    #stage { position: absolute; left: -10000px; top: 0; width: 1100px; }
+    li { list-style: none; }
+    .pass { color: #1a7f37; }
+    .fail { color: #cf222e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main style="padding:24px">
+    <h1>UI interaction tests</h1>
+    <ul id="results"><li>Running…</li></ul>
+  </main>
+  <div id="stage"></div>
+  <script type="module">
+    import { run } from "./ui.test.js";
+    run(document.getElementById("results"));
+  </script>
+</body>
+</html>

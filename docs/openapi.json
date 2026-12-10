@@ -548,6 +548,142 @@
         }
       }
     },
+    "/api/v1/admin/login": {
+      "post": {
+        "operationId": "operatorLogin",
+        "summary": "Sign in as an operator and receive a token",
+        "description": "Failed sign-ins are limited per client: after five failures in five minutes the route answers 429. Answers 503 when the server runs without operator accounts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorToken"
+                },
+                "example": {
+                  "token": "eyJzdWIiOiJhZG1pbjEi....signature",
+                  "token_type": "Bearer",
+                  "username": "admin1",
+                  "expires_at": 1796863945
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadLogin"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyAttempts"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/logout": {
+      "post": {
+        "operationId": "operatorLogout",
+        "summary": "End the operator token",
+        "security": [
+          {
+            "OperatorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "signed_out"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "signed_out"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/OperatorRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/OperatorForbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/session": {
+      "get": {
+        "operationId": "operatorSession",
+        "summary": "Check the operator token",
+        "security": [
+          {
+            "OperatorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The signed-in operator.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorSession"
+                },
+                "example": {
+                  "username": "admin1",
+                  "role": "operator",
+                  "expires_at": 1796863945
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/OperatorRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/OperatorForbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
     "/api/v1/admin/refresh": {
       "post": {
         "operationId": "refreshSources",
@@ -579,7 +715,8 @@
           "503": {
             "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "description": "Not available in this release: answers 503 after operator sign-in. Upload the files instead."
       }
     },
     "/api/v1/admin/uploads": {
@@ -680,6 +817,39 @@
           },
           "413": {
             "$ref": "#/components/responses/UploadTooLarge"
+          }
+        },
+        "description": "Upload a new ECMC GIS pair (OWP_SHP.ZIP and WELLS_SHP.ZIP) with its as-of date. A background job validates the pair, compares it with the active snapshot, rebuilds the model inputs with the inspection extract carried forward (2026-11-08 cutoff), scores every site with the same saved model and publishes the new snapshot in one step. gis_as_of must be after the active snapshot's date. Inspection uploads (inspections_zip, inspections_as_of) answer 400 in this release. One job runs at a time (409). The size limit is configured on the server (default 100 MB, 413)."
+      }
+    },
+    "/api/v1/admin/restore": {
+      "post": {
+        "operationId": "restoreBaseline",
+        "summary": "Republish the November baseline",
+        "security": [
+          {
+            "OperatorAuth": []
+          }
+        ],
+        "description": "Queues a job that moves the active pointer back to the November 2026 baseline. Earlier published snapshots are kept; uploading the same files again republishes them.",
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/ImportAccepted"
+          },
+          "409": {
+            "$ref": "#/components/responses/ImportInProgress"
+          },
+          "401": {
+            "$ref": "#/components/responses/OperatorRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/OperatorForbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         }
       }
@@ -1178,7 +1348,8 @@
               "operator_required",
               "job_not_found",
               "import_in_progress",
-              "upload_too_large"
+              "upload_too_large",
+              "too_many_attempts"
             ]
           },
           "message": {
@@ -1295,7 +1466,8 @@
               }
             ]
           }
-        }
+        },
+        "description": "stage is the step running, or the last step reached when the job finished. counts are null for a restore. A duplicate import succeeds with the active snapshot_id and zero counts."
       },
       "Well": {
         "type": "object",
@@ -1565,6 +1737,69 @@
             "minimum": 0
           }
         }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "OperatorToken": {
+        "type": "object",
+        "required": [
+          "token",
+          "token_type",
+          "username",
+          "expires_at"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1
+          },
+          "token_type": {
+            "const": "Bearer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix time, seconds."
+          }
+        }
+      },
+      "OperatorSession": {
+        "type": "object",
+        "required": [
+          "username",
+          "role",
+          "expires_at"
+        ],
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "role": {
+            "const": "operator"
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix time, seconds."
+          }
+        }
       }
     },
     "responses": {
@@ -1734,13 +1969,45 @@
             "example": "/api/v1/admin/jobs/import-example"
           }
         }
+      },
+      "TooManyAttempts": {
+        "description": "Too many failed sign-ins from this client.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "too_many_attempts",
+                "message": "Too many failed sign-ins. Wait a few minutes and try again."
+              }
+            }
+          }
+        }
+      },
+      "BadLogin": {
+        "description": "Wrong username or password.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "authentication_required",
+                "message": "Wrong username or password."
+              }
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
       "OperatorAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Operator credential verified by the backend. Issuing credentials is outside this contract."
+        "description": "Operator token from POST /api/v1/admin/login, sent as 'Authorization: Bearer <token>'. Tokens are signed by the server, expire after a configured lifetime (default one hour) and end at logout."
       }
     }
   }

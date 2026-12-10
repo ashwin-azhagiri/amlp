@@ -24,3 +24,6 @@ __pycache__/
 
 # Output of the onboarding build command.
 artifacts/local_baseline/
+
+# Published snapshots, uploaded pairs and import job records.
+/data/serving/

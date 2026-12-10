@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>API client tests</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; background: #fff; color: #111; }
+    li { list-style: none; }
+    .pass { color: #1a7f37; }
+    .fail { color: #cf222e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>API client tests</h1>
+  <ul id="results"><li>Running…</li></ul>
+  <script type="module">
+    import { run } from "./client.test.js";
+    run(document.getElementById("results"));
+  </script>
+</body>
+</html>
