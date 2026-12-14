@@ -11,5 +11,7 @@ format:
       y: 1in
     fontsize: 11pt
     number-sections: true
+    include-before-body: _style.typ
     toc: false
+    date-format: long
     keep-typ: false

@@ -5,7 +5,7 @@ author:
   - Ashwin Azhagiri
   - Janvi Balar
   - Samuel Malwal
-date: 2026-12-16
+date: "December 16, 2026"
 ---
 
 # Problem Statement
