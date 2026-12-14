@@ -17,3 +17,8 @@ package = false
 [[tool.uv.index]]
 url = "https://pypi.org/simple"
 default = true
+
+[dependency-groups]
+report = [
+    "quarto-cli==1.11.9",
+]

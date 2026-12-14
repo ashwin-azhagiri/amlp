@@ -1,0 +1,15 @@
+project:
+  render:
+    - report.qmd
+  output-dir: _output
+
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 1in
+    fontsize: 11pt
+    number-sections: true
+    toc: false
+    keep-typ: false

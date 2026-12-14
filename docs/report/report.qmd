@@ -1,0 +1,51 @@
+---
+title: "Colorado Orphan Site Priority"
+subtitle: "Applied Machine Learning, Fall 2026: Final Project Report"
+author:
+  - Ashwin Azhagiri
+  - Janvi Balar
+  - Samuel Malwal
+date: 2026-12-16
+---
+
+# Problem Statement
+
+{{< include sections/1-1-problem.md >}}
+
+{{< include sections/1-2-evidence.md >}}
+
+{{< include sections/1-3-why-ai.md >}}
+
+{{< include sections/1-4-societal-impact.md >}}
+
+{{< pagebreak >}}
+
+# Project Description
+
+{{< include sections/2-01-solution-approach.md >}}
+
+{{< include sections/2-02-architecture.md >}}
+
+{{< include sections/2-03-data.md >}}
+
+{{< include sections/2-04-model.md >}}
+
+{{< include sections/2-05-experiments.md >}}
+
+{{< include sections/2-06-results.md >}}
+
+{{< include sections/2-07-application.md >}}
+
+{{< include sections/2-08-data-refresh.md >}}
+
+{{< include sections/2-09-challenges.md >}}
+
+{{< include sections/2-10-impact.md >}}
+
+{{< pagebreak >}}
+
+# Team and Pledge
+
+{{< include sections/3-1-team.md >}}
+
+{{< include sections/3-2-pledge.md >}}
