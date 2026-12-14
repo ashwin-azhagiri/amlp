@@ -22,3 +22,9 @@ default = true
 report = [
     "quarto-cli==1.11.9",
 ]
+
+# Quarto's Python package also requests Jupyter, which the report does not use.
+[[tool.uv.dependency-metadata]]
+name = "quarto-cli"
+version = "1.11.9"
+requires-dist = []
