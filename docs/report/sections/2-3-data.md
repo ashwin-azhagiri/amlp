@@ -1,6 +1,6 @@
-## Data
+### Data
 
-### Sources
+#### Sources
 
 All site data is public and comes from the Colorado Energy and Carbon
 Management Commission (ECMC):
@@ -17,7 +17,7 @@ Distances to towns use the 2020 Census places for Colorado and its seven
 neighboring states. Training and evaluation use one snapshot of these files,
 dated November 8, 2026.
 
-### Layers
+#### Layers
 
 The data build writes three layers into one SQLite database.
 
@@ -32,7 +32,7 @@ The data build writes three layers into one SQLite database.
 Each harmonized row keeps a link to the raw row it came from, so any model
 input can be traced back to the source file.
 
-### Model inputs
+#### Model inputs
 
 The model uses 22 inputs per site, all computed from the snapshot.
 
@@ -50,7 +50,7 @@ things, and the model is told which values were missing.
 The official score and category are never inputs, and neither are site
 names, identifiers or operators.
 
-### Label and split
+#### Label and split
 
 The label is the official category. Of the 2,263 open sites in the snapshot,
 2,250 have one: 758 Low, 983 Medium and 509 High. The other 13 are unranked

@@ -1,9 +1,9 @@
-## Experiments
+### Experiments
 
 We started from a baseline and changed one thing at a time: first the inputs
 and method together, then inputs alone, then the method alone.
 
-### Baseline to 19 inputs
+#### Baseline to 19 inputs
 
 The baseline was a random forest on eight inputs: well counts, well age,
 depth, well class and two inspection measures. It reached 64.9% on the
@@ -11,7 +11,7 @@ held-out sites. Adding eleven inputs (well status shares, ground elevation,
 maximum depth, basin, total wells, corrective actions and spills) and
 switching to boosted trees raised that to 72.7%.
 
-### More inputs
+#### More inputs
 
 An analysis of the 19-input model's errors on development data showed that
 ground elevation was acting as a stand-in for location, and the model had no
@@ -45,7 +45,7 @@ so a model given this input pushed them toward Low, the opposite of what a
 review queue is for. We adopted the rule that an input must describe the site
 or its surroundings.
 
-### Other methods
+#### Other methods
 
 We then held the 22 inputs fixed and compared methods on the same splits.
 

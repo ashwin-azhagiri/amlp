@@ -1,4 +1,4 @@
-## Model
+### Model
 
 The model is a gradient-boosted tree classifier, scikit-learn's
 `HistGradientBoostingClassifier`, that predicts Low, Medium or High from the
@@ -19,7 +19,7 @@ The imputation medians and the category encodings are fit on the training
 rows of each split only, so nothing from the rows being scored leaks into
 training.
 
-### How choices were made
+#### How choices were made
 
 Every choice about inputs, method and settings was made on the 1,800
 development sites. With that few sites, one validation split is noisy: a

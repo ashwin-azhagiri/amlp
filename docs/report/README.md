@@ -45,21 +45,18 @@ from the PDF.
 
 ## Sections
 
-| File | Section | Budget (pages) | Owner |
-| --- | --- | ---: | --- |
-| `1-1-problem.md` | The Problem | 0.5 | Sam |
-| `1-2-evidence.md` | Evidence | 0.5 | Sam |
-| `1-3-why-ai.md` | Why AI Is the Right Tool | 0.5 | Ashwin |
-| `1-4-societal-impact.md` | Societal Impact | 0.5 | Janvi |
-| `2-01-solution-approach.md` | Solution Approach | 0.75 | Sam |
-| `2-02-architecture.md` | Architecture | 1 | Ashwin, Sam |
-| `2-03-data.md` | Data | 1.25 | Ashwin |
-| `2-04-model.md` | Model | 1 | Ashwin |
-| `2-05-experiments.md` | Experiments | 1.25 | Ashwin |
-| `2-06-results.md` | Results and Evaluation | 1.25 | Ashwin |
-| `2-07-application.md` | Application and User Experience | 1.25 | Janvi |
-| `2-08-data-refresh.md` | Data Refresh | 0.75 | Sam |
-| `2-09-challenges.md` | Challenges and Solutions | 1 | Everyone |
-| `2-10-impact.md` | Expected Impact and Future Work | 0.5 | Janvi |
-| `3-1-team.md` | Team Members and Contributions | | Everyone |
-| `3-2-pledge.md` | Pledge | | Everyone |
+The sections follow the list in the course instructions. A section that
+spans several files has its heading in `report.qmd`.
+
+| Section | Files | Budget (pages) |
+| --- | --- | ---: |
+| 1.1 The Problem | `1-1-problem.md` | 1 |
+| 1.2 Why AI and Who Benefits | `1-2-why-ai.md`, `1-2-societal-impact.md` | 1 |
+| 2.1 Solution Approach | `2-1-overview.md`, `2-1-application.md`, `2-1-data-refresh.md` | 2.5 |
+| 2.2 Architecture | `2-2-architecture.md` | 0.75 |
+| 2.3 Model Details | `2-3-data.md`, `2-3-model.md`, `2-3-experiments.md` | 3 |
+| 2.4 Results and Evaluation | `2-4-results.md` | 1.25 |
+| 2.5 Challenges and Solutions | `2-5-challenges.md` | 1.25 |
+| 2.6 Expected Impact | `2-6-impact.md` | 0.5 |
+| 3.1 Team Members and Contributions | `3-1-team.md` | |
+| 3.2 Pledge | `3-2-pledge.md` | |
