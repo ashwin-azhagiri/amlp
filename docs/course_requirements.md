@@ -55,7 +55,7 @@ week: 50%.
 
 - The syllabus requires AI use to be cited. The README has an AI tools
   section.
-- The repository uses `pyproject.toml` and `uv.lock` in place of
-  `requirements.txt`.
+- The repository uses `pyproject.toml` and `uv.lock`. `requirements.txt` is
+  exported from the lock file.
 - The course documents give the course code as CPE 595. The team's proposal
   says CS 590. The repository does not state a code.

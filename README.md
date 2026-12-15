@@ -77,7 +77,9 @@ uv sync --locked
 uv run --locked python -B -m unittest discover -s tests -q
 ```
 
-Dependencies are listed in `pyproject.toml` and pinned in `uv.lock`.
+Dependencies are listed in `pyproject.toml` and pinned in `uv.lock`. `requirements.txt`
+is an export of the same pinned versions for use without uv:
+`pip install -r requirements.txt` on Python 3.12.
 
 ## Build the database
 
