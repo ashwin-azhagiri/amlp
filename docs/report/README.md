@@ -48,15 +48,22 @@ from the PDF.
 The sections follow the list in the course instructions. A section that
 spans several files has its heading in `report.qmd`.
 
-| Section | Files | Budget (pages) |
-| --- | --- | ---: |
-| 1.1 The Problem | `1-1-problem.md` | 1 |
-| 1.2 Why AI and Who Benefits | `1-2-why-ai.md`, `1-2-societal-impact.md` | 1 |
-| 2.1 Solution Approach | `2-1-overview.md`, `2-1-application.md`, `2-1-data-refresh.md` | 2.5 |
-| 2.2 Architecture | `2-2-architecture.md` | 0.75 |
-| 2.3 Model Details | `2-3-data.md`, `2-3-model.md`, `2-3-experiments.md` | 3 |
-| 2.4 Results and Evaluation | `2-4-results.md` | 1.25 |
-| 2.5 Challenges and Solutions | `2-5-challenges.md` | 1.25 |
-| 2.6 Expected Impact | `2-6-impact.md` | 0.5 |
-| 3.1 Team Members and Contributions | `3-1-team.md` | |
-| 3.2 Pledge | `3-2-pledge.md` | |
+| Section | File | Budget (pages) | Owner |
+| --- | --- | ---: | --- |
+| 1.1 The Problem | `1-1-problem.md` | 1 | |
+| 1.2 Why AI and Who Benefits: why AI | `1-2-why-ai.md` | 0.5 | Ashwin |
+| 1.2 Why AI and Who Benefits: societal impact | `1-2-societal-impact.md` | 0.5 | |
+| 2.1 Solution Approach: overview | `2-1-overview.md` | 0.5 | |
+| 2.1 Solution Approach: application and user experience | `2-1-application.md` | 1.25 | |
+| 2.1 Solution Approach: data refresh | `2-1-data-refresh.md` | 0.75 | |
+| 2.2 Architecture | `2-2-architecture.md` | 0.75 | Ashwin |
+| 2.3 Model Details: data | `2-3-data.md` | 1 | Ashwin |
+| 2.3 Model Details: model | `2-3-model.md` | 0.75 | Ashwin |
+| 2.3 Model Details: experiments | `2-3-experiments.md` | 1.25 | Ashwin |
+| 2.4 Results and Evaluation | `2-4-results.md` | 1.25 | Ashwin |
+| 2.5 Challenges and Solutions | `2-5-challenges.md` | 1.25 | Everyone |
+| 2.6 Expected Impact | `2-6-impact.md` | 0.5 | |
+| 3.1 Team Members and Contributions | `3-1-team.md` | | Everyone |
+| 3.2 Pledge | `3-2-pledge.md` | | Everyone |
+
+Add your name in the Owner column when you take a section.
