@@ -1,4 +1,4 @@
-## Why Machine Learning
+## Why AI Is the Right Tool
 
 Colorado publishes the factors it scores when it ranks an orphan site, such as
 well age, nearby population, spills and equipment condition. It does not

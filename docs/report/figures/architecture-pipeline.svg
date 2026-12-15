@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" font-family="Libertinus Serif, Georgia, serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333"/></marker>
+  </defs>
+  <rect x="325" y="10" width="290" height="130" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <g fill="#f4f1ea" stroke="#333" stroke-width="1.2">
+    <rect x="165" y="50" width="130" height="70" rx="6"/>
+    <rect x="645" y="50" width="130" height="70" rx="6"/>
+  </g>
+  <g fill="#ffffff" stroke="#333" stroke-width="1.2">
+    <rect x="337" y="50" width="82" height="70" rx="6"/>
+    <rect x="429" y="50" width="82" height="70" rx="6"/>
+    <rect x="521" y="50" width="82" height="70" rx="6"/>
+  </g>
+  <g fill="#ffffff" stroke="#333" stroke-width="1.2" stroke-dasharray="5 3">
+    <rect x="10" y="50" width="125" height="70" rx="6"/>
+    <rect x="805" y="50" width="85" height="70" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="72" y="80">ECMC source</text>
+    <text x="72" y="100">files</text>
+    <text x="230" y="80" font-weight="bold">Data build</text>
+    <text x="230" y="102" font-size="13">load, clean, link</text>
+    <text x="470" y="34">SQLite database</text>
+    <text x="378" y="80" font-size="13">Raw</text>
+    <text x="378" y="98" font-size="13">tables</text>
+    <text x="470" y="80" font-size="13">Harmonized</text>
+    <text x="470" y="98" font-size="13">tables</text>
+    <text x="562" y="80" font-size="13">ML</text>
+    <text x="562" y="98" font-size="13">tables</text>
+    <text x="710" y="80" font-weight="bold">Training</text>
+    <text x="710" y="102" font-size="13">inputs, fit, evaluate</text>
+    <text x="847" y="80">Saved</text>
+    <text x="847" y="100">model</text>
+  </g>
+  <g stroke="#333" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M135,85 L163,85"/>
+    <path d="M295,85 L335,85"/>
+    <path d="M419,85 L427,85" marker-end="none"/>
+    <path d="M511,85 L519,85" marker-end="none"/>
+    <path d="M603,85 L643,85"/>
+    <path d="M775,85 L803,85"/>
+  </g>
+</svg>

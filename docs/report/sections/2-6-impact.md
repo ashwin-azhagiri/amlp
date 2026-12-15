@@ -1,4 +1,4 @@
-## Impact
+## Expected Impact
 
 <!--
 Budget: 0.5 page.

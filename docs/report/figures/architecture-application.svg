@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" font-family="Libertinus Serif, Georgia, serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333"/></marker>
+  </defs>
+  <rect x="230" y="10" width="420" height="270" rx="8" fill="#fbfaf6" stroke="#333" stroke-width="1.2"/>
+  <g fill="#f4f1ea" stroke="#333" stroke-width="1.2">
+    <rect x="10" y="50" width="170" height="70" rx="6"/>
+    <rect x="250" y="50" width="160" height="70" rx="6"/>
+    <rect x="470" y="50" width="160" height="70" rx="6"/>
+    <rect x="250" y="190" width="160" height="70" rx="6"/>
+  </g>
+  <g fill="#ffffff" stroke="#333" stroke-width="1.2" stroke-dasharray="5 3">
+    <rect x="720" y="20" width="170" height="60" rx="6"/>
+    <rect x="720" y="100" width="170" height="60" rx="6"/>
+    <rect x="10" y="190" width="170" height="70" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="440" y="34" font-weight="bold">Application server</text>
+    <text x="95" y="80" font-weight="bold">Review interface</text>
+    <text x="95" y="102" font-size="13">queue, site detail, map</text>
+    <text x="330" y="80" font-weight="bold">JSON API</text>
+    <text x="330" y="102" font-size="13">sites and predictions</text>
+    <text x="550" y="80" font-weight="bold">Site scoring</text>
+    <text x="550" y="102" font-size="13">22 inputs, saved model</text>
+    <text x="330" y="220" font-weight="bold">Data refresh</text>
+    <text x="330" y="242" font-size="13">validate, compare, publish</text>
+    <text x="805" y="55">SQLite database</text>
+    <text x="805" y="135">Saved model</text>
+    <text x="95" y="220">Newer ECMC files</text>
+    <text x="95" y="242" font-size="13">uploaded by an operator</text>
+    <text x="490" y="218" font-size="13">rebuild inputs</text>
+    <text x="490" y="236" font-size="13">and rescore</text>
+  </g>
+  <g stroke="#333" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M182,85 L248,85" marker-start="url(#b)"/>
+    <path d="M470,85 L412,85"/>
+    <path d="M720,50 L632,72"/>
+    <path d="M720,130 L632,100"/>
+    <path d="M180,225 L248,225"/>
+    <path d="M410,250 L550,250 L550,122"/>
+  </g>
+</svg>
