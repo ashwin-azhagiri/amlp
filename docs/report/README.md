@@ -51,7 +51,7 @@ A section that spans several files has its heading in `report.qmd`.
 | Section | File | Answers | Budget (pages) | Owner |
 | --- | --- | --- | ---: | --- |
 | 1.1 Orphan Sites in Colorado | `1-1-problem.md` | Problem definition and evidence | 1 | |
-| 1.2 Why Machine Learning | `1-2-why-ai.md` | Why AI is the right tool | 0.5 | Ashwin |
+| 1.2 Why Machine Learning | `1-2-why-ai.md` | Why AI is the right tool | 0.5 | |
 | 1.3 Who Benefits | `1-3-who-benefits.md` | Societal impact | 0.5 | |
 | 2.1 The Application: overview | `2-1-overview.md` | Solution approach | 0.5 | |
 | 2.1 The Application: user experience | `2-1-application.md` | Solution approach | 1.25 | |
