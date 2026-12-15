@@ -36,9 +36,9 @@ cover. Comments do not appear in the PDF.
 
 | Part | Limit |
 | --- | --- |
-| Problem Statement | 2 pages |
-| Project Description | 10 pages |
-| Team and Pledge | No limit |
+| 1 Problem Statement | 2 pages |
+| 2 Project Description and 3 Results and Reflection, together | 10 pages |
+| 4 Team and Pledge | No limit |
 
 GitHub's preview of a section is for reading and review. Page counts come
 from the PDF.
@@ -60,10 +60,10 @@ A section that spans several files has its heading in `report.qmd`.
 | 2.3 The Model: data | `2-3-data.md` | Model details | 1 | Ashwin |
 | 2.3 The Model: classifier | `2-3-model.md` | Model details | 0.75 | Ashwin |
 | 2.3 The Model: experiments | `2-3-experiments.md` | Model details | 1.25 | Ashwin |
-| 2.4 Evaluation | `2-4-results.md` | Results and evaluation | 1.25 | Ashwin |
-| 2.5 Challenges | `2-5-challenges.md` | Challenges and solutions, how AI tools helped | 1.25 | Everyone |
-| 2.6 Impact | `2-6-impact.md` | Expected impact | 0.5 | |
-| 3.1 Team and Contributions | `3-1-team.md` | Team members and contributions | | Everyone |
-| 3.2 Pledge | `3-2-pledge.md` | Signed pledge | | Everyone |
+| 3.1 Evaluation | `3-1-evaluation.md` | Results and evaluation | 1.25 | Ashwin |
+| 3.2 Challenges | `3-2-challenges.md` | Challenges and solutions, how AI tools helped | 1.25 | Everyone |
+| 3.3 Impact | `3-3-impact.md` | Expected impact | 0.5 | |
+| 4.1 Team and Contributions | `4-1-team.md` | Team members and contributions | | Everyone |
+| 4.2 Pledge | `4-2-pledge.md` | Signed pledge | | Everyone |
 
 Add your name in the Owner column when you take a section.

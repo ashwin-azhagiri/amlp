@@ -38,16 +38,18 @@ date: "December 16, 2026"
 
 {{< include sections/2-3-experiments.md >}}
 
-{{< include sections/2-4-results.md >}}
+# Results and Reflection
 
-{{< include sections/2-5-challenges.md >}}
+{{< include sections/3-1-evaluation.md >}}
 
-{{< include sections/2-6-impact.md >}}
+{{< include sections/3-2-challenges.md >}}
+
+{{< include sections/3-3-impact.md >}}
 
 {{< pagebreak >}}
 
 # Team and Pledge
 
-{{< include sections/3-1-team.md >}}
+{{< include sections/4-1-team.md >}}
 
-{{< include sections/3-2-pledge.md >}}
+{{< include sections/4-2-pledge.md >}}
