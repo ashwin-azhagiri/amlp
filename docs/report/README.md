@@ -38,7 +38,7 @@ cover. Comments do not appear in the PDF.
 | --- | --- |
 | 1 Problem Statement | 2 pages |
 | 2 Project Description | 10 pages |
-| 3 Team Members and Contributions, 4 Pledge | No limit |
+| 3 Team and Pledge | No limit |
 
 GitHub's preview of a section is for reading and review. Page counts come
 from the PDF.
@@ -69,8 +69,8 @@ A section that spans several files has its heading in `report.qmd`.
 | 2.4 Results and Evaluation | `2-4-results.md` | Results and evaluation | 1.25 | Ashwin |
 | 2.5 Challenges and Solutions | `2-5-challenges.md` | Challenges and solutions, including how AI tools helped | 1.25 | Everyone |
 | 2.6 Expected Impact | `2-6-impact.md` | Expected impact | 0.5 | |
-| 3 Team Members and Contributions | `3-team.md` | Team members and each member's contribution | | Everyone |
-| 4 Pledge | `4-pledge.md` | Signed pledge | | Everyone |
+| 3.1 Team Members and Contributions | `3-1-team.md` | Team members and each member's contribution | | Everyone |
+| 3.2 Pledge | `3-2-pledge.md` | Signed pledge | | Everyone |
 
 The page budgets are a starting split of the limits above, not targets.
 Add your name in the Owner column when you take a section. If you add or
