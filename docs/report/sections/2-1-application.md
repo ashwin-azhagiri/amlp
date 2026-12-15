@@ -1,4 +1,4 @@
-### Application and User Experience
+### User Experience
 
 <!--
 Budget: 1.25 pages.

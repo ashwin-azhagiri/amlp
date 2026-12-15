@@ -12,17 +12,15 @@ date: "December 16, 2026"
 
 {{< include sections/1-1-problem.md >}}
 
-## Why AI and Who Benefits
-
 {{< include sections/1-2-why-ai.md >}}
 
-{{< include sections/1-2-societal-impact.md >}}
+{{< include sections/1-3-who-benefits.md >}}
 
 {{< pagebreak >}}
 
 # Project Description
 
-## Solution Approach
+## The Application
 
 {{< include sections/2-1-overview.md >}}
 
@@ -32,7 +30,7 @@ date: "December 16, 2026"
 
 {{< include sections/2-2-architecture.md >}}
 
-## Model Details
+## The Model
 
 {{< include sections/2-3-data.md >}}
 

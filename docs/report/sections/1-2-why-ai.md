@@ -1,3 +1,5 @@
+## Why Machine Learning
+
 Colorado publishes the factors it scores when it ranks an orphan site, such as
 well age, nearby population, spills and equipment condition. It does not
 publish the weights or the formula, and several of the factors come from field

@@ -1,4 +1,4 @@
-### Model
+### Classifier
 
 The model is a gradient-boosted tree classifier, scikit-learn's
 `HistGradientBoostingClassifier`, that predicts Low, Medium or High from the

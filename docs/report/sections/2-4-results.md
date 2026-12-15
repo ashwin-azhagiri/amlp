@@ -1,4 +1,4 @@
-## Results and Evaluation
+## Evaluation
 
 ### Held-out sites
 
