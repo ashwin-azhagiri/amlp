@@ -5,7 +5,7 @@ replaces the eight-input baseline forest for the demo.
 
 **Decision: use `latest_v2` for the demo.** It scored 72.67% accuracy on the 450
 held-out sites against 64.89% for the forest, with fewer High-priority
-mistakes. The 75% accuracy goal is not met.
+mistakes.
 
 The 450 held-out sites were already used to report the baseline forest. This is
 a comparison on a reused holdout, not a fresh test. Any further model change

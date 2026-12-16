@@ -10,9 +10,9 @@ One page for the numbers. Each row links to the full record.
 
 - The task is predicting Colorado's official Low, Medium or High priority for
   an open orphan site. A model that always answered Medium would score 43.78%.
-- The goal was 75% accuracy. The current model reaches 75.33% on the held-out
-  sites. Its cross-validation figure is 73.26%, and one 450-site check is
-  accurate to about two points either way, so the goal is met narrowly.
+- The current model reaches 75.33% on the held-out sites. Its
+  cross-validation figure is 73.26%, and one 450-site check is accurate to
+  about two points either way.
 - Held-out accuracy is measured on 450 sites that no model was trained on.
   Development cross-validation is measured inside the other 1,800 sites, by
   training on part of them and scoring on the rest, repeated over 30 splits.

@@ -18,9 +18,9 @@ Institute of Technology, by Samuel Malwal, Ashwin Azhagiri and Janvi Balar.
 | Boosted-tree classifier | 19 | 72.67% on the same held-out sites |
 | **Current model** | 22 | **75.33%** on the same held-out sites |
 
-Always answering Medium would score 43.78%. The goal was 75%. The current
-model meets it narrowly: its cross-validation figure is 73.26%, and the
-held-out sites were also used for the earlier models. See [results](docs/RESULTS.md) for what each figure means, the
+Always answering Medium would score 43.78%. The current model's
+cross-validation figure is 73.26%, and the held-out sites were also used for
+the earlier models. See [results](docs/RESULTS.md) for what each figure means, the
 High-priority error counts and the limits.
 
 ## How it works
@@ -170,7 +170,6 @@ routes, checks and limits.
 | `data/reference/` | County boundaries and three site and well reference files the database build reads |
 | `artifacts/` | [Saved models and results](artifacts/README.md). `artifacts/model/` is the current model |
 | `docs/` | Results, model inputs, data layers, deployment and course material |
-| `docs/archive/` | November working notes and early research, kept for the record |
 | `archives/` | Material kept for the record: the [original project handoff](archives/README.md), an early proposal, and two early prototypes, Sam's [explorer](archives/prototypes/orphan_well_explorer/) and Janvi's [priority map](archives/prototypes/orphan_well_map_project/) |
 
 ## Documentation
@@ -183,7 +182,6 @@ routes, checks and limits.
 | API and UI integration | [API contract](API.md), [OpenAPI examples](docs/openapi.json) |
 | Hosting | [Deployment options](docs/DEPLOYMENT.md) |
 | Course | [Requirements and dates](docs/course_requirements.md), [proposal](docs/proposals/Orphan_Well_Project_v5.docx), [proposal deck](docs/presentations/Orphan_Well_Priority_Ranking_Deck_v5.pptx) |
-| History | [November working notes](docs/archive/) |
 
 ## AI tools used
 
