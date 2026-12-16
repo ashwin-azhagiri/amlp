@@ -8,7 +8,7 @@ answers are in the [outline](OUTLINE.md).
 
 ## How it works
 
-- **You write text.** Each section is its own `.md` file in `sections/`.
+- **You write text.** Each section is its own `.md` file in `content/`.
   Open yours, replace the comment at the top with your paragraphs, commit and
   push. Headings, bold, lists and tables are ordinary Markdown.
 - **One command makes the PDF.** Quarto reads `report.qmd`, which lists the
@@ -38,7 +38,7 @@ From the repository root:
 uv run --locked --group report quarto render docs/report
 ```
 
-The PDF is written to `docs/report/_output/report.pdf`.
+The PDF is written to `docs/report/_output/content/report.pdf`.
 
 For a live preview that rebuilds on every save:
 
@@ -48,7 +48,7 @@ uv run --locked --group report quarto preview docs/report
 
 ## Writing tips
 
-- A figure: put the image in `figures/` and write
+- A figure: put the image in `content/figures/` and write
   `![Caption.](figures/name.png){#fig-name width=80%}`. Refer to it in the
   text as `@fig-name`.
 - A table: write an ordinary Markdown table. For a numbered caption add a
@@ -61,9 +61,9 @@ uv run --locked --group report quarto preview docs/report
 
 | Path | Contents |
 | --- | --- |
-| `report.qmd` | Title, authors and the order of the sections |
-| `sections/` | One Markdown file per section |
-| `figures/` | Images used in the report |
+| `content/report.qmd` | Title, authors and the order of the sections |
+| `content/*.md` | One Markdown file per section |
+| `content/figures/` | Images used in the report |
 | `_quarto.yml` | Page size, margins, font size and numbering |
 | `OUTLINE.md` | The sections, their page budgets and owners |
 

@@ -2,7 +2,7 @@
 
 Read `README.md` in this folder first.
 
-- The report is plain Markdown, one file per section in `sections/`, built
+- The report is plain Markdown, one file per section in `content/`, built
   into a PDF with Quarto. Write report text into the section file as
   Markdown. Do not create Word, Google Docs, LaTeX or HTML versions of the
   report.
@@ -17,4 +17,4 @@ Read `README.md` in this folder first.
   figures or citations.
 - Build from the repository root with
   `uv run --locked --group report quarto render docs/report` and check the
-  page count in `docs/report/_output/report.pdf`.
+  page count in `docs/report/_output/content/report.pdf`.

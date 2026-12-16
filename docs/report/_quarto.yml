@@ -1,6 +1,6 @@
 project:
   render:
-    - report.qmd
+    - content/report.qmd
   output-dir: _output
 
 format:

@@ -5,7 +5,8 @@ writing needs. The starting structure follows the items the course
 instructions require, and the "Required item" column shows which one each
 section answers, so that every item stays covered if the outline changes.
 
-A section that spans several files has its heading in `report.qmd`.
+The section files are in `content/`. A section that spans several files has
+its heading in `content/report.qmd`.
 
 | Section | File | Required item | Budget (pages) | Owner |
 | --- | --- | --- | ---: | --- |
@@ -30,4 +31,4 @@ A section that spans several files has its heading in `report.qmd`.
 The page budgets are a starting split of the page limits (2 pages for part
 1, 10 pages for part 2), not targets.
 Add your name in the Owner column when you take a section. If you add or
-rename a file, update `report.qmd` and this table.
+rename a file, update `content/report.qmd` and this table.
