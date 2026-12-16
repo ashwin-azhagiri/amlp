@@ -444,6 +444,12 @@ test("map: category checkboxes hide and show points and update the count", async
   assert(location.hash.includes("hide=High"), location.hash);
 });
 
+test("map: basemap tiles send the origin as Referer, which OpenStreetMap requires", async () => {
+  const c = page(map, "/map");
+  const tile = await until(() => c.querySelector("img.leaflet-tile"), "basemap tile", 30000);
+  equal(tile.referrerPolicy, "strict-origin");
+});
+
 test("map: Find opens a site's popup; unknown and no-pin IDs explain why", async () => {
   const c = page(map, "/map");
   await until(() => c.querySelector(".leaflet-container"), "map", 30000);

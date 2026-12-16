@@ -423,7 +423,9 @@ function mapView(data, counties, query, client) {
     });
     map.fitBounds(COLORADO);
     const base = BASEMAPS[baseId];
-    if (base.url) L.tileLayer(base.url, base.options).addTo(map);
+    // OpenStreetMap blocks tile requests without a Referer, and the server's
+    // no-referrer policy drops it. Send the origin only, for tiles only.
+    if (base.url) L.tileLayer(base.url, { ...base.options, referrerPolicy: "strict-origin" }).addTo(map);
     else map.attributionControl.addAttribution("County outlines: U.S. Census Bureau");
 
     if (counties) {
