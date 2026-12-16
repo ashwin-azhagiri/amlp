@@ -23,7 +23,7 @@ const $ = (selector) => doc()?.querySelector(selector);
 
 async function open(hash) {
   if (!frame.src) {
-    frame.src = `../index.html#${hash}`;
+    frame.src = `../index.html?api=mock#${hash}`; // demo data, even when the server serves this page
     await new Promise((r) => frame.addEventListener("load", r, { once: true }));
   } else {
     frame.contentWindow.location.hash = hash;
