@@ -1,6 +1,6 @@
 """Answer the read API (API.md) from the full application database, without HTTP code.
 
-The backend reads data/amlp.sqlite (docs/DATA_LAYERS.md, built with the onboarding
+The backend reads data/amlp.sqlite (docs/DATA_LAYERS.md, built with the README
 commands) read-only, following API.md "Application database":
 
     catalog and official priority                 research_current_open_sites (gis_2026_11_08)

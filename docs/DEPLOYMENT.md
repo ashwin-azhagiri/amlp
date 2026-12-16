@@ -4,7 +4,7 @@ The class demo needs a shareable URL that shows the model in action. Deploy
 the UI, Python service, trained model, and full application SQLite database
 at one public HTTPS origin. Budget for the roughly 4.6 GiB database and working
 space on the backend host. Rebuild it from the tracked inputs using
-[onboarding](../ONBOARDING.md#build-the-application-database).
+[the README commands](../README.md#build-the-database).
 See [the course requirements](course_requirements.md) and
 [the baseline results](BASELINE_RESULTS.md).
 

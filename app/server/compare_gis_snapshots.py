@@ -5,8 +5,8 @@ handoff"). A quick summary is available from the command line:
 
     uv run --locked python app/server/compare_gis_snapshots.py --base 2026-11-08 --fresh 2026-12-09
 
-Raw files are only read. This module never trains, scores or loads a model; per
-ROADMAP.md the November 8, 2026 snapshot stays the training baseline and a newer
+Raw files are only read. This module never trains, scores or loads a model; the
+November 8, 2026 snapshot stays the training baseline and a newer
 pair is an inference-only refresh input.
 
 Site model. In the OWP export a site (TypeID "Location ID") has one site-level row

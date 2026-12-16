@@ -5,7 +5,7 @@ Local development:
     uv run --locked python app/server/serve_api.py --allow-origin http://localhost:5173
 
 The backend reads the full application database data/amlp.sqlite (build it with
-the ONBOARDING.md commands) read-only, with the saved model in artifacts/model.
+the README.md "Build the database" commands) read-only, with the saved model in artifacts/model.
 
 One-origin demo (UI and API together, previous database/model as fallback, viewer sign-in):
     uv run --locked python app/server/serve_api.py --host 0.0.0.0 --static app/ui \\

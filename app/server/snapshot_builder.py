@@ -18,8 +18,8 @@ raw files directly, so a new pair needs no database rebuild:
                                           serving.site_wells rules
 
 Inspections are carried forward: the extract and its 2026-11-08 feature cutoff stay
-the same until a newer extract is imported (ROADMAP.md open decision; the
-conservative option, so predictions change only when source facts change).
+the same until a newer extract is imported (the conservative option, so
+predictions change only when source facts change).
 
 Rebuilding the November pair reproduces the stored model inputs, catalog and display
 fields exactly (tests/test_refresh.py); publication checks this before every import.

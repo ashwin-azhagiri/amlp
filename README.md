@@ -70,7 +70,8 @@ flowchart LR
 ## Set up
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
-these from the repository root. The lockfile uses Python 3.12.
+these from the repository root. The lockfile uses Python 3.12, which uv
+installs if it is missing.
 
 ```bash
 uv sync --locked
@@ -114,6 +115,10 @@ from inference import load_model, predict
 model = load_model()                                    # once, at startup
 rows = predict("data/amlp.sqlite", ["159818"], model)   # chosen sites
 ```
+
+Each result has `location_id`, `model_version`, `predicted_category`,
+`class_probabilities_uncalibrated` and `missing_features`. An unknown Location
+ID raises `KeyError`.
 
 `artifacts/model/` always holds the model to load. See
 [saved models](artifacts/README.md).
@@ -175,7 +180,6 @@ routes, checks and limits.
 | Results | [Results](docs/RESULTS.md), [model inputs](docs/MODEL_INPUTS.md), [improvement research](docs/research/MODEL_IMPROVEMENT.md) |
 | Detailed evaluations | [Baseline models](docs/BASELINE_RESULTS.md), [19-input classifier](docs/CLASSIFIER_V2_RESULTS.md) |
 | Data | [SQLite layers and rebuild](docs/DATA_LAYERS.md) |
-| Team setup and roles | [Onboarding](ONBOARDING.md), [roadmap](ROADMAP.md) |
 | API and UI integration | [API contract](API.md), [OpenAPI examples](docs/openapi.json) |
 | Hosting | [Deployment options](docs/DEPLOYMENT.md) |
 | Course | [Requirements and dates](docs/course_requirements.md), [proposal](docs/proposals/Orphan_Well_Project_v5.docx), [proposal deck](docs/presentations/Orphan_Well_Priority_Ranking_Deck_v5.pptx) |

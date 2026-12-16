@@ -184,7 +184,7 @@ Then open <http://localhost:8765/?api=live&apiBase=http://localhost:8000#/admin>
 API's export and evidence shapes, so the pages can be built and checked at real
 scale before the backend is running. It is generated only from the full
 application database `data/amlp.sqlite` (see
-[Build the application database](../../ONBOARDING.md#build-the-application-database))
+[Build the database](../../README.md#build-the-database))
 and the saved model. It does not use the removed compact database. Rebuild it
 after the database or model changes:
 
@@ -220,10 +220,8 @@ moves through `queued`, the running stages and `succeeded`, then switches the
 mock to the refreshed snapshot. Uploading an empty archive fails at
 `validating` and leaves the active snapshot in place.
 
-The refresh, upload and job routes belong to the later data-refresh milestone
-in [ROADMAP.md](../../ROADMAP.md). They are in the client and mock so the
-operator UI can be added then without changing the client, but the first
-deliverable only needs ranked, unranked and missing-data cases.
+The refresh, upload and job routes follow the
+[refresh and upload contract](../../API.md#refresh-and-upload-contract).
 
 Assumption to confirm with Sam (backend): `review=changed` returns sites whose
 `change_status` is `new` or `changed`.

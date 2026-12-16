@@ -22,7 +22,7 @@ __pycache__/
 # Claude Code local worktrees.
 .claude/worktrees/
 
-# Output of the onboarding build command.
+# Output of the database build commands in the README.
 artifacts/local_baseline/
 
 # Published snapshots, uploaded pairs and import job records.

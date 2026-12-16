@@ -33,7 +33,7 @@ Display messages to people and branch on the code in client logic.
 
 ## Application database
 
-Use the full `data/amlp.sqlite` built with the [onboarding commands](ONBOARDING.md#build-the-application-database).
+Use the full `data/amlp.sqlite` built with the [database build commands](README.md#build-the-database).
 All application queries and model lookups use this database on the backend host.
 It provides the prediction inputs and targets along with the site, coordinate,
 well, and inspection records needed for the application.
@@ -208,8 +208,8 @@ worker for the demo. A managed database can follow if we need shared writes.
 - **Upload.** `owp_zip`, `wells_zip` and `gis_as_of` are required.
   `gis_as_of` must be a date after the active snapshot's and not in the future.
   Inspection uploads answer `400` for now: the inspection extract is carried
-  forward with its 2026-11-08 feature cutoff (the conservative option in the
-  ROADMAP's open decision), so predictions change only when GIS facts change.
+  forward with its 2026-11-08 feature cutoff (the conservative option), so
+  predictions change only when GIS facts change.
   Uploads above `--max-upload-mb` (default 100) answer `413`.
 - **Job.** One worker runs one job at a time (`409` otherwise). Stages:
   `validating` (archive checks, blocking data problems, comparison with the
@@ -230,7 +230,7 @@ worker for the demo. A managed database can follow if we need shared writes.
   forward without rebuilding. A restart serves the active snapshot again (or the
   baseline if its file fails its checksum) and marks interrupted jobs as failed.
 - **Not yet:** fetching from ECMC (`/refresh`), inspection uploads,
-  `model_release.json` and site `attributes` (ROADMAP section 3).
+  `model_release.json` and site `attributes`.
 
 ## Internal import handoff
 

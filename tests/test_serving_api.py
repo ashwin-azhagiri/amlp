@@ -23,7 +23,7 @@ import serving  # noqa: E402
 import inference  # noqa: E402
 
 # The full application database (docs/DATA_LAYERS.md). It is generated, not tracked;
-# checks that need it are skipped until it has been built with the onboarding commands.
+# checks that need it are skipped until it has been built with the README build commands.
 WAREHOUSE = ROOT / "data/amlp.sqlite"
 MODEL_DIR = ROOT / "artifacts/model"
 NEEDS_WAREHOUSE = unittest.skipUnless(WAREHOUSE.is_file(), "full database data/amlp.sqlite not built")

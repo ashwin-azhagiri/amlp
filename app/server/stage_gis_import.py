@@ -138,7 +138,7 @@ def base_evidence(database):
     """location_id -> (last_inspection_date, recent_inspection_count) from the base features."""
     if not Path(database).is_file():
         raise cgs.ImportRejected(f"application database {database} not found; build it with the "
-                                 "onboarding commands")
+                                 "README build commands")
     try:
         with closing(sqlite3.connect(f"file:{Path(database).resolve()}?mode=ro", uri=True)) as db:
             rows = db.execute("SELECT location_id, inspection_recency_days, recent_inspection_count "
