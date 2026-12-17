@@ -1,14 +1,13 @@
 """Harmonize source-row MIT and production observations without aggregating them.
 
-``harmonize_measurements(conn)`` uses the raw tables described below and SQL
+``harmonize_measurements(conn)`` uses the raw MIT and production tables and SQL
 normalizers registered by the database builder. It does not commit the caller's
 transaction. Every raw row becomes exactly one harmonized row with source/row
 lineage; malformed scalar values become NULL and receive explicit quality flags.
 
 Production grain remains source report row, including sidetrack and formation.
 No revision winner, unit conversion, site attribution or ML split is selected.
-SQLite 3.35+ is required for MATERIALIZED normalization CTEs (the project runtime
-currently supplies 3.45). No third-party Python dependencies are used.
+SQLite 3.35+ is required for MATERIALIZED normalization CTEs. No third-party Python dependencies are used.
 """
 
 import sqlite3

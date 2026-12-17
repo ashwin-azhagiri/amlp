@@ -1,6 +1,8 @@
 """Build raw and harmonized SQLite layers from preserved local source artifacts.
 
 Run --phase raw first, then --phase harmonized; or use --phase all on a new DB.
+--phase artifacts re-stores the original source files in an existing database
+after checking their hashes.
 Raw data is never normalized, deduplicated or filtered. Original files remain
 authoritative artifacts with hashes and member/worksheet/row lineage.
 """
@@ -23,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUPPLIED_ECMC = "data/raw/colorado_ecmc/supplied_2026-10/"
 SUPPLIED_USGS = "data/raw/usgs/"
 REFERENCE = "data/reference/"
-# Databases built before these inputs moved under data/ record their old locations.
+# Where to find a source file when the path recorded in meta_sources no longer exists.
 MOVED_INPUTS = {"US_orphaned_wells_2026.csv": SUPPLIED_USGS, "Inspections_csv.zip": SUPPLIED_ECMC,
                 "MIT.zip": SUPPLIED_ECMC, "DAD_Export.zip": SUPPLIED_ECMC,
                 "wells.csv": REFERENCE, "ranks_template.csv": REFERENCE, "sites.json": REFERENCE,

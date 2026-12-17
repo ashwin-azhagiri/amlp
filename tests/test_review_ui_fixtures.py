@@ -40,7 +40,7 @@ class ColoradoSnapshotTests(unittest.TestCase):
         builder = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(builder)
         if not builder.DATABASE.exists():
-            self.skipTest("data/amlp.sqlite not built; run the full pipeline in docs/DATA_LAYERS.md")
+            self.skipTest('data/amlp.sqlite not built; see "Build the database" in README.md')
         expected = builder.build()
         actual = json.loads(builder.OUTPUT.read_text(encoding="utf-8"))
         self.assertEqual(

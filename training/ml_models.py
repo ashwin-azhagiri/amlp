@@ -1,4 +1,4 @@
-"""Small NumPy bounded-score estimator following Homework 1's gradient loop.
+"""Small NumPy estimator for a bounded score, fit by full-batch gradient descent.
 
 Inputs must already be imputed/encoded/scaled by a training-fold pipeline.
 Targets and predictions are priority-score points (0..100), not probabilities.

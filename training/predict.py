@@ -1,4 +1,5 @@
-"""Predict a known site's current features with trusted locally produced models."""
+"""Score one site with the eight-feature models saved in artifacts/latest_v1 (score regressor
+and random forest). The application uses inference.py."""
 
 import argparse
 import hashlib

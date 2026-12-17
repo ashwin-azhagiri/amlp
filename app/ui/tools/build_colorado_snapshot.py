@@ -1,7 +1,7 @@
-"""Build the Colorado November snapshot the review UI uses until the API is live.
+"""Build the bundled Colorado November snapshot the review UI uses without a server.
 
 Reads only the full research warehouse (docs/DATA_LAYERS.md), built by the full
-pipeline, plus the saved model. It does not use the compact inference database.
+pipeline, plus the saved model.
 
 Run from the repository root after building the warehouse:
 
@@ -9,8 +9,8 @@ Run from the repository root after building the warehouse:
 
 Output: app/ui/data/colorado_gis_2026_11_08.json, in the same shapes as
 the v1 API (API.md): site summaries for the export and per-site evidence for
-the prediction route. It is a frontend fixture, not a serving release. The live
-API (?api=live) replaces it once the backend is running.
+the prediction route. It is bundled data for the UI, not a serving release. With
+?api=live the UI reads the server instead.
 
 Sources in the warehouse, as listed under "Application database" in API.md:
 - Open catalog, official priority and remaining wells:
@@ -74,7 +74,7 @@ def site_points(db, catalog_ids):
     return {site: next(iter(found)) if len(found) == 1 else None for site, found in points.items()}
 
 
-# Site and well details follow sam/site-details (app/server/serving.py): display only.
+# Site and well details follow app/server/serving.py: display only.
 STATE = "Colorado"
 MISSING_TEXT = {"", "UNKNOWN", "#N/A", "N/A"}
 
@@ -196,7 +196,7 @@ def build(database=DATABASE, artifact_dir=ARTIFACT_DIR):
             "predicted_category": category,
             "change_status": "no_comparison",
             "review_reasons": [] if official else ["no_official_priority"],
-            # Display-only details, as served by sam/site-details.
+            # Display-only details, as served by app/server/serving.py.
             "site_name": names.get(location_id),
             "county": counties.get(only_value(w["county_code"] for w in linked.values())),
             "state": STATE,

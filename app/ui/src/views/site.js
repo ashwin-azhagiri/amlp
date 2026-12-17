@@ -330,8 +330,8 @@ function browseNav(locationId) {
   return nav;
 }
 
-// Extra descriptive fields the API may send as a generic list (proposed with
-// Sam): [{ key, label, value, source? }]. Unknown values show as "Unknown";
+// Extra descriptive fields as a generic list, rendered only when a response
+// carries `attributes`: [{ key, label, value, source? }]. Unknown values show as "Unknown";
 // anything that is not text or a number is skipped rather than guessed at.
 export function attributeFacts(attributes) {
   if (!Array.isArray(attributes)) return [];
@@ -360,7 +360,7 @@ function wellApiList(apis) {
   );
 }
 
-// Wells linked to the site in the November GIS data, from the ECMC well records.
+// Wells linked to the site in the active GIS snapshot, from the ECMC well records.
 function wellsTable(wells) {
   const unknown = (text) => h("span", { class: "unknown" }, text);
   return [

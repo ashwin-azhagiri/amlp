@@ -1,4 +1,5 @@
-"""Small research views; these do not define or materialize an ML dataset."""
+"""Views over the harmonized layer: the open-site cohort that training/build_ml_dataset.py
+starts from, and label distribution and score/category alignment checks."""
 
 
 def create_research_views(conn):

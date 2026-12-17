@@ -1,7 +1,8 @@
 """Extract verified annual priority tables from saved PDF layout text.
 
-The input pages were extracted with the already available pypdf 6.15.0
-(`page.extract_text(extraction_mode="layout")`). No runtime dependency is added.
+The input pages are layout text saved from the source PDFs with pypdf
+(`page.extract_text(extraction_mode="layout")`). pypdf is not a project dependency
+and this script does not import it.
 Keep the source PDF and page texts together for extraction review.
 """
 
@@ -33,7 +34,7 @@ def extract(pages_dir, fiscal_year="2026-27"):
         for line in text.splitlines():
             if re.match(r"^\s*\d+\s+\d{6}\b", line):
                 parts = re.split(r"\s{2,}", line.strip())
-                # The FY21 source leaves Basin blank at counts 176 and 196.
+                # The FY2022-23 briefing (list as of July 1, 2021) leaves Basin blank at counts 176 and 196.
                 # Preserve missingness rather than filling it from a current record.
                 if fiscal_year == "2022-23" and len(parts) == 7 and parts[0] in {"176", "196"}:
                     parts.insert(5, "")

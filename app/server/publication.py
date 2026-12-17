@@ -225,7 +225,7 @@ class Importer:
         return {k: job[k] for k in ("job_id", "status", "stage", "snapshot_id", "counts", "error")}
 
     def wait(self, job_id, timeout=120):
-        """Block until the job finishes (tests and command-line use)."""
+        """Block until the job finishes (used by the tests)."""
         deadline = dt.datetime.now() + dt.timedelta(seconds=timeout)
         while dt.datetime.now() < deadline:
             job = self.job(job_id)

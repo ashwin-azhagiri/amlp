@@ -1,7 +1,7 @@
 // Map of the site export. Sites without one unambiguous GIS point stay off the
 // map but are listed below it, so nothing silently disappears.
 //
-// Brings over the published Colorado Orphaned Well Map (archives/prototypes/orphan_well_map_project):
+// Features:
 // county outlines with hover counts and click-to-filter, a county filter,
 // "Group nearby points" clustering with category donuts, a model-vs-official
 // color mode, summary tiles, basemap choice and search suggestions. Settings

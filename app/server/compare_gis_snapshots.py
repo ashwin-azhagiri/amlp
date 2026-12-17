@@ -1,7 +1,7 @@
 """Validate ECMC GIS pairs (OWP + Wells) and compare the open-site catalog between them.
 
-Library for the import worker (see stage_gis_import.py and API.md "Internal import
-handoff"). A quick summary is available from the command line:
+Library for the import worker (publication.py; API.md "Refresh and upload
+contract"). A quick summary is available from the command line:
 
     uv run --locked python app/server/compare_gis_snapshots.py --base 2026-11-08 --fresh 2026-12-09
 
@@ -17,7 +17,7 @@ every site with a Planned/In_Progress row and no Completed/Federal row (2,263 si
 in the November baseline). Coordinates are used only when all of a site's valid OWP
 points are one distinct point (2,066 November sites); otherwise they are NULL.
 
-Changes. Material changes use the API.md SiteChange fields: remaining_wells,
+Changes. Material changes use the docs/openapi.json SiteChange fields: remaining_wells,
 well_membership, well_attributes, inspection_records and official_category.
 Other source differences (priority score, program status, names, coordinates) are
 reported separately and never mark a site as changed.
@@ -55,7 +55,7 @@ OPEN, CLOSED = {"Planned", "In_Progress"}, {"Completed", "Federal"}
 RANKS = ("Low", "Medium", "High")
 LOCATION_ID = re.compile(r"^[0-9]{1,12}$")
 
-# API.md / docs/openapi.json SiteChange.field, in report order.
+# docs/openapi.json SiteChange.field, in report order.
 MATERIAL_FIELDS = ("official_category", "remaining_wells", "well_membership",
                    "well_attributes", "inspection_records")
 OTHER_FIELDS = ("priority_score", "program_status", "owp_plugged_wells", "owp_unplugged_wells",
@@ -284,13 +284,13 @@ def compare_catalogs(base, fresh, inspections_changed=False):
     """Compare the open catalogs of two site-fact maps.
 
     Returns {"added": [...ids], "removed": [...ids], "changes": [rows], "other_changes": [rows]}.
-    `changes` rows use the API.md SiteChange fields; added and removed sites have one
-    row each with field None. inspection_records changes need the shared feature
-    builder, so a changed inspection source is refused until that is connected.
+    `changes` rows use the docs/openapi.json SiteChange fields; added and removed sites
+    have one row each with field None. A changed inspection extract is refused: imports
+    carry the inspection extract forward.
     """
     if inspections_changed:
-        raise ImportRejected("a new inspection extract needs the shared feature builder; "
-                             "only GIS refreshes with the carried-forward extract are supported")
+        raise ImportRejected("a new inspection extract is not supported; "
+                             "only GIS refreshes with the carried-forward extract are")
     base_open = {k for k, s in base.items() if s["in_open_catalog"]}
     fresh_open = {k for k, s in fresh.items() if s["in_open_catalog"]}
     order = lambda ids: sorted(ids, key=lambda x: (len(x), x))  # noqa: E731

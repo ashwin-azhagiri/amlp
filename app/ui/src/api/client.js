@@ -206,14 +206,14 @@ export function createApiClient({ baseUrl = "", fetch: transport, getToken = () 
     return accepted(await request("/api/v1/admin/restore", { method: "POST", operator: true, signal }));
   }
 
-  /** Operator: refresh from the server's configured ECMC sources. */
+  /** Operator: start an import from ECMC. The server answers 503 for this route; use uploadSources. */
   async function startRefresh({ signal } = {}) {
     return accepted(await request("/api/v1/admin/refresh", { method: "POST", operator: true, signal }));
   }
 
   /**
-   * Operator: upload source exports. Send the GIS pair with its date, the
-   * inspection extract with its date, or both.
+   * Operator: upload source exports. The server accepts the GIS pair with its
+   * date and answers 400 for inspection fields.
    * @param {object} files
    * @param {Blob} [files.owpZip]
    * @param {Blob} [files.wellsZip]

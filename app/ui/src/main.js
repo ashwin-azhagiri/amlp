@@ -1,6 +1,6 @@
 // App entry: picks the data source, wires routes to pages, and renders the shell.
 // To add a page: create src/views/<name>.js exporting `title` and
-// `render({ client, getExport, params, query, container })`, then add a route.
+// `render({ client, getExport, refreshData, mode, params, query, container })`, then add a route.
 
 import { createClientFromUrl, getOperatorSession, onOperatorSessionChange } from "./api/index.js";
 import { startRouter } from "./router.js";
@@ -30,7 +30,8 @@ const NAV = [
 
 const { client, mode, scenario } = createClientFromUrl();
 
-// The export feeds both the map and the charts; fetch it once per page load.
+// The export feeds the header, site lookup, map, charts and admin page; fetch
+// it once and reuse it until refreshData() drops it.
 let exportPromise = null;
 function getExport() {
   exportPromise ??= client.exportSites().catch((error) => {

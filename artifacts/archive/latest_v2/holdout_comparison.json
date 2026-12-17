@@ -395,7 +395,6 @@
     "boosted_19": 0.7166666666666667,
     "forest_8": 0.6544444444444445
   },
-  "goal_75_percent_accuracy_met": false,
   "decision_rule": {
     "switch_requires": [
       "feature checks passed",

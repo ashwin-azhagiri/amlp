@@ -1,4 +1,6 @@
-"""Stage a GIS refresh as an import candidate for serving (API.md "Internal import handoff").
+"""Stage a GIS pair as a candidate directory for inspection: manifest, candidate database, change report.
+
+The server does not read these candidates. It imports uploads through publication.py.
 
     uv run --locked python app/server/stage_gis_import.py --fresh 2026-12-09
 
@@ -11,9 +13,8 @@ them, compares their open catalogs and writes a candidate directory:
         candidate.sqlite   serving_sites, site_changes, source_changes_other
         change_report.csv  the same changes, for people
 
-Not yet produced: the ml_features table. API.md asks the worker to call the shared
-feature builder maintained with the model; until it is connected, manifest.json lists
-it under "pending" and serving cannot publish the candidate.
+The candidate has no ml_features table; manifest.json lists it under "pending".
+Model features for an import are built by snapshot_builder.py.
 
 Inspection evidence comes from the last verified inspection extract, carried forward
 unchanged. For sites in the base snapshot it is read from the latest_v1 model features
@@ -256,7 +257,7 @@ def stage(base_label, fresh_label, raw_root=cgs.RAW_ROOT, staging_root=STAGING_R
         "other_field_changes": summary["other_field_changes"],
         "validation": validation,
         "warnings": [p for p in problems if not p["blocking"]],
-        "pending": ["ml_features: call the shared feature builder (API.md internal import handoff)"],
+        "pending": ["ml_features: not part of the candidate; built by snapshot_builder.py at import"],
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
     Path(staging_root).mkdir(parents=True, exist_ok=True)

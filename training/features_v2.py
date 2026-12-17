@@ -22,7 +22,7 @@ else:
     import features as site_features
     from train_ml import FEATURES as BASE_FEATURES, LABELS
 
-# The 11 derived inputs, computed from the harmonized well and inspection tables.
+# The 11 derived inputs, computed from the harmonized site, well and inspection tables.
 EXTRA_NUM = [
     "source_total_wells",
     "max_measured_depth",
@@ -81,7 +81,7 @@ RECENT_START = "2023-11-08"
 NUMERIC = BASE_FEATURES[:-1] + EXTRA_NUM
 CATEGORICAL = BASE_FEATURES[-1:] + EXTRA_CAT
 FEATURES = NUMERIC + CATEGORICAL
-# Anything that is, or is computed from, the official priority must never be an input.
+# Never model inputs: the official priority in any form, identifiers, names and split bookkeeping.
 FORBIDDEN = {
     "priority_score",
     "priority_rank",

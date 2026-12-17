@@ -1,4 +1,4 @@
-// Hash router: #/queue, #/sites/159818, #/map?category=High. Hash URLs work
+// Hash router: #/queue, #/sites/159818, #/map?county=Weld. Hash URLs work
 // from any static server and can be shared or bookmarked.
 
 export function parseHash(hash = location.hash) {

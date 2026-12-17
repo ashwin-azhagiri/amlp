@@ -1,6 +1,6 @@
 """Build a serving snapshot (sites, display details and model inputs) from a raw GIS pair.
 
-The refresh worker (publication.py) calls build_snapshot() on an uploaded
+The import worker (publication.py) calls build_snapshot() on an uploaded
 ECMC pair, OWP_SHP.ZIP and WELLS_SHP.ZIP. It applies the same rules as the full
 pipeline (harmonize_core.py, build_ml_dataset.py, serving.py), but reads the pair's
 raw files directly, so a new pair needs no database rebuild:
@@ -18,11 +18,12 @@ raw files directly, so a new pair needs no database rebuild:
                                           serving.site_wells rules
 
 Inspections are carried forward: the extract and its 2026-11-08 feature cutoff stay
-the same until a newer extract is imported (the conservative option, so
-predictions change only when source facts change).
+the same until a newer extract is imported, so predictions change only when GIS
+facts change.
 
 Rebuilding the November pair reproduces the stored model inputs, catalog and display
-fields exactly (tests/test_refresh.py); publication checks this before every import.
+fields exactly (tests/test_refresh.py); publication re-checks the model inputs,
+catalog and inspection evidence before every import.
 Nothing here trains, scores or reads labels into features.
 """
 
@@ -205,7 +206,8 @@ DERIVED = [name for name in FEATURES if name not in model_inputs.ADDED and name 
 
 
 def build_snapshot(pair_folder, database):
-    """Return {"sites": {location_id: {...}}, "sources": [...]} for the pair's open catalog.
+    """Return {"sites": {location_id: {...}}, "sources": [...], "inspection_cutoff": date}
+    for the pair's open catalog.
 
     Each site has official_category, official_score, site_name, county, coordinates
     ([lat, lon] or None), remaining_wells, wells (display list), features (model

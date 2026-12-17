@@ -1,4 +1,4 @@
-// Site filters shared by the queue, charts and map. Filters live in the URL
+// Site filters shared by the queue, site lookup and charts. Filters live in the URL
 // (#/queue?filter=all&model=High&official=Low), so any view can link to a
 // filtered list and the result can be bookmarked or shared.
 

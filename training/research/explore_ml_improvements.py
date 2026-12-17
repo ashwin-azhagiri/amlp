@@ -1,4 +1,4 @@
-"""Exploratory development-only feature ablation. Never evaluates the exposed test set."""
+"""Exploratory development-only feature ablation. Never reads the 450 held-out sites."""
 
 from collections import defaultdict, Counter
 from datetime import date

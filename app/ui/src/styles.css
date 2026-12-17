@@ -278,7 +278,7 @@ a.button.secondary { background: var(--surface); color: var(--accent); border-co
   .site-card { top: auto; bottom: 0; right: 0; left: 0; width: auto; max-height: 70%; border-radius: 14px 14px 0 0; }
 }
 
-/* Map: controls merged from the published orphan well map */
+/* Map: toolbar, summary tiles, hover tip and cluster donuts */
 .map-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
 .map-selects { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
 .map-selects .chk { display: flex; align-items: center; gap: 4px; padding-bottom: 6px; cursor: pointer; }

@@ -1,4 +1,5 @@
-"""Bounded development experiment and one final test evaluation; trusted local artifacts."""
+"""Train and evaluate the eight-feature models (bounded score regressor and random forest):
+three-fold selection on the 1,800 development sites, then one evaluation on the 450 held-out sites."""
 
 import argparse
 import hashlib

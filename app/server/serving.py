@@ -26,7 +26,8 @@ commands) read-only, following API.md "Application database":
                                                    harm_inspection_children rows that carry a
                                                    result, comment, action, due date or amount
                                                    (display only, no feature cutoff)
-    model inputs                                   ml_features, dataset_version latest_v1
+    model inputs                                   inference.features: ml_features (latest_v1)
+                                                   plus the derived values in ml_feature_candidates
 
 Loading checks the pipeline state, the frozen dataset and its snapshot, the saved
 model's checksum and feature contract, and that catalog, labels and feature rows

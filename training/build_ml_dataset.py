@@ -1,4 +1,6 @@
-"""Versioned, site-grain ML projections; preserves all raw/harmonized rows."""
+"""Build the model-ready tables: eight base features per open site, official score and
+category targets, and the stored split of the 2,250 labeled sites into 1,800 development
+sites (three folds) and 450 held out. Raw and harmonized rows are not changed."""
 
 import argparse
 from collections import Counter, defaultdict

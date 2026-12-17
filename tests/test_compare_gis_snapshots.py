@@ -149,8 +149,8 @@ class CompareTest(unittest.TestCase):
                          (1, 2, 2))
         self.assertEqual(summary["other_changes_only_sites"], 1)
 
-    def test_new_inspection_extract_is_refused_until_feature_builder(self):
-        with self.assertRaisesRegex(cgs.ImportRejected, "shared feature builder"):
+    def test_new_inspection_extract_is_refused(self):
+        with self.assertRaisesRegex(cgs.ImportRejected, "inspection extract is not supported"):
             cgs.compare_catalogs({}, {}, inspections_changed=True)
 
 

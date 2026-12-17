@@ -2,17 +2,17 @@
 
 Local development:
     uv run --locked python app/server/serve_api.py
-    uv run --locked python app/server/serve_api.py --allow-origin http://localhost:5173
+    uv run --locked python app/server/serve_api.py --allow-origin http://localhost:8765
 
 The backend reads the full application database data/amlp.sqlite (build it with
 the README.md "Build the database" commands) read-only, with the saved model in artifacts/model.
 
-One-origin demo (UI and API together, previous database/model as fallback, viewer sign-in):
+One-origin deployment (UI and API together, previous database/model as fallback, viewer sign-in):
     uv run --locked python app/server/serve_api.py --host 0.0.0.0 --static app/ui \\
         --fallback-database <previous amlp.sqlite> --fallback-model-dir <previous model> \\
         --viewer-credentials ~/amlp-viewers.json
 
-Create a viewer credentials file (keep it outside Git; delete it after the class window):
+Create a viewer credentials file (keep it outside Git):
     uv run --locked python app/server/serve_api.py --add-viewer ~/amlp-viewers.json --user viewer1
 
 Operator imports (upload a new ECMC GIS pair, re-score with the same model, publish):
@@ -586,7 +586,7 @@ def main(argv=None):
     parser.add_argument("--fallback-database", type=Path,
                         help="previous database served if --database or --model-dir fails its checks")
     parser.add_argument("--fallback-model-dir", type=Path, help="model for the fallback database (default --model-dir)")
-    parser.add_argument("--static", type=Path, help="built UI folder to serve at / (one-origin deployment)")
+    parser.add_argument("--static", type=Path, help="UI folder to serve at / (app/ui; one-origin deployment)")
     parser.add_argument("--viewer-credentials", type=Path, help="JSON file of viewer password hashes; enables sign-in")
     parser.add_argument("--operator-credentials", type=Path,
                         help="JSON file of operator password hashes; enables sign-in, uploads and imports")

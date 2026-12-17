@@ -1,4 +1,4 @@
-"""Cross-validation helpers shared by model training and the comparison rounds.
+"""Cross-validation helpers shared by model training and the comparison scripts in training/research/.
 
 Every comparison scores its configurations on the same splits of the 1,800 development sites:
 the three stored folds, plus repeated stratified three-fold splits with fixed seeds.

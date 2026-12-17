@@ -1,6 +1,6 @@
 """Score a saved model once on the 450 held-out sites.
 
-Held-out labels are read here and nowhere in training. The result is written next to the
+Training of this model never reads a held-out label; they are read here. The result is written next to the
 model and the script refuses to overwrite it, so the held-out sites are scored only once
 per model.
 """

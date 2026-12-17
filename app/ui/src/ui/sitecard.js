@@ -1,7 +1,7 @@
 // Details card for one site, opened by clicking a point on the map: name, API,
 // location, county, operator and well status, with quick actions.
 // Name, county and APIs come from the site summary; the per-well operator and
-// status come from the prediction response (sam/site-details), loaded on open.
+// status come from the wells in the prediction response, loaded on open.
 
 import { h, mount } from "./dom.js";
 import { categoryBadge, formatLatLong, formatWells, formatWellStatus } from "./format.js";

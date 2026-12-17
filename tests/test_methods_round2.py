@@ -1,4 +1,4 @@
-"""Round 2 method comparison: model list, score cut-offs and preprocessing."""
+"""Model-family comparison on the 19-input and 22-input sets: model list, score cut-offs and preprocessing."""
 import unittest
 
 import numpy as np

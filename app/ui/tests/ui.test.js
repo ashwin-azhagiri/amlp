@@ -184,7 +184,7 @@ test("site: a generic attributes list renders as extra Site record rows", async 
   equal(attributeFacts(undefined), []);
 });
 
-// Search by ID, site name or well API -----------------------------------------
+// Inspection history ---------------------------------------------------------
 
 test("site: official score, inspection summary and Load more through the history", async () => {
   const ranked = page(site, "/sites/159818", ["159818"]);

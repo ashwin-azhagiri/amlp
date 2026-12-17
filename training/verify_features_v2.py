@@ -171,7 +171,7 @@ def verify(database='data/amlp.sqlite', output_dir='artifacts/archive/latest_v2'
     registry = db.execute("SELECT build_status FROM ml_dataset_registry WHERE dataset_version='latest_v1'").fetchone()[0]
     check('base_dataset_frozen', registry == 'frozen', registry)
 
-    # 3. Stored derived values reproduce, by the original code and by an independent SQL path.
+    # 3. Stored derived values reproduce, by features_v2.derive and by an independent SQL path.
     stored = {r['location_id']: {k: r[k] for k in fv.DERIVED_DEFINITIONS} for r in rows}
     again, _ = fv.rederive(database)
     mismatch = sum(not close(stored[s][k], again[s][k]) for s in stored for k in fv.DERIVED_DEFINITIONS)
@@ -268,7 +268,7 @@ def verify(database='data/amlp.sqlite', output_dir='artifacts/archive/latest_v2'
                                  'inspection_documents_linked_to_more_than_one_site': db.execute("SELECT COUNT(*) FROM (SELECT inspection_id FROM harm_site_well_links WHERE inspection_id IS NOT NULL GROUP BY inspection_id HAVING COUNT(DISTINCT location_id)>1)").fetchone()[0]}
     check('no_well_shared_between_sites', not shared, report['ambiguous_links']['well_apis_linked_to_more_than_one_site'])
 
-    # Findings that do not block training but belong in the write-up.
+    # Findings that do not block training; saved in the checks report.
     findings.append('fraction_status_PA/SI/PR, median_status_age_days, remaining_wells and source_total_wells describe how far cleanup has progressed. '
                     'They are current-state inputs, valid for sites already in the inventory, and would not exist for a site that has just entered it.')
     findings.append(f"source_total_wells is the program's published site count, not a physical well count. It is zero at {report['source_total_wells']['zero']} sites and "

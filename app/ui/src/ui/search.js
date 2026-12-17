@@ -1,6 +1,6 @@
 // One search box for Location ID, site name or well API, run in the browser
-// over the site export. site_name and well_apis are optional fields (not in
-// the v1 OpenAPI yet); without them only Location IDs can match.
+// over the site export. Data without site names or well APIs can only match
+// Location IDs.
 
 const RANK = { exact_id: 0, id: 1, api: 2, name_start: 3, name: 4 };
 

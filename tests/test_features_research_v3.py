@@ -1,4 +1,4 @@
-"""Inspection-finding candidates (`research_v3`)."""
+"""Inspection-finding and community-context candidates (`research_v3`)."""
 import unittest
 from datetime import date
 

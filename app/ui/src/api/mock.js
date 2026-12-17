@@ -2,7 +2,7 @@
 //
 // createMockFetch() returns a function with the same signature as window.fetch.
 // The API client never knows whether it is talking to this mock or the real
-// service, so views built against the mock keep working when the server lands.
+// service, so views behave the same against either.
 
 import fixtures from "./fixtures.js";
 
@@ -422,7 +422,7 @@ export function createMockFetch({ scenario = "baseline", operatorToken = "mock-o
         if (view.status === "succeeded" || view.status === "failed") {
           // Publishing switches readers to the refreshed snapshot; a failed
           // import leaves the active snapshot in place.
-          // The Colorado data has no refreshed version yet, so it stays as is.
+          // The Colorado data has no refreshed version, so it stays as is.
           if (!job.done && view.status === "succeeded" && job.kind === "restore") snapshot = baselineSnapshot;
           else if (!job.done && view.status === "succeeded" && scenario !== "colorado") snapshot = SCENARIOS.refreshed();
           job.done = true;

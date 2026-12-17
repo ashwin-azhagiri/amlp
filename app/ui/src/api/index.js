@@ -1,4 +1,4 @@
-// Picks mock or live data from the page URL, so one build runs both ways.
+// Picks mock or live data from the page URL, so the same files run both ways.
 //
 //   (none)                    Colorado November snapshot, 2,263 sites (data/colorado_gis_2026_11_08.json)
 //   ?scenario=baseline        only the OpenAPI example sites, plus one synthetic no-pin site

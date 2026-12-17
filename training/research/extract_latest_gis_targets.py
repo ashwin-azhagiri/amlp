@@ -1,4 +1,4 @@
-"""Create a current GIS site cohort without substituting it for annual labels."""
+"""Build the open-site cohort from the November 8, 2026 GIS files, kept separate from the annual-list labels."""
 
 import sys
 import collections

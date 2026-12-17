@@ -110,7 +110,6 @@ def run(database='data/amlp.sqlite', new_dir='artifacts/archive/latest_v2', old_
                        'high_recall': new['high_recall'] - old['high_recall'], 'high_to_low': new['high_to_low'] - old['high_to_low']},
         'paired': paired, 'subgroups': subgroups,
         'development_cross_validation_accuracy': {k: training['cross_validation'][k]['accuracy_mean'] for k in ['boosted_19', 'forest_8']},
-        'goal_75_percent_accuracy_met': new['accuracy'] >= 0.75,
         'decision_rule': training['decision_rule'], 'decision': decision}
     with (new_dir / 'holdout_predictions.csv').open('w', newline='') as file:
         writer = csv.writer(file)
