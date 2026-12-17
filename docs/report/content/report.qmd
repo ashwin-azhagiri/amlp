@@ -1,12 +1,18 @@
 ---
-title: "Colorado Orphan Site Priority"
-subtitle: "Applied Machine Learning, Fall 2026: Final Project Report"
+title: "Machine Learning for Orphaned Well Site Priority in Colorado"
+subtitle: "CPE 595 Applied Machine Learning · Group 3 · Final Project Report"
 author:
+  - Samuel Malwal
   - Ashwin Azhagiri
   - Janvi Balar
-  - Samuel Malwal
 date: "December 16, 2026"
+abstract: |
+  This project tests whether machine learning can approximate the Colorado Energy and Carbon Management Commission's (ECMC) official Low, Medium and High cleanup priorities for open orphan well sites, and gives reviewers a working app to compare the model's suggestion with the official priority and the evidence behind both. The final model, a 22-feature gradient-boosted classifier, matches the official priority category on 75.3% of the 450 sites in the test set.
 ---
+
+```{=typst}
+#align(center)[Source code: #link("https://github.com/ashwin-azhagiri/amlp")]
+```
 
 # Problem Statement
 
@@ -58,6 +64,32 @@ date: "December 16, 2026"
 
 {{< include 3-1-team.md >}}
 
+{{< pagebreak >}}
+
 ## Pledge
 
 {{< include 3-2-pledge.md >}}
+
+{{< pagebreak >}}
+
+# References {.unnumbered}
+
+{{< include 4-references.md >}}
+
+{{< pagebreak >}}
+
+# Appendix A: Data Sources {.unnumbered}
+
+{{< include 5-appendix-sources.md >}}
+
+{{< pagebreak >}}
+
+# Appendix B: Model Features {.unnumbered}
+
+{{< include 5-appendix-features.md >}}
+
+{{< pagebreak >}}
+
+# Appendix C: Where Things Are in the Repository {.unnumbered}
+
+{{< include 5-appendix-repository.md >}}

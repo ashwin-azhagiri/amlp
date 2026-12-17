@@ -1,7 +1,7 @@
 project:
   render:
-    - content/report.qmd
-  output-dir: _output
+    - report.qmd
+  output-dir: ../_output
 
 format:
   typst:
@@ -12,6 +12,8 @@ format:
     fontsize: 11pt
     number-sections: true
     include-before-body: _style.typ
+    template-partials:
+      - typst-template.typ
     toc: false
     date-format: long
     keep-typ: false

@@ -1,24 +1,21 @@
 ## Why AI Is the Right Tool
 
-Colorado publishes the factors it scores when it ranks an orphan site, such as
-well age, nearby population, spills and equipment condition. It does not
-publish the weights or the formula, and several of the factors come from field
-assessments that are not in the public data. The ranking therefore cannot be
-reproduced by writing the rules down.
+- **There are real decisions to learn from.** Colorado has already ranked
+  2,250 of its 2,263 open sites. That gives a supervised classifier a
+  well-defined target, the official Low, Medium or High category, instead of
+  an invented risk score.
+- **The evidence is large, scattered and structured.** Well counts, ages and
+  depths, inspection history and location are spread across millions of
+  records. A model can combine them for every site in seconds, the same way
+  each time.
+- **The inventory keeps changing.** New sites are added and data is revised. A
+  trained model can re-score the whole inventory whenever ECMC publishes new
+  files, and can suggest a priority for the 13 sites that have none yet.
+- **Hand-written rules fall short.** Colorado publishes the factors it scores
+  but not their weights or formula, so the ranking cannot be rebuilt by
+  writing rules down. The useful patterns are combinations of fields: in
+  cross-validation a linear model reached 64.9% accuracy and gradient-boosted
+  trees reached 73.3%.
 
-What is public is the outcome: 2,250 open sites that already carry an official
-Low, Medium or High category, together with records describing each site's
-wells and inspection history. That is a supervised learning problem. A model
-can learn the relationship between a site's public record and the category the
-state gave it, and then suggest a category for a site that has none yet.
-
-The relationship is not simple enough for hand-written rules. No single field
-separates the categories, many values are missing, and the inputs mix counts,
-dates, distances and categories. In our experiments a linear model reached
-64.9% accuracy in cross-validation and gradient-boosted trees reached 73.3%,
-which shows that the useful patterns are combinations of fields that a learned
-model finds and a simple rule does not.
-
-The model does not decide anything. It gives reviewers a suggested category
-and a place to start, for the sites the state has not ranked yet and for sites
-whose records have changed.
+The model is a decision aid. It gives reviewers a consistent first pass and
+points them to the evidence, and ECMC staff still set the final priority.

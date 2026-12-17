@@ -20,18 +20,18 @@
   <g text-anchor="middle" fill="#111">
     <text x="72" y="80">ECMC source</text>
     <text x="72" y="100">files</text>
-    <text x="230" y="80" font-weight="bold">Data build</text>
-    <text x="230" y="102" font-size="13">load, clean, link</text>
-    <text x="470" y="34">SQLite database</text>
+    <text x="230" y="80" font-weight="bold">Database build</text>
+    <text x="230" y="102" font-size="13">load, harmonize, derive</text>
+    <text x="470" y="34">Application database (SQLite)</text>
     <text x="378" y="80" font-size="13">Raw</text>
     <text x="378" y="98" font-size="13">tables</text>
     <text x="470" y="80" font-size="13">Harmonized</text>
     <text x="470" y="98" font-size="13">tables</text>
-    <text x="562" y="80" font-size="13">ML</text>
+    <text x="562" y="80" font-size="12">Model-ready</text>
     <text x="562" y="98" font-size="13">tables</text>
     <text x="710" y="80" font-weight="bold">Training</text>
-    <text x="710" y="102" font-size="13">inputs, fit, evaluate</text>
-    <text x="847" y="80">Saved</text>
+    <text x="710" y="102" font-size="13">features, fit, evaluate</text>
+    <text x="847" y="80">Trained</text>
     <text x="847" y="100">model</text>
   </g>
   <g stroke="#333" stroke-width="1.4" fill="none" marker-end="url(#a)">

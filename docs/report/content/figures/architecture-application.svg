@@ -22,14 +22,14 @@
     <text x="330" y="80" font-weight="bold">JSON API</text>
     <text x="330" y="102" font-size="13">sites and predictions</text>
     <text x="550" y="80" font-weight="bold">Site scoring</text>
-    <text x="550" y="102" font-size="13">22 inputs, saved model</text>
+    <text x="550" y="102" font-size="13">22 features, trained model</text>
     <text x="330" y="220" font-weight="bold">Data refresh</text>
     <text x="330" y="242" font-size="13">validate, compare, publish</text>
-    <text x="805" y="55">SQLite database</text>
-    <text x="805" y="135">Saved model</text>
+    <text x="805" y="55">Application database</text>
+    <text x="805" y="135">Trained model</text>
     <text x="95" y="220">Newer ECMC files</text>
     <text x="95" y="242" font-size="13">uploaded by an operator</text>
-    <text x="490" y="218" font-size="13">rebuild inputs</text>
+    <text x="490" y="218" font-size="13">rebuild model features</text>
     <text x="490" y="236" font-size="13">and rescore</text>
   </g>
   <g stroke="#333" stroke-width="1.4" fill="none" marker-end="url(#a)">
