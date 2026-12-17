@@ -123,3 +123,11 @@ the API contract. The review app's browser tests are described in
 | Review app | [Review app README](app/ui/README.md) |
 | Hosting | [Hosting options](docs/DEPLOYMENT.md) |
 | Final report and slides | [Report source](docs/report/README.md), [presentations](docs/presentations/README.md) |
+
+## AI tools used
+
+- **Claude Code and OpenAI Codex:** the database build, the model features, the training code and the experiments.
+- **Claude Code in VS Code:** the server, operator sign-in, uploads and tests.
+- **Claude:** the review app, planning and documentation.
+
+Every change was read, run and tested before it was merged.
