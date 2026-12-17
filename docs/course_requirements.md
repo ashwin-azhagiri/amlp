@@ -51,11 +51,6 @@ extra credit.
 Up to 24 hours late: 5% deduction. 48 hours to one week: 10%. More than one
 week: 50%.
 
-## Other points
+## AI use
 
-- The syllabus requires AI use to be cited. The README has an AI tools
-  section.
-- The repository uses `pyproject.toml` and `uv.lock`. `requirements.txt` is
-  exported from the lock file.
-- The course documents give the course code as CPE 595. The team's proposal
-  says CS 590. The repository does not state a code.
+The syllabus requires AI use to be cited.

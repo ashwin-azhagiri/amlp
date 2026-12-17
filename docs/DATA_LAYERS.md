@@ -6,9 +6,8 @@ The model does not use them.
 
 Working database: [`data/amlp.sqlite`](../data/amlp.sqlite). Python's built-in
 `sqlite3` is sufficient; no database server or new dependency is required.
-Original files remain preserved. Raw and harmonized layers are complete and
-verified. The ML layer is populated as frozen `latest_v1`; both models are evaluated. The database is about
-4.5 GiB; [integration evidence](intake/2026-11-08_sqlite_integration_checks.json)
+Original files remain preserved. The ML layer holds the `latest_v1` dataset.
+The database is about 4.6 GiB; [integration evidence](intake/2026-11-08_sqlite_integration_checks.json)
 records integrity, lineage, counts and query timings.
 
 ## Raw: `raw_*`
@@ -64,23 +63,19 @@ Incomplete relationships remain unresolved. Production revisions are not summed
 or arbitrarily deduplicated. Spill bounds remain bounds/categories. Operational
 well status during an MIT is separate from test approval status.
 
-## ML: `ml_*` — implemented
+## ML: `ml_*`
 
 `ml_dataset_registry` reserves versioned cohort, feature, target and split
 definitions. It contains frozen `latest_v1`. `ml_features` has 2,263 rows, `ml_targets`
 and `ml_splits` each have 2,250; 1,800 development sites use three stored folds
 and 450 are final test. Thirteen unranked sites are prediction-only.
-See [MVP results](BASELINE_RESULTS.md) for evaluation and usage.
+See [baseline results](BASELINE_RESULTS.md) for evaluation and usage.
 Research availability CSVs are not automatically approved training datasets.
 
-The first model should remain small: roughly 2,250 latest ranked open sites and
-about 8–12 vetted site features. Start with physical well/site attributes and
-readable inspection condition/history fields; production is optional and excluded
-from the initial proposal because coverage is sparse. Do not expose the official
-score as an input when predicting its category.
-The [baseline evaluation](BASELINE_RESULTS.md) uses two independent models with shared
-features and splits: scaled-sigmoid score regression and random-forest category
-classification.
+`ml_features` holds the eight baseline inputs. `ml_feature_candidates` holds
+the derived inputs that the later models add; see
+[model inputs](MODEL_INPUTS.md). The official score is a target and is not an
+input.
 
 ## Query and rebuild
 
@@ -123,13 +118,12 @@ standard application setup at `data/amlp.sqlite`.
 Allow extra disk space above the roughly 4.6 GiB warehouse
 size for SQLite's temporary files during the full rebuild.
 
-A rebuild from staged files on December 2, 2026 passed SQLite integrity and
-foreign key checks. The regenerated `ml_features`, `ml_targets` and `ml_splits`
-matched the frozen November 8 table hashes. The baseline build took about seven
-minutes on this machine with the existing locked Python environment.
+A rebuild passes SQLite integrity and foreign key checks and regenerates
+`ml_features`, `ml_targets` and `ml_splits` with the same table hashes. It
+takes about seven minutes.
 
 Imports are streamed/batched. Raw source/row keys and harmonized relationship
-indexes support targeted queries; inference will use small materialized ML tables,
+indexes support targeted queries; inference uses the small ML tables and does
 not scan millions of raw observations. The database need not fit entirely in RAM.
 Existing raw rows are protected from updates/deletes after harmonization; new
 snapshots must be appended as new sources. The generated warehouse is excluded

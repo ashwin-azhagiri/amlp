@@ -3,7 +3,7 @@
   "info": {
     "title": "Colorado Orphan Site Priority API",
     "version": "1.0.0",
-    "description": "Planned public site review API and authenticated source-import workflow."
+    "description": "Site review API and the authenticated upload of new source files."
   },
   "servers": [
     {
@@ -716,7 +716,7 @@
             "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
-        "description": "Not available in this release: answers 503 after operator sign-in. Upload the files instead."
+        "description": "Not implemented: answers 503 after operator sign-in. Upload the files instead."
       }
     },
     "/api/v1/admin/uploads": {

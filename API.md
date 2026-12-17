@@ -12,11 +12,11 @@ base URL and an allowlisted origin. See [OpenAPI 3.1.1](https://spec.openapis.or
 | `GET /api/v1/sites` | Browse and search the active catalog. Optional `q` matches a Location ID prefix. Optional `review=needs_review` or `review=changed` filters the queue. Page with `limit` (default 25, maximum 100) and `offset` (default 0). Follow `next_offset` until it is `null`. The review queue sorts High, Medium, Low, and no prediction, then by Location ID string. Other results sort by Location ID string. |
 | `GET /api/v1/sites/{location_id}/prediction` | Return the selected site's official category, predicted category, review reasons, evidence and changes for the active snapshot. A known site without an official category can still receive a prediction. |
 | `GET /api/v1/sites/{location_id}/inspections` | Return the site's inspection history, newest first, with each inspection's findings and well statuses. Page with `limit` (default 10, maximum 20) and `offset` (default 0); `total` counts all of the site's inspections. Follow `next_offset` until it is `null`. Display only. |
-| `GET /api/v1/sites/export` | Return the active snapshot and the complete compact list of the same public site summaries for maps, charts, and filters. Janvi can group, filter, and chart these rows locally. |
+| `GET /api/v1/sites/export` | Return the active snapshot and the complete compact list of the same public site summaries for maps, charts, and filters. The review app groups, filters and charts these rows in the browser. |
 | `POST /api/v1/admin/login` | Check an operator's `{"username","password"}` and return a signed bearer token with its expiry. |
 | `POST /api/v1/admin/logout` | End the operator token. |
 | `GET /api/v1/admin/session` | Return the signed-in operator and the token's expiry, so the UI can tell whether the token still works. |
-| `POST /api/v1/admin/refresh` | Start a background import from the backend's configured ECMC inventory sources. **Not available in this release** (`503`); upload the files instead. |
+| `POST /api/v1/admin/refresh` | Reserved for fetching the files from ECMC. Not implemented: it answers `503`. Upload the files instead. |
 | `POST /api/v1/admin/uploads` | Accept a multipart upload of a GIS pair and start an import. Returns `202` and a job ID. |
 | `POST /api/v1/admin/restore` | Republish the November baseline as a job. Returns `202` and a job ID. |
 | `GET /api/v1/admin/jobs/{job_id}` | Return a job's status, current processing step, and the resulting snapshot ID or a safe validation error. |
@@ -156,40 +156,8 @@ has no prior serving snapshot, so those examples use `no_comparison`.
 
 ## Refresh and upload contract
 
-Both write routes and the job status route require an authenticated operator.
-Keep the read routes public. Resolve refresh sources on the server from a
-configured allowlist of ECMC URLs. Refresh the site and well GIS exports as a
-pair. Keep the last verified inspection extract until a newer source can be
-fetched or uploaded, with both source dates visible. A refresh cannot pull from
-an arbitrary URL supplied by the browser.
-
-For upload, accept `owp_zip` and `wells_zip` together with `gis_as_of`,
-`inspections_zip` with `inspections_as_of`, or both. The fields are archives in
-the approved source formats and dates in `YYYY-MM-DD`. For an inspection-only
-upload, reuse the active GIS pair. Preserve source hashes, dates, and lineage.
-Validate size, allowed archive contents, input schema, event dates, and keys
-before processing. Deduplicate inspections by their source document and verified
-site attribution. Preserve the distinction between absent records and zero counts.
-
-Both routes return `202` with `{ "job_id": "…", "status": "queued" }` and a
-`Location` header pointing to the status URL. Job state progresses through
-`queued`, `running`, and `succeeded` or `failed`. The status response includes
-`stage`, `snapshot_id` on success, and counts for added, removed, changed and
-needing review. `error` is populated on failure. Enforce one active import at a
-time with `409 import_in_progress`. Use `400 invalid_request` for invalid input,
-`413 upload_too_large` for the upload limit, `401` / `403` for operator access,
-and `404 job_not_found` for an unknown job.
-
-The import validates and stages the sources, rebuilds features, scores with the
-selected saved model, and compares source facts against the active snapshot.
-Publish the candidate snapshot atomically after checks pass. The read API
-keeps serving the current snapshot until publication. On failure, retain it
-and return a safe job error. A duplicate effective import succeeds with the
-existing snapshot ID and zero new changes. Keep the active release and previous
-release durable across restarts. This can be file or object storage with one
-worker for the demo. A managed database can follow if we need shared writes.
-
-### What this release implements
+The upload, restore and job routes require a signed-in operator. The read
+routes are public unless the server is started with viewer credentials.
 
 - **Operator accounts.** Create them with
   `app/server/serve_api.py --add-operator FILE --user NAME` (salted PBKDF2 hashes;
@@ -205,53 +173,39 @@ worker for the demo. A managed database can follow if we need shared writes.
   `403 operator_required`. A valid operator token also passes viewer sign-in, and
   `401` responses on admin routes use `WWW-Authenticate: Bearer`, so browsers do
   not show a password pop-up.
-- **Upload.** `owp_zip`, `wells_zip` and `gis_as_of` are required.
-  `gis_as_of` must be a date after the active snapshot's and not in the future.
-  Inspection uploads answer `400` for now: the inspection extract is carried
-  forward with its 2026-11-08 feature cutoff (the conservative option), so
-  predictions change only when GIS facts change.
-  Uploads above `--max-upload-mb` (default 100) answer `413`.
-- **Job.** One worker runs one job at a time (`409` otherwise). Stages:
-  `validating` (archive checks, blocking data problems, comparison with the
-  active snapshot's pair), `building_features` (the baseline must still rebuild
-  exactly, then the new pair is built by `app/server/snapshot_builder.py`),
-  `scoring` (the saved classifier scores every site and the snapshot passes the
-  serving checks) and `publishing`. `counts` has added, removed and changed
-  sites and the size of the new review queue.
+- **Upload.** The request is multipart. `owp_zip`, `wells_zip` and `gis_as_of`
+  (`YYYY-MM-DD`) are required. `gis_as_of` must be a date after the active
+  snapshot's and not in the future. Uploads above `--max-upload-mb` (default
+  100) answer `413 upload_too_large`. Inspection uploads (`inspections_zip`,
+  `inspections_as_of`) answer `400`: the inspection extract is carried forward
+  with its 2026-11-08 feature cutoff, so predictions change only when GIS
+  facts change.
+- **Job.** Upload and restore return `202` with
+  `{ "job_id": "…", "status": "queued" }` and a `Location` header pointing to
+  the status URL. Job state moves through `queued`, `running`, and `succeeded`
+  or `failed`. One worker runs one job at a time (`409 import_in_progress`
+  otherwise). Stages: `validating` (archive checks, blocking data problems,
+  comparison with the active snapshot's pair), `building_features` (the
+  baseline must still rebuild exactly, then the new pair is built by
+  `app/server/snapshot_builder.py`), `scoring` (the saved classifier scores
+  every site and the snapshot passes the serving checks) and `publishing`. The
+  status response has `stage`, `snapshot_id` on success, `error` on failure,
+  and `counts` of added, removed and changed sites and the size of the new
+  review queue. An unknown job answers `404 job_not_found`.
 - **Publication.** The snapshot is written to `--store` (default
   `data/serving/`, ignored by Git), then the active pointer moves and the
   read API switches in one step. Viewers keep browsing the previous snapshot
-  until then. New sites get `change_status: "new"` and `new_site`; sites with a
-  material change get `"changed"`, `data_changed` and their `changes`; removed
-  sites leave the catalog. `?review=changed` lists new and changed sites.
+  until then, and a failed job leaves it in place. New sites get
+  `change_status: "new"` and `new_site`; sites with a material change get
+  `"changed"`, `data_changed` and their `changes`; removed sites leave the
+  catalog. `?review=changed` lists new and changed sites.
 - **Duplicates, restore and restart.** Files identical to the active data
   succeed with the active `snapshot_id` and zero counts. Restore moves the
   pointer back to November; uploading an already published pair again moves it
   forward without rebuilding. A restart serves the active snapshot again (or the
   baseline if its file fails its checksum) and marks interrupted jobs as failed.
-- **Not yet:** fetching from ECMC (`/refresh`), inspection uploads,
-  `model_release.json` and site `attributes`.
-
-## Internal import handoff
-
-At the refresh milestone, the team will agree on staging and publication within
-the full application database. The worker must validate imported records and
-prepare compatible features before the active snapshot changes. The table below
-records the logical handoff requirements for that work.
-
-| Candidate input | Required contents |
-| --- | --- |
-| `manifest.json` | `schema_version`, `snapshot_id`, `base_snapshot_id`, `feature_schema_id`, `as_of`, and `sources`. Each source record has an identifier, SHA-256, retrieval date, and source cutoff where known. `base_snapshot_id` names the active release used for the comparison. |
-| Staged site records | One row per open `location_id`. Include official category, remaining wells, coordinates, last recorded inspection date, recent inspection count, and source URL where available. Use `NULL` for unavailable values. |
-| Staged feature records | One feature row per catalog ID, with provenance and quality flags. Keep the existing [model input definitions](docs/MODEL_INPUTS.md). The worker calls the shared feature builder maintained with the model. |
-| Staged change records | Rows keyed by `location_id` and changed field, using the before/after values in the API. Include added and removed IDs so serving can construct the job summary and review views. Compare actual source facts with the base release. |
-
-For initial development, use the full November database and its `latest_v1`
-feature rows. Keep the training dataset version in model metadata. A new serving
-snapshot can reuse the same model when its ordered feature schema matches.
-Serving checks unique ID coverage, compatible schema, source hashes, and the
-base snapshot before scoring and switching the active release. An import based
-on a stale active snapshot must be compared again before publication.
+- **Not implemented.** Fetching the files from ECMC (`/refresh`) and
+  inspection uploads.
 
 ## Backend acceptance checks
 

@@ -1,6 +1,6 @@
-# Review UI (frontend)
+# Review app
 
-Frontend for the Colorado orphan-site review queue. Owner: Janvi. Contract:
+The browser app for reviewing Colorado orphan well sites. Contract:
 [API.md](../../API.md) and [docs/openapi.json](../../docs/openapi.json).
 
 Plain ES modules with no build step and no Node.js requirement. Any static file
@@ -14,7 +14,9 @@ From the repository root:
 python3 -m http.server 8765 --bind 127.0.0.1 --directory app/ui
 ```
 
-Open <http://localhost:8765/>. It starts on the review queue with mock data.
+Open <http://localhost:8765/>. It starts on the review queue with the bundled
+data. To run it against the server instead, see
+[Run the app](../../README.md#run-the-app) in the main README.
 The map tiles come from OpenStreetMap, so the map needs an internet connection;
 everything else works offline.
 
@@ -23,22 +25,21 @@ everything else works offline.
 | Review queue | `#/queue` (`?filter=needs_review`, `changed`, `all`) | Sites needing review, sorted by the API |
 | Site lookup | `#/sites`, `#/sites?q=1598` | Search by Location ID or prefix |
 | Site detail | `#/sites/159818` | Official vs. model category, site record, evidence, changes, snapshot |
-| Map | `#/map` (`?color=official\|agree`, `&county=Weld`, `&base=satellite\|topo\|none`, `&cluster=1`, `&site=159818`) | Sites with a single GIS point (the rest listed under the map). Merged from the published Colorado Orphaned Well Map: color by model, official or model vs. official; county filter and clickable county outlines; Streets, Satellite, Topographic or counties-only basemap; grouped points; summary tiles; Find with suggestions; a details card per site. Not carried over: the USGS wells layer, FY2024-25 work filters (not in the API) and site upload (outside the first release). |
+| Map | `#/map` (`?color=official\|agree`, `&county=Weld`, `&base=satellite\|topo\|none`, `&cluster=1`, `&site=159818`) | Sites with a single GIS point (the rest listed under the map). Color by model, official or model vs. official; county filter and clickable county outlines; Streets, Satellite, Topographic or counties-only basemap; grouped points; summary tiles; Find with suggestions; a details card per site. |
 | Charts | `#/charts` | Counts by category, review reason and remaining wells, and an official-vs-model table |
 
 ### Site names and well APIs
 
-Field names follow Sam's `sam/site-details` branch. Each site summary has
+Field names follow the [API contract](../../API.md). Each site summary has
 `site_name`, `county`, `state` and `well_apis` (`05-CCC-SSSSS`); the prediction
 response adds `wells`: `{api, well_name, operator, status}` (`operator` is
 `null` when the ECMC file says UNKNOWN). The local Colorado data is built with
-the same rules and matches that server for all 2,263 sites. Site lookup and the
+the same rules and matches the server for all 2,263 sites. Site lookup and the
 map's Find box accept a Location ID, part of a site name or a well API; the
 queue shows a Site name column; clicking a map point opens a details card
 (name, API, lat/long, county; operator and well status load from the site's
 prediction) with Open details, Directions, Copy lat/long and Share link; site
-detail adds a Wells table. Until `sam/site-details` is merged, `?api=live`
-against `main`'s server falls back to Location IDs.
+detail adds a Wells table.
 
 ## Layout
 
@@ -56,7 +57,7 @@ against `main`'s server falls back to Location IDs.
 | `src/api/mock.js` | `createMockFetch()`: an in-browser fake of the v1 API, built on the contract examples. |
 | `src/api/fixtures.js` | Generated from `docs/openapi.json`. Do not edit by hand. |
 | `src/api/index.js` | `createClientFromUrl()`: picks mock or live from the page URL. |
-| `vendor/leaflet/` | Leaflet 1.9.4, copied from `archives/prototypes/orphan_well_map_project/vendor`. |
+| `vendor/leaflet/` | Leaflet 1.9.4. |
 | `tools/build_fixtures.py` | Regenerates `fixtures.js` after the contract changes. |
 | `tests/index.html` | Browser tests for the client, mock and display rules. |
 | `tests/ui.html` | Interaction tests that render the real pages. |
@@ -172,8 +173,8 @@ To try it against the real API, create an operator and start the server (the
 password file belongs outside the repository):
 
 ```bash
-uv run --locked python app/server/serve_api.py --add-operator ~/amlp-operators.json --user admin1
-uv run --locked python app/server/serve_api.py --port 8000 --operator-credentials ~/amlp-operators.json --allow-origin http://localhost:8765
+uv run --locked python app/server/serve_api.py --add-operator ~/operators.json --user admin1
+uv run --locked python app/server/serve_api.py --port 8000 --operator-credentials ~/operators.json --allow-origin http://localhost:8765
 ```
 
 Then open <http://localhost:8765/?api=live&apiBase=http://localhost:8000#/admin>.
@@ -181,12 +182,10 @@ Then open <http://localhost:8765/?api=live&apiBase=http://localhost:8000#/admin>
 ## Colorado snapshot
 
 `data/colorado_gis_2026_11_08.json` is the full November Colorado cohort in the
-API's export and evidence shapes, so the pages can be built and checked at real
-scale before the backend is running. It is generated only from the full
-application database `data/amlp.sqlite` (see
+API's export and evidence shapes, so the app can run at real scale without a
+server. It is generated from the application database `data/amlp.sqlite` (see
 [Build the database](../../README.md#build-the-database))
-and the saved model. It does not use the removed compact database. Rebuild it
-after the database or model changes:
+and the saved model. Rebuild it after the database or model changes:
 
 ```bash
 uv run --locked python app/ui/tools/build_colorado_snapshot.py
@@ -222,6 +221,4 @@ mock to the refreshed snapshot. Uploading an empty archive fails at
 
 The refresh, upload and job routes follow the
 [refresh and upload contract](../../API.md#refresh-and-upload-contract).
-
-Assumption to confirm with Sam (backend): `review=changed` returns sites whose
-`change_status` is `new` or `changed`.
+`review=changed` returns sites whose `change_status` is `new` or `changed`.

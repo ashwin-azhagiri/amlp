@@ -1,6 +1,6 @@
 # Model improvement research
 
-Started December 9, 2026. This records what was tried after the 19-input
+This records what was tried after the 19-input
 classifier `latest_v2` was selected, what each experiment showed, and why each
 decision was made. The 19-input model's own results are in
 [CLASSIFIER_V2_RESULTS.md](../CLASSIFIER_V2_RESULTS.md).
@@ -26,7 +26,7 @@ decision was made. The 19-input model's own results are in
 ## How results are measured
 
 Every comparison uses the 1,800 development sites only. The 450 held-out sites
-and the December data are not read. They are kept for one final check of the
+and the December data are not read. They were kept for one final check of the
 finished model.
 
 Each configuration is scored on the same 33 splits: the three stored folds and
@@ -70,7 +70,7 @@ Decisions:
   steer unranked sites away from High for that reason.
 - **The equipment flags did not help.** They record that an inspection form
   section exists, and they track the year of the last inspection. They ignore
-  the result code. See "Next" below.
+  the result code. Round 3 tests findings that use it.
 
 Site coordinates: 197 sites have more than one coordinate row. The point with
 the highest latitude is used, with ties broken by the highest longitude. The
@@ -207,7 +207,7 @@ Findings:
 Decision: keep `latest_v3`. None of F13, F14 or F15 is used.
 
 F16 met the keep rule, and a 23-input model was briefly saved as `latest_v4`.
-Ashwin removed both on December 9. The input describes how long a site has
+Both were removed. The input describes how long a site has
 been in the program, and says nothing about the site itself. The official
 category tracks it closely. On development sites:
 
@@ -229,7 +229,7 @@ deleted. The saved round 3 results still hold the F16 rows as a record.
 Rule going forward: an input must describe the site or its surroundings. Its
 history in the program does not count.
 
-## Next
+## Not tried
 
 - **Public data not yet used.** All respond without a key. Spill reports with
   volumes and impact flags (`Spills.zip`, 21,542 rows). Complaint records
@@ -237,6 +237,6 @@ history in the program does not count.
   are large and in geodatabase format. USGS streams and USFWS wetlands, 0.6 to
   1 GB each. The risk-based inspection document that defines the state's 1 to
   5 scores could not be retrieved.
-- **Follow-ups held for later.** Score-model cut-offs tuned to stop it
+- **Method changes.** Score-model cut-offs tuned to stop it
   under-calling High. The 7-leaf setting, for its smaller overfitting gap.
   Training data from older official lists.

@@ -81,8 +81,8 @@ The second example is unranked and was never used in supervised training. Unknow
 IDs return a clear error and exit2. Output separates official observations from
 predicted score, classifier category, score-derived category, disagreement and
 uncalibrated class probabilities. Missing features and evaluation role are shown.
-The CLI currently predicts known snapshot sites; arbitrary new-site input and
-GUI/API integration are follow-up work.
+This CLI serves the baseline models only. The application scores sites with
+the current model through `training/inference.py`.
 
 Rebuild into a fresh dataset version/output directory (the existing version and
 results refuse overwrite):
@@ -104,12 +104,9 @@ checks accidental artifact changes. Load only locally trusted pickle artifacts;
 checksums do not make untrusted pickle safe.
 
 SQLite ML builds are transactional and refuse existing versions. On a failed
-build roll back the new version; preserve original raw/harmonized data. Runtime
-and model artifacts remain local. No dependencies were added beyond the existing
-uv environment, and no deployment, publication or external writes occurred.
+build roll back the new version; preserve original raw/harmonized data.
 
 Predicting a held-out site's current official decision is not future-year
 validation or independent environmental-risk assessment. Inspection availability
 and score-update histories are unknown; work stage and observation intensity
-may influence predictions. Useful next work is API/GUI integration and clearer
-feature semantics, followed by a separately evaluated feature improvement.
+may influence predictions.

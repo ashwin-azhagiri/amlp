@@ -6,8 +6,8 @@
   [ECMC exports](../data/raw/colorado_ecmc/supplied_2026-10/) and the
   [USGS well list](../data/raw/usgs/).
 - [Early proposal draft](proposal.txt).
-- Two early prototypes: [Sam's explorer](prototypes/orphan_well_explorer/) and
-  [Janvi's priority map](prototypes/orphan_well_map_project/). The explorer's four
+- Two early prototypes: an [explorer](prototypes/orphan_well_explorer/) and a
+  [priority map](prototypes/orphan_well_map_project/). The explorer's four
   data files are build inputs, so they live in `data/reference/`. The explorer
   will not run from here without them.
 

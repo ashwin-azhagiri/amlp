@@ -1,11 +1,12 @@
 # 19-input classifier (`latest_v2`): checks, training and held-out comparison
 
-December 9, 2026. This records the decision on whether the 19-input classifier
-replaces the eight-input baseline forest for the demo.
+This records the comparison of the 19-input classifier with the eight-input
+baseline forest.
 
-**Decision: use `latest_v2` for the demo.** It scored 72.67% accuracy on the 450
-held-out sites against 64.89% for the forest, with fewer High-priority
-mistakes.
+**Outcome: `latest_v2` replaced the baseline forest.** It scored 72.67%
+accuracy on the 450 held-out sites against 64.89% for the forest, with fewer
+High-priority mistakes. It was later replaced by the 22-input model; see
+[results](RESULTS.md).
 
 The 450 held-out sites were already used to report the baseline forest. This is
 a comparison on a reused holdout, not a fresh test. Any further model change
